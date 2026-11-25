@@ -286,17 +286,17 @@
             <thead><tr><th>分類</th><th class="c-off">料金がかからない</th><th class="c-on">料金がかかる</th></tr></thead>
             <tbody>
               <tr class="sep"><td colspan="3">年齢や受給者証などで、薬局でも分かるもの</td></tr>
-              <tr>
+              <tr id="c-nenrei">
                 <td class="k">年齢</td>
                 <td class="c-off">18歳の年度末まで（18歳になった年度の3月31日まで）<br /><span class="note-xs" data-rev="2026-09-30">処方した日で判断し、調剤が4月以降になってもかからない。4月1日生まれは3月31日に18歳になった扱い<span class="rev-chip">9/30</span></span></td>
                 <td class="note-xs c-on none">なし</td>
               </tr>
-              <tr>
+              <tr id="c-seiho">
                 <td class="k">生活保護</td>
                 <td class="c-off">生活保護受給者</td>
                 <td class="note-xs c-on none">なし</td>
               </tr>
-              <tr>
+              <tr id="c-kouhi">
                 <td class="k">公費</td>
                 <td class="c-off">国の公費負担医療として処方された場合<br /><span class="note-xs">例：自立支援医療（精神通院・更生医療）、結核、原爆被爆者の医療など</span></td>
                 <td class="c-on"><span class="marker">地方単独の公費負担医療</span>（国の公費に該当する場合を除く）<br /><span class="note-xs">例：都道府県や市区町村による、ひとり親家庭や重度心身障害者の医療費助成</span><br /><span data-rev="2026-09-30">国の公費の対象者でも、その公費の対象外の症状への処方<span class="rev-chip">9/30</span></span></td>
@@ -307,33 +307,33 @@
                 <td class="c-on">OTCの添付文書で「服用しないこと」の理由が、妊娠・授乳ではなく年齢・疾患・症状・併用薬・使用期間の場合は、他の患者と同じく料金がかかる</td>
               </tr>
               <tr class="sep"><td colspan="3">処方医の診断や治療の内容で決まるもの</td></tr>
-              <tr>
+              <tr id="c-gan">
                 <td class="k">がん患者</td>
                 <td class="c-off">がんの治療中に、がんやその治療に関連して生じた状態に対して処方した場合。<span data-rev="2026-09-30">治療中とは、薬物療法などを続けて受けているか、手術や術前化学療法の計画が決まっている状態。副作用への支持療法、好中球減少期の発熱へのかぜ薬・解熱鎮痛剤、緩和ケアを含む<span class="rev-chip">9/30</span></span>。<br /><span class="marker">脳腫瘍・骨肉腫・白血病・悪性リンパ腫など、診断名に「がん」と付かない悪性腫瘍も含む</span></td>
                 <td class="c-on">がんと関係の薄い症状（花粉症・水虫・便秘・風邪・腰痛など）。治療終了後・経過観察中・再発疑いで精査中の処方。前がん病変や<span class="marker">「がん疑い」</span>の段階<br /><span class="note-xs">「がん疑い」は明確な基準を作れず医師によって判断が分かれるため、かかる側とされた。</span></td>
               </tr>
-              <tr data-rev="2026-09-16">
+              <tr id="c-nanbyo" data-rev="2026-09-16">
                 <td class="k">難病患者</td>
                 <td class="c-off">指定難病（医療費助成の対象かどうかを問わない）と、それに付随して起きた傷病の治療。小児慢性特定疾病（18歳から20歳までの人に限る）も同じ扱い。<br /><span class="marker">確認は受給者証・登録者証で行う</span>。2027年度末までは、次の書類でも確認できる（写しでもよい）<span class="rev-chip">9/16</span><br /><span data-rev="2026-09-30">①重症度などを理由に支給認定しない旨の通知書、②臨床調査個人票、③臨床調査個人票を作成中である旨の書類（国の様式）。<span class="marker">紹介状や診療録の記載は使えない</span><span class="rev-chip">9/30</span></span></td>
                 <td class="c-on">指定難病およびそれに付随する傷病以外の治療</td>
               </tr>
-              <tr data-rev="2026-09-16">
+              <tr id="c-choki" data-rev="2026-09-16">
                 <td class="k">長期使用<small>内服薬</small></td>
                 <td class="c-off">6か月程度以上にわたって症状の持続・反復と継続使用が確認でき、通年で使うこと（直近を含め<span class="em-change">おおむね50週（1年）</span>）が医療上必要と医師が認めた場合。初診・再診を問わず、<span class="marker">転院した場合は転院前と転院後の治療歴を合わせて6か月以上あればよい</span>（診療情報提供書・お薬手帳などで確認する）。<br /><span data-rev="2026-09-30">施行前の服薬歴も数えてよい。入院などで中断しても、<b>1か月以内に再開</b>すれば続いている扱い。1か月を超えても、慢性疾患などで明らかに同じ病気なら続いている扱い。同じ成分なら、剤形が変わってもよい。OTCで買って使った期間は数えない<span class="rev-chip">9/30</span></span></td>
                 <td class="c-on">使用実績が6か月以内。通年で使う必要が認められない場合。<span class="marker">今後半年以内に治療が終わる見込みの場合</span>。月経困難症など、月に数日だけ使う場合<br /><span data-rev="2026-09-30"><span class="marker">頓服</span>（定期的に処方されていてもかかる）。季節性アレルギー性鼻炎など、毎年決まった時期だけ使う場合<span class="rev-chip">9/30</span></span></td>
               </tr>
-              <tr data-rev="2026-09-16">
+              <tr id="c-choki-gaiyo" data-rev="2026-09-16">
                 <td class="k">長期使用<small>外用薬</small></td>
                 <td class="c-off">アトピー性皮膚炎に対するヘパリン類似物質・尿素の通年使用。<span data-rev="2026-09-30">通年性のアレルギー性結膜炎などへの点眼薬の通年使用<span class="rev-chip">9/30</span></span>。<span class="em-change">アトピー性皮膚炎のプロアクティブ療法として通年で定期的に使うステロイド外用薬</span>。ほかに湿布と保湿剤等の経過措置あり（下の折りたたみ）<span class="rev-chip">9/16</span><br /><span data-rev="2026-09-30">プロアクティブ療法中に一部が急に悪化して追加で塗る場合や、ステロイドの強さを変えた場合もかからない。ヘパリン類似物質・尿素と点眼薬は、医師の指示で<b>毎日</b>使っていることが条件<span class="rev-chip">9/30</span></span></td>
                 <td class="c-on">ステロイド外用薬（上のプロアクティブ療法を除く）、抗真菌外用薬、消毒薬。点眼薬（通年性のアレルギー性結膜炎などを除く）<br /><span class="note-xs">プロアクティブ療法を一定期間続けたあと中止した場合や、症状が出たときだけ使うリアクティブ療法は料金がかかる。</span><br /><span data-rev="2026-09-30">外用薬は、料金がかからない側の3つと湿布・保湿剤等の経過措置のどれにも該当しなければ、<span class="marker">年間を通じて処方していても料金がかかる</span><span class="rev-chip">9/30</span></span></td>
               </tr>
-              <tr>
+              <tr id="c-shochi">
                 <td class="k">処置等の一環</td>
                 <td class="c-off">処置等の前に同一・類似の薬が処方されておらず、処置等と同日に新たに処方された場合。<span class="em-change">14日分まで</span>。外来の検査（生検・穿刺など侵襲を伴うもの）・処置・手術に伴う疼痛管理や感染予防が該当する。<span class="marker">検査や処置の最中に使ったもの</span>（胃カメラの炭酸水素ナトリウム、消毒用エタノールなど）<br /><span data-rev="2026-09-30">歯科の処置・手術（抜歯など）、歯冠修復・欠損補綴、歯科矯正も含む。例）抜歯後の痛み、骨折を整復したあとの痛みへの鎮痛薬<span class="rev-chip">9/30</span></span></td>
                 <td class="c-on">処置等の前からあった症状への処方。14日分を超える処方<span data-rev="2026-09-30">や、14日分以内を処方したあとの追加の処方。検査のために前もって処方する薬（大腸内視鏡の前の下剤など）。バリウム検査後の便秘予防の下剤<span class="rev-chip">9/30</span></span>。<span class="marker">リハビリの経過観察中の処方</span><br /><span data-rev="2026-09-30">処置ではなく、けがや病気そのものによる症状への処方。例）捻挫をギプスシーネで固定した患者の、捻挫の痛みへの鎮痛薬。鼻処置をしたアレルギー性鼻炎の患者への抗アレルギー薬<span class="rev-chip">9/30</span></span><br /><span class="note-xs">治癒が遅れても、14日は延びない。</span></td>
               </tr>
               <tr class="sep"><td colspan="3">院外処方では関わりが少ないもの</td></tr>
-              <tr>
+              <tr id="c-nyuin">
                 <td class="k">入院</td>
                 <td class="c-off">入院中（退院時を含む）の処方</td>
                 <td class="c-on"><span class="marker">在宅患者・施設入所者への処方</span><br /><span class="note-xs">入院とは治療環境が異なるとされた。</span><br /><span data-rev="2026-09-30">入院中の患者が他の医療機関を受診した際の処方<span class="rev-chip">9/30</span></span></td>
@@ -352,7 +352,7 @@
         </div>
       
         <div style="margin-top:14px">
-          <details class="fold-in">
+          <details id="c-keika" class="fold-in">
             <summary>湿布・保湿剤の経過措置は条件が厳しい</summary>
             <div class="body">
               <div class="stack">

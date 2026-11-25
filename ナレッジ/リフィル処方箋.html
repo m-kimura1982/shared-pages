@@ -137,7 +137,7 @@
       </div>
 
       <!-- リフィルにできない薬 -->
-      <div class="card">
+      <div id="dekinai" class="card">
         <div class="card-title">リフィルにできない薬</div>
         <div class="list">
           <div class="li ng"><b>投与量に限度が定められている医薬品</b>。療担規則で定められているもので、新医薬品（原則１回14日分まで）、麻薬、向精神薬が該当する</div>
@@ -150,7 +150,7 @@
       </div>
 
       <!-- 調剤できる期間 -->
-      <div class="card">
+      <div id="kikan" class="card">
         <div class="card-title">調剤できる期間<span class="qual">２回目以降は前後７日</span></div>
         <div class="table-wrap">
           <table>
@@ -199,7 +199,7 @@
         <div class="card-title">間違えやすいところ</div>
         <div class="miss">
 
-          <div class="m">
+          <div id="haku" class="m">
             <span class="q">貼付剤がすべてリフィル不可なわけではない</span>
             <div class="d">リフィルにできないのは<span class="marker">鎮痛・消炎の効能及び効果を有する貼付剤</span>。狭心症の硝酸薬や気管支拡張薬の貼付剤、専ら皮膚疾患に用いる貼付剤（ステロイドの貼付剤など）はこれに当たらない。</div>
             <div class="d"><b>作用機序や全身作用の有無では判断しない。</b>ロコアテープ・ジクトルテープは全身に作用するが、鎮痛・消炎の効能及び効果を有するのでリフィルにできない。<a href="../ナレッジ/調剤報酬QA.html#c-shippu" style="color:var(--blue); font-weight:700;">湿布薬の投与枚数制限</a>でも同じ考え方をとる。</div>
@@ -210,17 +210,17 @@
             <div class="d">予定日が 6/13 なら、前の７日は 6/6〜6/12、後ろの７日は 6/14〜6/20。予定日を挟んだ<span class="marker">15日間</span>が調剤できる期間になる。</div>
           </div>
 
-          <div class="m">
+          <div id="hayai" class="m">
             <span class="q">期間より早く来ても調剤できない</span>
             <div class="d">前後７日を外れた日は、期間の前でも後でも調剤できない。</div>
           </div>
 
-          <div class="m">
+          <div id="ippanmei" class="m">
             <span class="q">一般名処方は、２回目以降も初回と同じ薬にするのが望ましい</span>
             <div class="d">２回目以降を一般名処方として取り扱って差し支えないが、初回に調剤した薬剤と同一のものを調剤することが望ましい。</div>
           </div>
 
-          <div class="m">
+          <div id="futekisetsu" class="m">
             <span class="q">不適切と判断したら調剤しない</span>
             <div class="d">服薬状況等を確認してリフィルでの調剤が不適切と判断した場合は、<b>調剤を行わず</b>、受診勧奨を行うとともに処方医へ情報提供する。</div>
           </div>
@@ -229,7 +229,7 @@
       </div>
 
       <!-- 返却と保管 -->
-      <div class="card">
+      <div id="henkyaku" class="card">
         <div class="card-title">処方箋の返却と保管<span class="qual">途中の調剤だけ患者に返す</span></div>
         <figure class="form-fig" style="margin-top:0; margin-bottom:14px;">
         <div class="frame"><img src="../images（レセコン画像など）/様式/調剤実施回数欄.png"
@@ -261,14 +261,14 @@
             </tbody>
           </table>
         </div>
-        <div class="box-gray" style="margin-top:12px;">
+        <div id="hokan" class="box-gray" style="margin-top:12px;">
           <span class="ttl">保管期間</span>
           リフィル処方箋の写しは、その写しに係る<b>調剤の終了日から３年間</b>保管する。
         </div>
       </div>
 
       <!-- 情報提供と算定 -->
-      <div class="card">
+      <div id="joho" class="card">
         <div class="card-title">処方医への情報提供と算定</div>
         <div class="sub-title">情報提供が必要になる場面</div>
         <div class="list">
@@ -285,7 +285,7 @@
           <span class="ttl">２回目以降に情報提供するとき</span>
           服薬状況や服薬期間中の体調の変化等を確認して処方医へ提供する。このとき、<b>残薬の有無と残薬が生じた理由・副作用の有無・副作用が疑われる場合はその原因の可能性がある薬剤の推定</b>を内容に含める。詳しくは <a href="../加算まとめ/服薬情報等提供料.html" style="color:var(--blue); font-weight:700;">服薬情報等提供料</a> を参照。
         </div>
-        <div class="sub-title">受付回数の数え方</div>
+        <div id="uketsuke" class="sub-title">受付回数の数え方</div>
         <div class="list">
           <div class="li">リフィル処方箋で調剤を行うごとに、<b>処方箋受付回数１回</b>として取り扱う。所定の要件を満たせば調剤技術料・薬学管理料を算定できる</div>
           <div class="li">調剤基本料は、同一患者から同一日に複数の処方箋（リフィル処方箋を含む）を受け付けた場合、同一医療機関の同一医師の処方箋等は<b>一括して受付１回</b>として数える</div>

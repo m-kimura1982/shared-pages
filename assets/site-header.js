@@ -226,6 +226,9 @@
        このスクリプトが読めなかったときは各ページの fallback 値（0px）に戻る。 */
     :root { --sn-header-h: 66px; }
     @media (max-width: 700px) { :root { --sn-header-h: 57px; } }
+    /* #id へ飛んだとき、見出しが固定ヘッダーの下に隠れないようにする（確認テストの「詳しく ›」など）。
+       :where で詳細度を0にしてあるので、ページ側の scroll-margin-top の指定が優先される */
+    :where([id]) { scroll-margin-top: calc(var(--sn-header-h) + 14px); }
     .sn-wrap { display: contents; font-family: "Noto Sans JP", sans-serif; }
     .sn-header {
       background: #ffffff;
