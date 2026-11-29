@@ -74,6 +74,7 @@
       tr.grp td { background:#fafbfc; font-weight:900; color:var(--blue); font-size:var(--text-xs); padding:6px 10px; letter-spacing:0.02em; }
       .docs td:nth-child(3), .docs td:nth-child(4) { white-space:nowrap; }
       .cmp2 th:not(.rh), .cmp2 td:not(.rh) { width:40%; }
+      .dest td.rh { width:32%; }
 
       /* 帳簿の記入例 */
       .ledger-name { font-size:var(--text-sm); font-weight:900; margin:14px 0 6px; display:flex; flex-wrap:wrap; gap:4px 14px; align-items:baseline; }
@@ -292,10 +293,23 @@
           <table class="cmp2">
             <thead><tr><th class="rh"></th><th>フェンタニル貼付剤</th><th>オキシコンチンTR錠</th></tr></thead>
             <tbody>
+              <tr><td class="rh">オピオイドを使っていない患者</td><td>慢性疼痛には使えない。<b>他のオピオイド鎮痛剤から切り替えて使う</b></td><td>使える（初回は1日10mgが望ましいとされる）</td></tr>
               <tr><td class="rh">確認書があるとき</td><td>確認書と麻薬処方箋を照合して（医師名など）調剤する</td><td>確認書と麻薬処方箋を照合して（医師名など）調剤する。確認書の内容を説明し、<b>確認書を薬局で保管</b>する</td></tr>
               <tr><td class="rh">確認書がないとき</td><td>処方医が講習を<b>修了した医師だと確認できれば調剤できる</b></td><td><b>処方医に問い合わせる</b>のが原則（下の手順）</td></tr>
               <tr><td class="rh">確認できないとき</td><td colspan="2">調剤しない。どちらの製品も、確認できないことは調剤を断る「正当な理由」になる</td></tr>
               <tr><td class="rh">帳簿の備考</td><td>患者名に<b>「慢」</b>などを添え、慢性疼痛での払い出しと分かるようにする（<a href="麻薬帳簿の書き方.html#mansei">記入例</a>）</td><td>通常どおり患者名を記載する</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="sub-title">処方医の講習修了の確認先</div>
+        <div class="table-wrap">
+          <table class="dest">
+            <thead><tr><th class="rh">製品</th><th>確認先</th></tr></thead>
+            <tbody>
+              <tr><td class="rh">フェントステープ</td><td><a href="https://fentostape.jp/" target="_blank" rel="noopener">フェントス®テープ適正使用WEBサイト</a>（薬局で登録すると、講習を修了した医師を検索できる）。<a href="https://fentostape.jp/materials/download/MAT0000000009" target="_blank" rel="noopener">薬剤師向けの資料（PDF）</a>に、調剤までの流れの図と窓口の連絡先がある</td></tr>
+              <tr><td class="rh">デュロテップMTパッチ<br>ワンデュロパッチ</td><td>ヤンセンファーマの<a href="https://www.janssenpro.jp/" target="_blank" rel="noopener">医療関係者向けサイト</a>（会員登録が必要）か、流通管理窓口</td></tr>
+              <tr><td class="rh">オキシコンチンTR錠</td><td>塩野義製薬の<a href="https://med.shionogi.co.jp/disease/pain-relief/chronic-pain/oxycontin-tr.html" target="_blank" rel="noopener">医療関係者向けサイト</a>（会員登録が必要）か、流通管理窓口。調剤までの流れの図は<a href="https://kouseikyoku.mhlw.go.jp/kyushu/iryo_shido/000166133.pdf" target="_blank" rel="noopener">厚生労働省の通知（PDF）</a>の別添にある</td></tr>
             </tbody>
           </table>
         </div>
