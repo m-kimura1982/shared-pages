@@ -142,6 +142,11 @@ select.filter-select:focus{border-color:var(--blue)}
   .filter-label{margin-bottom:-2px}
   select.filter-select{width:100%}
 }
+/* 画面の下に短く出て消える知らせ（選定療養費計算ツールと同じ見た目）。OKを押させるポップアップの代わり */
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#2b2f36;color:#fff;font-size:14px;padding:9px 16px;border-radius:20px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:60;max-width:calc(100% - 32px)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+@media print{.toast{display:none!important}}
 </style>
 <style>
 /* 見出しの型をサイトの基準に揃える（2026-09-11）：ページの題名は飾りなし。
@@ -395,11 +400,24 @@ function clearBookmarks() {
 }
 function exportBookmarks() {
   const bms = getBookmarks();
-  if (!bms.length) { alert('ブックマークがありません。'); return; }
+  if (!bms.length) { toast('ブックマークがありません'); return; }
   const text = bms.map(b =>
     `【No.${b.no}】${b.nendo} / ${b.bunrui}\n${b.title} 問${b.mondai}\nQ: ${b.q}…\n`
   ).join('\n---\n');
-  navigator.clipboard.writeText(text).then(() => alert('クリップボードにコピーしました。'));
+  navigator.clipboard.writeText(text).then(() => toast('クリップボードにコピーしました'));
+}
+
+let toastT;
+function toast(msg) {
+  let el = document.getElementById('toast');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'toast'; el.className = 'toast';
+    el.setAttribute('role', 'status'); el.setAttribute('aria-live', 'polite');
+    document.body.appendChild(el);
+  }
+  el.textContent = msg; el.classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 2000);
 }
 
 // ===== Tab switching =====
