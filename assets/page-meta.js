@@ -9,11 +9,11 @@ window.__pageMeta = {
   "事務スタッフ向け.html": {
     "lastUpdated": "2026-11-08"
   },
-  "index.html": {
-    "lastUpdated": "2026-11-29"
-  },
   "updates.html": {
-    "lastUpdated": "2026-11-29"
+    "lastUpdated": "2026-11-30"
+  },
+  "index.html": {
+    "lastUpdated": "2026-11-30"
   },
   "tools.html": {
     "lastUpdated": "2026-11-08"
@@ -441,7 +441,7 @@ window.__pageMeta = {
     "lastUpdated": "2026-11-22"
   },
   "ナレッジ/薬局の麻薬管理.html": {
-    "lastUpdated": "2026-11-25",
+    "lastUpdated": "2026-11-30",
     "newUntil": "2026-11-30"
   },
   "ナレッジ/薬局間の麻薬の譲渡.html": {
