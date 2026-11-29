@@ -10,10 +10,10 @@
     "lastUpdated": "2026-11-08"
   },
   "index.html": {
-    "lastUpdated": "2026-11-23"
+    "lastUpdated": "2026-11-29"
   },
   "updates.html": {
-    "lastUpdated": "2026-11-23"
+    "lastUpdated": "2026-11-29"
   },
   "tools.html": {
     "lastUpdated": "2026-11-08"
@@ -74,10 +74,6 @@
     "lastUpdated": "2026-10-21",
     "newUntil": "2026-10-28"
   },
-  "yakureki/定型文集.html": {
-    "lastUpdated": "2026-10-21",
-    "newUntil": "2026-10-28"
-  },
   "yakureki/個別指導で問われる記載.html": {
     "lastUpdated": "2026-10-21",
     "newUntil": "2026-10-28"
@@ -96,6 +92,10 @@
   },
   "yakureki/index.html": {
     "lastUpdated": "2026-11-08",
+    "newUntil": "2026-10-28"
+  },
+  "yakureki/定型文集.html": {
+    "lastUpdated": "2026-11-29",
     "newUntil": "2026-10-28"
   },
   "加算まとめ/分割調剤.html": {
@@ -388,10 +388,6 @@
   "ツール/地域支援医薬品供給対応体制加算_届出判定ツール.html": {
     "lastUpdated": "2026-07-12"
   },
-  "ツール/gigi-search.html": {
-    "lastUpdated": "2026-10-28",
-    "newUntil": "2026-07-25"
-  },
   "ツール/OTC販売の掲示物と様式.html": {
     "lastUpdated": "2026-10-14",
     "newUntil": "2026-09-30"
@@ -403,6 +399,10 @@
   "ツール/漢方薬_投薬前の早見表.html": {
     "lastUpdated": "2026-11-22",
     "newUntil": "2026-11-03"
+  },
+  "ツール/gigi-search.html": {
+    "lastUpdated": "2026-10-28",
+    "newUntil": "2026-07-25"
   },
   "ナレッジ/調剤報酬QA.html": {
     "lastUpdated": "2026-10-27",
