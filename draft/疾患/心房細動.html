@@ -24,19 +24,8 @@
 
       <div class="page-toc-wrap"><div id="page-toc"></div></div>
 
-      <div class="card" data-toc="skip">
-        <div class="card-title">このページで覚えること</div>
-        <div class="keys">
-          <div><span class="ck">✓</span><span class="tx">抗凝固するかどうかは <b>CHADS<sub>2</sub>スコア1点以上</b>で決まる。症状の有無は関係ない<a class="go" href="#c-judge">→</a></span></div>
-          <div><span class="ck">✓</span><span class="tx">弁膜症性（<b>僧帽弁狭窄症・機械弁</b>）だけワルファリン一択<a class="go" href="#c-type">→</a></span></div>
-          <div><span class="ck">✓</span><span class="tx"><b>持続性・永続性</b>は発作性より脳梗塞リスクが高い<a class="go" href="#c-type">→</a></span></div>
-          <div><span class="ck">✓</span><span class="tx">レートの第1選択は<b>β遮断薬</b>。ジギタリスは血中濃度を測っていれば可<a class="go" href="#c-rate">→</a></span></div>
-          <div><span class="ck">✓</span><span class="tx"><b>過度の持久運動</b>はむしろ心房細動を誘発する<a class="go" href="#c-life">→</a></span></div>
-        </div>
-      </div>
-
-
-      <div class="card">
+      <!-- ── 1. なぜ抗凝固するのか ── -->
+      <div class="card" id="c-why">
         <div class="card-title">なぜ抗凝固するのか<span class="qual">病態は薬の理屈が分かる最小限だけ</span></div>
 
         <p>心房が細かく震えて有効に収縮しなくなると、<span class="marker">左心耳に血液がよどんで血栓ができる</span>。これが流れて脳の太い血管に詰まるのが心原性脳塞栓症で、心房細動は脳卒中の発症リスクをおよそ5倍に高める。</p>
@@ -66,12 +55,13 @@
         <div class="table-wrap">
           <table>
             <thead>
-              <tr><th>病型</th><th>ざっくり</th><th>効いてくるところ</th></tr>
+              <tr><th>病型</th><th>どういう状態か</th><th>治療で変わること</th></tr>
             </thead>
             <tbody>
-              <tr><td class="nw">発作性</td><td>7日以内に自然に止まる</td><td>洞調律に戻せる可能性が高く、リズムコントロールの対象になりやすい</td></tr>
-              <tr><td class="nw">持続性</td><td>7日を超えて続く</td><td rowspan="2">発作性より<span class="em-change">脳梗塞リスクが高い</span>。CHADS<sub>2</sub>スコアが0点でも抗凝固を考慮してよい「その他のリスク」に入る</td></tr>
-              <tr><td class="nw">長期持続性<br />永続性</td><td>1年超／洞調律化を目指さないと決めたもの</td></tr>
+              <tr><td class="nw">発作性</td><td>7日以内に自然に止まる</td><td>洞調律に戻せる可能性が高く、リズムコントロール（洞調律を保つ治療）の対象になりやすい。抗凝固するかどうかは、ほかの病型と同じくCHADS<sub>2</sub>スコアで決める</td></tr>
+              <tr><td class="nw">持続性</td><td>7日を超えて続く</td><td rowspan="3">発作性より<span class="em-change">脳梗塞リスクが高い</span>。CHADS<sub>2</sub>スコアが0点でも抗凝固を考慮してよい「その他のリスク」に入る</td></tr>
+              <tr><td class="nw">長期持続性</td><td>1年を超えて続く</td></tr>
+              <tr><td class="nw">永続性</td><td>洞調律に戻すことを目指さないと決めたもの</td></tr>
             </tbody>
           </table>
         </div>
@@ -84,12 +74,12 @@
         <div class="box-gray" style="margin-top:14px">
           <div class="sub-title" style="margin-top:0">弁膜症性かどうかが最初の分岐</div>
           <b>僧帽弁狭窄症</b>と<b>機械弁</b>だけが「弁膜症性心房細動」で、この2つは<span class="em-change">DOACが使えずワルファリン一択</span>。それ以外はすべて非弁膜症性として扱う。<br />
-          <span class="note">生体弁は非弁膜症性に含める（置換後のワルファリンの期間（3〜6か月）は<a href="弁膜症.html#c-prosth">弁膜症｜人工弁の抗血栓療法</a>）。<span class="own">読み筋</span> 「なぜこの人はワルファリンなのか」を考えるとき、まずここを見る。</span>
+          <span class="note">生体弁は非弁膜症性に含める。ただし置換後3〜6か月はワルファリンを使う（<a href="弁膜症.html#c-prosth">弁膜症｜人工弁の抗血栓療法</a>）。<span class="own">読み筋</span> 「なぜこの人はワルファリンなのか」を考えるとき、まずここを見る。</span>
         </div>
       </div>
 
       <!-- ── 3. 全体像 ── -->
-      <div class="card">
+      <div class="card" id="c-plan">
         <div class="card-title">治療の全体像<span class="qual">4段階で考える</span></div>
         <p class="note" style="margin-bottom:14px">2024年のフォーカスアップデートで、心房細動の管理が4段階のステップとして整理された。薬局で関わるのは主に第2〜第4段階。</p>
 
@@ -192,7 +182,7 @@
       </div>
 
       <!-- ── 5. リスクの中身 ── -->
-      <div class="card">
+      <div class="card" id="c-risk">
         <div class="card-title">リスク評価はどう変わったか<span class="qual">2024年アップデート</span></div>
 
         <div class="lead-note">ここは理屈の話。<b>実務で覚えるのは前のカードのCHADS<sub>2</sub>だけでよく</b>、HELT-E<sub>2</sub>S<sub>2</sub>は「そういう新しいスコアがある」で足りる。</div>
@@ -283,7 +273,7 @@
         <p class="note" style="margin-top:12px">第1選択はβ遮断薬のまま。条件は「<b>血中濃度を定期的に管理していれば</b>」なので、ジゴキシンの血中濃度を採血しているかを薬局で確かめる。低カリウム血症で中毒が出やすくなる点、腎機能低下で蓄積する点も従来どおり。</p>
 
         <div class="sub-title">非ジヒドロピリジン系Ca拮抗薬は低心機能で使えない</div>
-        <p class="note">ベラパミル・ジルチアゼムは<b>低心機能では使用不可</b>。心不全を合併した心房細動でベラパミルが出ていたら引っかける（理由は<a href="心不全_薬物療法.html">心不全｜薬物療法</a>の「HFrEFで使ってはいけない薬」）。同じ薬がP糖蛋白阻害薬としてDOACの減量条件にも絡む（<a href="心房細動_抗凝固薬の用量.html#c-dose">用量を決める</a>）。</p>
+        <p class="note">ベラパミル・ジルチアゼムは<b>低心機能では使用不可</b>。心不全を合併した心房細動でベラパミルが出ていたら、疑義照会を考える（理由は<a href="心不全_薬物療法.html">心不全｜薬物療法</a>の「HFrEFで使ってはいけない薬」）。同じ薬がP糖蛋白阻害薬としてDOACの減量条件にも絡む（<a href="心房細動_抗凝固薬の用量.html#c-dose">用量を決める</a>）。</p>
 
         <div class="memo" style="margin-top:16px">
           <div class="ttl">宿題</div>
@@ -308,13 +298,45 @@
       </div>
 
       <!-- ── 8. 投薬時 ── -->
-      <div class="card">
+      <div class="card" id="c-ask" data-toc-label="動悸で来た人に聞くこと">
         <div class="card-title">動悸で来た人に聞くこと <span class="own">読み筋</span></div>
         <div class="bullet"><span>・</span><span>いつから、どのくらい続くか（<b>発作性か持続性かの手がかり</b>）</span></div>
         <div class="bullet"><span>・</span><span>脈が飛ぶだけか、ふらつき・息切れ・胸の重さを伴うか</span></div>
         <div class="bullet"><span>・</span><span>お酒・カフェイン・睡眠不足との関係（増悪因子は第2段階の管理対象）</span></div>
         <div class="bullet"><span>・</span><span>いびき・日中の眠気（睡眠時無呼吸は再発と強く関係する）</span></div>
         <p class="note" style="margin-top:12px">抗凝固薬を渡すときの話（目的の伝え方・自己中断・抜歯・市販薬・出血の目安）は<a href="心房細動_抗凝固薬の注意点.html#c-talk">渡すときに見ること</a>。</p>
+      </div>
+
+      <!-- ── 9. 心房細動では通らない読み替え ── -->
+      <div class="card" id="c-misread">
+        <div class="card-title">心房細動では通らない読み替え<span class="qual">窓口で逆の声かけをしないために</span></div>
+        <p style="margin-bottom:10px">抗凝固薬は服用していても何も感じない薬なので、<b>症状や体調を理由にした「もういいのでは」が出やすい</b>。良かれと思った声かけが中断を後押ししないように、逆になるところを並べておく。</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>つい思うこと</th><th>心房細動では</th></tr></thead>
+            <tbody>
+              <tr><td class="ng">発作がたまにしか出ない（動悸がない）から、抗凝固薬はそこまで必要ない</td><td>抗凝固は<b>症状の有無と関係なく</b>CHADS<sub>2</sub>スコアで決まる。「発作性だから軽い」とも言えない（<a href="#c-type">病型の分類</a>）</td></tr>
+              <tr><td class="ng">アブレーションをしたのだから、抗凝固薬はもうやめられる</td><td>アブレーション後も、抗凝固の要否は脳梗塞のリスクで決まる。2024年アップデートの患者向けQ&amp;Aでは、終了できるのは<b>脳梗塞が起こる確率が低い人に限られ</b>、危険因子が2つ以上ある人・脳梗塞の既往がある人は<b>再発に備えて継続が望ましい</b>とされている。やめるかは医師の判断（<a href="#c-plan">治療の全体像</a>）</td></tr>
+              <tr><td class="ng">血液をさらさらにする薬なら、アスピリンでも同じ</td><td>心房でできるのはフィブリン血栓なので、予防は<b>抗凝固薬</b>。抗血小板薬の併用は、PCI後1年以内を除いて原則として<b>推奨されない（害がある）</b>（<a href="心房細動_抗凝固薬の用量.html#c-old">用量を決める</a>）</td></tr>
+              <tr><td class="ng">高齢でやせてきたし、物忘れも出てきたので、抗凝固薬はやめる方向だろう</td><td>低体重・フレイル・認知機能低下があっても<b>抗凝固を考慮する</b>とされている。整理するのは出血リスクを上げるまわりの薬。用量は年齢・体重で下がることがあるが、それは<b>薬ごとの減量基準</b>で決まる話（<a href="心房細動_抗凝固薬の用量.html#c-old">用量を決める</a>）</td></tr>
+              <tr><td class="ng">出血リスクのスコアが高いので、抗凝固はやめたほうがいい</td><td>HAS-BLEDは<b>介入できる因子を見つけるための道具</b>。点数でやめる使い方はしない（<a href="心房細動_抗凝固薬の注意点.html#c-bleed">渡すときに見ること</a>）</td></tr>
+              <tr><td class="ng">抜歯なら数日前から休薬するはず</td><td>抜歯など出血リスクが極めて低い処置では<b>中断しない</b>のが推奨。休薬が必要かは処置の内容で決まる（<a href="心房細動_抗凝固薬の注意点.html#c-hold">渡すときに見ること</a>）</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card" data-toc="skip">
+        <div class="card-title">このページで覚えること</div>
+        <div class="keys">
+          <div><span class="ck">✓</span><span class="tx">治療の主目的は不整脈を治すことより<b>脳に詰まらせないこと</b>。心房の血栓はフィブリン血栓なので、予防は<b>抗凝固薬</b>で、抗血小板薬ではない<a class="go" href="#c-why">→</a></span></div>
+          <div><span class="ck">✓</span><span class="tx"><b>僧帽弁狭窄症・機械弁</b>（弁膜症性）はDOACが使えない。生体弁は非弁膜症性に入る。<b>持続性・永続性</b>は発作性より脳梗塞リスクが高い<a class="go" href="#c-type">→</a></span></div>
+          <div><span class="ck">✓</span><span class="tx">抗凝固するかどうかは<b>症状の有無と関係なく</b>決まる。症状の話と抗凝固の話を混ぜない<a class="go" href="#c-plan">→</a></span></div>
+          <div><span class="ck">✓</span><span class="tx">非弁膜症性は<b>CHADS<sub>2</sub>スコア1点以上</b>でDOACを推奨。0点なのに出ていたら「その他のリスク」を見る<a class="go" href="#c-judge">→</a></span></div>
+          <div><span class="ck">✓</span><span class="tx">レートコントロールの第1選択は<b>β遮断薬</b>。ジギタリスは血中濃度を管理していれば考慮可。<b>ベラパミル・ジルチアゼムは低心機能で使えない</b><a class="go" href="#c-rate">→</a></span></div>
+          <div><span class="ck">✓</span><span class="tx">適度な運動はよいが、<b>過度の持久運動</b>はむしろ心房細動を誘発する<a class="go" href="#c-life">→</a></span></div>
+          <div><span class="ck">✓</span><span class="tx">発作が少ない・アブレーションした・高齢になった、を理由に<b>抗凝固薬の中止を窓口から示唆しない</b>。用量が下がるのは減量基準に当たるとき<a class="go" href="#c-misread">→</a></span></div>
+        </div>
       </div>
 
 

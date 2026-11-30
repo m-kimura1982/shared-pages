@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="sn-no-print-qr" content="1">
+  <meta name="search-keywords" content="確認問題,クイズ,理解度,復習,5問,覚えた,疾患,心不全,心房細動,冠動脈疾患,狭心症">
+  <title>確認問題｜疾患の勉強メモ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+    :root {
+      --text-xs:13px; --text-sm:15px; --text-md:16px; --text-lg:18px; --text-xl:22px;
+      --pad-card:22px; --gap-card:16px;
+      --blue:#1e5fa8; --ink:#222222;
+      --bg:#f3f4f6; --white:#ffffff;
+      --box-blue:#e4f0f8; --box-gray:#f2f2f2;
+      --border:#d1d5db; --border-dk:#9ca3af;
+      --radius:10px; --radius-sm:6px; --bw:0.5px; --bw-h:1px;
+      --txt-2:#444444; --txt-3:#5e6470;
+      /* 正解＝薄緑＋✓／不正解＝薄ピンク＋×（このページでは答え合わせにだけ使う） */
+      --seikai-bg:#e3efe0; --seikai-tx:#3d6b2e;
+      --fuseikai-bg:#fbe4e0; --fuseikai-tx:#8c3a2e;
+      /* 学習状況の帯。覚えた＝青の塗り、あと1回＝青の斜線、まだ＝白（濃さでなく模様で分け、必ず数字と名前を添える） */
+      --st-done:#1e5fa8; --st-near:repeating-linear-gradient(45deg, #1e5fa8 0 2px, #ffffff 2px 5px); --st-yet:#ffffff;
+    }
+    body { font-family:"Noto Sans JP",sans-serif; background:var(--bg); color:var(--ink); font-size:var(--text-md); line-height:1.8; padding:32px 16px 60px; }
+    .page { max-width:900px; margin:0 auto; display:flex; flex-direction:column; gap:var(--gap-card); }
+    [hidden] { display:none !important; }
+    h1, .q-text, .miss .mq { word-break:auto-phrase; text-wrap:pretty; }
+
+    .page-title h1 { font-size:var(--text-xl); font-weight:900; letter-spacing:-0.01em; }
+    .card { background:var(--white); border:var(--bw) solid var(--border); border-radius:var(--radius); padding:var(--pad-card); }
+    .card-title { font-size:var(--text-lg); font-weight:900; border-bottom:var(--bw-h) solid var(--border-dk); padding-bottom:8px; margin-bottom:16px; display:flex; align-items:center; gap:11px; flex-wrap:wrap; }
+    .card-title::before { content:""; width:4px; height:1.05em; border-radius:2px; background:var(--blue); flex-shrink:0; }
+    .note { font-size:var(--text-sm); color:var(--txt-2); line-height:1.75; }
+
+    /* ── はじめの画面 ── */
+    .start-main { display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
+    .start-main .lead { font-weight:700; }
+    .btn { font:inherit; font-weight:700; border-radius:var(--radius-sm); padding:10px 26px; cursor:pointer; border:var(--bw-h) solid var(--blue); background:var(--white); color:var(--blue); }
+    .btn:hover { background:var(--box-blue); }
+    .btn.primary { background:var(--blue); color:#fff; }
+    .btn.primary:hover { background:#184e8b; }
+    .btn.big { font-size:var(--text-lg); padding:14px 40px; }
+    .btn:disabled { border-color:var(--border); background:var(--box-gray); color:var(--txt-3); cursor:default; }
+    .btn:focus-visible, .choice:focus-visible, .field input:focus-visible, .linkish:focus-visible { outline:2px solid var(--blue); outline-offset:2px; }
+    .actions { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:22px; }
+    .saved-note { margin-top:14px; font-size:var(--text-xs); color:var(--txt-3); }
+
+    /* 学習状況：全体の帯と、分野ごとの行 */
+    .prog { display:flex; height:14px; border-radius:4px; overflow:hidden; background:var(--st-yet); box-shadow:inset 0 0 0 1px var(--border-dk); }
+    .prog i { display:block; height:100%; }
+    .prog i.done { background:var(--st-done); }
+    .prog i.near { background:var(--st-near); }
+    .prog i + i { border-left:2px solid #fff; }
+    .legend { display:flex; flex-wrap:wrap; gap:4px 18px; margin-top:8px; font-size:var(--text-sm); color:var(--txt-2); font-variant-numeric:tabular-nums; }
+    .legend span::before { content:""; display:inline-block; width:14px; height:14px; border-radius:2px; margin-right:6px; vertical-align:-0.15em; box-shadow:inset 0 0 0 1px var(--border-dk); }
+    .legend .l-done::before { background:var(--st-done); }
+    .legend .l-near::before { background:var(--st-near); }
+    .legend .l-yet::before { background:var(--st-yet); }
+    .legend b { color:var(--ink); }
+    .rule-note { margin-top:10px; font-size:var(--text-sm); color:var(--txt-2); line-height:1.75; }
+    dl.rule-note dt { font-weight:700; color:var(--ink); float:left; clear:left; width:5.5em; }
+    dl.rule-note dd { margin-left:5.5em; margin-bottom:2px; }
+
+    .fields { display:flex; flex-direction:column; gap:8px; margin-top:4px; }
+    /* 分野の行。押すとその分野から5問はじまる */
+    .field { font:inherit; color:var(--ink); text-align:left; width:100%; display:grid; grid-template-columns:1fr auto; align-items:center; gap:4px 12px; border:var(--bw-h) solid var(--border); border-radius:var(--radius-sm); padding:10px 14px; cursor:pointer; background:var(--white); }
+    .field:hover { border-color:var(--blue); background:#f5f9fd; }
+    .field:focus-visible { outline:2px solid var(--blue); outline-offset:2px; }
+    .field .fname { font-weight:700; line-height:1.5; }
+    .field .fcount { grid-column:1; grid-row:2; font-size:var(--text-sm); color:var(--txt-3); font-variant-numeric:tabular-nums; }
+    .field .go { grid-column:2; grid-row:1 / 4; color:var(--blue); font-weight:700; font-size:var(--text-lg); line-height:1; }
+    .field .prog { grid-column:1; grid-row:3; height:10px; }
+    @media (min-width:700px) { .fields { display:grid; grid-template-columns:1fr 1fr; } }
+    .linkish { font:inherit; font-size:var(--text-sm); color:var(--blue); background:none; border:none; text-decoration:underline; text-decoration-color:#b9d0ea; text-underline-offset:3px; cursor:pointer; padding:10px 4px; margin:-10px -4px; line-height:1.5; }
+    .start-msg { font-size:var(--text-sm); color:var(--txt-2); }
+    /* 復習：間違えた問題・ブックマーク */
+    .review { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    .review .btn { padding:10px 12px; line-height:1.5; }
+    .review .btn .n { display:block; font-size:var(--text-sm); font-weight:500; }
+    @media (max-width:640px) { .review { grid-template-columns:1fr; } }
+    /* ブックマークの切り替え（☆＝していない／★＝している。文字も添える） */
+    .bm { font:inherit; font-size:var(--text-sm); font-weight:700; color:var(--txt-2); background:var(--white); border:var(--bw-h) solid var(--border-dk); border-radius:var(--radius-sm); cursor:pointer; padding:0 12px; min-height:40px; line-height:1.4; white-space:nowrap; }
+    .bm[aria-pressed="true"] { color:#7a5718; background:#f3e8d0; border-color:#7a5718; }
+    .bm:focus-visible { outline:2px solid var(--blue); outline-offset:2px; }
+    .miss .bm { margin-top:8px; }
+
+    /* ── 出題中 ── */
+    .q-head { display:flex; align-items:center; gap:12px; flex-wrap:wrap; font-size:var(--text-sm); color:var(--txt-2); }
+    .q-head .num { font-weight:900; color:var(--ink); font-variant-numeric:tabular-nums; }
+    .q-head .chip { background:var(--box-gray); border:var(--bw) solid var(--border); border-radius:4px; padding:0 9px; font-size:var(--text-xs); font-weight:700; line-height:1.9; }
+    .q-head .chip.lv { background:var(--box-blue); border-color:#b9d0ea; color:var(--blue); }
+    .q-head .chip.again { background:#fff; border-color:var(--border-dk); color:var(--txt-2); }
+    .q-head .bm { margin-left:auto; }
+    .q-head .quit { font:inherit; font-size:var(--text-sm); color:var(--txt-2); background:var(--white); border:var(--bw-h) solid var(--border-dk); border-radius:var(--radius-sm); cursor:pointer; padding:0 14px; min-height:40px; line-height:1.4; }
+    .dots { display:flex; gap:6px; margin:12px 0 20px; }
+    .dots i { flex:1 1 0; height:22px; border-radius:4px; background:var(--white); border:var(--bw-h) solid var(--border); color:var(--txt-3); font-style:normal; font-size:var(--text-xs); font-weight:900; display:flex; align-items:center; justify-content:center; line-height:1; }
+    .dots i.cur { border:2px solid var(--blue); color:var(--blue); }
+    .dots i.ok { background:var(--seikai-bg); border-color:var(--seikai-tx); color:var(--seikai-tx); }
+    .dots i.ng { background:var(--fuseikai-bg); border-color:var(--fuseikai-tx); color:var(--fuseikai-tx); }
+    .q-kind { font-size:var(--text-xs); font-weight:700; color:var(--txt-2); margin-bottom:4px; }
+    .q-text { font-size:var(--text-lg); font-weight:700; line-height:1.75; margin-bottom:18px; }
+
+    .choices { display:flex; flex-direction:column; gap:9px; }
+    .choices.ox { flex-direction:row; }
+    .choice { font:inherit; text-align:left; display:flex; align-items:center; gap:12px; width:100%; min-height:52px; padding:10px 16px; border:var(--bw-h) solid var(--border-dk); border-radius:var(--radius-sm); background:var(--white); color:var(--ink); cursor:pointer; line-height:1.6; }
+    .choice:hover:not(:disabled) { border-color:var(--blue); background:#f5f9fd; }
+    .choice .lbl { flex-shrink:0; width:1.9em; height:1.9em; border-radius:50%; border:var(--bw-h) solid var(--border-dk); display:flex; align-items:center; justify-content:center; font-size:var(--text-sm); font-weight:700; color:var(--txt-2); background:var(--white); }
+    .choice .txt { font-weight:500; }
+    .choice .res { margin-left:auto; flex-shrink:0; font-size:var(--text-xs); font-weight:900; white-space:nowrap; padding-left:8px; }
+    .choices.ox .choice { justify-content:center; min-height:76px; flex-direction:column; gap:2px; }
+    .choices.ox .choice .txt { font-size:30px; font-weight:700; line-height:1.2; }
+    .choices.ox .choice .res { margin-left:0; padding-left:0; min-height:1.6em; }
+    .choice:disabled { cursor:default; color:var(--ink); }
+    .choice.is-right { background:var(--seikai-bg); border-color:var(--seikai-tx); }
+    .choice.is-right .res { color:var(--seikai-tx); }
+    .choice.is-wrong { background:var(--fuseikai-bg); border-color:var(--fuseikai-tx); }
+    .choice.is-wrong .res { color:var(--fuseikai-tx); }
+    .choice.is-off { color:var(--txt-3); border-color:var(--border); }
+
+    .exp { margin-top:18px; border-radius:var(--radius-sm); padding:14px 18px; background:var(--box-gray); border:var(--bw) solid var(--border); }
+    .exp .verdict { font-weight:900; margin-bottom:4px; }
+    .exp.ok .verdict { color:var(--seikai-tx); }
+    .exp.ng .verdict { color:var(--fuseikai-tx); }
+    /* 正解の✓だけ小さく弾ませる（不正解の×は動かさない） */
+    @keyframes pop { 0% { transform:scale(.4); opacity:0; } 70% { transform:scale(1.2); opacity:1; } 100% { transform:scale(1); } }
+    .verdict .pop { display:inline-block; animation:pop .35s ease-out; }
+    @media (prefers-reduced-motion:reduce) { .verdict .pop { animation:none; } }
+    .exp-body { line-height:1.8; }
+    .src-link { display:inline-block; margin-top:8px; font-size:var(--text-sm); font-weight:700; color:var(--blue); text-decoration:none; border-bottom:1px solid #b9d0ea; line-height:1.5; }
+    .src-link:hover { border-bottom-color:var(--blue); }
+
+    /* ── 5問の結果 ── */
+    .score { display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; }
+    .score .big { font-size:34px; font-weight:900; color:var(--blue); line-height:1.3; font-variant-numeric:tabular-nums; }
+    .score .of { font-weight:700; }
+    .moved { margin-top:8px; font-size:var(--text-sm); color:var(--txt-2); }
+    .moved b { color:var(--blue); }
+    .moved .allok { font-weight:900; color:var(--seikai-tx); font-size:var(--text-md); }
+    .miss { border-top:var(--bw) solid var(--border); padding:14px 0; }
+    .miss:first-child { border-top:none; padding-top:0; }
+    .miss .mq { font-weight:700; line-height:1.7; }
+    .miss .ma { margin-top:6px; font-size:var(--text-sm); }
+    .miss .ma b { color:var(--seikai-tx); }
+    .miss .me { margin-top:4px; font-size:var(--text-sm); color:var(--txt-2); line-height:1.75; }
+    .miss-head { font-weight:900; font-size:var(--text-md); display:flex; align-items:center; gap:9px; margin:22px 0 10px; }
+    .miss-head::before { content:""; width:9px; height:9px; border-radius:2px; background:var(--blue); flex-shrink:0; }
+    .reread ul { list-style:none; display:flex; flex-direction:column; gap:6px; }
+    .reread .src-link { margin-top:0; }
+
+    /* ── 帳簿の記載例（tbl のある問題）。確認テスト.html と同じ ── */
+    .table-wrap { overflow-x:auto; }
+    .ledger-box { margin:-6px 0 18px; }
+    .miss .ledger-box { margin:8px 0 4px; }
+    .ledger-name { font-size:var(--text-sm); font-weight:900; margin-bottom:6px; display:flex; flex-wrap:wrap; gap:4px 14px; align-items:baseline; }
+    .ledger-name .u { font-weight:500; color:var(--txt-3); font-size:var(--text-xs); }
+    table.ledger { width:100%; border-collapse:collapse; font-size:var(--text-sm); line-height:1.65; border:var(--bw-h) solid var(--border-dk); }
+    table.ledger th { background:var(--box-gray); font-weight:900; border-bottom:var(--bw-h) solid var(--border-dk); padding:6px 9px; text-align:center; }
+    table.ledger td { border-right:var(--bw) solid var(--border); border-bottom:var(--bw-h) solid var(--border); padding:6px 9px; vertical-align:top; }
+    table.ledger tr:last-child td { border-bottom:none; }
+    table.ledger td.n { text-align:right; white-space:nowrap; width:4.6em; font-variant-numeric:tabular-nums; }
+    table.ledger td.d { white-space:nowrap; width:6.2em; font-variant-numeric:tabular-nums; }
+    table.ledger tr.prev td { color:var(--txt-3); }
+    .ledger-note { font-size:var(--text-xs); color:var(--txt-3); margin-top:5px; line-height:1.6; }
+
+    @media (max-width:640px) {
+      body { font-size:14px; padding:14px 12px 40px; line-height:1.75; }
+      :root { --text-xs:11.5px; --text-sm:13.5px; --text-md:14px; --text-lg:16px; --text-xl:18px; --pad-card:14px; --gap-card:11px; }
+      .start-main .btn.big { flex:1 1 100%; }
+      .field { padding:10px 11px; gap:4px 10px; }
+      .actions .btn { flex:1 1 100%; padding:12px 16px; }
+      .choice { padding:10px 12px; gap:10px; }
+      .score .big { font-size:28px; }
+      table.ledger { font-size:13px; }
+      table.ledger th, table.ledger td { padding:5px 5px; }
+      table.ledger td.n { width:2.8em; }
+      table.ledger td.d { width:auto; }
+    }
+    @media print { .actions, .q-head .quit { display:none; } }
+  </style>
+</head>
+<body>
+<script src="../../assets/site-header.js" defer></script>
+
+<div class="page">
+  <div class="page-title"><h1>疾患の確認問題</h1><p><a href="index.html">疾患の勉強メモ</a>のページを読んだあとに解きます。解説の下のリンクから、答えが書いてある見出しへ戻れます</p></div>
+
+  <!-- はじめの画面 -->
+  <div class="card" id="view-start">
+    <div class="start-main" id="resume" hidden>
+      <button type="button" class="btn primary big" id="btn-resume"></button>
+      <span class="start-msg" id="resume-msg"></span>
+    </div>
+
+    <div id="review-wrap">
+    <div class="card-title" id="review-title">復習する</div>
+    <div class="review">
+      <button type="button" class="btn" id="btn-miss">間違えた問題を解き直す<span class="n" id="n-miss"></span></button>
+      <button type="button" class="btn" id="btn-bm">ブックマークした問題を解く<span class="n" id="n-bm"></span></button>
+    </div>
+    <p class="rule-note">間違えた問題は、解き直しで正解すると「あと1回」、日を空けてもう一度正解すると「覚えた」になります。</p>
+    </div>
+
+    <div class="card-title" id="fields-title" style="margin-top:26px;">分野を選んで5問</div>
+    <div class="fields" id="fields"></div>
+    <div class="actions" style="margin-top:14px;">
+      <button type="button" class="btn" id="btn-all">すべての分野から5問</button>
+    </div>
+
+    <div class="card-title" style="margin-top:26px;">学習状況（すべての分野）</div>
+    <div class="prog" id="all-prog"></div>
+    <div class="legend" id="all-legend"></div>
+    <dl class="rule-note">
+      <dt>覚えた</dt><dd>初めて解いて正解した問題と、間違えたあと日を空けて正解した問題</dd>
+      <dt>あと1回</dt><dd>間違えたあと、1回正解した問題（日を空けてもう一度正解すると覚えたになります）</dd>
+      <dt>まだ</dt><dd>まだ解いていない問題と、前回間違えた問題</dd>
+    </dl>
+    <p class="rule-note">次の5問は、前回間違えた問題とまだ解いていない問題を先に出し、覚えた問題もときどき出して確かめます。</p>
+
+    <p class="saved-note">解いた結果はこの端末のブラウザにだけ保存されます。ほかの端末とは共有されず、外部にも送信しません。店の共用のPCで解くと、ほかの人の記録と混ざります。
+      <button type="button" class="linkish" id="btn-reset" style="font-size:inherit; margin-left:6px;">この端末の記録を消す</button></p>
+  </div>
+
+  <!-- 出題中 -->
+  <div class="card" id="view-quiz" hidden>
+    <div class="q-head">
+      <span class="num" id="q-num"></span>
+      <span class="chip" id="q-field"></span>
+      <span class="chip lv" id="q-lv" hidden>応用：場面の問題</span>
+      <span class="chip again" id="q-again" hidden>前に間違えた問題</span>
+      <button type="button" class="bm" id="q-bm" aria-pressed="false"></button>
+      <button type="button" class="quit" id="btn-quit">やめる</button>
+    </div>
+    <div class="dots" id="q-dots" aria-hidden="true"></div>
+    <div class="q-kind" id="q-kind"></div>
+    <div class="q-text" id="q-text"></div>
+    <div id="q-tbl"></div>
+    <div class="choices" id="q-choices"></div>
+    <div class="exp" id="q-exp" hidden aria-live="polite">
+      <div class="verdict" id="q-verdict"></div>
+      <div class="exp-body" id="q-exp-body"></div>
+      <a class="src-link" id="q-src" target="_blank" rel="noopener"></a>
+    </div>
+    <div class="actions" id="q-actions" hidden>
+      <button type="button" class="btn primary" id="btn-next">次の問題へ</button>
+    </div>
+  </div>
+
+  <!-- 5問の結果 -->
+  <div class="card" id="view-result" hidden>
+    <div class="score"><span class="of" id="r-of"></span><span class="big" id="r-score"></span></div>
+    <div class="moved" id="r-moved"></div>
+    <div class="reread" id="r-reread" hidden>
+      <div class="miss-head">読み直す所</div>
+      <ul id="r-reread-list"></ul>
+    </div>
+    <div id="r-miss-wrap">
+      <div class="miss-head">間違えた問題</div>
+      <div id="r-miss"></div>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn primary" id="btn-more">もう5問</button>
+      <button type="button" class="btn" id="btn-end">はじめの画面に戻る</button>
+    </div>
+  </div>
+</div>
+
+<script src="data-shikkan-quiz.js"></script>
+<script>
+(function () {
+  /* 根拠のページは同じフォルダ（draft/疾患/）にあるので空 */
+  var ROOT = '';
+  var PER = 5;                       /* 1回に出す問題数 */
+  var REVIEW_DAYS = 7;               /* 覚えた問題を、この日数たったら確かめに出す */
+  var KEY = 'shikkan-quiz-v1';       /* この端末の保存場所の名前 */
+  var FIELDS = window.QUIZ_FIELDS || [];
+  var ITEMS = window.QUIZ_ITEMS || [];
+  var KANA = ['ア', 'イ', 'ウ', 'エ', 'オ', 'カ'];
+  var $ = function (id) { return document.getElementById(id); };
+  var fieldName = {};
+  FIELDS.forEach(function (f) { fieldName[f.id] = f.name; });
+
+  /* ── この端末に残す記録 ──
+   * r[問題id] = { st: 続けて正解した回数（日を空けた分だけ数える）, d: 最後に数えた正解の日,
+   *              last: 最後に解いた日, w: 1＝最後に解いたとき間違えた }
+   * cur = 前回解いた分野の id（すべての分野なら ''）
+   * bm  = ブックマークした問題 { 問題id: 1 } */
+  var store = load();
+  function load() {
+    try {
+      var s = JSON.parse(localStorage.getItem(KEY) || '{}');
+      if (!s || typeof s !== 'object') s = {};
+      if (!s.r || typeof s.r !== 'object') s.r = {};
+      if (typeof s.cur !== 'string') s.cur = null;
+      if (!s.bm || typeof s.bm !== 'object') s.bm = {};
+      return s;
+    } catch (e) { return { r: {}, cur: null, bm: {} }; }
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+  function today() {
+    var d = new Date();
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  }
+  function daysSince(s) { return s ? Math.round((new Date(today()) - new Date(s)) / 86400000) : 9999; }
+
+  /* 問題の状態：done＝覚えた／near＝あと1回（間違えたあと1回正解）／miss＝間違えたまま／new＝まだ解いていない */
+  function status(it) {
+    var r = store.r[it.id];
+    if (!r) return 'new';
+    if (r.st >= 2) return 'done';
+    if (r.st === 1) return 'near';
+    return 'miss';
+  }
+  function record(it, ok) {
+    var t = today(), r = store.r[it.id] || { st: 0, d: '', last: '', w: 0 };
+    var first = !store.r[it.id];
+    if (ok && first) {
+      /* 初めて解いて正解した問題は、その場で覚えたにする（知っている問題を2回解かせない）。
+       * 当てずっぽうの正解は、日がたってから確かめに出す問題（REVIEW_DAYS）で拾う */
+      r.st = 2; r.d = t; r.w = 0;
+    } else if (ok) {
+      /* 一度間違えた問題は、同じ日に何度正解しても1回分。日を空けた正解だけ数える */
+      if (r.st === 0 || r.d !== t) { r.st++; r.d = t; }
+      r.w = 0;
+    } else { r.st = 0; r.d = ''; r.w = 1; }
+    r.last = t;
+    store.r[it.id] = r;
+    save();
+  }
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function shuffle(a) {
+    a = a.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function orderOf(it) {
+    if (!it.c) return [0, 1];
+    var o = it.c.map(function (_, i) { return i; });
+    return it.fix ? o : shuffle(o);
+  }
+  function choicesOf(it) { return it.c ? it.c : ['○', '×']; }
+  function answerIndex(it) { return it.c ? it.a : (it.a ? 0 : 1); }
+  function answerText(it, order) {
+    return it.c ? KANA[order.indexOf(it.a)] + '　' + it.c[it.a] : (it.a ? '○' : '×');
+  }
+  function ledger(it) {
+    var t = it.tbl;
+    if (!t) return null;
+    var box = el('div', 'ledger-box');
+    var nm = el('div', 'ledger-name', t.name);
+    if (t.unit) nm.appendChild(el('span', 'u', '単位：' + t.unit));
+    box.appendChild(nm);
+    var wrap = el('div', 'table-wrap'), tb = el('table', 'ledger');
+    var hr = el('tr');
+    ['年月日', '受入', '払出', '残高', '備考'].forEach(function (h) { hr.appendChild(el('th', '', h)); });
+    var thead = el('thead'); thead.appendChild(hr); tb.appendChild(thead);
+    var body = el('tbody'), hasPrev = false;
+    t.rows.forEach(function (r) {
+      var tr = el('tr', r.p ? 'prev' : '');
+      if (r.p) hasPrev = true;
+      tr.appendChild(el('td', 'd', r.d || ''));
+      tr.appendChild(el('td', 'n', r.i || ''));
+      tr.appendChild(el('td', 'n', r.o || ''));
+      tr.appendChild(el('td', 'n', r.b || ''));
+      tr.appendChild(el('td', '', r.n || ''));
+      body.appendChild(tr);
+    });
+    tb.appendChild(body); wrap.appendChild(tb); box.appendChild(wrap);
+    if (hasPrev) box.appendChild(el('div', 'ledger-note', 'グレーの文字の行は、その前の記録です。'));
+    return box;
+  }
+  function show(name) {
+    ['start', 'quiz', 'result'].forEach(function (v) { $('view-' + v).hidden = v !== name; });
+    window.scrollTo(0, 0);
+  }
+
+  /* ── はじめの画面：学習状況と分野 ── */
+  function count(list) {
+    var c = { done: 0, near: 0, yet: 0, all: list.length };
+    list.forEach(function (it) {
+      var s = status(it);
+      if (s === 'done') c.done++; else if (s === 'near') c.near++; else c.yet++;
+    });
+    return c;
+  }
+  function progBar(box, c) {
+    box.textContent = '';
+    if (!c.all) return;
+    var d = el('i', 'done'); d.style.width = (c.done / c.all * 100) + '%';
+    var n = el('i', 'near'); n.style.width = (c.near / c.all * 100) + '%';
+    box.appendChild(d); box.appendChild(n);
+    box.setAttribute('role', 'img');
+    box.setAttribute('aria-label', '覚えた' + c.done + '問、あと1回' + c.near + '問、まだ' + c.yet + '問');
+  }
+  function legend(box, c) {
+    box.textContent = '';
+    [['l-done', '覚えた', c.done], ['l-near', 'あと1回', c.near], ['l-yet', 'まだ', c.yet]].forEach(function (x) {
+      var s = el('span', x[0], x[1] + ' ');
+      s.appendChild(el('b', '', String(x[2])));
+      s.appendChild(document.createTextNode('問'));
+      box.appendChild(s);
+    });
+  }
+  /* 分野の行。押すとその分野から5問。store.cur に前回の分野を残し、次に開いたとき「続き」として一番上に出す */
+  FIELDS.forEach(function (f) {
+    if (!ITEMS.some(function (it) { return it.field === f.id; })) return;
+    var b = el('button', 'field'); b.type = 'button';
+    b.dataset.field = f.id;
+    b.appendChild(el('span', 'fname', f.name));
+    b.appendChild(el('span', 'fcount'));
+    b.appendChild(el('span', 'go', '›'));
+    b.appendChild(el('div', 'prog'));
+    b.addEventListener('click', function () { begin(f.id); });
+    $('fields').appendChild(b);
+  });
+  $('btn-all').addEventListener('click', function () { begin(''); });
+  $('btn-resume').addEventListener('click', function () { begin(store.cur); });
+  function pool(field) {
+    return field ? ITEMS.filter(function (it) { return it.field === field; }) : ITEMS.slice();
+  }
+  var byId = {};
+  ITEMS.forEach(function (it) { byId[it.id] = it; });
+  function missList() { return ITEMS.filter(function (it) { return status(it) === 'miss'; }); }
+  function bmList() { return ITEMS.filter(function (it) { return store.bm[it.id]; }); }
+  function isBm(it) { return !!store.bm[it.id]; }
+  function toggleBm(it) { if (isBm(it)) delete store.bm[it.id]; else store.bm[it.id] = 1; save(); }
+  function drawBm(btn, it) {
+    var on = isBm(it);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.textContent = on ? '★ ブックマーク済み' : '☆ ブックマーク';
+  }
+  $('btn-miss').addEventListener('click', function () { begin('', 'miss'); });
+  $('btn-bm').addEventListener('click', function () { begin('', 'bm'); });
+  $('q-bm').addEventListener('click', function () { var it = state.list[state.pos]; toggleBm(it); drawBm($('q-bm'), it); });
+  function curName(field) { return field ? (fieldName[field] || '') : 'すべての分野'; }
+  function drawStart() {
+    Array.prototype.forEach.call(document.querySelectorAll('#fields .field'), function (b) {
+      var c = count(pool(b.dataset.field));
+      b.querySelector('.fcount').textContent = '覚えた ' + c.done + '・あと1回 ' + c.near + ' / ' + c.all + '問';
+      b.setAttribute('aria-label', curName(b.dataset.field) + 'から5問。覚えた ' + c.done + ' / ' + c.all + '問');
+      progBar(b.querySelector('.prog'), c);
+    });
+    var nm = missList().length, nb = bmList().length;
+    $('n-miss').textContent = nm ? nm + '問' : 'いまはありません';
+    $('n-bm').textContent = nb ? nb + '問' : 'いまはありません';
+    $('btn-miss').disabled = !nm; $('btn-bm').disabled = !nb;
+    $('review-wrap').hidden = !nm && !nb;
+    var c = count(ITEMS);
+    progBar($('all-prog'), c);
+    legend($('all-legend'), c);
+    /* 前回の続き（一度でも解いていれば出す） */
+    var has = store.cur != null && Object.keys(store.r).length > 0 && (store.cur === '' || fieldName[store.cur]);
+    $('resume').hidden = !has;
+    $('review-title').style.marginTop = has ? '26px' : '';
+    $('fields-title').style.marginTop = (has || nm || nb) ? '26px' : '0';
+    if (has) {
+      $('btn-resume').textContent = '前回と同じ分野で5問';
+      var rc = count(pool(store.cur));
+      $('resume-msg').textContent = curName(store.cur) + '　覚えた ' + rc.done + ' / ' + rc.all + '問';
+    }
+  }
+
+  /* ── 5問の選び方 ──
+   * 間違えたままの問題を最大2問、しばらく見ていない覚えた問題を1問、
+   * 残りは「あと1回（間違えたあと1回正解）」「まだ解いていない」から。今日解いた問題はなるべく出さない */
+  function pick(field) {
+    var t = today(), p = shuffle(pool(field));
+    var miss = [], near = [], fresh = [], review = [], rest = [];
+    p.forEach(function (it) {
+      var r = store.r[it.id], s = status(it);
+      if (r && r.last === t) rest.push(it);
+      else if (s === 'miss') miss.push(it);
+      else if (s === 'near') near.push(it);
+      else if (s === 'new') fresh.push(it);
+      else if (daysSince(r.d) >= REVIEW_DAYS) review.push(it);
+      else rest.push(it);
+    });
+    var out = [];
+    function take(list, n) { while (n-- > 0 && list.length && out.length < PER) out.push(list.shift()); }
+    take(miss, 2);
+    take(review, 1);
+    take(near, 1);
+    take(fresh, PER);
+    take(near, PER); take(miss, PER); take(review, PER);
+    /* 今日の分を解き尽くしたら、今日解いた問題からも出す（覚えていないものを先に） */
+    rest.sort(function (a, b) { return (status(a) === 'done') - (status(b) === 'done'); });
+    take(rest, PER);
+    return shuffle(out);
+  }
+
+  /* ── 出題 ── */
+  var state;
+  /* mode：なし＝分野から5問／'miss'＝間違えたままの問題から／'bm'＝ブックマークから（どちらも5問まで、並びはランダム） */
+  function begin(field, mode) {
+    var list = mode === 'miss' ? shuffle(missList()).slice(0, PER)
+             : mode === 'bm' ? shuffle(bmList()).slice(0, PER)
+             : pick(field);
+    if (!list.length) { drawStart(); show('start'); return; }
+    if (!mode) { store.cur = field; save(); }
+    state = { list: list, pos: 0, answers: [], answered: false, field: field, mode: mode || '',
+              before: list.map(status) };
+    show('quiz');
+    render();
+  }
+  function drawDots() {
+    var box = $('q-dots'); box.textContent = '';
+    state.list.forEach(function (_, k) {
+      var a = state.answers[k];
+      box.appendChild(el('i', a ? (a.ok ? 'ok' : 'ng') : (k === state.pos ? 'cur' : ''), a ? (a.ok ? '✓' : '×') : String(k + 1)));
+    });
+  }
+  function render() {
+    var it = state.list[state.pos], total = state.list.length;
+    state.answered = false;
+    $('q-num').textContent = (state.pos + 1) + ' / ' + total + ' 問';
+    $('q-field').textContent = fieldName[it.field] || '';
+    $('q-lv').hidden = it.lv !== 2;
+    $('q-again').hidden = state.before[state.pos] !== 'miss';
+    drawBm($('q-bm'), it);
+    drawDots();
+    $('q-kind').textContent = it.c ? '正しいものを1つ選んでください' : '○か×かを選んでください';
+    $('q-text').textContent = it.q;
+    var tblBox = $('q-tbl'), lg = ledger(it);
+    tblBox.textContent = '';
+    if (lg) tblBox.appendChild(lg);
+    var box = $('q-choices');
+    box.textContent = '';
+    box.className = 'choices' + (it.c ? '' : ' ox');
+    var texts = choicesOf(it);
+    state.order = orderOf(it);
+    state.order.forEach(function (i, k) {
+      var b = el('button', 'choice'); b.type = 'button';
+      if (it.c) b.appendChild(el('span', 'lbl', KANA[k]));
+      b.appendChild(el('span', 'txt', texts[i]));
+      b.appendChild(el('span', 'res'));
+      b.addEventListener('click', function () { answer(i); });
+      box.appendChild(b);
+    });
+    $('q-exp').hidden = true;
+    $('q-actions').hidden = true;
+  }
+  function answer(i) {
+    if (state.answered) return;
+    state.answered = true;
+    var it = state.list[state.pos], right = answerIndex(it), ok = i === right;
+    state.answers.push({ it: it, ok: ok, order: state.order });
+    record(it, ok);
+    Array.prototype.forEach.call($('q-choices').children, function (b, pos) {
+      var k = state.order[pos];
+      b.disabled = true;
+      var res = b.querySelector('.res');
+      if (k === right) { b.classList.add('is-right'); res.textContent = '正解'; }
+      else if (k === i) { b.classList.add('is-wrong'); res.textContent = 'あなたの回答'; }
+      else b.classList.add('is-off');
+    });
+    drawDots();
+    $('q-exp').className = 'exp ' + (ok ? 'ok' : 'ng');
+    $('q-verdict').innerHTML = ok ? '<span class="pop">✓</span> 正解です' : '× 不正解です';
+    $('q-exp-body').textContent = it.exp;
+    setSrc($('q-src'), it);
+    $('q-exp').hidden = false;
+    $('btn-next').textContent = state.pos + 1 < state.list.length ? '次の問題へ' : '結果を見る';
+    $('q-actions').hidden = false;
+    $('btn-next').focus({ preventScroll: true });
+    $('q-actions').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+  /* 根拠の見出しの呼び名。src.s があれば「ページ『見出し』」 */
+  function srcName(src) { return src.t + (src.s ? '『' + src.s + '』' : ''); }
+  function setSrc(a, it) {
+    if (!it.src) { a.hidden = true; return; }
+    a.hidden = false;
+    a.href = ROOT + it.src.h;
+    a.textContent = '詳しく：' + srcName(it.src) + ' ›';
+  }
+  /* 5問のうち間違えた問題の読み直す所を、同じ見出しごとにまとめる（その回の分だけ。苦手の順位は付けない） */
+  function drawReread(miss) {
+    var box = $('r-reread-list'); box.textContent = '';
+    var seen = {}, list = [];
+    miss.forEach(function (x) {
+      var s = x.it.src;
+      if (!s) return;
+      if (!seen[s.h]) { seen[s.h] = { src: s, n: 0 }; list.push(seen[s.h]); }
+      seen[s.h].n++;
+    });
+    list.forEach(function (g) {
+      var a = el('a', 'src-link'); a.target = '_blank'; a.rel = 'noopener';
+      a.href = ROOT + g.src.h;
+      a.textContent = srcName(g.src) + (g.n > 1 ? '（' + g.n + '問）' : '') + ' ›';
+      var li = el('li'); li.appendChild(a);
+      box.appendChild(li);
+    });
+    $('r-reread').hidden = list.length === 0;
+  }
+  $('btn-next').addEventListener('click', function () {
+    if (state.pos + 1 < state.list.length) { state.pos++; render(); window.scrollTo(0, 0); }
+    else result();
+  });
+  $('btn-quit').addEventListener('click', function () { drawStart(); show('start'); });
+
+  /* ── 5問の結果 ── */
+  function result() {
+    var total = state.answers.length;
+    var miss = state.answers.filter(function (x) { return !x.ok; });
+    $('r-of').textContent = total + '問中';
+    $('r-score').textContent = (total - miss.length) + '問 正解';
+    var newDone = 0;
+    state.list.forEach(function (it, k) { if (state.before[k] !== 'done' && status(it) === 'done') newDone++; });
+    var label = state.mode === 'miss' ? '間違えた問題の解き直し' : state.mode === 'bm' ? 'ブックマークした問題' : curName(state.field);
+    var c = count(state.mode === 'bm' ? bmList() : pool(state.field));
+    $('r-moved').textContent = '';
+    if (newDone) {
+      $('r-moved').appendChild(document.createTextNode('今回で覚えた問題：'));
+      $('r-moved').appendChild(el('b', '', newDone + '問'));
+      $('r-moved').appendChild(document.createTextNode('　'));
+    }
+    if (state.mode !== 'miss') $('r-moved').appendChild(document.createTextNode(label + '　覚えた ' + c.done + ' / ' + c.all + '問'));
+    else $('r-moved').appendChild(document.createTextNode('間違えたままの問題：あと ' + missList().length + '問'));
+    if (!miss.length) $('r-moved').insertBefore(el('div', 'allok', total + '問すべて正解です。'), $('r-moved').firstChild);
+    else if (state.mode !== 'miss') $('r-moved').appendChild(el('div', '', '間違えた問題は、次の5問で優先して出します。'));
+    var more = state.mode === 'miss' ? missList().length : state.mode === 'bm' ? bmList().length : 1;
+    $('btn-more').hidden = !more;
+    $('btn-more').textContent = state.mode === 'miss' ? '間違えた問題をもう一度（' + Math.min(PER, more) + '問）'
+      : state.mode === 'bm' ? 'ブックマークからもう' + Math.min(PER, more) + '問' : 'もう5問（' + curName(state.field) + '）';
+    var box = $('r-miss'); box.textContent = '';
+    miss.forEach(function (x) {
+      var d = el('div', 'miss');
+      d.appendChild(el('div', 'mq', x.it.q));
+      var lg = ledger(x.it);
+      if (lg) d.appendChild(lg);
+      var ma = el('div', 'ma', '正解：');
+      ma.appendChild(el('b', '', answerText(x.it, x.order)));
+      d.appendChild(ma);
+      d.appendChild(el('div', 'me', x.it.exp));
+      var b = el('button', 'bm'); b.type = 'button';
+      drawBm(b, x.it);
+      b.addEventListener('click', function () { toggleBm(x.it); drawBm(b, x.it); });
+      d.appendChild(b);
+      box.appendChild(d);
+    });
+    $('r-miss-wrap').hidden = miss.length === 0;
+    drawReread(miss);
+    show('result');
+  }
+  $('btn-more').addEventListener('click', function () { begin(state.field, state.mode); });
+  $('btn-end').addEventListener('click', function () { drawStart(); show('start'); });
+  $('btn-reset').addEventListener('click', function () {
+    if (!window.confirm('この端末に保存した結果とブックマークをすべて消します。よろしいですか？')) return;
+    store = { r: {}, cur: null, bm: {} };
+    save();
+    drawStart();
+  });
+
+  drawStart();
+})();
+</script>
+</body>
+</html>

@@ -24,18 +24,7 @@
 
       <div class="page-toc-wrap"><div id="page-toc"></div></div>
 
-      <div class="card" data-toc="skip">
-        <div class="card-title">このページで覚えること</div>
-        <div class="keys">
-          <div><span class="ck">✓</span><span class="tx">DOACの腎機能は<b>CCr</b>で見る。検査値のeGFRではない<a class="go" href="#c-crcl">→</a></span></div>
-          <div><span class="ck">✓</span><span class="tx">覚える線は <b>50・30・15</b> の3本<a class="go" href="#c-line">→</a></span></div>
-          <div><span class="ck">✓</span><span class="tx"><b>アピキサバンだけ</b>減量ルールが別（血清Cr・年齢・体重の2つ以上）<a class="go" href="#c-dose">→</a></span></div>
-          <div><span class="ck">✓</span><span class="tx"><b>エドキサバンは体重が先</b>。60kg以下ならもともと30mgで、そこからは下げない<a class="go" href="#c-dose">→</a></span></div>
-          <div><span class="ck">✓</span><span class="tx">高齢・低体重・フレイル・認知症は<b>抗凝固療法を中止する理由にならない</b><a class="go" href="#c-old">→</a></span></div>
-        </div>
-      </div>
-
-
+      <!-- ── 1. 腎機能 ── -->
       <div class="card" id="c-crcl">
         <div class="card-title">腎機能をどう見るか<span class="qual">ここを誤ると用量がすべてずれる</span></div>
 
@@ -115,14 +104,14 @@
               <tr>
                 <td class="nw"><b>30〜50</b></td>
                 <td>110mg 1日2回を考慮</td>
-                <td>10mg 1日1回<span class="sm">※1</span></td>
+                <td>10mg 1日1回<br />（CCr 50<b>未満</b>）<span class="sm">※1</span></td>
                 <td>30mg 1日1回</td>
               </tr>
               <tr>
                 <td class="nw"><b>15〜30</b></td>
-                <td class="ng">禁忌</td>
+                <td class="ng">禁忌<br />（CCr 30<b>未満</b>）</td>
                 <td>10mg 1日1回<br />適否を慎重に検討</td>
-                <td>30mg 1日1回<br />有効性・安全性は未確立。適否を慎重に判断。15mgも考慮</td>
+                <td>30mg 1日1回<br />有効性・安全性は未確立。適否を慎重に判断。年齢・状態に応じて15mgへの減量を考慮（条件は<a href="#c-old">下の15mgの段</a>）</td>
               </tr>
               <tr>
                 <td class="nw"><b>15未満</b></td>
@@ -152,7 +141,7 @@
           <table>
             <thead><tr><th class="num">線</th><th>その線で変わること</th></tr></thead>
             <tbody>
-              <tr><td class="num"><b>50</b></td><td>リバーロキサバン・エドキサバンが<span class="em-change">減量に切り替わる</span>。ダビガトランは110mgを考慮する線</td></tr>
+              <tr><td class="num"><b>50</b></td><td>リバーロキサバン・エドキサバン（体重60kg超の人）が<span class="em-change">減量に切り替わる</span>。ダビガトランは110mgを考慮する線</td></tr>
               <tr><td class="num"><b>30</b></td><td><span class="em-change">ダビガトランだけ禁忌</span>になる</td></tr>
               <tr><td class="num"><b>15</b></td><td><span class="em-change">DOACが全部禁忌</span>になり、使えるのはワルファリンだけになる</td></tr>
             </tbody>
@@ -189,7 +178,7 @@
                 <td class="nw">リバーロキサバン<br /><span class="sm">イグザレルト</span></td>
                 <td class="nw">15mg<br />1日1回<br />食後</td>
                 <td class="nw">10mg<br />1日1回</td>
-                <td><b>CCr 50未満</b>（＝15〜49）。条件はこれ1つだけ</td>
+                <td>腎機能では<b>CCr 50未満</b>（＝15〜49）。ほかに、フルコナゾール・クラリスロマイシン・エリスロマイシンとの併用でも10mgを考慮する</td>
               </tr>
               <tr>
                 <td class="nw">アピキサバン<br /><span class="sm">エリキュース</span></td>
@@ -220,7 +209,7 @@
         </div>
 
         <div class="sub-title">P糖蛋白阻害薬に何が入るか</div>
-        <p class="note" style="margin-bottom:10px">エドキサバンの電子添文だけが薬剤名を明記して2段階に分けている。ここが一番具体的なので、そのまま覚えるとよい。</p>
+        <p class="note" style="margin-bottom:10px">エドキサバンの電子添文は、用法・用量に関連する注意に薬剤名を挙げて2段階の表にしていて、いちばん具体的。</p>
         <div class="table-wrap">
           <table>
             <thead><tr><th class="nw">エドキサバンでの扱い</th><th>薬剤</th></tr></thead>
@@ -231,12 +220,12 @@
               </tr>
               <tr>
                 <td class="nw">有益性を考えたうえで<br />併用するなら30mgを考慮</td>
-                <td>アジスロマイシン、<b>クラリスロマイシン</b>、イトラコナゾール、<b>ジルチアゼム</b>、<b>アミオダロン</b>、HIVプロテアーゼ阻害剤（リトナビル等）</td>
+                <td>アジスロマイシン、<b>クラリスロマイシン</b>、イトラコナゾール、<b>ジルチアゼム</b>、<b>アミオダロン</b>、HIVプロテアーゼ阻害剤（リトナビル等）等</td>
               </tr>
             </tbody>
           </table>
         </div>
-        <p class="note" style="margin-top:8px">ダビガトランでは、ベラパミル・アミオダロン・キニジン・タクロリムス・シクロスポリン・リトナビル等で110mg 1日2回を考慮。クラリスロマイシンは「顕著な影響は受けないが上昇することがある」と一段弱い書き方になっている。<b>アピキサバンは用量を変える相互作用の規定がない。</b></p>
+        <p class="note" style="margin-top:8px">ダビガトランでは、ベラパミル・アミオダロン・キニジン・タクロリムス・シクロスポリン・リトナビル等で110mg 1日2回を考慮。クラリスロマイシンは「顕著な影響は受けないが上昇することがある」と一段弱い書き方になっている。<br />リバーロキサバンは、フルコナゾール・クラリスロマイシン・エリスロマイシンの併用で10mgを考慮。<b>アピキサバンも</b>、アゾール系抗真菌薬（フルコナゾールを除く）・HIVプロテアーゼ阻害剤の併用で2.5mgへの減量を考慮する（年齢・体重・血清Crの3項目とは別の規定）。</p>
 
         <div class="box-blue" style="margin-top:14px">
           <div class="sub-title" style="margin-top:0">ベラパミルは服用のタイミングまで決まっている</div>
@@ -258,9 +247,9 @@
 
         <div class="sub-title">ワルファリンが選ばれるとき</div>
         <div class="bullet"><span>・</span><span><b>弁膜症性心房細動</b>（僧帽弁狭窄症・機械弁）── DOACの適応がない</span></div>
-        <div class="bullet"><span>・</span><span><b>CCr 15未満で非透析</b>の末期腎機能障害 ── DOACが全部禁忌になるため</span></div>
+        <div class="bullet"><span>・</span><span><b>CCr 30未満で透析を始めていない</b>末期腎機能障害 ── ワルファリンを考慮してもよい（IIb）。CCr 15未満ではDOACが全部禁忌になる</span></div>
         <div class="bullet"><span>・</span><span>生体弁の置換後3〜6か月間（それ以降はDOACへ切り替え可。<a href="弁膜症.html#c-prosth">弁膜症｜人工弁の抗血栓療法</a>）</span></div>
-        <p class="note" style="margin-top:8px">逆に維持透析患者には<span class="em-change">原則禁忌</span>。出血だけでなく塞栓症も増やす可能性が指摘されている。</p>
+        <p class="note" style="margin-top:8px">逆に維持透析患者には<span class="em-change">原則禁忌</span>（推奨されない、クラスIII）。出血だけでなく塞栓症も増やす可能性が指摘されている。</p>
 
         <div class="sub-title">INRの管理目標</div>
         <div class="table-wrap">
@@ -311,11 +300,11 @@
 
         <div class="box-blue" style="margin-top:16px">
           <div class="sub-title" style="margin-top:0">薬剤師が関われるのはポリファーマシーの行 <span class="own">読み筋</span></div>
-          「抗凝固を続ける」がクラスIで示された一方、<span class="marker">出血リスクを上げる薬を減らすことがクラスIで求められている</span>。つまり抗凝固薬そのものを減らすのではなく、<b>まわりの薬を整理するのが正しい方向</b>。例えば抗血小板薬の漫然とした併用、鎮痛目的のNSAIDs、市販の解熱鎮痛薬。処方箋と併用薬を確認している薬局が最も気づきやすい。
+          CCr 30〜50でもDOACで抗凝固を行うことがクラスI、低体重・フレイル・認知機能低下があっても抗凝固を考慮することがクラスIIaで示された。一方で、<span class="marker">出血リスクを上げる薬を減らすことがクラスIで求められている</span>。つまり抗凝固薬そのものを減らすのではなく、<b>まわりの薬を整理するのが正しい方向</b>。例えば抗血小板薬の漫然とした併用、鎮痛目的のNSAIDs、市販の解熱鎮痛薬。処方箋と併用薬を確認している薬局が最も気づきやすい。
         </div>
 
         <div class="sub-title">通常の承認用量が使えない超高齢者にはエドキサバン15mg</div>
-        <p class="note">通常用量での投与が困難な超高齢・高出血リスク患者に対して、エドキサバン15mgの開始が <span class="rec i">クラスI</span> で推奨されている。電子添文では <b>80歳以上を目安</b> とし、次の<b>2つの条件を両方</b>満たす場合とされている。</p>
+        <p class="note">通常用量での投与が困難な超高齢・高出血リスク患者に対して、エドキサバン15mgの開始が <span class="rec i">クラスI</span> で推奨されている。電子添文では、対象は<b>80歳以上が目安</b>で、そのうえで次の<b>2つの条件を両方</b>満たす場合に15mgへの減量を考慮するとされている。</p>
 
         <div class="steps" style="margin-top:12px">
           <div class="step">
@@ -336,7 +325,20 @@
           </div>
         </div>
 
-        <p class="note" style="margin-top:14px"><span class="own">読み筋</span> エドキサバン15mgを「減量のさらに下」と捉えると分かりにくい。<b>通常用量が使えない人のための独立した用法</b>と理解しておく。ガイドラインが下2つ（NSAIDsの常用・抗血小板薬の使用）に「まず必要性を吟味」と但し書きを付けているのは、<b>その薬を中止すれば通常用量で投与できる人がいる</b>という意味。これも薬局で気づける点。</p>
+        <p class="note" style="margin-top:14px"><span class="own">読み筋</span> 電子添文の言い方も「15mgに減量」だが、30mgの人を状態に合わせて少しずつ下げる話ではない。<b>上の2つを両方満たすときだけの減量</b>と理解しておく。ガイドラインが下2つ（NSAIDsの常用・抗血小板薬の使用）に「まず必要性を吟味」と但し書きを付けているのは、<b>その薬を中止すれば通常用量で投与できる人がいる</b>という意味。これも薬局で気づける点。</p>
+      </div>
+
+      <div class="card" data-toc="skip">
+        <div class="card-title">このページで覚えること</div>
+        <div class="keys">
+          <div><span class="ck">✓</span><span class="tx">DOACの腎機能は<b>CCr</b>で見る。検査値のeGFRではない。やせた高齢者はeGFRが高く出る<a class="go" href="#c-crcl">→</a></span></div>
+          <div><span class="ck">✓</span><span class="tx">覚える線は <b>50・30・15</b> の3本。50で減量に切り替わり、30でダビガトランが禁忌、15未満でDOACがすべて禁忌<a class="go" href="#c-line">→</a></span></div>
+          <div><span class="ck">✓</span><span class="tx">減量の決まりは4剤で違う。<b>アピキサバン</b>は血清Cr・年齢・体重の<b>2つ以上</b>で減量し、1つだけでは減らさない。<b>エドキサバンは体重が先</b>で、60kg以下ならもともと30mg<a class="go" href="#c-dose">→</a></span></div>
+          <div><span class="ck">✓</span><span class="tx">ベラパミル・アミオダロンなど<b>レートやリズムの薬が、DOACの減量条件にもなる</b>。ダビガトランにベラパミルを新しく併用するときは、飲む順番と間隔まで決まっている<a class="go" href="#c-dose">→</a></span></div>
+          <div><span class="ck">✓</span><span class="tx">ワルファリンになるのは<b>弁膜症性</b>・<b>CCr 15未満の非透析</b>・<b>生体弁置換後3〜6か月</b>。維持透析では原則禁忌<a class="go" href="#c-warf">→</a></span></div>
+          <div><span class="ck">✓</span><span class="tx">高齢・低体重・フレイル・認知機能低下は<b>中止する理由にならない</b>。整理するのは抗血小板薬やNSAIDsなど<b>まわりの薬</b><a class="go" href="#c-old">→</a></span></div>
+          <div><span class="ck">✓</span><span class="tx"><b>エドキサバン15mg</b>は80歳以上が目安で、出血性素因があり、かつ通常用量では投与できないときの減量。<b>2つとも</b>満たすことが条件<a class="go" href="#c-old">→</a></span></div>
+        </div>
       </div>
 
       <!-- ── 出典 ── -->
@@ -352,7 +354,7 @@
             <thead><tr><th>薬剤</th><th>確認した版</th></tr></thead>
             <tbody>
               <tr><td>プラザキサ（ダビガトラン）</td><td>2025年11月改訂 第5版</td></tr>
-              <tr><td>イグザレルト（リバーロキサバン）</td><td>2026年3月改訂 第10版</td></tr>
+              <tr><td>イグザレルト（リバーロキサバン）</td><td>2026年10月改訂 第11版</td></tr>
               <tr><td>エリキュース（アピキサバン）</td><td>2026年3月改訂 第9版</td></tr>
               <tr><td>リクシアナ（エドキサバン）</td><td>2025年11月改訂 第8版</td></tr>
             </tbody>

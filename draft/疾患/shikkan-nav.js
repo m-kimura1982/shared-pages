@@ -164,6 +164,9 @@
         { file: '糖尿病_薬物療法.html', why: 'eGFRで扱いが変わる糖尿病の薬' } ] }
   ];
 
+  // 確認問題（確認問題.html）がある疾患。問題を足したらここにも足す
+  var QUIZ_DZ = ['心不全'];
+
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
 
   // table.stack：列の見出しを各セルへ写す
@@ -171,7 +174,11 @@
     var tables = document.querySelectorAll('table.stack');
     for (var t = 0; t < tables.length; t++) {
       var ths = tables[t].querySelectorAll('thead th'), names = [];
-      for (var i = 0; i < ths.length; i++) names.push(ths[i].textContent.replace(/\s+/g, ''));
+      for (var i = 0; i < ths.length; i++) {
+        var th = ths[i].cloneNode(true), own = th.querySelectorAll('.own');
+        for (var j = 0; j < own.length; j++) own[j].parentNode.removeChild(own[j]);  /* 「読み筋」の札は列の名前に入れない */
+        names.push(th.textContent.replace(/\s+/g, ''));
+      }
       var rows = tables[t].querySelectorAll('tbody tr');
       for (var r = 0; r < rows.length; r++) {
         var col = 0, tds = rows[r].children;
@@ -253,6 +260,11 @@
         h2 += '<a class="dn-row" href="' + encodeURI(p.file) + '"><span class="t">' + esc(fullName(p)) + '</span><span class="d">' + esc(r.why) + '</span></a>';
       });
       h2 += '</div>';
+    }
+
+    // 確認問題がある疾患は、読み終えたところに入口を出す（問題は data-shikkan-quiz.js）
+    if (QUIZ_DZ.indexOf(me.dz) >= 0) {
+      h2 += '<div class="dn-h">読み終えたら</div><div class="dn-list"><a class="dn-row" href="確認問題.html"><span class="t">' + esc(me.dz) + 'の確認問題を解く</span><span class="d">5問ずつ。間違えた問題は解き直しで出る</span></a></div>';
     }
 
     h2 += '<div class="dn-home"><a href="index.html">疾患の勉強メモ（一覧）へ</a></div>';
