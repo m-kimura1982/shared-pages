@@ -24,11 +24,11 @@ window.__pageMeta = {
   "checklists.html": {
     "lastUpdated": "2026-11-25"
   },
+  "kaitei2026.html": {
+    "lastUpdated": "2026-11-30"
+  },
   "knowledge.html": {
     "lastUpdated": "2026-11-23"
-  },
-  "kaitei2026.html": {
-    "lastUpdated": "2026-11-22"
   },
   "yakureki/ハイリスク_抗うつ薬.html": {
     "lastUpdated": "2026-10-15",
@@ -320,16 +320,16 @@ window.__pageMeta = {
   "改定資料/在宅薬学総合体制加算2イ_特例摘要欄ガイド.html": {
     "lastUpdated": "2026-11-19"
   },
-  "改定資料/疑義解釈まとめ2026.html": {
-    "lastUpdated": "2026-11-08",
-    "newUntil": "2026-11-04"
-  },
   "改定資料/栄養保持を目的とした医薬品の保険給付の適正化.html": {
     "lastUpdated": "2026-11-19"
   },
   "改定資料/調剤基本料フローチャート.html": {
     "lastUpdated": "2026-11-22",
     "newUntil": "2026-11-29"
+  },
+  "改定資料/疑義解釈まとめ2026.html": {
+    "lastUpdated": "2026-11-30",
+    "newUntil": "2026-11-04"
   },
   "チェックリスト/選定療養_実務チェックリスト.html": {
     "lastUpdated": "2026-06-06",
@@ -401,7 +401,7 @@ window.__pageMeta = {
     "newUntil": "2026-11-03"
   },
   "ツール/gigi-search.html": {
-    "lastUpdated": "2026-10-28",
+    "lastUpdated": "2026-11-30",
     "newUntil": "2026-07-25"
   },
   "ナレッジ/調剤報酬QA.html": {
