@@ -165,7 +165,7 @@
   ];
 
   // 確認問題（確認問題.html）がある疾患。問題を足したらここにも足す
-  var QUIZ_DZ = ['心不全'];
+  var QUIZ_DZ = ['心不全', '心房細動', '冠動脈疾患', '糖尿病'];
 
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
 

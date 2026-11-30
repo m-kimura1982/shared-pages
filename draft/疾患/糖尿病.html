@@ -25,17 +25,6 @@
 
       <div class="page-toc-wrap"><div id="page-toc"></div></div>
 
-      <div class="card" data-toc="skip">
-        <div class="card-title">このページで覚えること</div>
-        <div class="keys">
-          <div><span class="ck">✓</span><span class="tx">治療の目的は血糖の数字ではなく、<b>合併症を防いで、糖尿病のない人と変わらない生活と寿命</b>を保つこと。だから血圧・脂質・体重・禁煙もまとめて見る<a class="go" href="#c-why">→</a></span></div>
-          <div><span class="ck">✓</span><span class="tx">薬局にとっての分かれ道は1型か2型かより、<b>インスリンがないと命に関わる状態（インスリン依存状態）かどうか</b><a class="go" href="#c-type">→</a></span></div>
-          <div><span class="ck">✓</span><span class="tx">HbA1cの目標は<b>7.0%未満が基本</b>。低いほど良いわけではなく、<b>高齢者で低血糖を起こしうる薬を使っているときは下限がある</b><a class="go" href="#c-goal">→</a></span></div>
-          <div><span class="ck">✓</span><span class="tx">血糖降下薬は<b>「インスリンを出させる薬か」「血糖に関係なく出させる薬か」</b>で分けると、低血糖の危なさがそのまま読める<a class="go" href="#c-read">→</a></span></div>
-          <div><span class="ck">✓</span><span class="tx"><b>SGLT2阻害薬・GLP-1受容体作動薬は、糖尿病でも心臓・腎臓を守る役で出る。</b>他に糖尿病の薬がなければ、糖尿病の治療とは限らない<a class="go" href="#c-read">→</a></span></div>
-        </div>
-      </div>
-
       <!-- ── 1. なぜ治療するのか ── -->
       <div class="card" id="c-why">
         <div class="card-title">なぜ治療するのか<span class="qual">高い血糖そのものより、その先</span></div>
@@ -55,7 +44,7 @@
 
         <p style="margin-top:12px">そのほかにも、がん・感染症・歯周病・骨折・認知機能の低下・サルコペニア・フレイルが糖尿病で増える。ガイドラインが掲げる治療の目標は、これらを防いで<span class="em-change">糖尿病のない人と変わらない生活の質と寿命</span>を保つこと。</p>
 
-        <div class="sub-title">早く良くしたぶんは、あとまで残る</div>
+        <div class="sub-title" id="c-legacy">早く良くしたぶんは、あとまで残る</div>
         <p>診断から早い時期に血糖を良くしておくと、その後しばらく血糖の差がなくなっても<b>合併症の少なさが何年も続く</b>。大規模試験の長期追跡で見えた現象で、メタボリックメモリー（レガシー効果）と呼ばれる。</p>
         <p style="margin-top:8px">一方で、<b>罹病期間が長く、心血管の病気がある人で急に厳しく下げた試験</b>では、心血管イベントは減らず、重い低血糖が増え、死亡が増えた試験もある。<span class="marker">「早いうちは厳しく、長い人・弱っている人には無理をさせない」</span>が目標を人ごとに変える理由になっている。</p>
 
@@ -96,7 +85,7 @@
         <div class="sub-title">薬で起きる糖尿病</div>
         <p style="margin-bottom:8px">ほかの病気の薬で血糖が上がる、または糖尿病が出てくることがある。処方監査で効くのはここ。</p>
         <div class="bullet"><span>・</span><span><b>ステロイド</b> ── 血糖が上がる。ステロイド治療中の高血糖はインスリンを考える場面に挙げられている</span></div>
-        <div class="bullet"><span>・</span><span><b>非定型抗精神病薬</b> ── 糖尿病の発症が報告されている。投与中はずっと血糖の観察が必要で、オランザピンは添付文書の警告に高血糖・ケトアシドーシスが載っている</span></div>
+        <div class="bullet"><span>・</span><span><b>非定型抗精神病薬</b> ── 糖尿病の発症が報告されている。投与中はずっと血糖の観察が必要で、オランザピンは電子添文の警告に高血糖・ケトアシドーシスが載っている</span></div>
         <div class="bullet"><span>・</span><span><b>免疫チェックポイント阻害薬</b> ── 1型糖尿病のような急な発症（劇症型を含む）が副作用として報告されている</span></div>
         <p class="note" style="margin-top:8px">どの薬で何を見るかは<a href="糖尿病_渡すときに見ること.html#c-drugs">渡すときに見ること</a>にまとめた。</p>
 
@@ -125,7 +114,7 @@
         </div>
 
         <div class="sub-title">高齢者は「カテゴリー」と「薬」で決まる</div>
-        <p style="margin-bottom:10px">65歳以上は、日本糖尿病学会と日本老年医学会の合同委員会の目標を使う。<b>認知機能と日常生活の動作（ADL）で3つのカテゴリーに分け</b>、さらに<b>重い低血糖を起こしうる薬（インスリン・SU薬・グリニド薬など）を使っているか</b>で数字が変わる。</p>
+        <p style="margin-bottom:10px">65歳以上は、日本糖尿病学会と日本老年医学会の合同委員会の目標を使う。<b>認知機能と日常生活の動作（ADL）で3つのカテゴリーに分け</b>、さらに<b>重い低血糖を起こしうる薬（インスリン・SU薬（スルホニル尿素薬）・グリニド薬など）を使っているか</b>で数字が変わる。</p>
         <div class="table-wrap">
           <table>
             <thead><tr><th class="nw">カテゴリー</th><th>どういう人か</th></tr></thead>
@@ -228,11 +217,11 @@
         </div>
         <p style="margin-top:10px"><span class="marker">単剤で低血糖を起こしやすいのは、SU薬・グリニド薬（とインスリン）だけ</span>。ほかの薬は、この3つと組み合わさったときに低血糖を増やす。重い低血糖で救急搬送された2型糖尿病の約3割（インスリンを使っていない人では約85%）がSU薬を飲んでいた、という調査がある。</p>
 
-        <div class="sub-title">同じ薬でも、糖尿病以外の顔がある</div>
+        <div class="sub-title" id="c-face">同じ薬でも、糖尿病以外の役割がある</div>
         <p style="margin-bottom:12px">ここが疾患の切り口で効くところ。<b>糖尿病の薬として覚えている薬が、心臓・腎臓・体重・ほかの病気の薬として出ていることがある</b>。</p>
         <div class="table-wrap">
           <table class="stack">
-            <thead><tr><th class="nw">薬</th><th>糖尿病での役</th><th>もう一つの顔</th><th>処方から読める手がかり <span class="own">読み筋</span></th></tr></thead>
+            <thead><tr><th class="nw">薬</th><th>糖尿病での役割</th><th>もう一つの役割</th><th>処方から読める手がかり</th></tr></thead>
             <tbody>
               <tr>
                 <td class="nw">SGLT2阻害薬</td>
@@ -271,35 +260,51 @@
         <div class="sub-title">逆から読む ── 処方で病態が見える <span class="own">読み筋</span></div>
         <div class="bullet"><span>・</span><span><b>DPP-4阻害薬1剤だけの高齢者</b> ── 日本でいちばん多い初回処方の形。高齢になるほどこの割合が上がる</span></div>
         <div class="bullet"><span>・</span><span><b>メトホルミン・SGLT2阻害薬・GLP-1受容体作動薬が並ぶ</b> ── 肥満でインスリンの効きが悪い側の2型。体重を減らす方向の処方</span></div>
-        <div class="bullet"><span>・</span><span><b>SU薬が少量（グリメピリド0.5mg、グリクラジド20mgなど）</b>（グリクラジドの添付文書の開始量は40mgで、20mgはガイドラインが高齢者に勧める、それより少ない量） ── 高齢者で低血糖を避けながら使っている。量が少なくても低血糖の注意は同じ</span></div>
+        <div class="bullet"><span>・</span><span><b>SU薬が少量（グリメピリド0.5mg、グリクラジド20mgなど）</b> ── 高齢者で低血糖を避けながら使っている。ガイドラインが高齢者に勧める量で、グリクラジドは電子添文の開始量（40mg）より少ない。量が少なくても低血糖の注意は同じ</span></div>
         <div class="bullet"><span>・</span><span><b>メトホルミンがいつもより少ない量で止まっている</b> ── 腎機能（eGFR）で上限をかけている可能性。腎機能が落ちてくると最高量の目安が下がる</span></div>
         <div class="bullet"><span>・</span><span><b>インスリン＋SU薬</b> ── 低血糖の危なさがいちばん高い組み合わせ。家族にも低血糖の話をする</span></div>
         <div class="bullet"><span>・</span><span><b>持効型インスリン1日1回＋飲み薬</b> ── 飲み薬だけでは足りなくなった2型（<a href="糖尿病_インスリンと注射薬.html#c-regimen">インスリンの処方の形</a>）</span></div>
-        <div class="bullet"><span>・</span><span><b>SU薬とグリニド薬が両方ある</b>（添付文書で「併用しないこと」）、<b>DPP-4阻害薬とGLP-1受容体作動薬が両方ある</b>（ガイドラインは使用できないとし、添付文書は併用の有効性・安全性が確認されていない扱い） ── 他院の処方と重なっていないか確かめる</span></div>
+        <div class="bullet"><span>・</span><span><b>SU薬とグリニド薬が両方ある</b>（電子添文で「併用しないこと」）、<b>DPP-4阻害薬とGLP-1受容体作動薬（チルゼパチドを含む）が両方ある</b>（ガイドラインは使用できないとし、電子添文は併用の有効性・安全性が確認されていない扱い） ── 他院の処方と重なっていないか確かめる</span></div>
 
-        <div class="sub-title">糖尿病では通らない読み替え</div>
-        <p style="margin-bottom:10px">ふだんの感覚で読むと逆になるところ。</p>
+        <div class="memo" style="margin-top:16px">
+          <div class="ttl">自分メモ</div>
+          3つに分ける表を頭に入れると、<b>新しい薬が来ても「どの箱か」だけで低血糖の注意の重さが決まる</b>。イメグリミンもチルゼパチドも「血糖が高いときだけ」の箱で、単剤なら低血糖は起こしにくいが、SU薬・インスリンと組むと増える ── と、個別に覚えなくても言える。<br />
+          SGLT2阻害薬の「もう一つの役割」は心不全の総論の表と同じ話。糖尿病の側から見ても同じ結論になる。
+        </div>
+        <div class="memo" style="margin-top:10px">
+          <div class="ttl">宿題</div>
+          横串ページ「疾患で役割が変わる薬」は、心不全の表とこの表を合わせれば材料がそろう。
+        </div>
+      </div>
+
+      <!-- ── 6. 糖尿病では通らない読み替え ── -->
+      <div class="card" id="c-misread">
+        <div class="card-title">糖尿病では通らない読み替え<span class="qual">窓口で逆の声かけをしないために</span></div>
+        <p style="margin-bottom:10px">ふだんの感覚で読むと逆になるところ。<b>「数字は低いほど安心」「食べていないなら薬も不要」の感覚のまま声をかけると、低血糖やケトアシドーシスの側に倒れる</b>。<br /><span class="note">シックデイに止める薬はある。ただ、どれを止めるかは医療機関の指示で決まる（ふだんから伝えてある分を含む）。ここで扱うのは、患者が自己判断でまとめて止めることと、それを窓口の一言で後押しすること。</span></p>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>つい思うこと</th><th>糖尿病では</th></tr></thead>
+            <thead><tr><th>よくある思い込み</th><th>糖尿病では</th></tr></thead>
             <tbody>
-              <tr><td class="ng">HbA1cは低いほど良い</td><td>高齢者で低血糖を起こしうる薬を使っているときは<b>下限がある</b>。厳しく下げすぎた試験で死亡が増えたこともある</td></tr>
+              <tr><td class="ng">HbA1cは低いほど良い</td><td>高齢者で低血糖を起こしうる薬を使っているときは<b>下限がある</b>。罹病期間が長く心血管の病気がある人で厳しく下げた試験では、死亡が増えたものもある</td></tr>
               <tr><td class="ng">食事がとれない日は、薬も全部やめればいい</td><td>体調が悪い日はむしろ血糖が上がりやすい。<b>自己判断で中断しないのが原則</b>で、休む薬・続ける薬がある（<a href="糖尿病_渡すときに見ること.html#c-sick">シックデイ</a>）</td></tr>
-              <tr><td class="ng">インスリンを始めたら、もうやめられない</td><td>糖毒性を解くために一時的に使うことがある。減量や生活の改善で、<b>薬を減らせたりやめられたりすることもある</b></td></tr>
+              <tr><td class="ng">インスリンを始めたら、もうやめられない</td><td>糖毒性を解くために一時的に使って、飲み薬に戻ることがある。<b>「一度始めたら一生」ではない</b>。戻すかどうかは処方医が決める</td></tr>
               <tr><td class="ng">SGLT2阻害薬が処方されている＝糖尿病</td><td>心不全・慢性腎臓病の薬としても処方される。<b>糖尿病と決めつけて指導しない</b></td></tr>
               <tr><td class="ng">1型も、落ち着いたら飲み薬に替えられる</td><td>インスリン依存状態ではインスリン以外の薬では治療しない。<b>体調が悪くても基礎インスリンは止めない</b></td></tr>
             </tbody>
           </table>
         </div>
+      </div>
 
-        <div class="memo" style="margin-top:16px">
-          <div class="ttl">自分メモ</div>
-          3つに分ける表を頭に入れると、<b>新しい薬が来ても「どの箱か」だけで低血糖の注意の重さが決まる</b>。イメグリミンもチルゼパチドも「血糖が高いときだけ」の箱で、単剤なら低血糖は起こしにくいが、SU薬・インスリンと組むと増える ── と、個別に覚えなくても言える。<br />
-          SGLT2阻害薬の「もう一つの顔」は心不全の総論の表と同じ話。糖尿病の側から見ても同じ結論になる。
-        </div>
-        <div class="memo" style="margin-top:10px">
-          <div class="ttl">宿題</div>
-          横串ページ「疾患で顔が変わる薬」は、心不全の表とこの表を合わせれば材料がそろう。
+      <div class="card" data-toc="skip">
+        <div class="card-title">このページで覚えること</div>
+        <div class="keys">
+          <div><span class="ck">✓</span><span class="tx">治療の目的は血糖の数字ではなく、<b>合併症を防いで、糖尿病のない人と変わらない生活と寿命</b>を保つこと。だから血圧・脂質・体重・禁煙もまとめて見る<a class="go" href="#c-why">→</a></span></div>
+          <div><span class="ck">✓</span><span class="tx">大規模試験の長期追跡では、診断から早い時期に下げておいた群で<b>合併症の少なさが何年も続いた</b>（レガシー効果）。一方、罹病期間が長く心血管の病気がある人で急に厳しく下げた試験では、重い低血糖が増え、死亡が増えたものもある<a class="go" href="#c-legacy">→</a></span></div>
+          <div><span class="ck">✓</span><span class="tx">薬局にとっての分かれ道は1型か2型かより、<b>インスリンがないと命に関わる状態（インスリン依存状態）かどうか</b>。日本人の2型は「インスリンが出にくい」側に寄っている<a class="go" href="#c-type">→</a></span></div>
+          <div><span class="ck">✓</span><span class="tx">HbA1cの目標は<b>7.0%未満が基本</b>。高齢者で<b>低血糖を起こしうる薬を使っているときは、上限とは別に下限がある</b>（例：カテゴリーIの65〜74歳は7.5%未満・下限6.5%）<a class="go" href="#c-goal">→</a></span></div>
+          <div><span class="ck">✓</span><span class="tx">血糖降下薬は<b>「インスリンを出させるか」「血糖に関係なく出させるか」</b>で3つに分ける。単剤で低血糖を起こしやすいのは<b>SU薬・グリニド薬（とインスリン）</b><a class="go" href="#c-read">→</a></span></div>
+          <div><span class="ck">✓</span><span class="tx"><b>SGLT2阻害薬・GLP-1受容体作動薬は、心臓・腎臓を守る役割でも出る。</b>ほかに糖尿病の薬がなければ、心不全か腎臓が理由の可能性が高い<a class="go" href="#c-face">→</a></span></div>
+          <div><span class="ck">✓</span><span class="tx">HbA1cが下がった・食べられない、を理由に<b>自己判断で薬をまとめて止める方向へ後押ししない</b>。シックデイに止める薬は医療機関の指示で決まり、基礎インスリンは続けるのが原則<a class="go" href="#c-misread">→</a></span></div>
         </div>
       </div>
 
