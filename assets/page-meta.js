@@ -388,10 +388,6 @@ window.__pageMeta = {
   "ツール/地域支援医薬品供給対応体制加算_届出判定ツール.html": {
     "lastUpdated": "2026-07-12"
   },
-  "ツール/OTC販売の掲示物と様式.html": {
-    "lastUpdated": "2026-10-14",
-    "newUntil": "2026-09-30"
-  },
   "ツール/選定療養費計算ツール.html": {
     "lastUpdated": "2026-10-14",
     "newUntil": "2026-10-10"
@@ -403,6 +399,10 @@ window.__pageMeta = {
   "ツール/gigi-search.html": {
     "lastUpdated": "2026-11-30",
     "newUntil": "2026-07-25"
+  },
+  "ツール/OTC販売の掲示物と様式.html": {
+    "lastUpdated": "2026-12-01",
+    "newUntil": "2026-09-30"
   },
   "ナレッジ/調剤報酬QA.html": {
     "lastUpdated": "2026-10-27",
