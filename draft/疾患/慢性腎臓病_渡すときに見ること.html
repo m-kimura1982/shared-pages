@@ -24,22 +24,11 @@
 
       <div class="page-toc-wrap"><div id="page-toc"></div></div>
 
-      <div class="card" data-toc="skip">
-        <div class="card-title">このページで覚えること</div>
-        <div class="keys">
-          <div><span class="ck">✓</span><span class="tx">薬の量は<b>添付文書がどの腎機能の値で決めているか</b>に合わせて、患者の値を出す。eGFR（mL/分/1.73m²）をそのままCCrの表に当てない<a class="go" href="#c-egfr">→</a></span></div>
-          <div><span class="ck">✓</span><span class="tx"><b>やせた高齢者はeGFRが高めに出る</b>。DOACの市販直後の重い出血は、この取り違えで禁忌の人に出ていた例が多かった<a class="go" href="#c-egfr">→</a></span></div>
-          <div><span class="ck">✓</span><span class="tx">体調を崩した日は<b>NSAIDs・メトホルミン・SGLT2阻害薬（糖尿病・CKD目的）を休む</b>。<b>RA系阻害薬・利尿薬は医療機関で判断</b>。まず受診が原則<a class="go" href="#c-sick">→</a></span></div>
-          <div><span class="ck">✓</span><span class="tx"><b>利尿薬＋RA系阻害薬＋NSAIDs</b>の3つが重なると急性腎障害が起きやすい。市販の鎮痛薬で3つ目が加わる<a class="go" href="#c-pain">→</a></span></div>
-          <div><span class="ck">✓</span><span class="tx">帯状疱疹のバラシクロビル・ファムシクロビルは<b>腎機能で減量</b>。減量しても副作用は出るので、服用開始後の様子を確かめる<a class="go" href="#c-herpes">→</a></span></div>
-        </div>
-      </div>
-
       <!-- ── 1. 薬の量に使う腎機能 ── -->
       <div class="card" id="c-egfr">
         <div class="card-title">薬の量に使う腎機能<span class="qual">どの値を、どの表に当てるか</span></div>
 
-        <p style="margin-bottom:12px">ガイドラインの原則は、<span class="marker">添付文書の腎機能別の量が、治験でどの評価法を使って決められたかに合わせる</span>こと。手元にある数字は主に2つで、単位が違う。</p>
+        <p style="margin-bottom:12px">ガイドラインの原則は、<span class="marker">電子添文の腎機能別の量が、治験でどの評価法を使って決められたかに合わせる</span>こと。手元にある数字は主に2つで、単位が違う。</p>
         <div class="split">
           <div class="pal-blue">
             <div class="t">eGFR（mL/分/1.73m²）</div>
@@ -51,10 +40,11 @@
           </div>
         </div>
 
-        <div class="sub-title">添付文書の表記ごとの当て方</div>
+        <div class="sub-title">電子添文の表記ごとの当て方</div>
+        <div class="box-gray" style="margin-bottom:12px">下の表は、患者のどの値を電子添文のどの表に当てるかの整理で、<b>用量調節の指示ではない。用量そのものは電子添文で確かめる</b>。薬の例はガイドラインに載っているもの。</div>
         <div class="table-wrap">
           <table class="stack">
-            <thead><tr><th>添付文書の表記</th><th>患者の値の出し方</th><th>薬の例（ガイドライン）</th></tr></thead>
+            <thead><tr><th>電子添文の表記</th><th>患者の値の出し方</th><th>薬の例（ガイドライン）</th></tr></thead>
             <tbody>
               <tr><td><b>eGFR</b>（mL/分/1.73m²）</td><td>患者のeGFRをそのまま当てる。体格が標準から離れていれば補正を考える</td><td>バリシチニブ、オマリグリプチンなど</td></tr>
               <tr><td><b>CCr</b>（mL/分）<br />酵素法が広まる前の薬</td><td>昔のCr測定法（Jaffe法）で出したCCrは、<b>体表面積の補正を外したeGFR</b>とほぼ同じ。<b>eGFR×体表面積÷1.73</b>を当てる</td><td>ファモチジン、ガンシクロビル、バルガンシクロビルなど</td></tr>
@@ -63,9 +53,9 @@
             </tbody>
           </table>
         </div>
-        <p class="note" style="margin-top:8px">アシクロビルのように実測の値で試験した薬は、添付文書が体表面積で補正したCCr（mL/分/1.73m²）で書かれていて、この場合は患者のeGFRをそのまま当てる。</p>
+        <p class="note" style="margin-top:8px">アシクロビルのように実測の値で試験した薬は、電子添文が体表面積で補正したCCr（mL/分/1.73m²）で書かれていて、この場合は患者のeGFRをそのまま当てる。</p>
 
-        <div class="box-gray" style="margin-top:14px">
+        <div class="box-gray" style="margin-top:14px" id="c-dabi">
           <div class="sub-title" style="margin-top:0">ダビガトランの市販直後の例</div>
           市販直後調査で重い出血が出た人には腎障害のある人が多く、<b>22例は禁忌の高度腎障害</b>だった。そのうち15例は、<b>推算CCrでは30 mL/分未満で禁忌</b>になるのに、高齢で小柄な人が多く、<b>eGFR（mL/分/1.73m²）では30以上で禁忌にならない値</b>だった。<span class="em-change">CCrで決めた表に、補正したeGFRをそのまま当てた</span>ことなどが原因と考えられている。
         </div>
@@ -77,7 +67,7 @@
 
         <div class="box-blue" style="margin-top:14px">
           <div class="sub-title" style="margin-top:0">窓口でやること <span class="own">読み筋</span></div>
-          ①<b>最近の検査値（Cr・eGFR）と体重</b>を聞くか、検査値の記載がある処方箋で確かめる。②その薬の添付文書が<b>eGFRかCCrか</b>を見る。③CCrなら<b>体重を入れて推算CCrを出す</b>。この3つで、上の表のどの行かが決まる。DOACの具体的な数字は<a href="心房細動_抗凝固薬の用量.html">心房細動｜抗凝固薬の用量を決める</a>。
+          ①<b>最近の検査値（Cr・eGFR）と体重</b>を聞くか、検査値の記載がある処方箋で確かめる。②その薬の電子添文が<b>eGFRかCCrか</b>を見る。③CCrなら<b>体重を入れて推算CCrを出す</b>。この3つで、上の表のどの行かが決まる。DOACの具体的な数字は<a href="心房細動_抗凝固薬の用量.html">心房細動｜抗凝固薬の用量を決める</a>。
         </div>
       </div>
 
@@ -149,7 +139,7 @@
         <div class="card-title">帯状疱疹・ヘルペスの薬</div>
 
         <p><b>アシクロビル・バラシクロビル・ファムシクロビル</b>は腎臓から出る薬で、CKDでは排泄が遅れて血中濃度が上がるので、<span class="marker">腎機能に合わせて減量</span>する。<b>減量しても一定の頻度で副作用が出る</b>ので、始めたあとは注意深く様子を見る。</p>
-        <p style="margin-top:10px"><b>アメナメビル</b>は肝臓で代謝される薬で、腎機能での量の調整は不要。ただしCYP3Aで代謝され、<b>CYP3Aを誘導もする</b>ので、併用する薬の効きが弱まることがある。リファンピシンは併用禁忌。</p>
+        <p style="margin-top:10px"><b>アメナメビル</b>は腎機能での量の調整が不要。ただしCYP3Aで代謝され、<b>CYP3Aを誘導もする</b>ので、併用する薬の効きが弱まることがある。リファンピシンは併用禁忌。</p>
 
         <div class="box-gray" style="margin-top:14px">
           <div class="sub-title" style="margin-top:0">急に出る処方なので、腎機能の情報がないことが多い <span class="own">読み筋</span></div>
@@ -157,7 +147,7 @@
         </div>
 
         <div class="sub-title">副作用として見るもの</div>
-        <p>添付文書には、<b>減量が適切でなく過量になった腎障害の人に、精神神経症状や腎機能障害が出た</b>例が載っている。精神神経症状は、<span class="marker">意識障害・せん妄・幻覚・錯乱・痙攣</span>など。3剤とも、意識障害があらわれることがあるので<b>自動車の運転などに注意するよう説明する</b>ことになっていて、バラシクロビルとアシクロビルは、腎機能障害のある人ではとくに出やすいので状態によっては従事させないよう注意、と続く。</p>
+        <p>3剤とも、<span class="marker">意識障害・せん妄・幻覚・錯乱・痙攣</span>などの<b>精神神経症状と急性腎障害</b>が、電子添文の重大な副作用に載っている。バラシクロビルの電子添文には、<b>減量が適切でなく過量になった腎障害の人に、精神神経症状や腎機能障害が出た</b>例も載っている。また3剤とも、意識障害があらわれることがあるので<b>自動車の運転などに注意するよう説明する</b>ことになっていて、バラシクロビルとアシクロビルは、腎機能障害のある人ではとくに出やすいので状態によっては従事させないよう注意、と続く。</p>
         <p class="note" style="margin-top:8px">腎機能別の用量表の単位は、バラシクロビル・ファムシクロビルがCCr（mL/分）、アシクロビルがCCr（mL/分/1.73m²）。</p>
       </div>
 
@@ -169,8 +159,8 @@
         <div class="bullet"><span>・</span><span><b>市販薬・サプリメント。</b>とくに鎮痛薬。腰痛・膝の痛みで買っていることが多い</span></div>
         <div class="bullet"><span>・</span><span><b>ほかの医療機関の処方。</b>抗ヘルペス薬・ガバペンチノイド・抗菌薬など、腎機能で量が変わる薬が急に入ってくる</span></div>
         <div class="bullet"><span>・</span><span><b>むくみ・息切れ。</b>体液がたまっていないか。炭酸水素ナトリウムを服用している人は、ナトリウムでむくみが悪くなりうる</span></div>
-        <div class="bullet"><span>・</span><span><b>造影検査・手術の予定。</b>メトホルミン・SGLT2阻害薬の休薬が必要になる</span></div>
-        <p class="note" style="margin-top:10px">カリウム・リンの食事は、管理栄養士の指導内容に合わせる。「野菜と果物は全部控える」と自己流で制限していないかを聞く（<a href="慢性腎臓病.html#c-read">総論｜CKDでは通らない読み替え</a>）。</p>
+        <div class="bullet"><span>・</span><span><b>造影検査・手術の予定。</b>ヨード造影剤ではメトホルミンの休薬とNSAIDsを使わないこと、食事がとれなくなる手術ではSGLT2阻害薬の休薬（<a href="慢性腎臓病_薬物療法.html#c-sglt2">薬物療法｜SGLT2阻害薬</a>）</span></div>
+        <p class="note" style="margin-top:10px">カリウム・リンの食事は、管理栄養士の指導内容に合わせる。「野菜と果物は全部控える」と自己流で制限していないかを聞く（<a href="慢性腎臓病.html#c-misread">総論｜慢性腎臓病では通らない読み替え</a>）。</p>
 
         <div class="memo" style="margin-top:16px">
           <div class="ttl">宿題</div>
@@ -178,6 +168,18 @@
             <li>「腎機能で用量が変わる薬」のページに、抗菌薬とアシクロビルを足す（H2ブロッカー・バラシクロビル・ファムシクロビル・ガバペンチノイド・DOAC・糖尿病の薬は一覧にした）。</li>
             <li>サプリメント・健康食品で腎臓に関わるもの（カリウムを多く含むもの、腎障害の報告があるもの）を調べる。</li>
           </ul>
+        </div>
+      </div>
+
+      <div class="card" data-toc="skip">
+        <div class="card-title">このページで覚えること</div>
+        <div class="keys">
+          <div><span class="ck">✓</span><span class="tx">薬の量は、<b>電子添文の腎機能別の量がどの評価法で決められたか</b>に合わせて患者の値を出す。CCr（mL/分）で書かれた表に、補正したeGFR（mL/分/1.73m²）をそのまま当てない<a class="go" href="#c-egfr">→</a></span></div>
+          <div><span class="ck">✓</span><span class="tx">ダビガトランの市販直後の重い出血では、<b>推算CCrなら禁忌なのに、eGFRでは禁忌にならない値</b>の人が15例あった。高齢で小柄な人が多かった<a class="go" href="#c-dabi">→</a></span></div>
+          <div><span class="ck">✓</span><span class="tx">著しい体調不良なら<b>まず受診が原則</b>。脱水のときの扱いとして、ガイドラインは<b>NSAIDs・メトホルミン・SGLT2阻害薬（糖尿病・CKD目的）を休薬</b>、RA系阻害薬・利尿薬・心不全目的のSGLT2阻害薬は<b>医療機関で判断</b>としている。自分で止めてもらうなら、止める薬と止めない薬を名前で分けて渡す<a class="go" href="#c-sick">→</a></span></div>
+          <div><span class="ck">✓</span><span class="tx"><b>利尿薬＋RA系阻害薬＋NSAIDs</b>の3つが重なると、急性腎障害が特に起きやすい。3つ目は市販の鎮痛薬や整形外科の処方で加わる<a class="go" href="#c-pain">→</a></span></div>
+          <div><span class="ck">✓</span><span class="tx">アシクロビル・バラシクロビル・ファムシクロビルは<b>腎機能に合わせて減量</b>する。減量しても<b>意識障害・せん妄などの精神神経症状</b>が出ることがあるので、始めたあとの様子を見る。アメナメビルは腎機能での調整が不要だが、CYP3Aを誘導し、リファンピシンは併用禁忌<a class="go" href="#c-herpes">→</a></span></div>
+          <div><span class="ck">✓</span><span class="tx">毎回、<b>最近の腎機能の値と体重・体調・市販薬・ほかの医療機関の処方</b>を聞く。体重が減れば推算CCrも下がる<a class="go" href="#c-ask">→</a></span></div>
         </div>
       </div>
 

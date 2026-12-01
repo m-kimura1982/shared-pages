@@ -34,17 +34,6 @@
 
       <div class="page-toc-wrap"><div id="page-toc"></div></div>
 
-      <div class="card" data-toc="skip">
-        <div class="card-title">このページで覚えること</div>
-        <div class="keys">
-          <div><span class="ck">✓</span><span class="tx">治療の目的は<b>透析を遠ざけることと、心血管の病気を防ぐこと</b>の2つ。蛋白尿はその両方の強い危険因子<a class="go" href="#c-why">→</a></span></div>
-          <div><span class="ck">✓</span><span class="tx">重症度は<b>eGFR（G区分）と蛋白尿（A区分）の掛け算</b>で読む。eGFRが同じでも、蛋白尿があれば一段危ない<a class="go" href="#c-class">→</a></span></div>
-          <div><span class="ck">✓</span><span class="tx">腎臓を守る薬は<b>RA系阻害薬・SGLT2阻害薬・MRA</b>。どれも服用開始時にeGFRが少し下がるのは想定内で、<b>3か月以内に30%以上</b>下がったら専門医へ<a class="go" href="#c-whole">→</a></span></div>
-          <div><span class="ck">✓</span><span class="tx">処方は<b>①腎臓を守る薬 ②合併症を補う薬 ③ほかの病気の薬</b>に分けて読む。薬局の本題は③の量と、体調を崩した日の扱い<a class="go" href="#c-read">→</a></span></div>
-          <div><span class="ck">✓</span><span class="tx">「水をたくさん飲む」「野菜と果物は全部控える」「G4になったらARBはやめる」は、どれもガイドラインの考え方と合わない<a class="go" href="#c-read">→</a></span></div>
-        </div>
-      </div>
-
       <!-- ── 1. なぜ治療するのか ── -->
       <div class="card" id="c-why">
         <div class="card-title">なぜ治療するのか<span class="qual">出口は2つある</span></div>
@@ -113,7 +102,7 @@
         <div class="sub-title">原因の病気</div>
         <p>代表は<b>糖尿病性腎臓病（DKD）、高血圧による腎硬化症、慢性糸球体腎炎（IgA腎症など）、多発性嚢胞腎</b>。原因で治療と予後が変わるので、ガイドラインは原因を探して重症度に並べて書くことを求めている。高齢者では、<b>腎機能の低下が加齢だけによるものか、腎臓の病気によるものか</b>が問題になる。</p>
 
-        <div class="sub-title">腎機能の測り方</div>
+        <div class="sub-title" id="c-measure">腎機能の測り方</div>
         <p style="margin-bottom:8px">ふだんは<b>血清Cr・年齢・性別から出す日本人のeGFR（eGFRcr）</b>を使う。Crは筋肉から出るので、<b>筋肉が少ない人（やせた高齢者・寝たきり）ではeGFRcrが実際より高く出る</b>。そういう人には、筋肉量に左右されないシスタチンCのeGFR（eGFRcys）を使う。</p>
         <p class="note">薬の量を決めるときにどの値を使うかは別の話で、<a href="慢性腎臓病_渡すときに見ること.html#c-egfr">渡すときに見ること｜薬の量に使う腎機能</a>にまとめた。</p>
 
@@ -238,28 +227,41 @@
         <div class="bullet"><span>・</span><span><b>球形吸着炭</b> ── 腎機能の低下を遅らせる目的。ほかの薬と同時に飲まない薬なので、飲む時間を確かめる</span></div>
         <p class="note" style="margin-top:8px">②の薬が増えるほど、腎機能が落ちた段階にいる。<b>②が並んでいる人の③は、量の確認を一段厳しくする</b>。</p>
 
-        <div class="sub-title">CKDでは通らない読み替え</div>
-        <p style="margin-bottom:10px">ふだんの感覚や、患者の思い込みと逆になるところ。</p>
+        <div class="memo" style="margin-top:16px">
+          <div class="ttl">自分メモ</div>
+          ①②③の分け方は、糖尿病の「インスリンを出させるかどうかで3つに分ける」と同じ発想。CKDでは③が圧倒的に多く、<b>腎臓内科以外の処方で腎機能の確認が必要になる</b>のが薬局の出番になる。薬ごとの線は<a href="腎機能で用量が変わる薬.html">腎機能で用量が変わる薬</a>にまとめた。
+        </div>
+      </div>
+
+      <!-- ── 5. 通らない読み替え ── -->
+      <div class="card" id="c-misread">
+        <div class="card-title">慢性腎臓病では通らない読み替え<span class="qual">窓口で逆の声かけをしないために</span></div>
+        <p style="margin-bottom:10px">ふだんの感覚や、患者の思い込みと逆になるところ。<b>「腎臓のためには水を多く、カリウムは少なく」「数字が下がる薬は腎臓に悪い」の感覚のまま声をかけると、ガイドラインと逆の方向に背中を押してしまう</b>。</p>
+        <p style="margin-bottom:10px">RA系阻害薬を減らす・やめることはある。ただ、それは腎機能の悪化や高カリウムを見て<b>処方医が決めること</b>。表の3行目で扱うのは、患者が自己判断でやめることと、それを窓口の一言で後押しすること。</p>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>つい思うこと</th><th>CKDでは</th></tr></thead>
+            <thead><tr><th>よくある思い込み</th><th>慢性腎臓病では</th></tr></thead>
             <tbody>
-              <tr><td class="ng">腎臓のために水をたくさん飲む</td><td>意図的に増やしても、腎臓を守る効果も生命予後の改善も見られなかった。<b>増やさない</b>ことを提案している</td></tr>
-              <tr><td class="ng">ARB・SGLT2阻害薬を始めてeGFRが下がった。腎臓に悪い</td><td>服用開始時の低下は通常のこと。<b>3か月以内に30%以上</b>なら専門医へ</td></tr>
-              <tr><td class="ng">G4・G5になったらARBはやめる</td><td>中止で生命予後が悪くなる可能性があり、<b>一律には中止しない</b>ことを提案している。少量から使い、腎機能の悪化や高カリウムが出たら減量・中止</td></tr>
+              <tr><td class="ng">腎臓のために水をたくさん飲む</td><td>意図的に増やしても、腎臓を守る効果も生命予後の改善も見られなかった。ガイドラインは<b>増やさない</b>ことを提案している</td></tr>
+              <tr><td class="ng">ARB・SGLT2阻害薬を始めてeGFRが下がった。腎臓に悪い</td><td>服用開始時の低下は想定内。<b>3か月以内に30%以上</b>下がれば腎臓専門医に紹介する、が線引き</td></tr>
+              <tr><td class="ng">腎臓の数字が悪くなったから、ARBは自分でやめたほうがいい</td><td>G4・G5になっても、中止で死亡や心血管の病気が増える可能性があり、ガイドラインは<b>一律には中止しない</b>ことを提案している。腎機能の悪化や高カリウムが出たときの減量・中止は処方医が決める（<a href="慢性腎臓病_薬物療法.html#c-ras">薬物療法｜RA系阻害薬</a>）</td></tr>
               <tr><td class="ng">野菜と果物はカリウムが多いから全部控える</td><td>制限を支持する報告はなく、野菜・果物の多い食事は死亡の少なさと関連している。<b>高カリウムの人は管理栄養士と原因を探す</b>。代謝性アシドーシスがあれば、野菜・果物を増やす食事療法が提案されている</td></tr>
               <tr><td class="ng">Crが正常だから腎機能は大丈夫</td><td><b>やせた高齢者はCrが低く出て、eGFRが高めに出る</b>。体格を見て判断する</td></tr>
             </tbody>
           </table>
         </div>
+      </div>
 
-        <div class="memo" style="margin-top:16px">
-          <div class="ttl">自分メモ</div>
-          ①②③の分け方は、糖尿病の「インスリンを出させるかどうかで3つに分ける」と同じ発想。CKDでは③が圧倒的に多く、<b>腎臓内科以外の処方で腎機能の確認が要る</b>のが薬局の出番になる。
-        </div>
-        <div class="memo" style="margin-top:10px">
-          <div class="ttl">宿題</div>
-          横串ページ「腎機能で用量が変わる薬」は、このCKDのページの<a href="慢性腎臓病_渡すときに見ること.html#c-egfr">薬の量に使う腎機能</a>を出発点にして作る。
+      <div class="card" data-toc="skip">
+        <div class="card-title">このページで覚えること</div>
+        <div class="keys">
+          <div><span class="ck">✓</span><span class="tx">治療の出口は<b>透析と、心筋梗塞・脳卒中・心不全</b>の2つ。ガイドラインは<b>蛋白尿・アルブミン尿</b>を、末期腎不全・心血管死・全死亡の強い危険因子としている<a class="go" href="#c-why">→</a></span></div>
+          <div><span class="ck">✓</span><span class="tx">CKDと言うのは、腎臓の傷みか<b>GFR 60未満が3か月を超えて続く</b>とき。重症度は<b>G区分（eGFR）とA区分（蛋白尿）の組み合わせ</b>で読み、同じG3aでも蛋白尿がなければ黄、顕性なら赤<a class="go" href="#c-class">→</a></span></div>
+          <div><span class="ck">✓</span><span class="tx">Crは筋肉から出るので、<b>やせた高齢者・寝たきりの人ではeGFRcrが実際より高く出る</b>。そういう人にはシスタチンCのeGFRを使う。薬の量にどの値を使うかは別の話<a class="go" href="#c-measure">→</a></span></div>
+          <div><span class="ck">✓</span><span class="tx">血圧の目標は<b>糖尿病か蛋白尿があれば130/80未満</b>（75歳以上は150/90未満。G3〜G5では推奨が提案に弱まる）。<b>蛋白尿があればACE阻害薬かARBが第1選択</b>（75歳以上のG4・G5はCa拮抗薬）<a class="go" href="#c-whole">→</a></span></div>
+          <div><span class="ck">✓</span><span class="tx">RA系阻害薬とSGLT2阻害薬は、<b>服用開始時にeGFRが少し下がるのが普通</b>。<b>3か月以内に30%以上</b>下がるときは腎臓専門医に紹介する<a class="go" href="#c-whole">→</a></span></div>
+          <div><span class="ck">✓</span><span class="tx">処方は<b>①腎臓を守る薬 ②合併症を補う薬 ③ほかの病気の薬</b>に分けて読む。②が並んでいる人ほど腎機能が落ちた段階にいるので、③の量の確認を厳しくする（読み筋）<a class="go" href="#c-read">→</a></span></div>
+          <div><span class="ck">✓</span><span class="tx">ガイドラインは<b>水を意図的に増やさない</b>ことを提案していて、野菜・果物を全部控えることを支持する報告もない。G4・G5でもRA系阻害薬は<b>一律には中止しない</b>ことが提案されていて、減量・中止は処方医が決める<a class="go" href="#c-misread">→</a></span></div>
         </div>
       </div>
 
