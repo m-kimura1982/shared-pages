@@ -293,13 +293,15 @@
       .b-empty::before { content:""; }
       /* Safari：向きごとに分けて印刷し、Safari 側の余白に収まるよう少し縮める */
       body.split .sheet-frame { zoom:.92 !important; margin:0 auto; }
-      body.split.print-land .sheet-frame:not(.land) { display:none !important; }
-      body.split.print-port .sheet-frame.land { display:none !important; }
-      body.split.print-land .sheet-frame.last-land .sheet,
-      body.split.print-port .sheet-frame.last-port .sheet { break-after:auto; page-break-after:auto; }
+      /* 向きごとに印刷する（Safari は常に。ほかのブラウザも横・縦を分けて PDF にしたいときに使う） */
+      body.print-land .sheet-frame:not(.land) { display:none !important; }
+      body.print-port .sheet-frame.land { display:none !important; }
+      body.print-land .sheet-frame.last-land .sheet,
+      body.print-port .sheet-frame.last-port .sheet { break-after:auto; page-break-after:auto; }
     }
     .print-btns { display:flex; flex-wrap:wrap; gap:10px; margin-left:auto; }
     .print-btns .btn-print { margin-left:0; }
+    .print-btns .btn-print.sub { background:#fff; color:var(--blue); border:1px solid var(--blue); font-weight:700; }
     .howto { font-size:var(--text-sm); color:var(--txt-2); margin-top:12px; }
     .howto ol { padding-left:1.5em; margin-top:2px; }
     .howto li + li { margin-top:2px; }
@@ -463,6 +465,7 @@
         <li>「選んだ様式を印刷」を押し、印刷画面の「送信先」を「PDF に保存」にする。余白は「なし」、「背景のグラフィック」はオンにする</li>
         <li>保存した PDF を開いて印刷する。大きさは「実際のサイズ（100%）」にする</li>
       </ol>
+      <p style="margin-top:4px">横向きと縦向きの様式を両方選んだときは、「横向きだけ」「縦向きだけ」のボタンで向きごとに PDF にできます。ファイル名に向きが入るので、分けて保管しておくと、刷り直すときに用紙の向きで迷いません。</p>
       <p style="margin-top:4px">プリンターへ直接送ると、プリンターの設定によっては横向きの様式が縮んだり、向きが変わったりすることがあります。PDF は保存しておけば、次から刷り直しに使えます。</p>
       <p style="margin-top:4px">A4 以外の用紙（A3 に拡大して掲示する、など）に印刷するときも、まず A4 の PDF に保存し、その PDF を印刷するときに「用紙に合わせる」を選んでください。</p>
     </div>
@@ -893,10 +896,13 @@
   document.querySelectorAll('.sheet-frame').forEach(f => f.classList.toggle('land', !!f.querySelector('.sheet.land')));
   const pageStyle = document.createElement('style');
   document.head.appendChild(pageStyle);
+  // PDF に保存するときのファイル名はページの題名から付くので、向きごとに印刷するときは題名に向きを足す
+  const baseTitle = document.title;
   function doPrint(mode) {
     document.body.classList.remove('print-land', 'print-port');
     if (mode) document.body.classList.add('print-' + mode);
     pageStyle.textContent = mode ? '@page { size:A4 ' + (mode === 'land' ? 'landscape' : 'portrait') + '; margin:0; }' : '';
+    document.title = mode ? 'OTC販売の掲示物と様式_' + (mode === 'land' ? '横向き' : '縦向き') : baseTitle;
     (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => window.print());
   }
   function printButtons(shown) {
@@ -907,22 +913,32 @@
       b.type = 'button'; b.className = 'btn-print'; b.textContent = label; b.disabled = !!disabled;
       b.addEventListener('click', () => doPrint(mode));
       box.appendChild(b);
+      return b;
     };
-    if (!SPLIT) { add('選んだ様式を印刷', '', shown.length === 0); return; }
     const land = shown.filter(f => f.classList.contains('land')).length;
     const port = shown.length - land;
-    if (land) add('横向きの様式を印刷（' + land + '枚）', 'land');
-    if (port) add('縦向きの様式を印刷（' + port + '枚）', 'port');
-    if (!shown.length) add('選んだ様式を印刷', '', true);
     // 向きごとに印刷するときは、その向きの最後の1枚で改ページを止める
     ['land', 'port'].forEach(m => {
       const list = shown.filter(f => f.classList.contains('land') === (m === 'land'));
       list.forEach((f, i) => f.classList.toggle('last-' + m, i === list.length - 1));
     });
+    if (!SPLIT) {
+      add('選んだ様式を印刷', '', shown.length === 0);
+      // 横と縦が混ざっているときは、向きごとにも印刷できるようにする（PDF を向きごとに分けて保管できる）
+      if (land && port) {
+        add('横向きだけ（' + land + '枚）', 'land').classList.add('sub');
+        add('縦向きだけ（' + port + '枚）', 'port').classList.add('sub');
+      }
+      return;
+    }
+    if (land) add('横向きの様式を印刷（' + land + '枚）', 'land');
+    if (port) add('縦向きの様式を印刷（' + port + '枚）', 'port');
+    if (!shown.length) add('選んだ様式を印刷', '', true);
   }
   window.addEventListener('afterprint', () => {
     document.body.classList.remove('print-land', 'print-port');
     pageStyle.textContent = '';
+    document.title = baseTitle;
   });
 
   const picklist = document.getElementById('picklist');
