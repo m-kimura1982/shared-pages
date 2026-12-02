@@ -26,7 +26,7 @@
           <input type="search" id="gl-q" placeholder="病名・薬の名前で絞り込む" aria-label="ガイドラインを絞り込む" />
           <span class="gl-hit" id="gl-hit" aria-live="polite"></span>
         </div>
-        <p class="gl-hint"><span class="gl-fu">部分更新</span>はフォーカスアップデート版。<b>変わったところだけを記載している</b>ので、「土台」に書いたガイドラインと合わせて読む。題名の右の「PDF」「Minds」は開いたときの形（Mindsはブラウザでそのまま読める）。</p>
+        <p class="gl-hint"><span class="gl-fu">部分更新</span>はフォーカスアップデート版。<b>変わったところだけを記載している</b>ので、「土台」に書いたガイドラインと合わせて読む。題名の右の「PDF」「Minds」「Web」は開いたときの形（MindsとWebはブラウザでそのまま読める）。</p>
         <div class="gl-jump" id="gl-jump"></div>
         <div id="gl-list"></div>
       </div>
@@ -46,7 +46,6 @@
           <table class="gl-out">
             <thead><tr><th>ガイドライン</th><th>扱い</th></tr></thead>
             <tbody>
-              <tr><td>高血圧管理・治療ガイドライン2025（日本高血圧学会）</td><td>書籍のみ。2019年版は新しい版があるので載せない</td></tr>
               <tr><td>喘息予防・管理ガイドライン2024（日本アレルギー学会）</td><td>書籍のみ</td></tr>
               <tr><td>消化性潰瘍診療ガイドライン2026・MASLD診療ガイドライン2026（日本消化器病学会）</td><td>会員限定。MASLDは Annual Review版だけ無料</td></tr>
               <tr><td>高齢者の安全な薬物療法ガイドライン2025（日本老年医学会）</td><td>書籍のみ。全文無料の2015年版を一覧に残す（下の注）</td></tr>
@@ -159,6 +158,12 @@
           url:J+'2023/03/JCS2023_fujiyoshi.pdf', errata:J+'2023/03/JCS2023_fujiyoshi_eratta.pdf',
           org:'日本循環器学会', plan:'スタチンの部品カードで使う',
           kw:'いちじよぼう 脂質 スタチン 高血圧 糖尿病 喫煙' },
+
+        // 高血圧
+        { ka:'循環器', dz:'高血圧', title:'高血圧管理・治療ガイドライン2025', fmt:'Web',
+          url:'https://www.jpnsh.jp/guideline.html',
+          org:'日本高血圧学会', date:'2025年8月発行', note:'本文は学会のページでブラウザで読む（PDFのダウンロードはない）。書籍はライフサイエンス出版',
+          kw:'こうけつあつ JSH2025 降圧目標 降圧薬 家庭血圧 ARB カルシウム拮抗薬' },
 
         // 弁膜症
         { ka:'循環器', dz:'弁膜症', title:'2020年改訂版 弁膜症治療のガイドライン', fmt:'PDF',
