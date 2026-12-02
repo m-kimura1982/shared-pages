@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex,nofollow,noarchive" />
+    <title>疾患で役割が変わる薬｜疾患の勉強メモ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="shikkan.css" />
+  </head>
+  <body>
+    <script src="../../assets/site-header.js" defer></script>
+    <script src="../../assets/page-toc.js" defer></script>
+    <script src="shikkan-nav.js" defer></script>
+
+    <div class="page">
+      <div class="page-title">
+        <h1>疾患で役割が変わる薬</h1>
+        <p>このメモの疾患ページに出てくる循環器・糖尿病・腎臓の薬だけ。高血圧のガイドラインはまだ読んでいないので、高血圧の欄は「ふだんの役割」として置いている</p>
+      </div>
+
+      <div class="card" data-toc="skip">
+        <div class="sibs"></div>
+      </div>
+
+      <div class="page-toc-wrap"><div id="page-toc"></div></div>
+
+      <!-- ── 1. 一覧 ── -->
+      <div class="card" id="c-map">
+        <div class="card-title">ひと目で見る<span class="qual">横に読むと役割の変わり方が分かる</span></div>
+
+        <p style="margin-bottom:12px">同じ薬でも、<b>どの疾患に出ているかで「何のために飲んでいるか」が変わる</b>。役割が変われば、量・始め方・やめたときの意味も変わる。処方を見たら、効能・効果ではなく<span class="em-change">この患者の何をしているか</span>で読む。手がかりは併用薬と量。それでも分からなければ、何の病気の薬と説明を受けているかを本人に聞く。</p>
+        <p class="note" style="margin-bottom:10px">「─」は、このメモの疾患ページにまだ材料がないところ。<b>使わない・役割がないという意味ではない</b>（例：冠動脈疾患のACE阻害薬・ARB）。高血圧の列は、ガイドラインを読む前の「ふだんの役割」。</p>
+
+        <div class="table-wrap">
+          <table class="stack">
+            <thead><tr><th class="nw">薬</th><th>高血圧（ふだんの役割）</th><th>心不全（HFrEF）</th><th>冠動脈疾患</th><th>心房細動</th><th>糖尿病</th><th>慢性腎臓病</th></tr></thead>
+            <tbody>
+              <tr><td class="nw">β遮断薬</td><td>降圧薬</td><td><b>心保護薬</b></td><td><b>狭心症の発作を出させない薬</b>。心筋梗塞の既往があれば予後も</td><td><b>脈を抑える薬</b>の第1選択</td><td>─</td><td>心不全を合併していれば心保護薬。腎機能が落ちても使える</td></tr>
+              <tr><td class="nw">Ca拮抗薬<br /><span class="sm">ジヒドロピリジン系</span></td><td>降圧薬</td><td>上乗せの利益はない（有害ではない）。高血圧・狭心症があれば使う</td><td><b>狭心症の発作を出させない薬</b>。冠攣縮に</td><td>─</td><td>─</td><td>蛋白尿がなければ候補。75歳以上のG4・G5は蛋白尿があっても第1選択</td></tr>
+              <tr><td class="nw">ベラパミル<br />ジルチアゼム</td><td>─</td><td><b>HFrEFには有害</b>（投与すべきでない）</td><td>冠攣縮向き</td><td><b>脈を抑える薬</b>。ただし低心機能では使えない</td><td>─</td><td>─</td></tr>
+              <tr><td class="nw">ACE阻害薬<br />ARB</td><td>降圧薬</td><td><b>心保護薬</b></td><td>─</td><td>─</td><td>─</td><td><b>腎臓を守る薬</b>。蛋白尿があれば第1選択</td></tr>
+              <tr><td class="nw">ARNI</td><td>高血圧の薬でもある</td><td><b>HFrEFの中心</b></td><td>─</td><td>─</td><td>─</td><td>─</td></tr>
+              <tr><td class="nw">MRA</td><td>スピロノラクトン・エプレレノンは降圧薬</td><td>スピロノラクトン・エプレレノンは<b>心保護薬</b></td><td>─</td><td>─</td><td>─</td><td>糖尿病性腎臓病で提案（2C）。腎臓の効能はフィネレノン</td></tr>
+              <tr><td class="nw">SGLT2阻害薬</td><td>─</td><td><b>心不全そのものの薬</b></td><td>糖尿病を合併していれば、心血管イベントを減らす</td><td>─</td><td>血糖を下げる薬</td><td><b>腎臓を守る薬</b></td></tr>
+              <tr><td class="nw">GLP-1受容体作動薬</td><td>─</td><td>─</td><td>糖尿病を合併していれば、一部の薬が心血管イベントを減らす</td><td>─</td><td>血糖を下げる薬。体重も減る</td><td>糖尿病の腎症の進行も抑える</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note" style="margin-top:8px">表は言葉を短くしてある。条件（HFrEFかどうか・蛋白尿・G4・G5・推奨の強さ）と、処方から読める手がかりは、下の薬ごとのカードに書いた。</p>
+
+        <div class="memo" style="margin-top:16px">
+          <div class="ttl">自分メモ</div>
+          並べてみると、<b>同じ欄に「心保護薬」が4つ</b>（RAS系・β遮断薬・MRA・SGLT2阻害薬）並ぶ心不全が、いちばん役割の変わり方が大きい。<b>β遮断薬とCa拮抗薬は、循環器の4つの疾患で毎回役割が違う</b>。SGLT2阻害薬は、糖尿病・心不全・腎臓の3つで役割がそろって大きい。
+        </div>
+      </div>
+
+      <!-- ── 2. β遮断薬 ── -->
+      <div class="card" id="c-beta">
+        <div class="card-title">β遮断薬<span class="qual">心不全の量は、高血圧ではまず見ない少量</span></div>
+
+        <div class="table-wrap">
+          <table class="stack">
+            <thead><tr><th class="nw">疾患</th><th>役割</th><th>処方から読める手がかり <span class="own">読み筋</span></th></tr></thead>
+            <tbody>
+              <tr>
+                <td class="nw">高血圧</td>
+                <td>降圧薬</td>
+                <td>カルベジロールは高血圧では1日1回</td>
+              </tr>
+              <tr>
+                <td class="nw">心不全（HFrEF）</td>
+                <td><b>心保護薬。</b>交感神経の刺激から心筋を守る。<span class="marker">カルベジロールとビソプロロールだけ</span>（この2剤で試験がある）</td>
+                <td><b>カルベジロール1回1.25mg 1日2回、ビソプロロール0.625mg</b>のような、高血圧ではまず見ない少量で始まる。少しずつ増えていくのは<b>悪化ではなく順調な増量</b>（<a href="心不全_薬物療法.html#c-dose">心不全｜用量と増やし方</a>）</td>
+              </tr>
+              <tr>
+                <td class="nw">冠動脈疾患</td>
+                <td><b>抗狭心症薬の第1選択。</b>心筋梗塞の既往やLVEF低下があれば<b>予後も変える</b></td>
+                <td>心筋梗塞の既往があるかどうかで、症状の薬か予後の薬かが変わる（<a href="冠動脈疾患.html#c-face">冠動脈疾患｜役割が変わる薬</a>）</td>
+              </tr>
+              <tr>
+                <td class="nw">心房細動</td>
+                <td><b>心拍数を抑える薬（レートコントロール）の第1選択</b></td>
+                <td>動悸の薬として出ていても、狙いは脈の速さ。心不全を合併していれば心保護薬も兼ねる（<a href="心房細動.html#c-rate">心房細動｜心拍数を抑えるか、洞調律に戻すか</a>）</td>
+              </tr>
+              <tr>
+                <td class="nw">慢性腎臓病</td>
+                <td>心不全を合併したときの心保護薬。ほかの心保護薬と違って腎機能を一時的に落とす作用がなく、<b>腎機能が落ちても使いやすい</b>。G4・G5で心不全を合併した人に使うことは弱く提案されている（2B）</td>
+                <td>ビソプロロールは、重い腎機能障害で排泄が遅れて作用が強く出るおそれがある。腎機能の落ちた人でふらつき・脈の遅さを聞く（<a href="心不全_薬物療法.html#c-renal">心不全｜腎機能が落ちてきたとき</a>）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="box-gray" style="margin-top:14px">
+          <div class="sub-title" style="margin-top:0">血圧が下がったから減らす、が通らない</div>
+          心不全・心筋梗塞のあとのβ遮断薬は、降圧目的で処方されていない。<b>減量・中止は予後に関わるので処方医の判断</b>。窓口で血圧の話になっても、減量をこちらから示唆しない（<a href="心不全.html#c-misread">心不全では通らない読み替え</a>）。
+        </div>
+      </div>
+
+      <!-- ── 3. Ca拮抗薬 ── -->
+      <div class="card" id="c-ca">
+        <div class="card-title">Ca拮抗薬<span class="qual">ジヒドロピリジン系と、ベラパミル・ジルチアゼムで分ける</span></div>
+
+        <p style="margin-bottom:12px">「Ca拮抗薬」でひとまとめにすると間違える。<span class="marker">ベラパミル・ジルチアゼムは心臓の収縮を抑える</span>ので、脈を抑える薬になる一方、心機能が落ちた人には使えない。アムロジピンなどのジヒドロピリジン系は、血管を広げる薬。</p>
+
+        <div class="table-wrap">
+          <table class="stack">
+            <thead><tr><th class="nw">疾患</th><th>ジヒドロピリジン系<br /><span class="sm">アムロジピンなど</span></th><th>ベラパミル・ジルチアゼム</th></tr></thead>
+            <tbody>
+              <tr>
+                <td class="nw">高血圧</td>
+                <td>降圧薬</td>
+                <td>─</td>
+              </tr>
+              <tr>
+                <td class="nw">心不全（HFrEF）</td>
+                <td>有害ではないが、上乗せの利益がない。<b>高血圧・狭心症を合併していれば使ってよい</b></td>
+                <td><b>投与すべきでない（有害）。</b>出ていたら疑義照会を考える（<a href="心不全_薬物療法.html#c-ng">心不全｜使ってはいけない薬</a>）</td>
+              </tr>
+              <tr>
+                <td class="nw">冠動脈疾患</td>
+                <td><b>抗狭心症薬の第1選択。</b>日本人の安定冠動脈疾患のおよそ4割に冠攣縮が関わるので、使う人が多い。ただし<b>心筋梗塞の既往・LVEF低下では予後の利益は示されていない</b></td>
+                <td>冠攣縮向き。狭心症で出ていれば冠攣縮を疑っている</td>
+              </tr>
+              <tr>
+                <td class="nw">心房細動</td>
+                <td>─</td>
+                <td><b>心拍数を抑える薬。</b>ただし<b>低心機能では使えない</b>。ベラパミルはP糖蛋白阻害薬として<b>ダビガトラン・エドキサバンの量にも関わる</b>（イグザレルト・エリキュースの電子添文には記載がない）（<a href="心房細動_抗凝固薬の用量.html#c-dose">心房細動｜用量を決める</a>）</td>
+              </tr>
+              <tr>
+                <td class="nw">慢性腎臓病</td>
+                <td>蛋白尿がなければ降圧薬の候補の1つ。<b>75歳以上のG4・G5では第1選択</b>。ARB・ACE阻害薬で腎機能の悪化や高カリウムが出たときの切り替え先</td>
+                <td>─</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="box-gray" style="margin-top:14px">
+          <div class="sub-title" style="margin-top:0">処方が変わったときの読み方 <span class="own">読み筋</span></div>
+          <b>腎臓の人で、ARBが急に消えてCa拮抗薬になった</b> ── 腎機能の悪化か高カリウムが出た可能性。採血の結果を聞く（<a href="慢性腎臓病_薬物療法.html#c-ras">慢性腎臓病｜RA系阻害薬と降圧薬の選び方</a>）。<br />
+          <b>心不全を合併した心房細動でベラパミルが出ている</b> ── 脈を抑える目的でも、心不全の側から見ると使えない薬。疑義照会を考える。
+        </div>
+      </div>
+
+      <!-- ── 4. RAS阻害薬 ── -->
+      <div class="card" id="c-ras">
+        <div class="card-title">RAS阻害薬<span class="qual">ACE阻害薬・ARB・ARNI</span></div>
+
+        <div class="table-wrap">
+          <table class="stack">
+            <thead><tr><th class="nw">疾患</th><th>役割</th><th>処方から読める手がかり <span class="own">読み筋</span></th></tr></thead>
+            <tbody>
+              <tr>
+                <td class="nw">高血圧</td>
+                <td>降圧薬。ARNI（サクビトリルバルサルタン）も高血圧の薬でもある</td>
+                <td>─</td>
+              </tr>
+              <tr>
+                <td class="nw">心不全（HFrEF）</td>
+                <td><b>心保護薬。</b>血管を広げるためでなく、心筋のリモデリングを抑えるために飲む。<b>ARNIはHFrEFの中心</b>で、ACE阻害薬を上回った唯一の薬</td>
+                <td>エナラプリル2.5mg/日、カンデサルタン4mg/日など、<span class="em-change">降圧目的にしては少ない量で始まり、血圧が高くなくても出る</span>。心不全のARNIはACE阻害薬・ARBから切り替えて使う決まりなので、前の処方にACE阻害薬かARBがある（高血圧の効能では切り替えは求められていない）。<b>ACE阻害薬との切り替えは前後36時間あける</b>（<a href="心不全_薬物療法.html#c-dose">心不全｜用量と増やし方</a>）</td>
+              </tr>
+              <tr>
+                <td class="nw">慢性腎臓病<br /><span class="sm">糖尿病性腎臓病を含む</span></td>
+                <td><b>腎臓を守る薬。</b>蛋白尿があれば、糖尿病があってもなくてもACE阻害薬かARBが第1選択（75歳以上のG4・G5はCa拮抗薬）。蛋白尿がなければ、ほかの降圧薬より優れるという根拠はまだ十分でない</td>
+                <td><b>ARBかACE阻害薬＋SGLT2阻害薬</b>が蛋白尿のあるCKDの基本の形。G4・G5や75歳以上では少量から始める（<a href="慢性腎臓病_薬物療法.html#c-ras">慢性腎臓病｜RA系阻害薬と降圧薬の選び方</a>）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="box-gray" style="margin-top:14px">
+          <div class="sub-title" style="margin-top:0">数字が動いても、すぐには止めない</div>
+          心不全でも腎臓でも、<b>服用開始時にeGFRが少し下がるのは想定内</b>（腎臓の中の圧を下げて守る薬のため）。<b>3か月以内に30%以上</b>下がるときは腎臓専門医に紹介する、が線引き。カリウムが上がったときも、<b>すぐに中止しない</b>のが心不全の立場で、G4・G5になったというだけで一律には中止しないのがCKDの立場（<a href="慢性腎臓病.html#c-misread">慢性腎臓病では通らない読み替え</a>）。どちらも減量・中止を決めるのは処方医。
+        </div>
+      </div>
+
+      <!-- ── 5. SGLT2阻害薬 ── -->
+      <div class="card" id="c-sglt2">
+        <div class="card-title">SGLT2阻害薬<span class="qual">糖尿病・心不全・CKDのそれぞれで推奨される</span></div>
+
+        <div class="table-wrap">
+          <table class="stack">
+            <thead><tr><th class="nw">疾患</th><th>役割</th><th>処方から読める手がかり <span class="own">読み筋</span></th></tr></thead>
+            <tbody>
+              <tr>
+                <td class="nw">糖尿病</td>
+                <td>尿に糖を出して血糖を下げる。体重も減る</td>
+                <td>エンパグリフロジン25mgは2型糖尿病の血糖のための量。心不全・CKDの目的ではダパグリフロジン・エンパグリフロジンは10mgのまま</td>
+              </tr>
+              <tr>
+                <td class="nw">心不全</td>
+                <td><b>心不全そのものの薬。</b>糖尿病がなくても出る。HFpEFで予後を変えると言い切れるのはこの薬だけ</td>
+                <td>ダパグリフロジン・エンパグリフロジンとも<b>10mgで使い、心不全のために増量はしない</b>（<a href="心不全_薬物療法.html#c-dose">心不全｜用量と増やし方</a>）</td>
+              </tr>
+              <tr>
+                <td class="nw">慢性腎臓病</td>
+                <td><b>腎臓を守る薬。</b>糖尿病性腎臓病で強く推奨、糖尿病がなくても蛋白尿があれば推奨</td>
+                <td>CKDの効能を持つのは、ダパグリフロジン・エンパグリフロジン（10mg。糖尿病の有無を問わない）と、カナグリフロジン（100mg。<b>2型糖尿病を合併するCKDに限る</b>）。末期腎不全・透析中は効能の対象外（<a href="慢性腎臓病_薬物療法.html#c-sglt2">慢性腎臓病｜SGLT2阻害薬</a>）</td>
+              </tr>
+              <tr>
+                <td class="nw">冠動脈疾患</td>
+                <td>大血管病を伴う糖尿病で<b>心血管イベントを減らす薬</b>（冠動脈疾患だけで糖尿病のない人の話ではない）</td>
+                <td>糖尿病の人でも、血糖を下げるためだけに出ているとはかぎらない（<a href="冠動脈疾患.html#c-face">冠動脈疾患｜役割が変わる薬</a>）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="box-gray" style="margin-top:14px">
+          <div class="sub-title" style="margin-top:0">10mgの単剤だけでは見分けられない <span class="own">読み筋</span></div>
+          ほかに糖尿病の薬がなければ、心不全か腎臓が理由の可能性が高い。ただし<b>2型糖尿病でもエンパグリフロジンは10mgから始める</b>ので、量だけでは決められない。<span class="marker">糖尿病と決めつけて指導しない</span>。分からなければ、何の病気の薬と説明を受けているかを本人に聞く。
+        </div>
+
+        <div class="sub-title" style="margin-top:18px">役割で変わること</div>
+        <div class="bullet"><span>・</span><span><b>腎機能の線</b> ── 血糖を下げる目的では、重い腎機能障害・透析では効果が期待できないので投与しない。心不全・CKDの目的では、eGFRが下がっても使い続ける範囲が広い（線は<a href="腎機能で用量が変わる薬.html#c-list">腎機能で用量が変わる薬</a>）</span></div>
+        <div class="bullet"><span>・</span><span><b>シックデイ</b> ── 糖尿病の人は休薬する。<b>心不全の治療で使っている場合は、休薬で心不全が悪くなりうるので医療機関が判断する</b>（<a href="慢性腎臓病_渡すときに見ること.html#c-sick">慢性腎臓病｜シックデイ</a>）</span></div>
+      </div>
+
+      <!-- ── 6. MRA ── -->
+      <div class="card" id="c-mra">
+        <div class="card-title">MRA<span class="qual">スピロノラクトン・エプレレノン・フィネレノン</span></div>
+
+        <div class="table-wrap">
+          <table class="stack">
+            <thead><tr><th class="nw">疾患</th><th>役割</th><th>処方から読める手がかり <span class="own">読み筋</span></th></tr></thead>
+            <tbody>
+              <tr>
+                <td class="nw">高血圧</td>
+                <td>スピロノラクトン・エプレレノンは降圧薬・カリウム保持性利尿薬。フィネレノンには高血圧の効能がない</td>
+                <td>─</td>
+              </tr>
+              <tr>
+                <td class="nw">心不全（HFrEF）</td>
+                <td><b>心保護薬</b>（スピロノラクトン・エプレレノン）。アルドステロン（線維化を進める）を抑える。利尿を足すために使っているのではない。<b>フィネレノンの心不全の効能はLVEFの保たれた・軽度低下した人に限る</b>（HFrEFでは有効性・安全性が確立していない）</td>
+                <td>スピロノラクトン12.5〜25mg/日、エプレレノン25mg/日。<b>ループ利尿薬と一緒に出ていても、狙いは利尿ではない</b>。カリウムと腎機能を見る合図</td>
+              </tr>
+              <tr>
+                <td class="nw">慢性腎臓病</td>
+                <td>糖尿病性腎臓病で使用が提案されている（2C）。腎臓の効能を持つのは<b>フィネレノン</b>（2型糖尿病を合併するCKD）</td>
+                <td>原則ACE阻害薬かARBに重ねる薬なので、<b>高カリウム血症がいちばんの注意点</b>。強いCYP3A阻害薬（クラリスロマイシンなど）は併用禁忌（<a href="慢性腎臓病_薬物療法.html#c-mra">慢性腎臓病｜MRA</a>）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="box-gray" style="margin-top:14px">
+          <div class="sub-title" style="margin-top:0">同じエプレレノンでも、効能で禁忌が変わる</div>
+          エプレレノンは<b>高血圧の効能で使うときだけ</b>、微量アルブミン尿・蛋白尿のある糖尿病の人と、CCr 50 mL/分未満の人が禁忌（どの効能でもCCr 30未満は禁忌）。フィネレノンも、CKDの効能と慢性心不全の効能で、腎機能による禁忌と増量先が違う（<a href="腎機能で用量が変わる薬.html#c-list">腎機能で用量が変わる薬</a>）。<b>どの効能で出ているかで、確かめる禁忌が変わる</b>。
+        </div>
+      </div>
+
+      <!-- ── 7. GLP-1受容体作動薬 ── -->
+      <div class="card" id="c-glp1">
+        <div class="card-title">GLP-1受容体作動薬</div>
+
+        <div class="table-wrap">
+          <table class="stack">
+            <thead><tr><th class="nw">疾患</th><th>役割</th><th>処方から読める手がかり <span class="own">読み筋</span></th></tr></thead>
+            <tbody>
+              <tr>
+                <td class="nw">糖尿病</td>
+                <td>血糖が高いときだけインスリンを出させる。食欲を抑え、体重が減る</td>
+                <td>DPP-4阻害薬と両方出ていたら、他院の処方と重なっていないか確かめる（<a href="糖尿病.html#c-face">糖尿病｜役割が変わる薬</a>）</td>
+              </tr>
+              <tr>
+                <td class="nw">冠動脈疾患</td>
+                <td><b>心血管を守る薬。</b>一部の薬は心筋梗塞・脳卒中などを減らした</td>
+                <td>心筋梗塞・脳梗塞の既往がある人で、SGLT2阻害薬の次に入ってくる</td>
+              </tr>
+              <tr>
+                <td class="nw">慢性腎臓病</td>
+                <td>糖尿病の人で、腎症の進行も抑える</td>
+                <td>─</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note" style="margin-top:8px">肥満症の薬として出ている製剤もあるので、製品名と効能を確かめる。</p>
+      </div>
+
+      <div class="card" data-toc="skip">
+        <div class="card-title">このページで覚えること</div>
+        <div class="keys">
+          <div><span class="ck">✓</span><span class="tx">処方は<b>効能・効果ではなく、この患者の何をしているか</b>で読む。手がかりは併用薬と量で、分からなければ本人に聞く。役割が変われば、量・始め方・やめたときの意味も変わる<a class="go" href="#c-map">→</a></span></div>
+          <div><span class="ck">✓</span><span class="tx">β遮断薬は<b>高血圧では降圧薬、心不全では心保護薬（カルベジロール・ビソプロロールだけ）、冠動脈疾患では抗狭心症薬、心房細動では脈を抑える薬</b>。心不全の量は高血圧ではまず見ない少量から<a class="go" href="#c-beta">→</a></span></div>
+          <div><span class="ck">✓</span><span class="tx">Ca拮抗薬は2つに分ける。<b>ベラパミル・ジルチアゼムは心房細動で脈を抑える薬だが、HFrEF・低心機能には有害</b>。心不全を合併した人に出ていたら疑義照会を考える。ベラパミルはダビガトラン・エドキサバンの量にも関わる。アムロジピンなどは高血圧・狭心症があれば心不全でも使ってよい<a class="go" href="#c-ca">→</a></span></div>
+          <div><span class="ck">✓</span><span class="tx">ACE阻害薬・ARBは<b>心不全では心保護薬、蛋白尿のあるCKDでは腎臓を守る薬</b>。服用開始時にeGFRが少し下がるのは想定内で、<b>3か月以内に30%以上</b>下がるときは腎臓専門医に紹介する、が線引き。カリウムや腎機能が動いても、窓口から中止を示唆しない<a class="go" href="#c-ras">→</a></span></div>
+          <div><span class="ck">✓</span><span class="tx">SGLT2阻害薬は<b>糖尿病・心不全・CKDのそれぞれで推奨される薬</b>。心不全・CKDのダパグリフロジン・エンパグリフロジンは10mgで、心不全のために増量はしない。<b>10mgの単剤だけでは糖尿病かどうか見分けられない</b>（2型糖尿病でもエンパグリフロジンは10mgから）<a class="go" href="#c-sglt2">→</a></span></div>
+          <div><span class="ck">✓</span><span class="tx">MRAは<b>心不全では利尿ではなく心保護</b>。<b>どの効能で出ているかで、確かめる禁忌が変わる</b>（エプレレノンは高血圧の効能のときだけ、微量アルブミン尿・蛋白尿のある糖尿病とCCr 50未満も禁忌。CCr 30未満はどの効能でも禁忌）<a class="go" href="#c-mra">→</a></span></div>
+        </div>
+      </div>
+
+      <!-- ── 出典 ── -->
+      <div class="card">
+        <div class="card-title">参考にした資料</div>
+        <div class="ref-links">
+          <div class="row"><span class="lab">土台：</span><span>このメモの各疾患ページ（心不全・冠動脈疾患・心房細動・糖尿病・慢性腎臓病）。ガイドラインの根拠はそれぞれのページの出典</span></div>
+          <div class="row"><span class="lab">効能・禁忌：</span><span>各薬剤の電子添文（2026-12-02 に確認。エンレスト2026年10月・フォシーガ2025年4月・ジャディアンス2025年9月・カナグル2025年12月・ケレンディア2026年3月・セララ2026年10月・アルダクトンA 2025年3月・アーチスト2024年4月・メインテート2026年9月・ワソラン2025年2月・プラザキサ2025年11月・リクシアナ2025年11月の改訂版）</span></div>
+          <div class="row"><span class="lab">入手先：</span><a href="ガイドライン.html">ガイドラインの一覧</a></div>
+          <div class="row"><span class="lab">　　　　</span><a href="https://www.pmda.go.jp/PmdaSearch/iyakuSearch/" target="_blank" rel="noopener">PMDA 医療用医薬品 添付文書等検索</a></div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
