@@ -10,10 +10,10 @@ window.__pageMeta = {
     "lastUpdated": "2026-11-08"
   },
   "updates.html": {
-    "lastUpdated": "2026-11-30"
+    "lastUpdated": "2026-12-03"
   },
   "index.html": {
-    "lastUpdated": "2026-11-30"
+    "lastUpdated": "2026-12-03"
   },
   "tools.html": {
     "lastUpdated": "2026-11-08"
@@ -370,13 +370,13 @@ window.__pageMeta = {
     "lastUpdated": "2026-10-27",
     "newUntil": "2026-06-17"
   },
-  "チェックリスト/薬局間の麻薬の譲渡_実務チェックリスト.html": {
-    "lastUpdated": "2026-11-25",
-    "newUntil": "2026-11-30"
-  },
   "チェックリスト/リフィル処方箋_実務チェックリスト.html": {
     "lastUpdated": "2026-12-03",
     "newUntil": "2026-08-13"
+  },
+  "チェックリスト/薬局間の麻薬の譲渡_実務チェックリスト.html": {
+    "lastUpdated": "2026-12-03",
+    "newUntil": "2026-11-30"
   },
   "チェックリスト/麻薬の取扱い_自己点検リスト.html": {
     "lastUpdated": "2026-12-03",
