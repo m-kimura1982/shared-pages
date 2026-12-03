@@ -79,7 +79,7 @@ window.__pageMeta = {
     "newUntil": "2026-10-28"
   },
   "yakureki/index.html": {
-    "lastUpdated": "2026-11-08",
+    "lastUpdated": "2026-12-03",
     "newUntil": "2026-10-28"
   },
   "yakureki/定型文集.html": {
@@ -281,7 +281,7 @@ window.__pageMeta = {
     "lastUpdated": "2026-10-21"
   },
   "改定資料/服用薬剤調整支援料２_資格取得ステップ.html": {
-    "lastUpdated": "2026-03-23"
+    "lastUpdated": "2026-12-03"
   },
   "改定資料/別表Ⅴ_調剤行為名称等の略号一覧2026改定.html": {
     "lastUpdated": "2026-06-20"
@@ -318,13 +318,13 @@ window.__pageMeta = {
     "lastUpdated": "2026-10-29"
   },
   "改定資料/在宅薬学総合体制加算2イ_特例摘要欄ガイド.html": {
-    "lastUpdated": "2026-11-19"
+    "lastUpdated": "2026-12-03"
   },
   "改定資料/栄養保持を目的とした医薬品の保険給付の適正化.html": {
-    "lastUpdated": "2026-11-19"
+    "lastUpdated": "2026-12-03"
   },
   "改定資料/調剤基本料フローチャート.html": {
-    "lastUpdated": "2026-11-22",
+    "lastUpdated": "2026-12-03",
     "newUntil": "2026-11-29"
   },
   "改定資料/疑義解釈まとめ2026.html": {
@@ -367,18 +367,18 @@ window.__pageMeta = {
     "newUntil": "2026-06-16"
   },
   "チェックリスト/栄養保持を目的とした医薬品_確認チェックリスト.html": {
-    "lastUpdated": "2026-10-27",
+    "lastUpdated": "2026-12-03",
     "newUntil": "2026-06-17"
   },
   "チェックリスト/リフィル処方箋_実務チェックリスト.html": {
     "lastUpdated": "2026-12-03",
     "newUntil": "2026-08-13"
   },
-  "チェックリスト/薬局間の麻薬の譲渡_実務チェックリスト.html": {
+  "チェックリスト/麻薬の取扱い_自己点検リスト.html": {
     "lastUpdated": "2026-12-03",
     "newUntil": "2026-11-30"
   },
-  "チェックリスト/麻薬の取扱い_自己点検リスト.html": {
+  "チェックリスト/薬局間の麻薬の譲渡_実務チェックリスト.html": {
     "lastUpdated": "2026-12-03",
     "newUntil": "2026-11-30"
   },
@@ -405,7 +405,7 @@ window.__pageMeta = {
     "newUntil": "2026-09-30"
   },
   "ナレッジ/リフィル処方箋.html": {
-    "lastUpdated": "2026-11-17",
+    "lastUpdated": "2026-12-03",
     "newUntil": "2026-08-13"
   },
   "ナレッジ/OTC類似薬_これまでの動き.html": {
@@ -415,14 +415,10 @@ window.__pageMeta = {
     "lastUpdated": "2026-04-19"
   },
   "ナレッジ/変更調剤について.html": {
-    "lastUpdated": "2026-11-19"
-  },
-  "ナレッジ/OTC医薬品の区分と販売ルール.html": {
-    "lastUpdated": "2026-10-27",
-    "newUntil": "2026-09-30"
+    "lastUpdated": "2026-12-03"
   },
   "ナレッジ/麻薬帳簿の書き方.html": {
-    "lastUpdated": "2026-11-25",
+    "lastUpdated": "2026-12-03",
     "newUntil": "2026-11-30"
   },
   "ナレッジ/OTC類似薬の一部保険外療養.html": {
@@ -454,8 +450,12 @@ window.__pageMeta = {
   "ナレッジ/OTC類似薬_対象の薬と料金がかからない場合.html": {
     "lastUpdated": "2026-12-03"
   },
+  "ナレッジ/OTC医薬品の区分と販売ルール.html": {
+    "lastUpdated": "2026-12-03",
+    "newUntil": "2026-09-30"
+  },
   "ナレッジ/麻薬の年間届の書き方.html": {
-    "lastUpdated": "2026-11-25",
+    "lastUpdated": "2026-12-03",
     "newUntil": "2026-11-30"
   },
   "ナレッジ/高額療養費と薬局窓口対応.html": {
