@@ -74,10 +74,6 @@ window.__pageMeta = {
     "lastUpdated": "2026-10-21",
     "newUntil": "2026-10-28"
   },
-  "yakureki/薬歴の書き方_実例解説集.html": {
-    "lastUpdated": "2026-10-21",
-    "newUntil": "2026-10-28"
-  },
   "yakureki/加算別記載一覧.html": {
     "lastUpdated": "2026-10-29",
     "newUntil": "2026-10-28"
@@ -97,6 +93,10 @@ window.__pageMeta = {
   "yakureki/ハイリスク_抗精神病薬.html": {
     "lastUpdated": "2026-11-30",
     "newUntil": "2026-10-22"
+  },
+  "yakureki/薬歴の書き方_実例解説集.html": {
+    "lastUpdated": "2026-12-03",
+    "newUntil": "2026-10-28"
   },
   "加算まとめ/分割調剤.html": {
     "lastUpdated": "2026-10-29",
@@ -125,6 +125,10 @@ window.__pageMeta = {
   "加算まとめ/在宅協力薬局.html": {
     "lastUpdated": "2026-10-27",
     "newUntil": "2026-09-01"
+  },
+  "加算まとめ/経管投薬支援料.html": {
+    "lastUpdated": "2026-12-03",
+    "newUntil": "2026-09-02"
   },
   "加算まとめ/退院時共同指導料.html": {
     "lastUpdated": "2026-10-28",
@@ -189,10 +193,6 @@ window.__pageMeta = {
   "加算まとめ/薬剤調製料.html": {
     "lastUpdated": "2026-11-08",
     "newUntil": "2026-10-09"
-  },
-  "加算まとめ/経管投薬支援料.html": {
-    "lastUpdated": "2026-10-28",
-    "newUntil": "2026-09-02"
   },
   "加算まとめ/在宅患者医療用麻薬持続注射療法加算.html": {
     "lastUpdated": "2026-10-27",
@@ -347,10 +347,6 @@ window.__pageMeta = {
     "lastUpdated": "2026-10-22",
     "newUntil": "2026-06-16"
   },
-  "チェックリスト/リフィル処方箋_実務チェックリスト.html": {
-    "lastUpdated": "2026-08-06",
-    "newUntil": "2026-08-13"
-  },
   "チェックリスト/調剤時残薬調整加算_実務チェックリスト.html": {
     "lastUpdated": "2026-10-27"
   },
@@ -374,12 +370,16 @@ window.__pageMeta = {
     "lastUpdated": "2026-10-27",
     "newUntil": "2026-06-17"
   },
-  "チェックリスト/麻薬の取扱い_自己点検リスト.html": {
+  "チェックリスト/薬局間の麻薬の譲渡_実務チェックリスト.html": {
     "lastUpdated": "2026-11-25",
     "newUntil": "2026-11-30"
   },
-  "チェックリスト/薬局間の麻薬の譲渡_実務チェックリスト.html": {
-    "lastUpdated": "2026-11-25",
+  "チェックリスト/リフィル処方箋_実務チェックリスト.html": {
+    "lastUpdated": "2026-12-03",
+    "newUntil": "2026-08-13"
+  },
+  "チェックリスト/麻薬の取扱い_自己点検リスト.html": {
+    "lastUpdated": "2026-12-03",
     "newUntil": "2026-11-30"
   },
   "ツール/服薬管理指導料等を算定する場合における他の薬学管理料の算定の可否.html": {
@@ -403,10 +403,6 @@ window.__pageMeta = {
   "ツール/OTC販売の掲示物と様式.html": {
     "lastUpdated": "2026-12-01",
     "newUntil": "2026-09-30"
-  },
-  "ナレッジ/薬局の麻薬管理.html": {
-    "lastUpdated": "2026-12-02",
-    "newUntil": "2026-11-30"
   },
   "ナレッジ/リフィル処方箋.html": {
     "lastUpdated": "2026-11-17",
@@ -440,12 +436,16 @@ window.__pageMeta = {
   "ナレッジ/OTC類似薬_処方箋と窓口対応.html": {
     "lastUpdated": "2026-11-22"
   },
+  "ナレッジ/薬局の麻薬管理.html": {
+    "lastUpdated": "2026-12-03",
+    "newUntil": "2026-11-30"
+  },
   "ナレッジ/調剤報酬QA.html": {
     "lastUpdated": "2026-10-27",
     "newUntil": "2026-08-05"
   },
   "ナレッジ/薬局間の麻薬の譲渡.html": {
-    "lastUpdated": "2026-11-25",
+    "lastUpdated": "2026-12-03",
     "newUntil": "2026-11-30"
   },
   "ナレッジ/OTC類似薬_特別の料金の計算.html": {
