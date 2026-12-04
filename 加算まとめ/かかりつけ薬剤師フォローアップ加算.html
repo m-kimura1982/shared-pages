@@ -268,11 +268,11 @@
   <!-- 加算の位置づけ -->
   <div class="card avoid-break">
     <div class="card-title">加算の位置づけ<span class="badge badge-blue">新設（2026年6月〜）</span></div>
-    <p class="lead">かかりつけ患者に対し、<strong>前回調剤後〜次回来局前</strong>の間に<strong>電話等で服薬状況・残薬状況を継続的に確認</strong>し、必要な指導を行ったことを評価する加算。<span class="em-blue">3月に1回</span>まで、次に処方箋を受け付けたときに算定する。</p>
+    <p class="lead">かかりつけ患者に対し、<strong>前回の調剤後から、再度処方箋を持参するまで</strong>の間に<strong>電話等で服薬状況・残薬状況を継続的に確認</strong>し、必要な指導を行ったことを評価する加算。<span class="em-blue">3月に1回</span>まで、次に処方箋を受け付けたときに算定する。</p>
   </div>
 
   <!-- ① 算定できる患者 -->
-  <div class="card avoid-break">
+  <div id="kanja" class="card avoid-break">
     <div class="card-title">算定できる患者</div>
     <p class="lead" style="margin-bottom:12px;">次の1〜3に<span class="marker">すべて該当する</span>患者が対象。</p>
     <div class="dflow">
@@ -336,7 +336,7 @@
   </div>
 
   <!-- ③ 実施する期間と算定する処方箋 -->
-  <div class="card avoid-break">
+  <div id="kikan" class="card avoid-break">
     <div class="card-title">実施する期間と、算定する処方箋</div>
     <p class="lead" style="margin-bottom:14px;">フォローアップのきっかけになった医療機関の処方箋を<span class="em-blue">対象処方箋</span>という。算定の対象になるのは、<strong>起点となる調剤日の翌日</strong>から<strong>次に対象処方箋を持参した日の前日</strong>までに実施したフォローアップ。</p>
 
@@ -366,7 +366,7 @@
   </div>
 
   <!-- ④ 実施方法 -->
-  <div class="card avoid-break">
+  <div id="houhou" class="card avoid-break">
     <div class="card-title">実施方法の要件<span class="badge badge-blue">双方向性が必須</span></div>
     <p class="lead" style="margin-bottom:12px;">患者の状況に応じて、<span class="em-blue">双方向のやりとり</span>で確認・指導する。</p>
     <div class="grid-2">
@@ -399,7 +399,7 @@
   </div>
 
   <!-- かかりつけ薬剤師が不在だったとき -->
-  <div class="card avoid-break">
+  <div id="fuzai" class="card avoid-break">
     <div class="card-title">かかりつけ薬剤師が不在だったとき</div>
     <p class="lead">次に処方箋を受け付けたとき、かかりつけ薬剤師が不在でもフォローアップ加算は算定できる。起点となる調剤で「１のイ」「２のイ」を算定していれば、そのとき応対する薬剤師は問わない。応対した薬剤師で分けると次のとおり。</p>
     <div class="table-wrap" style="margin-top:12px;"><table class="cmp-tbl">
@@ -426,7 +426,7 @@
   </div>
 
   <!-- ⑥ 併算定不可 -->
-  <div class="card avoid-break">
+  <div id="heisantei" class="card avoid-break">
     <div class="card-title">併算定不可</div>
     <p class="lead" style="margin-bottom:8px;">次を算定している患者には、<strong>同じ月に算定できない</strong>。</p>
     <div class="bullet" style="font-size:var(--text-sm);"><span>・</span><span>調剤後薬剤管理指導料</span></div>
@@ -485,18 +485,24 @@
   <!-- 現場から受けた質問（ナレッジ/調剤報酬QA.html の当該カテゴリと対応） -->
   <div class="card avoid-break">
     <!-- qa-list:c-follow -->
-    <div class="card-title">関連する社内Q&amp;A<span class="qual">全2件</span></div>
+    <div class="card-title">関連する社内Q&amp;A<span class="qual">全3件</span></div>
     <div class="lead-note">結論のみ記載。解説は調剤報酬Q&amp;Aで確認する。</div>
 
     <a class="gi-row" href="../ナレッジ/調剤報酬QA.html#q-follow-1">
       <div class="gi-q"><span class="qbadge">Q</span><span class="qtext">かかりつけ薬剤師フォローアップ加算を算定した上で、同じ月・同じ処方箋で服薬情報等提供料も算定できますか？</span></div>
-      <div class="gi-a"><span class="alabel">A</span><span class="ctext">それぞれの要件を満たせば、両方算定できる。<span class="sub">評価している業務が重ならないため。</span></span></div>
+      <div class="gi-a"><span class="alabel">A</span><span class="ctext">それぞれの要件を満たせば、両方算定できる。<span class="sub">評価している業務が異なるため。</span></span></div>
       <div class="gi-more">調剤報酬Q&amp;Aで解説を見る<span class="chev">›</span></div>
     </a>
 
     <a class="gi-row" href="../ナレッジ/調剤報酬QA.html#q-follow-2">
-      <div class="gi-q"><span class="qbadge">Q</span><span class="qtext">4/20にA病院の処方箋でかかりつけ対応をし、後日フォローアップを実施しました。4/27にBクリニックの処方箋を、かかりつけ以外の薬剤師が対応。5/1にA病院から再度処方箋を持参した場合、フォローアップ加算は5/1で算定できますか？</span></div>
-      <div class="gi-a"><span class="alabel">A</span><span class="ctext">5/1のA病院処方箋の受付時に算定できる。<span class="sub">間にB医療機関の処方箋をはさんでも影響しない。</span></span></div>
+      <div class="gi-q"><span class="qbadge">Q</span><span class="qtext">4/20にA病院の処方箋をかかりつけ薬剤師が受け付け、後日フォローアップを実施しました。4/27にBクリニックの処方箋を、かかりつけ以外の薬剤師が受け付けました。5/1にA病院の処方箋を再度受け付けた場合、フォローアップ加算は5/1に算定できますか？</span></div>
+      <div class="gi-a"><span class="alabel">A</span><span class="ctext">5/1のA病院の処方箋の受付時に算定できる。<span class="sub">間にBクリニックの処方箋を受け付けても影響しない。</span></span></div>
+      <div class="gi-more">調剤報酬Q&amp;Aで解説を見る<span class="chev">›</span></div>
+    </a>
+
+    <a class="gi-row" href="../ナレッジ/調剤報酬QA.html#q-follow-4">
+      <div class="gi-q"><span class="qbadge">Q</span><span class="qtext">フォローアップを行ったあと、次回の処方箋の受付時に算定を忘れていました。同じ医療機関の次々回の受付時に算定できますか？</span></div>
+      <div class="gi-a"><span class="alabel">A</span><span class="ctext">次々回の受付時には算定できないと考えられる。<span class="sub">算定できるのは、フォローアップのあと最初に受け付けたときだけのため。</span></span></div>
       <div class="gi-more">調剤報酬Q&amp;Aで解説を見る<span class="chev">›</span></div>
     </a>
     <!-- /qa-list -->

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex,nofollow,noarchive" />
     <title>調剤報酬 社内Q&amp;A｜実務ナレッジ集</title>
-    <meta name="search-keywords" content="社内Q&A,現場の質問,算定の可否,こんなときどうする,湿布,自家製剤,オンライン服薬指導,同時受付,処方箋の同時受付" />
+    <meta name="search-keywords" content="社内Q&A,現場の質問,算定の可否,こんなときどうする,湿布,自家製剤,オンライン服薬指導,同時受付,処方箋の同時受付,検査薬,モビプレップ,マグコロール,腸管洗浄剤,前処置,大腸カメラ,薬剤料のみ" />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
     <!-- 試作（案B改良2：Q＋結論は常時表示、根拠・場合分けだけ折りたたみ）。
          draft/ 内プレビュー用にリンク・画像は  付き。ルートへ昇格する時は  を外すこと。 -->
@@ -77,6 +77,22 @@
       .mklist .mi { display:flex; gap:7px; line-height:1.7; }
       .mklist .mi > .m { flex-shrink:0; font-weight:900; }
 
+      /* フォローアップの日付の図（縦の時系列）。青い帯＝実施できる期間 */
+      .fu-fig { padding:12px 15px 2px; }
+      .fu-tl { background:var(--box-gray); border-radius:var(--radius-sm); padding:10px 12px; font-size:var(--text-sm); }
+      .fu-row { display:grid; grid-template-columns:3.2em 14px 1fr auto; gap:0 9px; align-items:start; padding:5px 6px; }
+      .fu-date { font-weight:700; color:var(--txt-2); white-space:nowrap; }
+      .fu-rail { position:relative; align-self:stretch; }
+      .fu-rail::before { content:""; position:absolute; left:6px; top:-5px; bottom:-5px; width:2px; background:#b4bac2; }
+      .fu-rail::after { content:""; position:absolute; left:2px; top:.45em; width:10px; height:10px; border-radius:50%; background:var(--white); border:2px solid #6b7280; }
+      .fu-rail.none::after { display:none; }
+      .fu-res { font-weight:900; color:var(--blue); white-space:nowrap; }
+      .fu-res.no { color:var(--txt-2); }
+      .fu-span { background:#dfe9f6; border-radius:5px; margin:2px 0; }
+      .fu-lab { font-size:var(--text-xs); font-weight:900; color:#2a5580; }
+      .fu-note { color:var(--txt-2); }
+      .bullet { display:flex; gap:6px; }
+      .bullet > span:first-child { flex-shrink:0; }
       .box-gray { background:var(--box-gray); border:var(--bw) solid var(--border); border-radius:var(--radius-sm); padding:12px 15px; }
       /* NG・対象外は中立グレー＋×印（アンバーは使わない） */
       .box-ng { background:var(--box-gray); border:var(--bw-h) solid var(--border-dk); border-radius:var(--radius-sm); padding:12px 15px; }
@@ -114,6 +130,8 @@
       .rate-table tr:last-child td { border-bottom:none; }
 
       @media (max-width:640px) {
+        .fu-row { grid-template-columns:2.9em 14px 1fr; }
+        .fu-res { grid-column:3; margin-top:1px; }
         body { font-size:14px; padding:14px 12px 40px; line-height:1.75; }
         :root { --text-xs:11.5px; --text-sm:13.5px; --text-md:14px; --text-lg:16px; --text-xl:18px; --pad-card:14px; --gap-card:11px; }
         .card { padding:14px; border-radius:8px; }
@@ -619,7 +637,7 @@
         <div class="qa" id="q-tokkan3-3" data-added="2026-07-23">
           <div class="qa-head">
             <span class="qbadge">Q</span>
-            <span>入荷未定のミヤBM錠の処方を、疑義照会でミヤBM細粒に変更した場合は算定できますか？　剤形が変わっても「別の銘柄への変更」として扱ってよいのでしょうか。</span>
+            <span>入荷未定のミヤBM錠の処方を、疑義照会でミヤBM細粒に変更した場合は算定できますか？　剤形が変わっても「別の銘柄への変更」として扱ってよいのでしょうか？</span>
           </div>
           <div class="qa-concl">
             <span class="alabel">A</span>
@@ -738,7 +756,7 @@
         <div class="qa" id="q-jikaseizai-3" data-added="2026-07-23">
           <div class="qa-head">
             <span class="qbadge">Q</span>
-            <span>カロナール錠200mgを半錠にした場合、自家製剤加算は算定できますか？　カロナール細粒で対応できると思うのですが、そちらは考慮しなくてよいのでしょうか。</span>
+            <span>カロナール錠200mgを半錠にした場合、自家製剤加算は算定できますか？　カロナール細粒で対応できると思うのですが、そちらは考慮しなくてよいのでしょうか？</span>
           </div>
           <div class="qa-concl">
             <span class="alabel">A</span>
@@ -825,7 +843,7 @@
         <div class="qa" id="q-jikaseizai-5" data-added="2026-10-02">
           <div class="qa-head">
             <span class="qbadge">Q</span>
-            <span>1枚の処方箋に、同じ薬剤の組み合わせで配合比率の異なる混合の指示がある場合、計量混合調剤加算はそれぞれ算定可能でしょうか。</span>
+            <span>1枚の処方箋に、同じ薬剤の組み合わせで配合比率の異なる混合の指示がある場合、計量混合調剤加算はそれぞれ算定可能でしょうか？</span>
           </div>
           <div style="padding:12px 15px 2px;">
             <div class="box-gray">
@@ -1039,7 +1057,7 @@
           </div>
           <div class="qa-concl">
             <span class="alabel">A</span>
-            <span class="ctext"><span class="marker">在宅訪問をしている患者であれば、居宅療養管理指導費の算定の有無に関わらず、受付の都度算定できる。</span><span class="sub">在宅業務を行うための体制を評価した、調剤基本料の加算だから。</span></span>
+            <span class="ctext"><span class="marker">在宅訪問をしている患者であれば、居宅療養管理指導費の算定の有無に関わらず、受付の都度算定できる。</span><span class="sub">在宅業務を行うための体制を評価した、調剤基本料の加算であるため。</span></span>
           </div>
           <details class="qa-detail fold-in">
             <summary>解説</summary>
@@ -1190,7 +1208,7 @@
       </div>
 
       <!-- ⑬ かかりつけ薬剤師フォローアップ加算 -->
-      <div class="card" id="c-follow" data-keywords="かかりつけやくざいしふぉろーあっぷかさん ふぉろーあっぷ ふくやくじょうほうとうていきょうりょう">
+      <div class="card" id="c-follow" data-keywords="かかりつけやくざいしふぉろーあっぷかさん ふぉろーあっぷ ふくやくじょうほうとうていきょうりょう でんわ さんていもれ さんていわすれ">
         <div class="card-title">かかりつけ薬剤師フォローアップ加算</div>
 
         <div class="qa" id="q-follow-1" data-added="2026-07-23">
@@ -1200,13 +1218,13 @@
           </div>
           <div class="qa-concl">
             <span class="alabel">A</span>
-            <span class="ctext"><span class="marker">それぞれの要件を満たせば、両方算定できる。</span><span class="sub">評価している業務が重ならないため。</span></span>
+            <span class="ctext"><span class="marker">それぞれの要件を満たせば、両方算定できる。</span><span class="sub">評価している業務が異なるため。</span></span>
           </div>
           <details class="qa-detail fold-in">
             <summary>解説</summary>
             <div class="qa-body">
-              <div>フォローアップ加算が評価しているのは<strong>患者本人への電話等による服薬状況・残薬状況の確認</strong>であり、医療機関等への情報提供は要件に入っていない。一方の服薬情報等提供料は<strong>医療機関等への情報提供</strong>を評価する点数である。</div>
-              <div>業務内容が重複しないため、併算定を妨げるものはない。</div>
+              <div>フォローアップ加算が評価しているのは<strong>電話等による服薬状況・残薬状況の継続的な確認と必要な指導</strong>。服薬情報等提供料は<strong>医療機関等への情報提供</strong>を評価する点数である。</div>
+              <div>評価の対象が異なるので、それぞれの要件を満たせば併算定できる。</div>
               <div class="qa-src"><span class="lab">出典・関連：</span><a href="../加算まとめ/かかりつけ薬剤師フォローアップ加算.html">かかりつけ薬剤師フォローアップ加算</a></div>
             </div>
           </details>
@@ -1215,18 +1233,59 @@
         <div class="qa" id="q-follow-2" data-added="2026-07-23">
           <div class="qa-head">
             <span class="qbadge">Q</span>
-            <span>4/20にA病院の処方箋でかかりつけ対応をし、後日フォローアップを実施しました。4/27にBクリニックの処方箋を、かかりつけ以外の薬剤師が対応。5/1にA病院から再度処方箋を持参した場合、フォローアップ加算は5/1で算定できますか？</span>
+            <span>4/20にA病院の処方箋をかかりつけ薬剤師が受け付け、後日フォローアップを実施しました。4/27にBクリニックの処方箋を、かかりつけ以外の薬剤師が受け付けました。5/1にA病院の処方箋を再度受け付けた場合、フォローアップ加算は5/1に算定できますか？</span>
+          </div>
+          <div class="fu-fig">
+            <div class="fu-tl">
+              <div class="fu-row"><span class="fu-date">4/20</span><span class="fu-rail"></span><span>A病院の処方箋を受付（起点となる調剤）</span></div>
+              <div class="fu-span">
+                <div class="fu-row"><span></span><span class="fu-rail none"></span><span class="fu-lab">実施できる期間（4/21〜4/30）</span></div>
+                <div class="fu-row"><span class="fu-date">後日</span><span class="fu-rail"></span><span>電話でフォローアップ</span></div>
+                <div class="fu-row"><span class="fu-date">4/27</span><span class="fu-rail"></span><span>Bクリニックの処方箋を受付</span><span class="fu-res no">× 算定できない</span></div>
+                <div class="fu-row"><span class="fu-date"></span><span class="fu-rail none"></span><span class="fu-note">A病院以外の処方箋なので、期間はここで終わらない</span></div>
+              </div>
+              <div class="fu-row"><span class="fu-date">5/1</span><span class="fu-rail"></span><span>A病院の処方箋を受付</span><span class="fu-res">→ ここで算定</span></div>
+            </div>
           </div>
           <div class="qa-concl">
             <span class="alabel">A</span>
-            <span class="ctext"><span class="marker">5/1のA病院処方箋の受付時に算定できる。</span><span class="sub">間にB医療機関の処方箋をはさんでも影響しない。</span></span>
+            <span class="ctext"><span class="marker">5/1のA病院の処方箋の受付時に算定できる。</span><span class="sub">間にBクリニックの処方箋を受け付けても影響しない。</span></span>
           </div>
           <details class="qa-detail fold-in">
             <summary>解説</summary>
             <div class="qa-body">
-              <div>別添３(3)ウに「<strong>フォローアップを実施する要因となった処方箋を発行した医療機関以外からの処方箋を持参した場合は、これに含まれない</strong>」と明記されている。B医療機関の処方箋は数に入らないため、算定の可否には影響しない。</div>
-              <div>4/27のB医療機関の処方箋ではフォローアップ加算は算定できない。</div>
+              <div>別添３(3)ウに「<strong>フォローアップを実施する要因となった処方箋を発行した医療機関以外からの処方箋を持参した場合は、これに含まれない</strong>」と明記されている。Bクリニックの処方箋は「再度処方箋を持参」に含まれないため、A病院の処方箋についての期間は5/1の前日まで続く。</div>
+              <div>4/27のBクリニックの処方箋では、フォローアップ加算は算定できない。</div>
               <div class="qa-src"><span class="lab">出典・関連：</span><a href="../改定資料/別添3_調剤報酬点数表に関する事項2026.html#kub-10-3-12">別添３ かかりつけ薬剤師フォローアップ加算</a><a href="../加算まとめ/かかりつけ薬剤師フォローアップ加算.html">かかりつけ薬剤師フォローアップ加算</a></div>
+            </div>
+          </details>
+        </div>
+
+        <div class="qa" id="q-follow-4" data-added="2026-12-04">
+          <div class="qa-head">
+            <span class="qbadge">Q</span>
+            <span>フォローアップを行ったあと、次回の処方箋の受付時に算定を忘れていました。同じ医療機関の次々回の受付時に算定できますか？</span>
+          </div>
+          <div class="fu-fig">
+            <div class="fu-tl">
+              <div class="fu-row"><span class="fu-date">前回</span><span class="fu-rail"></span><span>調剤（起点となる調剤）</span></div>
+              <div class="fu-span">
+                <div class="fu-row"><span></span><span class="fu-rail none"></span><span class="fu-lab">実施できる期間</span></div>
+                <div class="fu-row"><span class="fu-date"></span><span class="fu-rail"></span><span>電話でフォローアップ</span></div>
+              </div>
+              <div class="fu-row"><span class="fu-date">次回</span><span class="fu-rail"></span><span>処方箋を受付（算定を忘れた）</span><span class="fu-res">→ 算定する日</span></div>
+              <div class="fu-row"><span class="fu-date">次々回</span><span class="fu-rail"></span><span>処方箋を受付</span><span class="fu-res no">× 算定できない</span></div>
+            </div>
+          </div>
+          <div class="qa-concl">
+            <span class="alabel">A</span>
+            <span class="ctext"><span class="marker">次々回の受付時には算定できないと考えられる。</span><span class="sub">算定できるのは、フォローアップのあと最初に受け付けたときだけのため。</span></span>
+          </div>
+          <details class="qa-detail fold-in">
+            <summary>解説</summary>
+            <div class="qa-body">
+              <div>フォローアップ加算は、前回の調剤後から再度処方箋を持参するまでの間にフォローアップを行い、<strong>再度処方箋を持参したとき</strong>に算定する。</div>
+              <div>フォローアップのあと最初に処方箋を受け付けたとき（次回）が、この「再度処方箋を持参したとき」に当たる。次々回の受付は当たらないので、<strong class="marker">算定できない</strong>。</div>              <div class="qa-src"><span class="lab">出典・関連：</span><a href="../改定資料/別添3_調剤報酬点数表に関する事項2026.html#kub-10-3-12">別添３ かかりつけ薬剤師フォローアップ加算</a><a href="../加算まとめ/かかりつけ薬剤師フォローアップ加算.html">かかりつけ薬剤師フォローアップ加算</a></div>
             </div>
           </details>
         </div>
@@ -1255,8 +1314,53 @@
                   <tr><td>調剤物価対応料</td><td>3月に1回</td><td>1回のみ</td></tr>
                 </tbody>
               </table>
-              <div>参考）調剤物価対応料は3月に1回の算定なので、同時受付の1つ目の医療機関の処方箋で算定した場合、2つ目以降では算定できない。</div>
+              <div class="box-gray"><strong>補足：</strong>調剤物価対応料は3月に1回の算定なので、同時受付の1つ目の医療機関の処方箋で算定した場合、2つ目以降では算定できない。</div>
               <div class="qa-src"><span class="lab">出典・関連：</span><a href="../改定資料/別添3_調剤報酬点数表に関する事項2026.html#kub-40">別添３ 調剤ベースアップ評価料</a><a href="../改定資料/調剤物価対応料.html">調剤物価対応料</a><a href="../加算まとめ/調剤基本料_2026改定.html">調剤基本料（受付回数の数え方）</a></div>
+            </div>
+          </details>
+        </div>
+      </div>
+      <!-- ⑮ 検査薬 -->
+      <div class="card" id="c-kensayaku" data-keywords="けんさやく ぜんしょちやく ちょうかんせんじょうざい だいちょうかめら ないしきょう やくざいりょうのみ">
+        <div class="card-title">検査薬<span class="qual">大腸内視鏡検査の前処置薬など</span></div>
+
+        <div class="qa" id="q-kensayaku-1" data-added="2026-12-04">
+          <div class="qa-head">
+            <span class="qbadge">Q</span>
+            <span>大腸内視鏡検査の前に飲む下剤（モビプレップなど）だけの処方箋は、薬剤料のみの算定になるかと思いますが、調剤ベースアップ評価料や調剤物価対応料も算定できないと考えてよいですか？</span>
+          </div>
+          <div class="qa-concl">
+            <span class="alabel">A</span>
+            <span class="ctext"><span class="marker">いずれも算定できないと考えられる。</span><span class="sub">検査薬は薬剤料のみを算定する扱いであり、調剤基本料・薬剤調製料・調剤管理料・服薬管理指導料なども算定できないため。</span></span>
+          </div>
+          <details class="qa-detail fold-in">
+            <summary>解説</summary>
+            <div class="qa-body">
+              <div>検査に使用する薬剤は本来、医療機関内で交付するもので、処方箋による支給は保険請求上「なじまない」と扱われている（日本薬剤師会編『保険調剤Q&amp;A』）。医療機関側も、検査に使う薬剤には処方料・調剤料・処方箋料などを算定しない。</div>
+              <div class="box-gray">検査に当たって施用した薬剤の費用は別に算定できるが、第２章第５部投薬の部に掲げる処方料、調剤料、処方箋料及び調剤技術基本料並びに同第６部注射の部に掲げる注射料は、別に算定できない。<br>（医科点数表の留意事項通知 第3部 検査 通則2）</div>
+              <div>それでも処方箋に記載されて薬局で受け付けた場合は、検査薬の分は<strong>薬剤料だけを算定する</strong>（『保険調剤Q&amp;A』）。マグコロールとプルゼニドの検査前処方で、調剤基本料や薬学管理料が査定され、薬剤料だけが認められた事例も報告されている（ふくおか県薬会報 2015年）。</div>
+              <div>調剤ベースアップ評価料・調剤物価対応料は令和8年度改定で新設された点数で、検査薬との関係を直接示した通知・疑義解釈はない（2026年12月時点）。認められるのが薬剤料だけである以上、新設の点数も算定できないと整理するのが一貫している。</div>
+              <div class="box-gray"><strong>補足：</strong>検査薬にあたるかは、薬剤名ではなく使用目的で判断する。同じ下剤でも、便秘症の治療に処方されていれば通常の調剤になる。処方箋から判断できないときは処方医に確認する。</div>
+              <div class="qa-src"><span class="lab">出典・関連：</span><span>保険調剤Q&amp;A 令和6年版 Q198（日本薬剤師会編）</span><a href="https://www.fpa.or.jp/library/iryohoken/sinsa201501.pdf" target="_blank" rel="noopener">ふくおか県薬会報 Vol.28 No.1 審査ニュース（PDF）</a><a href="../改定資料/調剤ベースアップ評価料.html">調剤ベースアップ評価料</a><a href="../改定資料/調剤物価対応料.html">調剤物価対応料</a></div>
+            </div>
+          </details>
+        </div>
+
+        <div class="qa" id="q-kensayaku-2" data-added="2026-12-04">
+          <div class="qa-head">
+            <span class="qbadge">Q</span>
+            <span>降圧薬などの通常の薬と、大腸内視鏡検査の前処置薬（モビプレップなど）が1枚の処方箋に記載されています。検査薬は薬剤料のみ算定するルールかと思いますが、この場合、調剤基本料などはどのように算定しますか？</span>
+          </div>
+          <div class="qa-concl">
+            <span class="alabel">A</span>
+            <span class="ctext"><span class="marker">検査薬以外の薬は通常どおり算定し、検査薬は薬剤料のみを算定する。</span><span class="sub">検査薬については、薬剤調製料や調剤管理料も算定できない。</span></span>
+          </div>
+          <details class="qa-detail fold-in">
+            <summary>解説</summary>
+            <div class="qa-body">
+              <div>『保険調剤Q&amp;A』は「検査薬に係る部分」について薬剤料のみ算定するとしている。検査薬以外の薬については、調剤基本料なども通常どおり算定する。</div>
+              <div>調剤ベースアップ評価料・調剤物価対応料も、検査薬以外の薬を調剤した処方箋の受付として、それぞれの要件を満たせば算定できる。</div>
+              <div class="qa-src"><span class="lab">出典・関連：</span><span>保険調剤Q&amp;A 令和6年版 Q198（日本薬剤師会編）</span></div>
             </div>
           </details>
         </div>
