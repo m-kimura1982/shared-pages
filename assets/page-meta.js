@@ -10,10 +10,10 @@ window.__pageMeta = {
     "lastUpdated": "2026-11-08"
   },
   "updates.html": {
-    "lastUpdated": "2026-12-03"
+    "lastUpdated": "2026-12-04"
   },
   "index.html": {
-    "lastUpdated": "2026-12-03"
+    "lastUpdated": "2026-12-04"
   },
   "tools.html": {
     "lastUpdated": "2026-11-08"
@@ -141,7 +141,7 @@ window.__pageMeta = {
     "lastUpdated": "2026-10-29"
   },
   "加算まとめ/かかりつけ薬剤師フォローアップ加算.html": {
-    "lastUpdated": "2026-10-24"
+    "lastUpdated": "2026-12-04"
   },
   "加算まとめ/訪問薬剤管理医師同時指導料.html": {
     "lastUpdated": "2026-10-27"
@@ -225,7 +225,7 @@ window.__pageMeta = {
     "newUntil": "2026-09-25"
   },
   "加算まとめ/特定薬剤管理指導加算3.html": {
-    "lastUpdated": "2026-10-28",
+    "lastUpdated": "2026-12-04",
     "newUntil": "2026-08-04"
   },
   "加算まとめ/手帳の活用実績が少ない保険薬局.html": {
@@ -240,7 +240,7 @@ window.__pageMeta = {
     "lastUpdated": "2026-10-29"
   },
   "加算まとめ/自家製剤加算・計量混合調剤加算.html": {
-    "lastUpdated": "2026-10-02",
+    "lastUpdated": "2026-12-04",
     "newUntil": "2026-10-09"
   },
   "加算まとめ/外来服薬支援料1_算定事例.html": {
@@ -261,7 +261,7 @@ window.__pageMeta = {
     "lastUpdated": "2026-10-29"
   },
   "加算まとめ/在宅薬学総合体制加算2026.html": {
-    "lastUpdated": "2026-11-08"
+    "lastUpdated": "2026-12-04"
   },
   "加算まとめ/特定薬剤管理指導加算2.html": {
     "lastUpdated": "2026-10-28",
@@ -404,6 +404,10 @@ window.__pageMeta = {
     "lastUpdated": "2026-12-01",
     "newUntil": "2026-09-30"
   },
+  "ナレッジ/調剤報酬QA.html": {
+    "lastUpdated": "2026-12-04",
+    "newUntil": "2026-08-05"
+  },
   "ナレッジ/リフィル処方箋.html": {
     "lastUpdated": "2026-12-03",
     "newUntil": "2026-08-13"
@@ -435,10 +439,6 @@ window.__pageMeta = {
   "ナレッジ/薬局の麻薬管理.html": {
     "lastUpdated": "2026-12-03",
     "newUntil": "2026-11-30"
-  },
-  "ナレッジ/調剤報酬QA.html": {
-    "lastUpdated": "2026-10-27",
-    "newUntil": "2026-08-05"
   },
   "ナレッジ/薬局間の麻薬の譲渡.html": {
     "lastUpdated": "2026-12-03",
