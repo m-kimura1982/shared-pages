@@ -436,10 +436,6 @@ window.__pageMeta = {
   "ナレッジ/OTC類似薬_処方箋と窓口対応.html": {
     "lastUpdated": "2026-11-22"
   },
-  "ナレッジ/薬局の麻薬管理.html": {
-    "lastUpdated": "2026-12-03",
-    "newUntil": "2026-11-30"
-  },
   "ナレッジ/薬局間の麻薬の譲渡.html": {
     "lastUpdated": "2026-12-03",
     "newUntil": "2026-11-30"
@@ -453,6 +449,10 @@ window.__pageMeta = {
   "ナレッジ/OTC医薬品の区分と販売ルール.html": {
     "lastUpdated": "2026-12-03",
     "newUntil": "2026-09-30"
+  },
+  "ナレッジ/薬局の麻薬管理.html": {
+    "lastUpdated": "2026-12-05",
+    "newUntil": "2026-11-30"
   },
   "ナレッジ/麻薬の年間届の書き方.html": {
     "lastUpdated": "2026-12-03",
