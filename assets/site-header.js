@@ -33,6 +33,7 @@
     'knowledge.html': { category: 'knowledge', title: '実務ナレッジ集' },
     '事務スタッフ向け.html': { category: 'jimu', title: '事務スタッフ向け' },
     'ページ一覧.html': { category: 'home', title: 'ページ一覧' },
+    'お気に入り.html': { category: 'home', title: 'お気に入り' },
 
     // ツール
     'ツール/gigi-search.html': { category: 'tools', title: '疑義解釈 全文検索' },
@@ -766,6 +767,17 @@
     s.src = u('assets/site-recents.js');
     s.defer = true;
     s.dataset.siteRecents = '1';
+    document.head.appendChild(s);
+  }
+
+  // ── お気に入り（☆ボタンと保存）を自動ロード ──
+  // URLに一覧を書き込むときの7文字は shortId と同じ計算を使う（site-favorites.js から呼ぶ）
+  window.SITE_SHORT_ID = shortId;
+  if (!document.querySelector('script[data-site-favorites]')) {
+    const s = document.createElement('script');
+    s.src = u('assets/site-favorites.js');
+    s.defer = true;
+    s.dataset.siteFavorites = '1';
     document.head.appendChild(s);
   }
 

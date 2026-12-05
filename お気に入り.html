@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>お気に入り｜調剤報酬・薬歴まとめ</title>
+<meta name="search-keywords" content="お気に入り,ブックマーク,ホーム画面に追加,ショートカット,よく使うページ" />
+<meta name="sn-no-print-qr" content="1">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/fold.css" />
+<link rel="stylesheet" href="assets/hub.css" />
+<style>
+*, *::before, *::after { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+:root {
+  --text-xs:13px; --text-sm:15px; --text-md:16px; --text-lg:18px; --text-xl:22px;
+  --pad-card:22px; --gap-card:16px;
+  --blue:#1e5fa8; --ink:#222222;
+  --bg:#f3f4f6; --white:#ffffff;
+  --box-blue:#e4f0f8; --box-gray:#f2f2f2;
+  --border:#d1d5db; --border-dk:#9ca3af;
+  --radius:10px; --radius-sm:6px; --bw:0.5px; --bw-h:1px;
+  --txt-2:#444444; --txt-3:#5e6470;
+}
+body { font-family:"Noto Sans JP",sans-serif; background:var(--bg); color:var(--ink); font-size:var(--text-md); line-height:1.8; padding:32px 16px 60px; }
+.page { max-width:900px; margin:0 auto; display:flex; flex-direction:column; gap:var(--gap-card); }
+.card { background:var(--white); border:var(--bw) solid var(--border); border-radius:var(--radius); padding:var(--pad-card); }
+.card-title { font-size:var(--text-lg); font-weight:900; border-bottom:var(--bw-h) solid var(--border-dk); padding-bottom:8px; margin-bottom:16px; display:flex; align-items:center; gap:11px; flex-wrap:wrap; }
+.card-title::before { content:""; width:4px; height:1.05em; border-radius:2px; background:var(--blue); flex-shrink:0; }
+.card-title .qual { font-size:var(--text-sm); font-weight:700; color:var(--txt-3); }
+a { color:var(--blue); }
+
+/* ── 一覧 ── */
+.fav-list { list-style:none; }
+.fav-row { display:flex; align-items:center; gap:12px; padding:10px 2px; border-bottom:var(--bw) solid var(--border); }
+.fav-row:first-child { padding-top:2px; }
+.fav-row:last-child { border-bottom:none; padding-bottom:2px; }
+.fav-main { flex:1; min-width:0; display:flex; flex-direction:column; }
+.fav-main a { font-size:var(--text-md); font-weight:700; text-decoration:none; line-height:1.55; }
+.fav-main a:hover { text-decoration:underline; }
+.fav-cat { font-size:var(--text-xs); color:var(--txt-3); font-weight:500; }
+.fav-ctrl { display:flex; gap:6px; flex-shrink:0; }
+.fav-ctrl button {
+  font-family:inherit; font-size:var(--text-xs); font-weight:700; color:var(--txt-2);
+  background:var(--white); border:var(--bw-h) solid var(--border); border-radius:var(--radius-sm);
+  min-width:38px; height:34px; padding:0 9px; cursor:pointer;
+}
+.fav-ctrl button:hover:not(:disabled) { border-color:var(--blue); color:var(--blue); }
+.fav-ctrl button:disabled { opacity:.35; cursor:default; }
+.fav-ctrl svg { width:14px; height:14px; stroke:currentColor; stroke-width:2.4; fill:none; stroke-linecap:round; stroke-linejoin:round; vertical-align:-2px; }
+
+.fav-edit-btn {
+  margin-left:auto; font-family:inherit; font-size:var(--text-xs); font-weight:700; color:var(--txt-2);
+  background:var(--white); border:var(--bw-h) solid var(--border); border-radius:var(--radius-sm);
+  height:32px; padding:0 12px; cursor:pointer;
+}
+.fav-edit-btn:hover { border-color:var(--blue); color:var(--blue); }
+.fav-edit-btn[aria-pressed="true"] { background:var(--box-blue); border-color:var(--box-blue); color:var(--blue); }
+.fav-empty { color:var(--txt-2); }
+.fav-empty .star { display:inline-block; width:1.05em; height:1.05em; vertical-align:-3px; stroke:var(--blue); stroke-width:2; fill:none; stroke-linejoin:round; }
+.fav-note { background:var(--box-blue); border-radius:var(--radius-sm); padding:12px 16px; font-size:var(--text-sm); color:var(--txt-2); margin-bottom:14px; }
+
+/* ── ホーム画面に置く ── */
+.howto { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px; }
+.howto-item { background:var(--box-gray); border:var(--bw) solid var(--border); border-radius:var(--radius-sm); padding:12px 16px; }
+.howto-item b { display:block; font-size:var(--text-sm); margin-bottom:2px; }
+.howto-item ol { list-style:none; font-size:var(--text-sm); color:var(--txt-2); }
+.howto-item li + li::before { content:"→ "; }
+.howto-lead { font-size:var(--text-sm); color:var(--txt-2); margin-bottom:12px; }
+
+@media (max-width:640px) {
+  body { font-size:14px; padding:14px 12px 40px; line-height:1.75; }
+  :root { --text-xs:11.5px; --text-sm:13.5px; --text-md:14px; --text-lg:16px; --text-xl:18px;
+          --pad-card:14px; --gap-card:11px; }
+  .fav-row { gap:8px; }
+  .fav-ctrl { gap:4px; }
+  .fav-ctrl button { min-width:34px; height:34px; padding:0 7px; }
+  .howto { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+<script src="assets/site-header.js" defer></script>
+
+<div class="page">
+  <div class="band">
+    <div class="band-panel" data-wm="FAVORITES"><span class="band-en">FAVORITES</span><h1>お気に入り</h1></div>
+    <p class="band-desc">各ページの上の☆で登録すると、ここに表示されます。</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">登録したページ<span class="qual" id="fav-count"></span><button type="button" class="fav-edit-btn" id="fav-edit" aria-pressed="false" hidden>並べ替え・外す</button></div>
+    <div class="fav-note" id="fav-restored" hidden>ブラウザに保存していた一覧が消えていたため、このページのURLから一覧を戻しました。</div>
+    <ul class="fav-tiles" id="fav-tiles"></ul>
+    <ul class="fav-list" id="fav-list" hidden></ul>
+    <p class="fav-empty" id="fav-empty" hidden>
+      まだ登録がありません。よく使うページを開いて、画面上の
+      <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2.8 14.9 8.9 21.5 9.7 16.6 14.2 17.9 20.8 12 17.5 6.1 20.8 7.4 14.2 2.5 9.7 9.1 8.9" /></svg>
+      を押してください。
+    </p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">スマホのホーム画面に追加</div>
+    <p class="howto-lead">このページをホーム画面に追加しておくと、アイコン1つでお気に入りの一覧を開けます。あとからページを入れ替えても、アイコンはそのままで使えます。</p>
+    <div class="howto">
+      <div class="howto-item"><b>Android</b><ol><li>右上の「︙」を押す</li><li>「ホーム画面に追加」を押す</li></ol></div>
+      <div class="howto-item"><b>iPhone</b><ol><li>右上の「︙」を押す</li><li>共有ボタンを押す</li><li>メニューを上へ引き上げて「ホーム画面に追加」を押す</li></ol></div>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  // site-favorites.js は site-header.js が読み込む。読み終わるのを待つ
+  (function wait(n) {
+    if (window.SITE_FAVORITES && window.SITE_PAGES) return init();
+    if (n > 100) return;
+    setTimeout(function () { wait(n + 1); }, 30);
+  })(0);
+
+  function init() {
+    var FAV = window.SITE_FAVORITES;
+    var PAGES = window.SITE_PAGES;
+    var CATS = window.SITE_CATEGORIES || {};
+    var ROOT = window.SITE_ROOT || '';
+
+    // ── データが消えていたら、URLの末尾（#f=…）から戻す ──
+    var m = location.hash.match(/(?:^#|&)f=([0-9a-z.]+)/);
+    if (!FAV.get().length && m) {
+      var restored = FAV.decode(m[1]);
+      if (restored.length) {
+        FAV.set(restored);
+        document.getElementById('fav-restored').hidden = false;
+      }
+    }
+
+    var ul = document.getElementById('fav-list');
+    var ICON_UP = '<svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 15 12 9 18 15" /></svg>';
+    var ICON_DOWN = '<svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9" /></svg>';
+
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
+
+    var tiles = document.getElementById('fav-tiles');
+    var editBtn = document.getElementById('fav-edit');
+    var editing = false;
+    editBtn.addEventListener('click', function () {
+      editing = !editing;
+      render();
+    });
+
+    function render() {
+      var list = FAV.get();
+      if (!list.length) editing = false;
+      document.getElementById('fav-empty').hidden = list.length > 0;
+      // ふだんはアイコンで並べ、「並べ替え・外す」を押したときだけ行の一覧にする
+      editBtn.hidden = !list.length;
+      editBtn.textContent = editing ? '完了' : '並べ替え・外す';
+      editBtn.setAttribute('aria-pressed', editing ? 'true' : 'false');
+      tiles.hidden = editing;
+      ul.hidden = !editing;
+      tiles.innerHTML = list.map(FAV.tileHtml).join('');
+      document.getElementById('fav-count').textContent = list.length ? list.length + '件' : '';
+      ul.innerHTML = list.map(function (f, i) {
+        var info = PAGES[f];
+        var cat = CATS[info.category];
+        var catName = info.category === 'home' ? '' : (cat ? cat.name : '');
+        return '<li class="fav-row" data-file="' + esc(f) + '">' +
+          '<div class="fav-main"><a href="' + encodeURI(ROOT + f) + '">' + esc(info.title) + '</a>' +
+          (catName ? '<span class="fav-cat">' + esc(catName) + '</span>' : '') + '</div>' +
+          '<div class="fav-ctrl">' +
+          '<button type="button" data-act="up" aria-label="上へ" title="上へ"' + (i === 0 ? ' disabled' : '') + '>' + ICON_UP + '</button>' +
+          '<button type="button" data-act="down" aria-label="下へ" title="下へ"' + (i === list.length - 1 ? ' disabled' : '') + '>' + ICON_DOWN + '</button>' +
+          '<button type="button" data-act="remove">外す</button>' +
+          '</div></li>';
+      }).join('');
+
+      // URLの末尾を今の一覧に合わせる（ホーム画面に追加・ブックマークしたときの保険）
+      var code = FAV.encode(list);
+      var hash = code ? '#f=' + code : '';
+      if (location.hash !== hash) {
+        history.replaceState(null, '', location.pathname + location.search + hash);
+      }
+    }
+
+    ul.addEventListener('click', function (e) {
+      var btn = e.target.closest('button[data-act]');
+      if (!btn) return;
+      var f = btn.closest('.fav-row').dataset.file;
+      var act = btn.dataset.act;
+      if (act === 'up') FAV.move(f, -1);
+      else if (act === 'down') FAV.move(f, 1);
+      else if (act === 'remove') FAV.remove(f);
+    });
+
+    FAV.onChange(render);
+    render();
+  }
+});
+</script>
+
+<script data-goatcounter="https://kimura-chozai.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

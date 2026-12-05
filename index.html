@@ -73,6 +73,15 @@
       .task-list { display:flex; flex-wrap:wrap; gap:6px 8px; }
       .task-list a { font-size:13.5px; font-weight:700; color:var(--main); background:#e4f0f8; border-radius:100px; padding:5px 13px; line-height:1.5; }
       .task-list a:hover { background:#d5e6f5; }
+      /* お気に入り：文字のボタンを2列で、登録した順に並べる（ボタンの見た目は site-favorites.js） */
+      .fav { padding-bottom:4px; }
+      .fav-head { display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin-bottom:6px; }
+      .fav-head .task-label { margin-bottom:0; }
+      .fav-edit { font-size:13px; font-weight:700; color:var(--main); white-space:nowrap; }
+      .fav-edit:hover { text-decoration:underline; }
+      .fav-edit[hidden], .fav-hint[hidden] { display:none; }
+      .fav-hint { font-size:13.5px; color:var(--ink-2); line-height:1.6; }
+      .fav-hint svg { display:inline-block; width:15px; height:15px; margin:0 2px; vertical-align:-2px; fill:none; stroke:var(--main); stroke-width:2; stroke-linejoin:round; }
       .rv { margin-top:4px; padding-top:12px; border-top:1px solid var(--line); }
       .rv-label { font-size:13px; font-weight:700; color:var(--ink-2); }
       .rv-list { list-style:none; margin-top:2px; }
@@ -245,6 +254,8 @@
     <script src="assets/page-meta.js" defer></script>
     <!-- 「探す」の欄の履歴に使う。data-site-recents があると site-header.js は二重に読まない -->
     <script src="assets/site-recents.js" defer data-site-recents="1"></script>
+    <!-- 「探す」の欄のお気に入りに使う。data-site-favorites があると site-header.js は二重に読まない -->
+    <script src="assets/site-favorites.js" defer data-site-favorites="1"></script>
 
     <div class="hero">
       <div class="wrap hero-inner">
@@ -268,6 +279,13 @@
             <input type="search" name="q" placeholder="キーワードで検索" aria-label="キーワード" autocomplete="off" />
             <button type="submit">検索</button>
           </form>
+          <!-- お気に入り（登録がある人にだけ出す。site-favorites.js の一覧から） -->
+          <!-- 未登録の人には使い方を1行だけ出す（☆は小さく、気づかれにくいため）。1件でも登録すると一覧に置き換わる -->
+          <div class="tasks fav" id="fav" hidden>
+            <div class="fav-head"><span class="task-label">お気に入り</span><a class="fav-edit" href="お気に入り.html" hidden>並べ替え・外す ›</a></div>
+            <ul class="fav-tiles fav-tiles-sm"></ul>
+            <p class="fav-hint" hidden>各ページの上の<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2.8 14.9 8.9 21.5 9.7 16.6 14.2 17.9 20.8 12 17.5 6.1 20.8 7.4 14.2 2.5 9.7 9.1 8.9" /></svg>で登録すると、ここに表示されます。</p>
+          </div>
           <!-- よく使う資料への近道（入れ替えるときはここを直す） -->
           <div class="tasks">
             <span class="task-label">よく使う資料</span>
@@ -379,11 +397,11 @@
       <div class="wrap">
         <div class="sec-head"><p class="sec-en">UPDATES</p><h2 class="sec-ja">更新情報</h2></div>
         <div class="updates">
+          <a class="u-row" href="お気に入り.html"><span class="u-date">12/6</span><span class="u-title">よく使うページを☆でお気に入りに登録し、スマホのホーム画面から開けるようにしました。</span></a>
           <a class="u-row" href="ナレッジ/調剤報酬QA.html#c-kensayaku"><span class="u-date">12/4</span><span class="u-title">調剤報酬Q&amp;Aに、大腸内視鏡検査の前処置薬だけの処方箋の算定を追加しました。</span></a>
           <a class="u-row" href="ナレッジ/調剤報酬QA.html#q-follow-4"><span class="u-date">12/4</span><span class="u-title">調剤報酬Q&amp;Aに、フォローアップ加算を算定し忘れたときの扱いを追加しました。</span></a>
           <a class="u-row" href="ナレッジ/薬局の麻薬管理.html#mansei"><span class="u-date">12/3</span><span class="u-title">薬局の麻薬管理：講習修了を確認できないときの対応を書き直しました。</span></a>
           <a class="u-row" href="ナレッジ/薬局の麻薬管理.html#mansei"><span class="u-date">11/30</span><span class="u-title">薬局の麻薬管理に、慢性疼痛の処方で処方医の講習修了を確かめる方法を追加しました。</span></a>
-          <a class="u-row" href="yakureki/定型文集.html"><span class="u-date">11/29</span><span class="u-title">薬歴の定型文集に、心不全の文例を3組足しました。</span></a>
           <div class="u-all"><a class="cta" href="updates.html">すべての更新履歴を見る<span class="arrow"></span></a></div>
         </div>
       </div>
@@ -408,6 +426,18 @@
           document.getElementById("st-total").textContent = c + y;
           document.getElementById("st-total-wrap").hidden = false;
           document.getElementById("st-plain").hidden = true;
+        }
+
+        // ── お気に入り（登録した順に全部） ──
+        var favs = (window.SITE_FAVORITES && window.SITE_FAVORITES.get()) || [];
+        if (window.SITE_FAVORITES) {
+          if (favs.length) {
+            document.querySelector("#fav .fav-tiles").innerHTML = favs.map(window.SITE_FAVORITES.tileHtml).join("");
+            document.querySelector("#fav .fav-edit").hidden = false;
+          } else {
+            document.querySelector("#fav .fav-hint").hidden = false;
+          }
+          document.getElementById("fav").hidden = false;
         }
 
         // ── 最近見たページ（直近3件） ──
