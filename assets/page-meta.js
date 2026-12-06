@@ -28,7 +28,7 @@ window.__pageMeta = {
     "lastUpdated": "2026-11-30"
   },
   "お気に入り.html": {
-    "lastUpdated": "2026-12-06",
+    "lastUpdated": "2026-12-07",
     "newUntil": "2026-12-13"
   },
   "knowledge.html": {
