@@ -105,8 +105,9 @@
       padding: 8px 12px 9px; text-decoration: none; color: #222;
       transition: border-color 0.15s, background 0.15s;
     }
-    .fav-tile:hover { border-color: #1e5fa8; background: #f7f9fc; }
-    .fav-tile-cat { font-size: 11.5px; font-weight: 700; color: #5e6470; line-height: 1.5; }
+    .fav-tile:hover { border-color: #c99a2e; background: #fff8e6; }
+    .fav-tile-cat { display: flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 700; color: #5e6470; line-height: 1.5; }
+    .fav-tile-cat svg { width: 11px; height: 11px; flex: none; fill: #c99a2e; stroke: #c99a2e; }
     .fav-tile-name {
       font-size: 14px; font-weight: 700; line-height: 1.5; word-break: break-all;
       display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
@@ -136,7 +137,7 @@
     const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     return (
       `<li><a class="fav-tile" href="${encodeURI((window.SITE_ROOT || '') + file)}" title="${esc(info.title)}">` +
-      `<span class="fav-tile-cat">${label}</span>` +
+      `<span class="fav-tile-cat">${STAR}${label}</span>` +
       `<span class="fav-tile-name">${esc(info.title)}</span></a></li>`
     );
   }
