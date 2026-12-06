@@ -90,7 +90,7 @@ a { color:var(--blue); }
 
   <div class="card">
     <div class="card-title">登録したページ<span class="qual" id="fav-count"></span><button type="button" class="fav-edit-btn" id="fav-edit" aria-pressed="false" hidden>並べ替え・外す</button></div>
-    <div class="fav-note" id="fav-restored" hidden>ブラウザに保存していた一覧が消えていたため、このページのURLから一覧を戻しました。</div>
+    <div class="fav-note" id="fav-restored" hidden>このページのURLに記録していた一覧を表示しました。</div>
     <ul class="fav-tiles" id="fav-tiles"></ul>
     <ul class="fav-list" id="fav-list" hidden></ul>
     <p class="fav-empty" id="fav-empty" hidden>
@@ -126,8 +126,11 @@ document.addEventListener('DOMContentLoaded', function () {
     var CATS = window.SITE_CATEGORIES || {};
     var ROOT = window.SITE_ROOT || '';
 
-    // ── データが消えていたら、URLの末尾（#f=…）から戻す ──
-    var m = location.hash.match(/(?:^#|&)f=([0-9a-z.]+)/);
+    // ── データが消えていたら、URLの末尾（?f=…）から戻す ──
+    // ホーム画面のアイコンから開くと、ブラウザの保存とは別扱いになる端末がある。そのときはURLだけが頼り。
+    // 以前は #f= に書いていたが、ホーム画面に追加すると # 以降を落とす端末があり一覧が空になった（2026-12-07）。
+    // 古いアイコンのために #f= も読む
+    var m = location.search.match(/[?&]f=([0-9a-z.]+)/) || location.hash.match(/(?:^#|&)f=([0-9a-z.]+)/);
     if (!FAV.get().length && m) {
       var restored = FAV.decode(m[1]);
       if (restored.length) {
@@ -182,9 +185,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
       // URLの末尾を今の一覧に合わせる（ホーム画面に追加・ブックマークしたときの保険）
       var code = FAV.encode(list);
-      var hash = code ? '#f=' + code : '';
-      if (location.hash !== hash) {
-        history.replaceState(null, '', location.pathname + location.search + hash);
+      var want = code ? '?f=' + code : '';
+      if (location.search !== want || location.hash) {
+        history.replaceState(null, '', location.pathname + want);
       }
     }
 
