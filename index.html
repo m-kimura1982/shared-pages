@@ -66,14 +66,18 @@
       /* 最近見たページ：直近3件だけ「探す」の中に文字で出す。
          10件のチップを棚の前に並べるとヒーローと棚の間に大きな塊ができる。
          全件は共通ヘッダーの検索（空のまま開くと履歴10件）で見られる */
-      /* よく使う資料への近道を5つ。押すとそのページへ（2026-11-08。読者係の通読で「用事から入れない」が一番の困りごとだったため）
-         淡い青地に青文字（塗りの青に白文字は使わない）。入れ替えるときは下の .task-list の a を直すだけ */
+      /* お気に入りのチップ。ごく淡い黄の地＋薄い枠＋金の★＋黒文字（2026-12-06 本人が候補9案から選んだ G 案）。
+         青の多いトップの中で「自分で登録した一覧」と分かるように。黄はマーカーの #fff59d よりずっと淡くし、★に色を持たせる。
+         各ページの「★ お気に入りに登録済み」も同じ色にそろえている（site-favorites.js）。
+         以前ここにあった「よく使う資料」（2026-11-08 に手で選んだ5つ）は 2026-12-06 に外した（本人：見てほしいものは注目情報に置く。
+         「よく使う」がアクセス順に読まれるおそれもあった）。近道はお気に入りに一本化し、トップの近道の形を1つにした */
       .tasks { margin-top:2px; }
       .task-label { display:block; font-size:13px; font-weight:700; color:var(--ink-2); margin-bottom:6px; }
       .task-list { display:flex; flex-wrap:wrap; gap:6px 8px; }
-      .task-list a { font-size:13.5px; font-weight:700; color:var(--main); background:#e4f0f8; border-radius:100px; padding:5px 13px; line-height:1.5; }
-      .task-list a:hover { background:#d5e6f5; }
-      /* お気に入り：文字のボタンを2列で、登録した順に並べる（ボタンの見た目は site-favorites.js） */
+      .task-list a { font-size:13.5px; font-weight:700; color:var(--ink); background:#fff8e6; border:1px solid #ecd9a6; border-radius:100px; padding:4px 13px; line-height:1.5; }
+      .task-list a:hover { background:#fdf0cf; }
+      .task-list a svg { display:inline-block; width:12px; height:12px; margin-right:4px; vertical-align:-1px; fill:#c99a2e; }
+      /* お気に入り：登録した順にチップで並べる。未登録の人には使い方を1行出す */
       .fav { padding-bottom:4px; }
       .fav-head { display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin-bottom:6px; }
       .fav-head .task-label { margin-bottom:0; }
@@ -283,19 +287,8 @@
           <!-- 未登録の人には使い方を1行だけ出す（☆は小さく、気づかれにくいため）。1件でも登録すると一覧に置き換わる -->
           <div class="tasks fav" id="fav" hidden>
             <div class="fav-head"><span class="task-label">お気に入り</span><a class="fav-edit" href="お気に入り.html" hidden>並べ替え・外す ›</a></div>
-            <ul class="fav-tiles fav-tiles-sm"></ul>
+            <div class="task-list"></div>
             <p class="fav-hint" hidden>各ページの上の<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2.8 14.9 8.9 21.5 9.7 16.6 14.2 17.9 20.8 12 17.5 6.1 20.8 7.4 14.2 2.5 9.7 9.1 8.9" /></svg>で登録すると、ここに表示されます。</p>
-          </div>
-          <!-- よく使う資料への近道（入れ替えるときはここを直す） -->
-          <div class="tasks">
-            <span class="task-label">よく使う資料</span>
-            <div class="task-list">
-              <a href="改定資料/別表Ⅰ_調剤報酬明細書摘要欄記載事項2026.html">摘要欄の記載事項</a>
-              <a href="改定資料/疑義解釈まとめ2026.html#kai-latest">最新の疑義解釈</a>
-              <a href="ツール/選定療養費計算ツール.html">長期収載品の特別の料金の計算</a>
-              <a href="改定資料/調剤報酬点数早見表2026.html">点数と届出の早見表</a>
-              <a href="yakureki/ハイリスク薬指導.html">ハイリスク薬の薬歴</a>
-            </div>
           </div>
           <a class="cta" href="ページ一覧.html">カテゴリー別の一覧から探す<span class="arrow"></span></a>
           <!-- 最近見たページ（履歴がある人にだけ出す。site-recents.js の履歴から直近3件） -->
@@ -432,7 +425,14 @@
         var favs = (window.SITE_FAVORITES && window.SITE_FAVORITES.get()) || [];
         if (window.SITE_FAVORITES) {
           if (favs.length) {
-            document.querySelector("#fav .fav-tiles").innerHTML = favs.map(window.SITE_FAVORITES.tileHtml).join("");
+            var fl = document.querySelector("#fav .task-list");
+            favs.forEach(function (f) {
+              var a = document.createElement("a");
+              a.href = (window.SITE_ROOT || "") + f;
+              a.textContent = window.SITE_PAGES[f].title;
+              a.insertAdjacentHTML("afterbegin", '<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2.8 14.9 8.9 21.5 9.7 16.6 14.2 17.9 20.8 12 17.5 6.1 20.8 7.4 14.2 2.5 9.7 9.1 8.9"/></svg>');
+              fl.appendChild(a);
+            });
             document.querySelector("#fav .fav-edit").hidden = false;
           } else {
             document.querySelector("#fav .fav-hint").hidden = false;

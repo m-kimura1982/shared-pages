@@ -143,24 +143,36 @@
 
   window.SITE_FAVORITES = { get, has, toggle, move, remove, set, encode, decode, onChange, tileHtml, KEY, FAV_PAGE };
 
-  // ── 共通ヘッダーの☆ボタン ──
+  // ── ☆ボタン（パンくずの行の右端） ──
+  // 2026-12-06：ヘッダーの右上に☆だけを置いていたが、気づかれにくかった（本人）。
+  // ページ名のすぐ上のパンくずの行なら幅に余裕があり、文字付きで出せる（候補「い」）。
+  // スマホは文字を短くする（追加／登録済み）。登録済みを押すと外れる（title と知らせで伝える）。
   const css = `
     .sn-fav-btn {
-      background: #fff; border: 1px solid #d1d5db; border-radius: 8px;
-      padding: 6px 9px; cursor: pointer;
-      display: flex; align-items: center; gap: 6px;
-      font-family: inherit; font-size: 13px; font-weight: 700; color: #444;
-      white-space: nowrap; flex-shrink: 0;
-      transition: background 0.15s, border-color 0.15s, color 0.15s;
+      margin-left: auto; flex-shrink: 0;
+      display: inline-flex; align-items: center; gap: 5px;
+      background: #fff; border: 1px solid #1e5fa8; border-radius: 100px;
+      padding: 3px 12px 3px 10px; cursor: pointer;
+      font-family: inherit; font-size: 13px; font-weight: 700; color: #1e5fa8; line-height: 1.6;
+      white-space: nowrap;
+      transition: background 0.15s, border-color 0.15s;
     }
-    .sn-fav-btn:hover { border-color: #1e5fa8; color: #1e5fa8; }
-    .sn-fav-btn svg { width: 17px; height: 17px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linejoin: round; }
-    .sn-fav-btn[aria-pressed="true"] { background: #e4eef9; border-color: #e4eef9; color: #1e5fa8; }
-    .sn-fav-btn[aria-pressed="true"] svg { fill: currentColor; }
-    /* ヘッダーは幅1000pxでナビが詰まっているので、文字は出さず☆だけにする（押すと知らせが出る） */
-    .sn-fav-btn .sn-fav-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .sn-fav-btn:hover { background: #f0f4fa; }
+    .sn-fav-btn svg { width: 15px; height: 15px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linejoin: round; }
+    /* 登録済みはトップのお気に入りのチップと同じ色（ごく淡い黄＋薄い枠＋金の★＋黒文字。2026-12-06 本人） */
+    .sn-fav-btn[aria-pressed="true"] { background: #fff8e6; border-color: #ecd9a6; color: #222; }
+    .sn-fav-btn[aria-pressed="true"]:hover { background: #fdf0cf; }
+    .sn-fav-btn[aria-pressed="true"] svg { fill: #c99a2e; stroke: #c99a2e; }
+    .sn-fav-btn .sn-fav-short { display: none; }
+    .sn-fav-break { display: none; }
     @media (max-width: 700px) {
-      .sn-fav-btn { padding: 7px 9px; }
+      .sn-fav-btn { font-size: 12px; padding: 2px 10px 2px 8px; }
+      .sn-fav-btn svg { width: 14px; height: 14px; }
+      .sn-fav-btn .sn-fav-long { display: none; }
+      .sn-fav-btn .sn-fav-short { display: inline; }
+      /* スマホは1行に収まらないので、パンくずの下の行の右端に置く（左に落ちると見出しのように見える） */
+      .sn-fav-break { display: block; flex-basis: 100%; height: 0; }
+      .sn-fav-btn { margin-top: -4px; }
     }
     @media print { .sn-fav-btn, .sn-fav-toast { display: none !important; } }
 
@@ -207,8 +219,8 @@
     const PAGES = window.SITE_PAGES;
     const key = window.SITE_PAGE_KEY;
     if (!PAGES || !key || !PAGES[key] || NO_STAR.includes(key)) return;
-    const actions = document.querySelector('.sn-actions');
-    if (!actions || document.querySelector('.sn-fav-btn')) return;
+    const crumb = document.querySelector('.sn-crumb');
+    if (!crumb || document.querySelector('.sn-fav-btn')) return;
 
     const st = document.createElement('style');
     st.textContent = css;
@@ -217,18 +229,21 @@
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'sn-fav-btn';
-    btn.innerHTML = STAR + '<span class="sn-fav-label">お気に入り</span>';
     const sync = () => {
       const on = has(key);
       btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-      const t = on ? 'お気に入りから外す' : 'お気に入りに追加';
-      btn.title = t;
-      btn.setAttribute('aria-label', t);
+      btn.innerHTML = STAR + (on
+        ? '<span class="sn-fav-long">お気に入りに登録済み</span><span class="sn-fav-short">登録済み</span>'
+        : '<span class="sn-fav-long">お気に入りに追加</span><span class="sn-fav-short">追加</span>');
+      btn.title = on ? '押すとお気に入りから外れます' : 'お気に入りに追加';
     };
     sync();
     onChange(sync);
     btn.addEventListener('click', () => toast(toggle(key)));
-    actions.insertBefore(btn, actions.firstChild);
+    const br = document.createElement('span');
+    br.className = 'sn-fav-break';
+    crumb.appendChild(br);
+    crumb.appendChild(btn);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', buildStar);
