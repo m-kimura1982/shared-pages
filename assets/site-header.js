@@ -219,6 +219,7 @@
   const category = pageInfo.category;
   // トップだけがパンくず不要。更新履歴・ページ一覧（category: 'home'）にも「ホーム ›」を出す
   const isHome = filename === 'index.html';
+  const isFavPage = filename === 'お気に入り.html';
 
   // ── スタイル（スコープ：.sn- prefix で既存CSSと衝突回避） ──
   const css = `
@@ -258,6 +259,9 @@
     }
     .sn-nav a:hover { background: #f0f4fa; color: #1e5fa8; }
     .sn-nav a.sn-active { color: #1e5fa8; font-weight: 700; }
+    /* お気に入りの一覧は☰メニューの中だけに出す（PCの横並びは幅が足りず折り返すので足さない。2026-12-06） */
+    .sn-nav a.sn-nav-fav { display: none; }
+    .sn-nav-fav svg { width: 14px; height: 14px; margin-right: 6px; fill: #c99a2e; stroke: #c99a2e; vertical-align: -1px; }
     .sn-actions { display: flex; align-items: center; gap: 8px; }
     .sn-toggle {
       display: none; background: none; border: none; cursor: pointer;
@@ -446,6 +450,7 @@
       .sn-nav.sn-open { display: flex; }
       .sn-nav a { padding: 12px 8px; border-radius: 0; border-bottom: 1px solid #f0f2f5; }
       .sn-nav a:last-child { border-bottom: none; }
+      .sn-nav a.sn-nav-fav { display: block; }
       .sn-crumb { padding: 8px 16px 0; }
     }
 
@@ -503,7 +508,8 @@
           category === n.cat ? 'sn-active' : ''
         }">${n.label}</a>`
     )
-    .join('');
+    .join('') +
+    `<a href="${u('お気に入り.html')}" class="sn-nav-fav${isFavPage ? ' sn-active' : ''}"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2.8 14.9 8.9 21.5 9.7 16.6 14.2 17.9 20.8 12 17.5 6.1 20.8 7.4 14.2 2.5 9.7 9.1 8.9" /></svg>お気に入り</a>`;
 
   // パンくず（ホーム以外で表示）
   let crumbHtml = '';
