@@ -42,6 +42,7 @@
     'ツール/選定療養費計算ツール.html': { category: 'tools', title: '選定療養費 計算ツール' },
     'ツール/OTC販売の掲示物と様式.html': { category: 'tools', title: 'OTC販売の掲示物と様式' },
     'ツール/漢方薬_投薬前の早見表.html': { category: 'tools', title: '漢方薬 投薬前の早見表' },
+    'ツール/OTC類似薬_対象品目の一覧表.html': { category: 'tools', title: 'OTC類似薬 対象品目の一覧表' },
 
     // 実務ナレッジ
     'ナレッジ/変更調剤について.html': { category: 'knowledge', title: '変更調剤について' },

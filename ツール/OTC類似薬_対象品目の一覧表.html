@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="sn-no-print-css" content="1">
+  <meta name="sn-no-print-qr" content="1">
+  <title>OTC類似薬 対象品目の一覧表</title>
+  <meta name="search-keywords" content="OTC類似薬,一部保険外療養,特別の料金,対象医薬品リスト,採用品,採用品一覧,在庫,在庫変動履歴,調剤実績,料金の目安,CSV,Excel,医療機関,門前,一覧表,効能・効果,妊婦,授乳婦,YJコード,アレグラ,ロキソニン,ヒルドイド,マグミット" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/fold.css" />
+  <style>
+    *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+    :root {
+      --text-xs:13px; --text-sm:15px; --text-md:16px; --text-lg:18px; --text-xl:22px;
+      --pad-card:22px; --gap-card:16px;
+      --blue:#1e5fa8; --ink:#222222;
+      --bg:#f3f4f6; --white:#ffffff;
+      --box-blue:#e4f0f8; --box-gray:#f2f2f2;
+      --border:#d1d5db; --border-dk:#9ca3af;
+      --radius:10px; --radius-sm:6px; --bw:0.5px; --bw-h:1px;
+      --txt-2:#444444; --txt-3:#5e6470;
+      --head-bg:#dfe9f6; --head-txt:#2a5580;
+    }
+    body { font-family:"Noto Sans JP",sans-serif; background:var(--bg); color:var(--ink); font-size:var(--text-md); line-height:1.8; padding:32px 16px 60px; }
+    .page { max-width:900px; margin:0 auto; display:flex; flex-direction:column; gap:var(--gap-card); }
+    [hidden] { display:none !important; }
+
+    .page-title h1 { font-size:var(--text-xl); font-weight:900; letter-spacing:-0.01em; }
+    .page-title p  { font-size:var(--text-sm); font-weight:500; color:var(--txt-2); margin-top:4px; }
+    .card { background:var(--white); border:var(--bw) solid var(--border); border-radius:var(--radius); padding:var(--pad-card); }
+    .card-title { font-size:var(--text-lg); font-weight:900; border-bottom:var(--bw-h) solid var(--border-dk); padding-bottom:8px; margin-bottom:16px; display:flex; align-items:center; gap:11px; flex-wrap:wrap; }
+    .card-title::before { content:""; width:4px; height:1.05em; border-radius:2px; background:var(--blue); flex-shrink:0; }
+    .card-title .qual { font-size:var(--text-sm); font-weight:700; color:var(--txt-3); }
+    .sub-title { font-weight:900; font-size:var(--text-md); display:flex; align-items:center; gap:9px; margin-bottom:8px; }
+    .sub-title::before { content:""; width:9px; height:9px; border-radius:2px; background:var(--blue); flex-shrink:0; }
+    .note { font-size:var(--text-xs); color:var(--txt-3); line-height:1.7; }
+
+    /* 操作 */
+    .step + .step { margin-top:20px; padding-top:18px; border-top:var(--bw) dashed var(--border); }
+    .drop { display:block; border:1.5px dashed var(--border-dk); border-radius:var(--radius-sm); padding:18px; text-align:center; background:#fafbfc; cursor:pointer; }
+    .drop.over { border-color:var(--blue); background:var(--box-blue); }
+    .drop b { color:var(--blue); }
+    .drop input { display:none; }
+    .loaded { margin-top:10px; display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; font-size:var(--text-sm); }
+    .loaded .ok { font-weight:700; }
+    .err { margin-top:10px; font-size:var(--text-sm); font-weight:700; color:#8c3a2e; background:#fbe4e0; border-radius:var(--radius-sm); padding:8px 12px; }
+    input[type=text] { font:inherit; font-size:var(--text-sm); padding:6px 10px; border:var(--bw-h) solid var(--border-dk); border-radius:var(--radius-sm); width:100%; max-width:420px; }
+    input[type=text]::placeholder { color:#6b7280; }
+    .btns { display:flex; flex-wrap:wrap; gap:10px; margin-top:4px; }
+    button { font:inherit; font-size:var(--text-sm); font-weight:700; padding:8px 18px; border-radius:var(--radius-sm); border:var(--bw-h) solid var(--blue); background:var(--white); color:var(--blue); cursor:pointer; }
+    button.primary { background:var(--blue); color:#fff; }
+    button.link { border:none; padding:0; background:none; color:var(--blue); font-weight:500; text-decoration:underline; }
+    button:disabled { opacity:.45; cursor:default; }
+
+    /* 一覧 */
+    .summary { font-size:var(--text-sm); margin-bottom:12px; }
+    .list-lead { font-size:var(--text-sm); margin-bottom:10px; }
+    .list-lead ul { margin:4px 0 6px 1.4em; }
+    .list-lead li + li { margin-top:2px; }
+    .save-bar { position:sticky; bottom:0; z-index:5; margin:12px -4px -4px; padding:10px 96px 10px 14px; background:#fff; border-top:var(--bw-h) solid var(--blue); box-shadow:0 -4px 10px rgba(0,0,0,.06); display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; justify-content:space-between; font-size:var(--text-sm); }
+    .save-bar b { font-size:var(--text-md); }
+    .bar-go { display:inline-block; background:var(--blue); color:#fff; font-weight:700; padding:6px 14px; border-radius:var(--radius-sm); text-decoration:none; }
+    #step3 { scroll-margin-top:calc(var(--sn-header-h, 60px) + 12px); }
+    .summary b { font-size:var(--text-lg); }
+    .table-wrap { overflow-x:auto; }
+    table.list { width:100%; min-width:640px; table-layout:fixed; border-collapse:collapse; font-size:var(--text-sm); line-height:1.6; }
+    table.list th { background:var(--head-bg); color:var(--head-txt); font-weight:700; font-size:var(--text-xs); padding:6px 8px; border:var(--bw-h) solid var(--border); text-align:center; line-height:1.4; }
+    table.list td { border:var(--bw-h) solid var(--border); padding:6px 8px; vertical-align:top; }
+    table.list tr.grp td { background:var(--box-gray); font-weight:900; padding:5px 8px; }
+    td.ing { font-weight:700; overflow-wrap:anywhere; }
+    td.items { overflow-wrap:anywhere; }
+    table.ex col.c1 { width:9em; }
+    td.items div + div { margin-top:1px; }
+    td.mark { text-align:center; font-weight:700; white-space:nowrap; width:4.5em; }
+    .save-note { margin-top:8px; }
+    .save-note b { display:block; color:var(--txt-2); margin-top:4px; }
+    .save-note ul { margin:2px 0 0 1.3em; }
+    .csv-name { display:block; font-size:var(--text-sm); margin-bottom:6px; }
+    .from-label { display:block; font-size:var(--text-sm); margin-bottom:4px; }
+    .csv-name + .lead-s { margin:-2px 0 6px; }
+    .note.how { margin-top:6px; }
+    .lead-s { font-size:var(--text-sm); margin:0 0 10px; }
+    .step-head { margin-bottom:16px; padding-bottom:14px; border-bottom:var(--bw) dashed var(--border); }
+    .keep-all { display:flex; align-items:flex-start; gap:6px; font-size:var(--text-sm); cursor:pointer; }
+    .keep-all input { margin-top:.4em; flex-shrink:0; }
+    label.it { display:flex; align-items:flex-start; gap:6px; cursor:pointer; }
+    label.it input { margin-top:.35em; flex-shrink:0; }
+    label.it.out { color:var(--txt-3); }
+    label.it.out .tag { font-size:var(--text-xs); margin-left:4px; }
+    tr.out td.ing, tr.out td.off, tr.out td.mark { color:var(--txt-3); }
+    .exbar { margin-top:8px; font-size:var(--text-sm); display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; }
+    .checks { display:flex; flex-direction:column; gap:4px; font-size:var(--text-sm); margin:4px 0 12px; }
+    .fee-fold { margin:-4px 0 12px; }
+    .checks label { display:flex; align-items:flex-start; gap:6px; cursor:pointer; }
+    .checks label input { margin-top:.4em; flex-shrink:0; }
+    .checks label.off { color:var(--txt-3); cursor:default; }
+    .restored { background:#f3e8d0; color:#7a5718; border-radius:var(--radius-sm); padding:8px 12px; font-size:var(--text-sm); margin-bottom:14px; display:flex; flex-wrap:wrap; gap:4px 12px; align-items:center; }
+    .restored button.link { color:#7a5718; }
+    .confirm { background:var(--box-gray); border:var(--bw) solid var(--border); border-radius:var(--radius-sm); padding:8px 12px; font-size:var(--text-sm); margin-bottom:10px; }
+    .confirm b { font-size:var(--text-md); }
+    .sub-act { margin-top:14px; padding-top:12px; border-top:var(--bw) dashed var(--border); }
+    label.ingc { display:flex; align-items:flex-start; gap:6px; cursor:pointer; }
+    label.ingc input { margin-top:.35em; flex-shrink:0; }
+    .print-meta { display:none; }
+    .steps, .pitfalls { font-size:var(--text-sm); margin:0 0 14px 1.4em; }
+    .steps li + li, .pitfalls li + li { margin-top:3px; }
+    .pitfalls li { font-weight:700; }
+    td.mark.pay { font-weight:500; background:#fdeeea; }   /* 料金がかかる＝淡い赤（サイトのOTC類似薬のページと同じ色） */
+    td.forms, td.brand { overflow-wrap:anywhere; }
+    td.brand { color:var(--txt-2); }
+    .fee-notes { background:var(--box-blue); border-radius:var(--radius-sm); padding:10px 14px; font-size:var(--text-sm); margin-bottom:14px; }
+    .fee-notes li { margin-left:1.2em; }
+    .fee-notes li + li { margin-top:3px; }
+    .fee-notes b { color:var(--blue); }
+    table.fee { width:100%; min-width:640px; border-collapse:collapse; font-size:var(--text-sm); line-height:1.5; margin-bottom:18px; }
+    table.fee th { background:var(--head-bg); color:var(--head-txt); font-weight:700; font-size:var(--text-xs); padding:5px 6px; border:var(--bw-h) solid var(--border); text-align:center; }
+    table.fee td { border:var(--bw-h) solid var(--border); padding:5px 6px; vertical-align:top; }
+    table.fee td.n { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
+    table.fee td.i { font-weight:700; overflow-wrap:anywhere; }
+    table.fee td.d { font-size:var(--text-xs); color:var(--txt-2); }
+    .fee-cap { font-weight:900; font-size:var(--text-md); margin:4px 0 6px; }
+    .empty { padding:24px; text-align:center; color:var(--txt-3); }
+    table.ex td:first-child { font-weight:700; }
+    table.ex td.dash { text-align:center; color:var(--txt-3); }
+
+    @media (max-width:640px) {
+      body { font-size:14px; padding:14px 12px 40px; line-height:1.75; }
+      :root { --text-xs:11.5px; --text-sm:13.5px; --text-md:14px; --text-lg:16px; --text-xl:18px; --pad-card:14px; --gap-card:11px; }
+      table.list { font-size:12.5px; }
+    }
+    .print-only { display:none; }
+    @media print {
+      @page { size:A4 landscape; margin:9mm; }
+      body { background:#fff; padding:0; font-size:10.5px; }
+      .page { max-width:none; gap:8px; }
+      .print-only:not(.no-print) { display:block; }
+      .no-print { display:none !important; }
+      .card { border:none; padding:0; }
+      table.list, table.ex, table.fee { font-size:10px; }
+      table.list tr { break-inside:avoid; }
+      table.list thead { display:table-header-group; }
+      #exCard, #feeCard { break-before:page; }
+      label.ingc input, tr.out { display:none !important; }
+      .print-meta { display:block; font-size:10px; color:#444; margin-top:2px; }
+    }
+  </style>
+</head>
+<body>
+<script src="../assets/site-header.js" defer></script>
+<div class="page">
+  <div class="page-title">
+    <h1>OTC類似薬 対象品目の一覧表</h1>
+    <p class="no-print">当薬局の調剤の記録と採用品をもとに、門前の医療機関に渡す対象薬の一覧をExcelで作成できます。</p>
+  </div>
+
+  <div class="card no-print">
+    <div class="restored" id="restored" hidden><span id="restoredText"></span><button type="button" class="link" id="forget">外した成分などの設定を消す（別の医療機関向けに作るとき）</button></div>
+    <div class="sub-title">1. 在庫システムのCSVを読み込む</div>
+    <b class="csv-name">調剤の記録（在庫変動履歴）</b>
+    <p class="lead-s">過去3か月に調剤した成分だけの一覧になります。</p>
+    <label class="drop" id="hdrop">
+      <input type="file" id="hfile" accept=".csv,text/csv">
+      ここに「在庫変動履歴」のCSVをドラッグするか、<b>クリックしてファイルを選ぶ</b>
+    </label>
+    <div class="note how">取り方：メニューの「履歴」→「在庫変動履歴」。対象期間は月初から今日までになっているので、最大の3か月に変える。データダウンロードを「取引別（CSV）」にして「ダウンロード」</div>
+    <div class="loaded" id="hloaded" hidden><span class="ok" id="hloadedText"></span><button type="button" class="link" id="hclear">読み込みを取り消す</button></div>
+    <div class="err" id="herr" hidden></div>
+    <b class="csv-name" style="margin-top:18px">採用品（任意）</b>
+    <p class="lead-s">読み込むと、採用していない後発品が商品名に載らなくなります。</p>
+    <label class="drop" id="drop">
+      <input type="file" id="file" accept=".csv,text/csv">
+      ここに「採用品一覧」のCSVをドラッグするか、<b>クリックしてファイルを選ぶ</b>
+    </label>
+    <div class="note how">取り方：メニューの「採用品・在庫」→「採用品一覧」（画面の題名は「採用品・配送会社登録」）。条件はそのままで「CSVダウンロード」</div>
+    <div class="loaded" id="loaded" hidden><span class="ok" id="loadedText"></span><button type="button" class="link" id="clear">読み込みを取り消す</button></div>
+    <div class="err" id="err" hidden></div>
+    <div class="note" style="margin-top:12px">CSVはこのパソコンの中だけで読み込み、外部には送信しません。<span id="noCsv">どちらも読み込まずに進むと、対象医薬品リストの全成分の一覧を表示します。</span></div>
+  </div>
+
+  <div class="card" id="listCard">
+    <div class="no-print step-head">
+      <div class="sub-title">2. 一覧を確かめる</div>
+      <p class="lead-s">ほかの医療機関の処方で調剤した成分など、門前の医療機関に渡す一覧に不要な成分は、成分名の左のチェックを外して除外できます。成分ごとの調剤回数は、3の「対象薬の調剤実績」で確かめられます。</p>
+      <label class="keep-all" id="keepAllBox" hidden><input type="checkbox" id="keepAll"><span id="keepAllText">調剤のなかった成分も載せる</span>（花粉症の薬など、季節にだけ処方される成分が一覧にないとき）</label>
+      <div class="exbar" id="exbar" hidden><span id="exText"></span><button type="button" class="link" id="exReset">外した成分をすべて戻す</button></div>
+    </div>
+    <div class="card-title" id="listTitle">対象品目</div>
+    <div class="print-meta" id="printMeta"></div>
+    <div class="list-lead print-only">
+      <p>この一覧に載せた成分の薬は、原則として一部保険外療養の対象です（患者は特別の料金として薬価の4分の1を負担します）。次の場合は対象外です。</p>
+      <ul>
+        <li>「対象外となる効能・効果」欄の効能・効果を目的とした処方</li>
+        <li>「妊婦」欄が「対象外（―）」の成分を、妊婦に処方する場合</li>
+        <li>「授乳婦」欄が「対象外（―）」の成分を、授乳婦に処方する場合</li>
+        <li>18歳の年度末まで・公費・がん・難病など、全品目に共通の場合（下の「一部保険外療養の対象外となる場合」）</li>
+      </ul>
+      <p>「妊婦」「授乳婦」欄の見方：<b>対象（○）</b>（淡い赤）＝妊婦・授乳婦への処方でも特別の料金がかかる／<b>対象外（―）</b>＝特別の料金はかからない。処方箋の○・―は処方ごとに医師が記載するもので、この欄は妊婦・授乳婦に処方したときの扱いを示します。</p>
+    </div>
+    <div class="summary" id="summary"></div>
+    <div class="table-wrap">
+      <table class="list">
+        <colgroup><col style="width:22%"><col style="width:13%"><col style="width:16%"><col><col style="width:7.5em"><col style="width:7.5em"></colgroup>
+        <thead><tr><th>成分</th><th id="itemsHead">剤形</th><th>主な商品名</th><th>対象外となる効能・効果<br>（OTC医薬品にない効能・効果。この目的で処方すれば対象外）</th><th>妊婦</th><th>授乳婦</th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <div class="save-bar no-print"><span id="barText"></span><a href="#step3" class="bar-go">3. 保存へ進む ↓</a></div>
+  </div>
+
+  <div class="card no-print" id="step3">
+    <div class="sub-title">3. 保存する</div>
+    <label class="from-label" for="from">作成した薬局名（任意。Excelと印刷の表題の下に記載されます）</label>
+    <div style="margin-bottom:10px"><input type="text" id="from" placeholder="例：○○薬局"></div>
+    <div class="checks">
+      <label><input type="checkbox" id="withPrice">「料金の目安」を追加する（Excelのシートと印刷物に反映。この薬だけを処方した場合の金額で、あくまで目安です）</label>
+    </div>
+    <details class="fold fee-fold">
+      <summary>「料金の目安」の中身を見る</summary>
+      <div class="fold-in">
+        <ul class="fee-notes" id="feeNotes"></ul>
+        <div id="feeBody"></div>
+      </div>
+    </details>
+    <div class="confirm" id="confirm"></div>
+    <div class="btns">
+      <button type="button" class="primary" id="xlsx">Excelで保存</button>
+      <button type="button" id="print">この画面を印刷</button>
+    </div>
+
+    <div class="note save-note">
+      <b>渡し方</b>
+      <ul>
+        <li>医療機関には、Excelのファイルか、Excelから印刷したものを渡します。どのシートもA4で印刷できる設定です</li>
+        <li>全部のシートを印刷するときは、Excelの印刷画面で「作業中のシートを印刷」を「ブック全体を印刷」に切り替えます</li>
+        <li>「この画面を印刷」は、画面の一覧と「対象外となる場合」の表（料金の目安を追加したときはその表も）だけを、薬局名を添えてA4横で印刷します。Excelの「はじめに」「商品名順」は含まれません</li>
+      </ul>
+      <b>Excelのシート</b>
+      <ul>
+        <li>「はじめに」：制度の概要・医療機関での対応・対象外となる場合</li>
+        <li>「成分ごと」：医師向けの一覧</li>
+        <li>「料金の目安」：選んだときだけ</li>
+        <li>「商品名順」：商品名の五十音順。規格・薬価つきで、フィルタで絞り込めます</li>
+      </ul>
+    </div>
+    <div class="sub-act" id="naBox" hidden>
+      <div class="sub-title">薬局用のファイル（医療機関には渡さない）</div>
+      <div id="naOne">
+        <button type="button" id="naSave">採用していない対象品目を保存</button>
+        <div class="note" style="margin-top:4px">対象医薬品リストに載っていて、読み込んだ採用品のCSVに含まれていない品目の一覧です。</div>
+      </div>
+      <div id="usageOne" style="margin-top:12px">
+        <button type="button" id="usageSave">対象薬の調剤実績を保存</button>
+        <div class="note" style="margin-top:4px">調剤の記録から、対象の成分を調剤回数の多い順に並べます。成分ごとに、調剤回数が最も多い品目と、調剤のなかった品目（特定の患者用やメーカー切り替え前の残りなど）が分かります。</div>
+        <div class="note" style="margin-top:2px">※調剤回数には、18歳の年度末までの子どもや、国の公費・長期使用など対象外となる処方も含まれます。特別の料金の対象となる件数ではありません。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card print-only no-print" id="feeCard">
+    <div class="card-title">料金の目安（この薬だけを処方した場合）</div>
+    <ul class="fee-notes" id="feeNotesP"></ul>
+    <div id="feeBodyP"></div>
+  </div>
+
+  <div class="card print-only" id="exCard">
+    <div class="card-title">一部保険外療養の対象外となる場合<span class="qual">全品目に共通</span></div>
+    <div class="sub-title">医療機関での対応</div>
+    <ol class="steps" id="steps"></ol>
+    <div class="sub-title">誤解されやすい点</div>
+    <ul class="pitfalls" id="pitfalls"></ul>
+    <div class="table-wrap">
+      <table class="list ex">
+        <colgroup><col class="c1"><col><col></colgroup>
+        <thead><tr><th>分類</th><th>対象外となる（特別の料金がかからない）</th><th>対象となる主な例</th></tr></thead>
+        <tbody id="exBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card no-print">
+    <div class="card-title">この一覧について</div>
+    <div style="font-size:var(--text-sm)">
+      <p>対象医薬品リストには約1,000品目が載っています。門前で処方される成分に絞った一覧があれば、医療機関は自院に関係する薬をすぐに確かめられ、処方箋の「一部保険外療養」欄の記載漏れや、薬局からの疑義照会を減らせます。</p>
+      <p style="margin-top:8px">対象外となる場合・医療機関での対応・妊婦と授乳婦の欄の見方など、医療機関向けの説明は、Excelの「はじめに」「成分ごと」のシートと、「この画面を印刷」で印刷したものに入ります。</p>
+      <p style="margin-top:8px">外した成分・薬局名・料金の目安の選択は、このパソコンのブラウザ内に保存され、次に開いたときに戻ります（外部には送信しません）。</p>
+      <p style="margin-top:8px">対象の品目と、品目ごとの「対象外となる効能・効果」「妊婦・授乳婦」は、<span id="src"></span>をもとに作成しています。対象医薬品リストは毎年4月1日に更新されます（3月頃に事前公表）。</p>
+      <p style="margin-top:8px">一覧の「解熱鎮痛薬・かぜ薬」などの見出しは、見やすくするために当サイトで付けた分け方で、通知の区分ではありません。</p>
+      <p style="margin-top:8px">特別の料金は「1単位あたりの額（薬価の4分の1）× 投薬全量」で、同じ処方箋の対象薬を合算して10円単位に丸めます。薬価は対象医薬品リストの公表時点のもので、薬価改定で変わります。消費税の扱いはまだ決まっていません。計算の詳細は<a href="../ナレッジ/OTC類似薬_特別の料金の計算.html">特別の料金の計算</a>、条件の詳細は<a href="../ナレッジ/OTC類似薬_対象の薬と料金がかからない場合.html">対象の薬と、料金がかからない場合</a>を参照。</p>
+    </div>
+  </div>
+</div>
+
+<script src="data-otc2027.js"></script>
+<script src="data-otc-groups.js"></script>
+<script src="data-otc-dose.js"></script>
+<script src="xlsx-mini.js"></script>
+<script src="otc-list.js"></script>
+<script>
+(function () {
+  'use strict';
+  var L = window.OtcList, $ = function (id) { return document.getElementById(id); };
+  var KEY = 'otcList.v1';   // このパソコンのブラウザにだけ残す設定（外した成分の品目・薬局名・料金の目安）
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
+  var state = { csv: null, fileName: '', ex: {}, hist: null };
+  // 外した成分は、その成分の全品目のYJコードで持つ（採用品で絞った表示中の品目だけで持つと、別のCSVを読んだときに戻ってしまう）
+  var sameIng = {};
+  L.groupBy(L.select({})).forEach(function (g) { g.ingredients.forEach(function (ing) {
+    var yjs = ing.items.map(function (d) { return d.yj; });
+    yjs.forEach(function (y) { sameIng[y] = yjs; });
+  }); });
+  var setEx = function (yj, on) { (sameIng[yj] || [yj]).forEach(function (y) { if (on) state.ex[y] = 1; else delete state.ex[y]; }); };
+  (saved.ex || []).forEach(function (yj) { setEx(yj, true); });
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+
+  $('from').value = saved.from || '';
+  $('withPrice').checked = !!saved.price;
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify({ ex: Object.keys(state.ex), from: $('from').value.trim(), price: $('withPrice').checked })); } catch (e) {}
+  }
+  // 前回の設定が戻ったことを知らせる（別の医療機関向けに作るときに消せるように）
+  (function () {
+    var n = Object.keys(state.ex).length, parts = [];
+    if (n) parts.push('外した成分');
+    if (saved.from) parts.push('薬局名');
+    if (saved.price) parts.push('料金の目安');
+    if (!parts.length) return;
+    $('restoredText').textContent = '前回の設定が戻っています（' + parts.join('・') + '）。';
+    $('restored').hidden = false;
+  })();
+  $('forget').addEventListener('click', function () {
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    state.ex = {}; $('from').value = ''; $('withPrice').checked = false;
+    $('restored').hidden = true; render();
+  });
+
+  $('src').textContent = L.LIST.source;
+  $('steps').innerHTML = L.STEPS.map(function (t) { return '<li>' + esc(t.replace('このシートの「対象外となる場合」', '下の表').replace('シート「成分ごと」', '上の一覧')) + '</li>'; }).join('');
+  $('pitfalls').innerHTML = L.PITFALLS.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
+  $('exBody').innerHTML = L.EXCEPTIONS.map(function (e) {
+    return '<tr><td>' + esc(e[0]) + '</td><td>' + esc(e[1].replace('シート「成分ごと」の', '上の一覧の')) + '</td>' + (e[2] ? '<td>' + esc(e[2]) + '</td>' : '<td class="dash">―</td>') + '</tr>';
+  }).join('');
+
+  // 絞り込みの選択肢は置かない：調剤の記録があれば調剤した成分だけ、採用品があれば採用品だけ（おすすめの形を1つ出す）
+  function opts() {
+    return { csv: state.csv, excludeZero: false, hist: state.hist, usedOnly: !!state.hist && !$('keepAll').checked, route: 'all', q: '' };
+  }
+  function kept(list) { return list.filter(function (d) { return !state.ex[d.yj]; }); }
+
+  function nIngs(list) { return L.groupBy(list).reduce(function (n, g) { return n + g.ingredients.length; }, 0); }
+  function render() {
+    var o = opts(), list = L.select(o), groups = L.groupBy(list), keep = kept(list);
+    var nIng = nIngs(keep), nOut = nIngs(list) - nIng;
+
+    $('listTitle').textContent = o.usedOnly ? L.period(state.hist) + 'に調剤した対象の成分' : state.csv ? '採用品のうち対象の成分' : '対象医薬品リストの全成分';
+
+    $('summary').innerHTML = '<b>' + nIng + '</b> 成分（' + keep.length.toLocaleString() + ' 品目）' +
+      (nOut ? '　／　外した成分 ' + nOut : '');
+    var allOut = nIngs(L.select({}).filter(function (d) { return state.ex[d.yj]; }));
+    $('exbar').hidden = !allOut;
+    $('exText').textContent = '外した成分 ' + allOut + (allOut !== nOut ? '（この一覧に出ているのは ' + nOut + '）' : '');
+    $('xlsx').disabled = !keep.length;
+    $('barText').innerHTML = '保存・印刷される内容：<b>' + nIng + '</b> 成分（' + keep.length.toLocaleString() + ' 品目）' + (nOut ? '　外した成分 ' + nOut : '');
+    var from = $('from').value.trim(), price = $('withPrice').checked;
+    $('confirm').innerHTML = '保存・印刷される内容：<b>' + nIng + '</b> 成分（' + keep.length.toLocaleString() + ' 品目）' +
+      '　／　薬局名：' + (from ? esc(from) : '（なし）') +
+      (nOut ? '　／　外した成分 ' + nOut : '') +
+      '　／　料金の目安：' + (price ? '入れる' : '入れない') +
+      (state.csv || state.hist ? '' : '<br>CSVを読み込んでいないので、対象医薬品リストの品目（採用していない後発品を含む）から作成します。');
+    $('printMeta').textContent = [from ? '作成：' + from : '', L.LIST.short + 'の対象医薬品リストから作成'].filter(Boolean).join('　／　');
+    $('naBox').hidden = !state.csv && !state.hist;
+    $('naOne').hidden = !state.csv; $('usageOne').hidden = !state.hist;
+    $('feeCard').classList.toggle('no-print', !price);
+    renderFee(L.groupBy(keep));
+    if (!list.length) {
+      var why = state.csv && !L.select({ csv: state.csv }).length
+        ? '読み込んだCSVに、対象医薬品リストの品目がありませんでした。CSVのYJコードの列が12桁のYJコードになっているか確認してください。'
+        : '該当する成分はありません。';
+      $('tbody').innerHTML = '<tr><td colspan="6" class="empty">' + why + '</td></tr>'; return;
+    }
+    $('tbody').innerHTML = groups.map(function (g) {
+      return '<tr class="grp"><td colspan="6">' + esc(g.name) + '</td></tr>' + g.ingredients.map(function (ing) {
+        var out = ing.items.every(function (d) { return state.ex[d.yj]; });
+        var yjs = ing.items.map(function (d) { return d.yj; }).join(',');
+        return '<tr' + (out ? ' class="out"' : '') + '><td class="ing"><label class="ingc"><input type="checkbox" data-ing="' + esc(yjs) + '"' + (out ? '' : ' checked') + '><span>' + esc(L.ingLabel(ing, groups)) + (out ? '（外した）' : '') + '</span></label></td>' +
+          '<td class="forms">' + esc(L.forms(ing) || '―') + '</td><td class="brand">' + esc(L.brands(ing, o).join('、') || '―') + '</td>' +
+          (ing.off.length ? '<td class="off">' + esc(ing.off.join('、')) + '</td>' : '<td class="off">' + esc(L.NONE) + '</td>') +
+          '<td class="mark' + (ing.preg ? '' : ' pay') + '">' + (ing.preg ? L.MARK_OUT : L.MARK_IN) + '</td><td class="mark' + (ing.lact ? '' : ' pay') + '">' + (ing.lact ? L.MARK_OUT : L.MARK_IN) + '</td></tr>';
+      }).join('');
+    }).join('');
+  }
+
+  $('feeNotes').innerHTML = $('feeNotesP').innerHTML = L.FEE_NOTES.map(function (t, i) { return '<li>' + (i ? esc(t) : '<b>' + esc(t.split('。')[0]) + '。</b>' + esc(t.slice(t.indexOf('。') + 1))) + '</li>'; }).join('');
+  function feeTable(cap, h2, heads, rows) {
+    return '<div class="fee-cap">' + esc(cap) + '</div><div class="table-wrap"><table class="fee"><colgroup><col style="width:24%"><col style="width:22%"><col><col><col><col><col></colgroup>' +
+      '<thead><tr><th>成分</th><th>' + esc(h2) + '</th>' + heads.map(function (h) { return '<th>' + esc(h) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      rows.map(function (r) { return '<tr><td class="i">' + esc(r[0]) + '</td><td class="d">' + r[1] + '</td>' + r[2].map(function (c) { return '<td class="n">' + esc(c) + '</td>'; }).join('') + '</tr>'; }).join('') +
+      '</tbody></table></div>';
+  }
+  function renderFee(groups) {
+    var F = L.fees(groups), h = '';
+    if (F.oral.length) h += feeTable('内服薬（日数ごと）', '計算に使った量（成人の通常用量）', F.days.map(function (n) { return n + '日分'; }),
+      F.oral.map(function (r) { return [r.ing, esc(r.dose), r.cells]; }));
+    F.topical.forEach(function (t) {
+      h += feeTable('外用薬：' + t.head, '剤形・1単位あたり', t.amounts.map(function (n) { return n + t.unit; }),
+        t.rows.map(function (r) { return [r.ing, (r.forms ? esc(r.forms) + '<br>' : '') + esc(r.per), r.cells]; }));
+    });
+    $('feeBody').innerHTML = $('feeBodyP').innerHTML = (h || '<p class="note">目安を出せる成分がありません。</p>') +
+      '<p class="note">内服は、1日量を決めにくい成分（原末など）を載せていません。外用は、消毒薬と、最も多い量でも100円に届かない薬を載せていません。計算に使った量は電子添文の成人の通常用量です（幅があるものはよく処方される量）。</p>';
+  }
+
+  $('tbody').addEventListener('change', function (e) {
+    var t = e.target, ing = t.getAttribute && t.getAttribute('data-ing');
+    if (!ing) return;
+    ing.split(',').forEach(function (y) { setEx(y, !t.checked); });
+    save(); render();
+  });
+  $('exReset').addEventListener('click', function () { state.ex = {}; save(); render(); });
+
+  function setCsv(csv, name) {
+    state.csv = csv; state.fileName = name || '';
+    $('loaded').hidden = !csv; $('noCsv').hidden = !!(csv || state.hist);
+    if (csv) $('loadedText').textContent = '「' + name + '」から ' + csv.total.toLocaleString() + ' 品目を読み込みました';
+    render();
+  }
+
+  function setHist(h, name) {
+    state.hist = h;
+    $('hloaded').hidden = !h;
+    if (h) $('hloadedText').textContent = '「' + name + '」から調剤の記録 ' + h.rows.toLocaleString() + ' 件（' + L.period(h) + '）を読み込みました';
+    $('noCsv').hidden = !!(h || state.csv);
+    $('keepAll').checked = false; $('keepAllBox').hidden = !h;
+    if (h) $('keepAllText').textContent = L.period(h) + 'に調剤のなかった成分も載せる';
+    render();
+  }
+  function loadHist(f) {
+    $('herr').hidden = true;
+    if (!f) return;
+    var r = new FileReader();
+    r.onload = function () {
+      var h = L.readHistory(L.decode(r.result));
+      if (h.error) { $('herr').textContent = h.error; $('herr').hidden = false; return; }
+      setHist(h, f.name);
+    };
+    r.readAsArrayBuffer(f);
+  }
+  $('hfile').addEventListener('change', function () { loadHist(this.files[0]); this.value = ''; });
+  var hdrop = $('hdrop');
+  ['dragenter', 'dragover'].forEach(function (t) { hdrop.addEventListener(t, function (e) { e.preventDefault(); hdrop.classList.add('over'); }); });
+  ['dragleave', 'drop'].forEach(function (t) { hdrop.addEventListener(t, function (e) { e.preventDefault(); hdrop.classList.remove('over'); }); });
+  hdrop.addEventListener('drop', function (e) { loadHist(e.dataTransfer.files[0]); });
+  $('hclear').addEventListener('click', function () { setHist(null); });
+  $('keepAll').addEventListener('change', render);
+  $('usageSave').addEventListener('click', function () {
+    if (!state.hist) return;
+    download(L.buildUsage({ csv: state.csv, hist: state.hist, route: 'all', from: $('from').value.trim() }), 'OTC類似薬_対象薬の調剤実績_薬局用_' + ymd() + '.xlsx');
+  });
+
+  function loadFile(f) {
+    $('err').hidden = true;
+    if (!f) return;
+    var r = new FileReader();
+    r.onload = function () {
+      var csv = L.readCsv(L.decode(r.result));
+      if (csv.error) { $('err').textContent = csv.error; $('err').hidden = false; return; }
+      if (!csv.total) { $('err').textContent = 'CSVに品目がありません。'; $('err').hidden = false; return; }
+      setCsv(csv, f.name);
+    };
+    r.readAsArrayBuffer(f);
+  }
+
+  $('file').addEventListener('change', function () { loadFile(this.files[0]); this.value = ''; });
+  var drop = $('drop');
+  ['dragenter', 'dragover'].forEach(function (t) { drop.addEventListener(t, function (e) { e.preventDefault(); drop.classList.add('over'); }); });
+  ['dragleave', 'drop'].forEach(function (t) { drop.addEventListener(t, function (e) { e.preventDefault(); drop.classList.remove('over'); }); });
+  drop.addEventListener('drop', function (e) { loadFile(e.dataTransfer.files[0]); });
+  $('clear').addEventListener('click', function () { setCsv(null); });
+  $('from').addEventListener('input', function () { save(); render(); });
+  $('withPrice').addEventListener('change', function () { save(); render(); });
+  $('print').addEventListener('click', function () { window.print(); });
+
+  $('xlsx').addEventListener('click', function () {
+    var o = opts(), list = kept(L.select(o));
+    var blob = L.buildBook(list, {
+      csv: state.csv, hist: state.hist, usedOnly: o.usedOnly, from: $('from').value.trim(),
+      withPrice: $('withPrice').checked
+    });
+    download(blob, 'OTC類似薬_対象品目一覧_' + (o.usedOnly ? '調剤した成分_' : state.csv ? '採用品_' : '全品目_') + ymd() + '.xlsx');
+  });
+  $('naSave').addEventListener('click', function () {
+    if (!state.csv) return;
+    var items = L.notAdopted(opts());
+    if (!items.length) { alert('採用していない対象品目はありません。'); return; }
+    download(L.buildNotAdopted(items, { fileName: state.fileName }), 'OTC類似薬_採用していない対象品目_薬局用_' + ymd() + '.xlsx');
+  });
+  function ymd() { var d = new Date(); return d.getFullYear() + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2); }
+  function download(blob, name) {
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  }
+
+  render();
+})();
+</script>
+<script data-goatcounter="https://kimura-chozai.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
