@@ -18,6 +18,8 @@
   var FONT = 'BIZ UDPゴシック';
   var NAVY = '1E4E79', GRAY = '5E6470';
   // 名前つきスタイル。font:{b 太字, sz 大きさ, c 文字色}／fill 塗り／border 罫線の型／h・v 配置／wrap 折り返し
+  // lh 行間（1行あたりの高さ÷文字の大きさ）。複数行のセルだけに効く。セルに行間の設定はないので、
+  //    縦位置を均等割り付けにした変種（名前_lh）を自動で作って行の高さを足す。空き行は小さい字にして半分ほどの高さにする
   // 色は黒・白・グレーと青系だけ（印刷物の決めごと）。罫線は横線を主にして、縦線は薄くする
   var STYLES = {
     normal:  { font: {} },
@@ -25,9 +27,9 @@
     note:    { font: { sz: 9.5, c: GRAY }, wrap: true, v: 'center' },
     lead:    { font: {}, wrap: true, v: 'center' },
     sec:     { font: { b: 1, sz: 11, c: NAVY }, border: 'sec', v: 'center' },                     // 表の前の小見出し
-    box:     { font: {}, fill: 'F0F6FC', border: 'bar', wrap: true, v: 'center', indent: 1 },                // 青い囲み（まず読むところ）
+    box:     { font: {}, fill: 'F0F6FC', border: 'bar', wrap: true, v: 'center', indent: 1, lh: 1.55 },                // 青い囲み（まず読むところ）
     boxHead: { font: { b: 1, sz: 11, c: NAVY }, fill: 'F0F6FC', border: 'bar', v: 'center', indent: 1 },
-    gbox:    { font: {}, fill: 'F4F5F7', border: 'gbar', wrap: true, v: 'center', indent: 1 },               // グレーの囲み（注意・補足）
+    gbox:    { font: {}, fill: 'F4F5F7', border: 'gbar', wrap: true, v: 'center', indent: 1, lh: 1.55 },               // グレーの囲み（注意・補足）
     gboxHead:{ font: { b: 1, sz: 11 }, fill: 'F4F5F7', border: 'gbar', v: 'center', indent: 1 },
     head:    { font: { b: 1, sz: 10, c: NAVY }, fill: 'DFE9F6', border: 'head', wrap: true, h: 'center', v: 'center' },
     group:   { font: { b: 1, sz: 11, c: NAVY }, fill: 'EDF2F7', border: 'grid', v: 'center' },
@@ -47,7 +49,13 @@
     numb:    { font: { b: 1 }, border: 'grid', h: 'right', v: 'center', numFmt: 3 },
     label:   { font: { b: 1 } }
   };
+  Object.keys(STYLES).forEach(function (n) {   // 行間を広げる複数行用の変種
+    var st = STYLES[n]; if (!st.lh) return;
+    var v = {}; Object.keys(st).forEach(function (k) { v[k] = st[k]; });
+    v.v = 'distributed'; STYLES[n + '_lh'] = v;
+  });
   var NAMES = Object.keys(STYLES);
+  var BLANK_PT = 5;   // 行間を広げたセルの空き行の字の大きさ
   var LINE = 'C9CED6', VLINE = 'E3E6EB';
   var BORDERS = {
     none: '',
@@ -62,6 +70,14 @@
   function esc(s) {
     return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
       .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '');
+  }
+  // 行間を広げたセルの中身：文字の行はスタイルの字、改行だけの空き行は小さい字にする
+  function richXml(text, st) {
+    var ft = st.font || {};
+    var rpr = function (sz) { return '<rPr>' + (ft.b ? '<b/>' : '') + '<sz val="' + sz + '"/>' + (ft.c ? '<color rgb="FF' + ft.c + '"/>' : '') + '<rFont val="' + FONT + '"/><family val="3"/><charset val="128"/></rPr>'; };
+    return text.split(/(\n+)/).filter(function (p) { return p !== ''; }).map(function (p) {
+      return '<r>' + rpr(p.charAt(0) === '\n' ? BLANK_PT : (ft.sz || 10.5)) + '<t xml:space="preserve">' + esc(p) + '</t></r>';
+    }).join('');
   }
   function colName(i) { var s = ''; i++; while (i > 0) { var m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); } return s; }
 
@@ -111,7 +127,7 @@
     });
     var styleAt = function (ref) { var r = +ref.replace(/[A-Z]+/, ''), c = ref.replace(/\d+/, ''); var row = sh.rows[r - 1] || [], ci = 0; for (var i = 0; i < c.length; i++) ci = ci * 26 + c.charCodeAt(i) - 64; var cell = row[ci - 1]; return cell && typeof cell === 'object' ? cell.s : null; };
     var rowsXml = sh.rows.map(function (row, ri) {
-      var r = ri + 1, maxL = 1, fontPt = 10.5, ncol = row.length, isHead = row.some(function (c) { return c && c.s === 'head'; });
+      var r = ri + 1, maxL = 1, fontPt = 10.5, lh = 1.25, ncol = row.length, isHead = row.some(function (c) { return c && c.s === 'head'; });
       Object.keys(cover).forEach(function (ref) { if (+ref.replace(/[A-Z]+/, '') === r) { var c = ref.replace(/\d+/, ''), ci = 0; for (var i = 0; i < c.length; i++) ci = ci * 26 + c.charCodeAt(i) - 64; ncol = Math.max(ncol, ci); } });
       var full = []; for (var k = 0; k < ncol; k++) { var ref0 = colName(k) + r; full.push(row[k] != null ? row[k] : cover[ref0] ? { v: '', s: styleAt(cover[ref0]) } : null); }
       var cells = full.map(function (cell, ci) {
@@ -122,12 +138,20 @@
         if (cell.v == null || cell.v === '') return '<c r="' + ref + '" s="' + s + '"/>';
         var st = STYLES[cell.s || 'normal'];
         if (st.font && st.font.sz) fontPt = Math.max(fontPt, st.font.sz);
+        // 行間を広げる枠で複数行のときだけ：上下に小さい空き行を足して、枠の端に文字が張り付かないようにする
+        if (st.lh && typeof cell.v === 'string' && cell.v.indexOf('\n') >= 0) {
+          lh = Math.max(lh, st.lh);
+          var tx = '\n' + cell.v + '\n', w = (merged[ref] || cols[ci] || 9) / ((st.font && st.font.sz || 10.5) / 10.5);
+          var n = tx.split('\n').reduce(function (a, seg) { return a + (seg === '' ? 0.5 : lines(seg, w)); }, 0);
+          maxL = Math.max(maxL, n);
+          return '<c r="' + ref + '" s="' + NAMES.indexOf(cell.s + '_lh') + '" t="inlineStr"><is>' + richXml(tx, st) + '</is></c>';
+        }
         if (typeof cell.v === 'number') return '<c r="' + ref + '" s="' + s + '"><v>' + cell.v + '</v></c>';
         if (st.wrap) maxL = Math.max(maxL, lines(cell.v, (merged[ref] || cols[ci] || 9) / ((st.font && st.font.sz || 10.5) / 10.5)));
         return '<c r="' + ref + '" s="' + s + '" t="inlineStr"><is><t xml:space="preserve">' + esc(cell.v) + '</t></is></c>';
       }).join('');
       // 上下に余白を取る（文字が罫線に張り付かないように）。1行の行は最低21pt
-      var ht = (sh.heights && sh.heights[r]) || Math.max(isHead ? 28 : 21, Math.round(maxL * fontPt * 1.25 + 8));
+      var ht = (sh.heights && sh.heights[r]) || Math.max(isHead ? 28 : 21, Math.round(maxL * fontPt * lh + (lh > 1.25 ? 10 : 8)));
       return '<row r="' + r + '" ht="' + ht + '" customHeight="1">' + cells + '</row>';
     }).join('');
 
