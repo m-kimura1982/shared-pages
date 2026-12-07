@@ -10,13 +10,13 @@ window.__pageMeta = {
     "lastUpdated": "2026-11-08"
   },
   "updates.html": {
-    "lastUpdated": "2026-12-06"
-  },
-  "index.html": {
-    "lastUpdated": "2026-12-06"
+    "lastUpdated": "2026-12-07"
   },
   "tools.html": {
-    "lastUpdated": "2026-11-08"
+    "lastUpdated": "2026-12-07"
+  },
+  "index.html": {
+    "lastUpdated": "2026-12-07"
   },
   "加算まとめ.html": {
     "lastUpdated": "2026-11-08"
@@ -407,6 +407,10 @@ window.__pageMeta = {
   "ツール/OTC販売の掲示物と様式.html": {
     "lastUpdated": "2026-12-01",
     "newUntil": "2026-09-30"
+  },
+  "ツール/OTC類似薬_対象品目の一覧表.html": {
+    "lastUpdated": "2026-12-07",
+    "newUntil": "2026-12-14"
   },
   "ナレッジ/調剤報酬QA.html": {
     "lastUpdated": "2026-12-04",
