@@ -409,7 +409,7 @@ window.__pageMeta = {
     "newUntil": "2026-09-30"
   },
   "ツール/OTC類似薬_対象品目の一覧表.html": {
-    "lastUpdated": "2026-12-07",
+    "lastUpdated": "2026-12-08",
     "newUntil": "2026-12-14"
   },
   "ナレッジ/調剤報酬QA.html": {
