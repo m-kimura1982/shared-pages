@@ -91,7 +91,7 @@
     tr.out td.ing, tr.out td.off, tr.out td.mark { color:var(--txt-3); }
     .exbar { margin-top:8px; font-size:var(--text-sm); display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; }
     .checks { display:flex; flex-direction:column; gap:4px; font-size:var(--text-sm); margin:4px 0 12px; }
-    .fee-fold { margin:-4px 0 12px; }
+    .fee-fold { margin:12px 0 0; }
     .checks label { display:flex; align-items:flex-start; gap:6px; cursor:pointer; }
     .checks label input { margin-top:.4em; flex-shrink:0; }
     .checks label.off { color:var(--txt-3); cursor:default; }
@@ -220,6 +220,12 @@
     <div class="checks">
       <label class="opt-price"><input type="checkbox" id="withPrice"><span><b>「料金の目安」を追加する</b><span class="opt-sub">日数・量ごとの特別の料金の目安を、Excelのシートと印刷物に加えます（この薬だけを処方した場合の金額で、あくまで目安です）</span></span></label>
     </div>
+    <div class="confirm" id="confirm"></div>
+    <div class="btns">
+      <button type="button" class="primary" id="xlsx">Excelで保存</button>
+      <button type="button" id="print">この画面を印刷</button>
+    </div>
+    <div class="na-hint" id="naHint" hidden>薬局で使うファイル（<span id="naHintText"></span>）は、この下の「4. 薬局用のファイルを保存する」で保存します。</div>
     <details class="fold fee-fold">
       <summary>「料金の目安」の中身を見る</summary>
       <div class="fold-in">
@@ -227,12 +233,6 @@
         <div id="feeBody"></div>
       </div>
     </details>
-    <div class="confirm" id="confirm"></div>
-    <div class="btns">
-      <button type="button" class="primary" id="xlsx">Excelで保存</button>
-      <button type="button" id="print">この画面を印刷</button>
-    </div>
-    <div class="na-hint" id="naHint" hidden>薬局で使うファイル（<span id="naHintText"></span>）は、この下の「4. 薬局用のファイルを保存する」で保存します。</div>
 
     <div class="note save-note">
       <b>渡し方</b>
