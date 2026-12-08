@@ -95,11 +95,16 @@
     .checks label { display:flex; align-items:flex-start; gap:6px; cursor:pointer; }
     .checks label input { margin-top:.4em; flex-shrink:0; }
     .checks label.off { color:var(--txt-3); cursor:default; }
+    .checks label.opt-price { border:var(--bw-h) solid var(--blue); border-radius:var(--radius-sm); padding:10px 14px; gap:10px; background:var(--white); }
+    .checks label.opt-price:has(input:checked) { background:var(--box-blue); }
+    .checks label.opt-price input { width:20px; height:20px; margin-top:.15em; accent-color:var(--blue); }
+    .checks label.opt-price b { font-size:var(--text-md); color:var(--blue); }
+    .opt-sub { display:block; color:var(--txt-2); margin-top:2px; }
     .restored { background:#f3e8d0; color:#7a5718; border-radius:var(--radius-sm); padding:8px 12px; font-size:var(--text-sm); margin-bottom:14px; display:flex; flex-wrap:wrap; gap:4px 12px; align-items:center; }
     .restored button.link { color:#7a5718; }
     .confirm { background:var(--box-gray); border:var(--bw) solid var(--border); border-radius:var(--radius-sm); padding:8px 12px; font-size:var(--text-sm); margin-bottom:10px; }
     .confirm b { font-size:var(--text-md); }
-    .sub-act { margin-top:14px; padding-top:12px; border-top:var(--bw) dashed var(--border); }
+    .na-hint { margin-top:10px; padding:8px 12px; background:var(--box-blue); border-radius:var(--radius-sm); font-size:var(--text-sm); }
     label.ingc { display:flex; align-items:flex-start; gap:6px; cursor:pointer; }
     label.ingc input { margin-top:.35em; flex-shrink:0; }
     .print-meta { display:none; }
@@ -213,7 +218,7 @@
     <label class="from-label" for="from">作成した薬局名（任意。Excelと印刷の表題の下に記載されます）</label>
     <div style="margin-bottom:10px"><input type="text" id="from" placeholder="例：○○薬局"></div>
     <div class="checks">
-      <label><input type="checkbox" id="withPrice">「料金の目安」を追加する（Excelのシートと印刷物に反映。この薬だけを処方した場合の金額で、あくまで目安です）</label>
+      <label class="opt-price"><input type="checkbox" id="withPrice"><span><b>「料金の目安」を追加する</b><span class="opt-sub">日数・量ごとの特別の料金の目安を、Excelのシートと印刷物に加えます（この薬だけを処方した場合の金額で、あくまで目安です）</span></span></label>
     </div>
     <details class="fold fee-fold">
       <summary>「料金の目安」の中身を見る</summary>
@@ -227,6 +232,7 @@
       <button type="button" class="primary" id="xlsx">Excelで保存</button>
       <button type="button" id="print">この画面を印刷</button>
     </div>
+    <div class="na-hint" id="naHint" hidden>薬局で使うファイル（<span id="naHintText"></span>）は、この下の「4. 薬局用のファイルを保存する」で保存します。</div>
 
     <div class="note save-note">
       <b>渡し方</b>
@@ -243,8 +249,10 @@
         <li>「商品名順の一覧」：商品名の五十音順。規格・薬価つきで、フィルタで絞り込めます</li>
       </ul>
     </div>
-    <div class="sub-act" id="naBox" hidden>
-      <div class="sub-title">薬局用のファイル（医療機関には渡さない）</div>
+  </div>
+
+  <div class="card no-print" id="naBox" hidden>
+      <div class="sub-title">4. 薬局用のファイルを保存する（医療機関には渡さない）</div>
       <div id="naOne">
         <button type="button" id="naSave">採用していない対象品目を保存</button>
         <div class="note" style="margin-top:4px">対象医薬品リストに載っていて、読み込んだ採用品のCSVに含まれていない品目の一覧です。</div>
@@ -254,7 +262,6 @@
         <div class="note" style="margin-top:4px">調剤の記録から、対象の成分を調剤回数の多い順に並べます。成分ごとに、調剤回数が最も多い品目と、調剤のなかった品目（特定の患者用やメーカー切り替え前の残りなど）が分かります。</div>
         <div class="note" style="margin-top:2px">※調剤回数には、18歳の年度末までの子どもや、国の公費・長期使用など対象外となる処方も含まれます。特別の料金の対象となる件数ではありません。</div>
       </div>
-    </div>
   </div>
 
   <div class="card print-only no-print" id="feeCard">
@@ -316,6 +323,7 @@
 
   $('from').value = saved.from || '';
   $('withPrice').checked = !!saved.price;
+  if (saved.price) document.querySelector('.fee-fold').open = true;
   function save() {
     try { localStorage.setItem(KEY, JSON.stringify({ ex: Object.keys(state.ex), from: $('from').value.trim(), price: $('withPrice').checked })); } catch (e) {}
   }
@@ -371,6 +379,8 @@
     $('printMeta').textContent = [from ? '作成：' + from : '', L.LIST.short + 'の対象医薬品リストから作成'].filter(Boolean).join('　／　');
     $('naBox').hidden = !state.csv && !state.hist;
     $('naOne').hidden = !state.csv; $('usageOne').hidden = !state.hist;
+    $('naHint').hidden = !state.csv && !state.hist;
+    $('naHintText').textContent = [state.csv ? '採用していない対象品目' : '', state.hist ? '対象薬の調剤実績' : ''].filter(Boolean).join('・');
     $('feeCard').classList.toggle('no-print', !price);
     renderFee(L.groupBy(keep));
     if (!list.length) {
@@ -477,7 +487,8 @@
   drop.addEventListener('drop', function (e) { loadFile(e.dataTransfer.files[0]); });
   $('clear').addEventListener('click', function () { setCsv(null); });
   $('from').addEventListener('input', function () { save(); render(); });
-  $('withPrice').addEventListener('change', function () { save(); render(); });
+  // 選んだら中身をその場で見せる（畳んだままだと、何も起きていないように見える）
+  $('withPrice').addEventListener('change', function () { document.querySelector('.fee-fold').open = this.checked; save(); render(); });
   $('print').addEventListener('click', function () { window.print(); });
 
   $('xlsx').addEventListener('click', function () {
