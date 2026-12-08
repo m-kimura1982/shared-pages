@@ -63,6 +63,16 @@ body {
 .toggle-btn.active { background: var(--blue); color: #fff; }
 .toggle-note { font-size: 12px; color: #555; margin-left: auto; }
 
+/* 打てば絞れる欄（2026-12-08。加算名や「残薬」などの言葉で項目を絞る） */
+.find-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; background: var(--white); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; }
+.find-bar input { flex: 1 1 260px; min-width: 0; font-family: inherit; font-size: 16px; padding: 8px 12px; border: 1px solid var(--border-dk); border-radius: 8px; color: var(--ink); background: var(--white); }
+.find-bar input::placeholder { color: #6b7280; }
+.find-bar input:focus { outline: 2px solid var(--blue); outline-offset: 1px; border-color: var(--blue); }
+.find-count { font-size: 13px; font-weight: 700; color: #5e6470; white-space: nowrap; }
+.find-empty { background: var(--white); border: 1px solid var(--border); border-radius: 8px; padding: 14px; font-size: 14px; color: #444; }
+.find-empty[hidden] { display: none; }
+mark.find-hit { background: #fff59d; color: inherit; padding: 0; }
+
 /* テーブル */
 .tbl-wrap { overflow-x: auto; background: var(--white); border: 1px solid var(--border); border-radius: 8px; }
 table.main-tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
@@ -162,6 +172,11 @@ table.main-tbl tbody > tr:first-child td { border-top: 1px solid var(--border); 
 <div class="title-wrap">
   <h1>別表Ⅰ　調剤報酬明細書の「摘要」欄への記載事項等一覧</h1>
   <p>令和8年6月1日適用　｜　全<span id="item-total">47</span>項目</p>
+</div>
+
+<div class="find-bar">
+  <input type="search" id="find-q" placeholder="加算名で絞り込む（例：残薬、特管）" autocomplete="off" aria-label="項目を絞り込む">
+  <span class="find-count" id="find-count" aria-live="polite"></span>
 </div>
 
 <div class="toggle-bar">
@@ -514,6 +529,101 @@ table.main-tbl tbody > tr:first-child td { border-top: 1px solid var(--border); 
     update();
   });
   update();
+
+  // ---- 打てば絞れる欄 ----
+  // 項目（先頭行 item-start から次の先頭行の手前まで）を1まとまりにして、その中の文字で絞る。
+  // 全角半角・ひらがなカタカナの違いは無視する（「ざんやく」では当たらない。漢字の読みは持っていない）。
+  const q = document.getElementById('find-q');
+  const count = document.getElementById('find-count');
+  const tbl = document.querySelector('.tbl-wrap');
+  if (!tbody || !q) return;
+  const empty = document.createElement('div');
+  empty.className = 'find-empty';
+  empty.hidden = true;
+  tbl.parentNode.insertBefore(empty, tbl.nextSibling);
+
+  const norm = s => s.normalize('NFKC').toLowerCase()
+    .replace(/[ぁ-ゖ]/g, c => String.fromCharCode(c.charCodeAt(0) + 0x60))
+    .replace(/\s+/g, '');
+  const groups = [];
+  tbody.querySelectorAll('tr').forEach(tr => {
+    if (tr.classList.contains('item-start') || !groups.length) groups.push({ rows: [], text: '' });
+    const g = groups[groups.length - 1];
+    g.rows.push(tr);
+    g.text += norm(tr.textContent);
+  });
+  const total = groups.length;
+  const origHTML = new Map();
+  // 現場の言い方 → 表の中の正式な言い方（表にない言葉で打っても当たるように）
+  // 「ハイリスク」は入れない（特定薬剤管理指導加算１は摘要欄の記載がなく、２・３だけが出て誤解を招く）
+  const ALIAS = {
+    '特管': '特定薬剤管理指導', 'トッカン': '特定薬剤管理指導',
+    '服情提': '服薬情報等提供', '在総': '在宅薬学総合体制', 'ジェネリック': '後発医薬品',
+    '長期品': '長期収載', '外来支援': '外来服薬支援', '服薬調整支援': '服用薬剤調整支援',
+    '退共': '退院時共同指導', '緊急訪問': '在宅患者緊急'
+  };
+  const aliasOf = w => { for (const k in ALIAS) if (norm(k) === w) return norm(ALIAS[k]); return ''; };
+  // 打った語ごとに「探す文字」の候補（打った語そのもの＋言い換え）
+  const expand = w => { const a = aliasOf(w); return a ? [w, a] : [w]; };
+
+  function unmark() {
+    origHTML.forEach((html, td) => { td.innerHTML = html; });
+    origHTML.clear();
+  }
+  // 記載事項・名称のセルの中で、打った語に印を付ける（文字だけの所に限る）
+  function markIn(td, words) {
+    const walker = document.createTreeWalker(td, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    let changed = false;
+    nodes.forEach(n => {
+      const t = n.nodeValue;
+      const low = norm(t.replace(/\s/g, '_'));   // 空白も1文字のまま残して位置を合わせる
+      if (low.length !== t.length) return;        // 文字数が変わる字を含むときは印を付けない
+      let hits = [];
+      words.forEach(w => { let i = low.indexOf(w); while (i !== -1) { hits.push([i, i + w.length]); i = low.indexOf(w, i + w.length); } });
+      if (!hits.length) return;
+      if (!changed) { origHTML.set(td, td.innerHTML); changed = true; }
+      hits.sort((a, b) => a[0] - b[0]);
+      const frag = document.createDocumentFragment();
+      let pos = 0;
+      hits.forEach(([a, b]) => {
+        if (a < pos) return;
+        frag.appendChild(document.createTextNode(t.slice(pos, a)));
+        const m = document.createElement('mark');
+        m.className = 'find-hit';
+        m.textContent = t.slice(a, b);
+        frag.appendChild(m);
+        pos = b;
+      });
+      frag.appendChild(document.createTextNode(t.slice(pos)));
+      n.parentNode.replaceChild(frag, n);
+    });
+  }
+
+  function run() {
+    unmark();
+    const words = q.value.split(/[\s　]+/).map(norm).filter(Boolean);
+    const sets = words.map(expand);
+    const marks = [].concat(...sets);
+    let shown = 0;
+    groups.forEach(g => {
+      const ok = sets.every(set => set.some(w => g.text.includes(w)));
+      g.rows.forEach(tr => { tr.style.display = ok ? '' : 'none'; });
+      if (ok) {
+        shown++;
+        if (words.length) g.rows.forEach(tr => tr.querySelectorAll('td.c-act, td.c-desc, td.c-disp').forEach(td => markIn(td, marks)));
+      }
+    });
+    count.textContent = words.length ? total + '項目中 ' + shown + '項目' : '';
+    empty.hidden = !(words.length && !shown);
+    empty.textContent = '当てはまる項目がありません。加算名の一部（例：「残薬」「服用薬剤」）や別の言い方で試してください。';
+  }
+  let timer;
+  q.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(run, 120); });
+  // ?q=○○ で開いたら、その言葉で絞った状態にする（加算ページからのリンク用）
+  const pre = new URLSearchParams(location.search).get('q');
+  if (pre) { q.value = pre; run(); }
 })();
 </script>
 

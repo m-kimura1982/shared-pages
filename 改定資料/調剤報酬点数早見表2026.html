@@ -153,6 +153,16 @@
       }
       .tab:hover { border-color: var(--border-dk); opacity: 0.8; }
 
+      /* 打てば絞れる欄（2026-12-08） */
+      .find-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+      .find-bar input { flex: 1 1 260px; min-width: 0; font-family: inherit; font-size: 16px; padding: 8px 12px;
+        border: 1px solid var(--border-dk); border-radius: 8px; color: var(--ink); background: var(--white); }
+      .find-bar input::placeholder { color: #6b7280; }
+      .find-bar input:focus { outline: 2px solid var(--blue); outline-offset: 1px; border-color: var(--blue); }
+      .find-count { font-size: 13px; font-weight: 700; color: #5e6470; white-space: nowrap; }
+      .find-empty { background: var(--white); border: 0.5px solid var(--border); border-radius: 8px; padding: 14px 16px; font-size: 14px; color: #444444; }
+      .find-empty[hidden] { display: none; }
+
       /* すべて系：アクティブはグレー濃いめ */
       #cat-tab-bar .tab.active,
       #chg-tab-bar .tab[data-chg="all"].active {
@@ -357,6 +367,11 @@
             旧＝2024年、新＝2026年6月〜
           </div>
         </div>
+      </div>
+
+      <div class="find-bar">
+        <input type="search" id="find-q" placeholder="項目名で絞り込む（例：特管、在宅）" autocomplete="off" aria-label="項目を絞り込む" />
+        <span class="find-count" id="find-count" aria-live="polite"></span>
       </div>
 
       <div class="tab-bar" id="cat-tab-bar">
@@ -2220,14 +2235,64 @@
         return '';
       }
 
+      // ---- 打てば絞れる欄（2026-12-08）----
+      // 各行の文字＋その行が属する見出し行（調剤基本料・在宅 など）の文字で探す。
+      // 全角半角・ひらがなカタカナの違いは無視する。分類・変更のタブと組み合わせて絞る。
+      const findQ = document.getElementById('find-q');
+      const findCount = document.getElementById('find-count');
+      const norm = s => s.normalize('NFKC').toLowerCase()
+        .replace(/[ぁ-ゖ]/g, c => String.fromCharCode(c.charCodeAt(0) + 0x60))
+        .replace(/\s+/g, '');
+      // 現場の言い方 → 表の中の正式な言い方
+      const ALIAS = {
+        'ハイリスク': '特定薬剤管理指導加算1', '特管': '特定薬剤管理指導', 'トッカン': '特定薬剤管理指導',
+        '服情提': '服薬情報等提供', '在総': '在宅薬学総合体制', '地支体': '地域支援', 'ジェネリック': '後発',
+        '外来支援': '外来服薬支援', '退共': '退院時共同指導', 'ベア': 'ベースアップ', '医療DX': '電子的調剤情報連携'
+      };
+      const expand = w => {
+        for (const k in ALIAS) if (norm(k) === w) return [w, norm(ALIAS[k])];
+        return [w];
+      };
+      const rowText = new Map();
+      let secText = '';
+      rows.forEach(row => {
+        if (row.classList.contains('sh')) { secText = norm(row.textContent); rowText.set(row, secText); return; }
+        rowText.set(row, norm(row.textContent) + '|' + secText);
+      });
+      const empty = document.createElement('div');
+      empty.className = 'find-empty';
+      empty.hidden = true;
+      empty.textContent = '当てはまる項目がありません。項目名の一部や別の言い方で試すか、上の分類・変更のタブを「すべて」に戻してください。';
+      document.querySelector('.card-nopad').before(empty);
+
       function applyFilters() {
+        const sets = findQ.value.split(/[\s　]+/).map(norm).filter(Boolean).map(expand);
+        let shown = 0, total = 0;
         rows.forEach(row => {
-          if (row.classList.contains('sh')) { row.style.display = ''; return; }
+          if (row.classList.contains('sh')) return;
+          total++;
           const catOk = curCat === 'all' || row.dataset.cat === curCat;
           const chgOk = curChg === 'all' || getBadge(row) === curChg;
-          row.style.display = (catOk && chgOk) ? '' : 'none';
+          const t = rowText.get(row);
+          const kwOk = sets.every(set => set.some(w => t.includes(w)));
+          const ok = catOk && chgOk && kwOk;
+          row.style.display = ok ? '' : 'none';
+          if (ok) shown++;
         });
+        // 中身が1行も出ていない見出し行は隠す（絞ったときに見出しだけが並ばないように）
+        let head = null, any = false;
+        const close = () => { if (head) head.style.display = any ? '' : 'none'; };
+        rows.forEach(row => {
+          if (row.classList.contains('sh')) { close(); head = row; any = false; return; }
+          if (row.style.display !== 'none') any = true;
+        });
+        close();
+        const filtered = sets.length || curCat !== 'all' || curChg !== 'all';
+        findCount.textContent = filtered ? total + '項目中 ' + shown + '項目' : '';
+        empty.hidden = !(filtered && !shown);
       }
+      let findTimer;
+      findQ.addEventListener('input', () => { clearTimeout(findTimer); findTimer = setTimeout(applyFilters, 120); });
 
       catTabs.forEach(t => t.addEventListener('click', () => {
         catTabs.forEach(x => x.classList.remove('active'));
