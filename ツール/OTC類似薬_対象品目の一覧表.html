@@ -100,8 +100,10 @@
     .checks label.opt-price input { width:20px; height:20px; margin-top:.15em; accent-color:var(--blue); }
     .checks label.opt-price b { font-size:var(--text-md); color:var(--blue); }
     .opt-sub { display:block; color:var(--txt-2); margin-top:2px; }
-    .restored { background:#f3e8d0; color:#7a5718; border-radius:var(--radius-sm); padding:8px 12px; font-size:var(--text-sm); margin-bottom:14px; display:flex; flex-wrap:wrap; gap:4px 12px; align-items:center; }
-    .restored button.link { color:#7a5718; }
+    .restored { background:#f3e8d0; color:#7a5718; border-radius:var(--radius-sm); padding:10px 14px; font-size:var(--text-sm); margin-bottom:14px; }
+    .restored b { display:block; }
+    .restored ul { margin:2px 0 8px 1.3em; }
+    .restored button { border-color:#7a5718; color:#7a5718; }
     .confirm { background:var(--box-gray); border:var(--bw) solid var(--border); border-radius:var(--radius-sm); padding:8px 12px; font-size:var(--text-sm); margin-bottom:10px; }
     .confirm b { font-size:var(--text-md); }
     .na-hint { margin-top:10px; padding:8px 12px; background:var(--box-blue); border-radius:var(--radius-sm); font-size:var(--text-sm); }
@@ -160,7 +162,7 @@
   </div>
 
   <div class="card no-print">
-    <div class="restored" id="restored" hidden><span id="restoredText"></span><button type="button" class="link" id="forget">外した成分などの設定を消す（別の医療機関向けに作るとき）</button></div>
+    <div class="restored" id="restored" hidden><b>前回このパソコンで作ったときの設定が残っています</b><ul id="restoredText"></ul>別の医療機関向けに作るときは、設定を消してから始めます。<div style="margin-top:6px"><button type="button" id="forget">設定を消して最初から作る</button></div></div>
     <div class="sub-title">1. 在庫システムのCSVを読み込む</div>
     <b class="csv-name">調剤の記録（在庫変動履歴）</b>
     <p class="lead-s">過去3か月に調剤した成分だけの一覧になります。</p>
@@ -330,11 +332,11 @@
   // 前回の設定が戻ったことを知らせる（別の医療機関向けに作るときに消せるように）
   (function () {
     var n = Object.keys(state.ex).length, parts = [];
-    if (n) parts.push('外した成分');
-    if (saved.from) parts.push('薬局名');
-    if (saved.price) parts.push('料金の目安');
+    if (saved.from) parts.push('薬局名：' + saved.from);
+    if (saved.price) parts.push('料金の目安：入れる');
+    if (n) parts.push('一覧から外した成分：' + nIngs(L.select({}).filter(function (d) { return state.ex[d.yj]; })) + '成分');
     if (!parts.length) return;
-    $('restoredText').textContent = '前回の設定が戻っています（' + parts.join('・') + '）。';
+    $('restoredText').innerHTML = parts.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
     $('restored').hidden = false;
   })();
   $('forget').addEventListener('click', function () {
