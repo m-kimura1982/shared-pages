@@ -65,7 +65,7 @@
     }
 
     /* アンカー追従時の余白 */
-    [id] { scroll-margin-top: 20px; }
+    [id] { scroll-margin-top: calc(var(--sn-header-h, 0px) + 20px); }
     .toc .group { font-size:11px; font-weight:700; color:var(--txt-3); padding:8px 0 2px; letter-spacing:.05em; border-top:1px dashed var(--border); margin-top:6px; }
     .toc .group:first-child { border-top:none; margin-top:0; padding-top:0; }
     .toc .group-sub { font-size:10px; font-weight:500; color:#5e6470; margin-left:6px; letter-spacing:0; }

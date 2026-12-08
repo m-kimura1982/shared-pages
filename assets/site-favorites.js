@@ -43,11 +43,21 @@
     return load().filter((f) => PAGES[f]);
   }
   const has = (file) => load().includes(file);
+  let lastRemoved = null;
+  /** 外したページを、外す前と同じ位置に戻す（お知らせの「元に戻す」） */
+  function restore(file) {
+    const list = load();
+    if (list.indexOf(file) !== -1) return;
+    const at = lastRemoved && lastRemoved.file === file ? Math.min(lastRemoved.at, list.length) : list.length;
+    list.splice(at, 0, file);
+    save(list);
+  }
+
   function toggle(file) {
     const list = load();
     const i = list.indexOf(file);
     if (i === -1) list.push(file);
-    else list.splice(i, 1);
+    else { list.splice(i, 1); lastRemoved = { file: file, at: i }; }
     save(list);
     return i === -1;
   }
@@ -167,7 +177,7 @@
     .sn-fav-btn .sn-fav-short { display: none; }
     .sn-fav-break { display: none; }
     @media (max-width: 700px) {
-      .sn-fav-btn { font-size: 12px; padding: 2px 10px 2px 8px; }
+      .sn-fav-btn { font-size: 12.5px; padding: 6px 12px 6px 10px; }  /* 指で押せる高さ（約32px）。2026-12-08 */
       .sn-fav-btn svg { width: 14px; height: 14px; }
       .sn-fav-btn .sn-fav-long { display: none; }
       .sn-fav-btn .sn-fav-short { display: inline; }
@@ -196,7 +206,7 @@
     '<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2.8 14.9 8.9 21.5 9.7 16.6 14.2 17.9 20.8 12 17.5 6.1 20.8 7.4 14.2 2.5 9.7 9.1 8.9" /></svg>';
 
   let toastTimer;
-  function toast(added) {
+  function toast(added, key) {
     let el = document.querySelector('.sn-fav-toast');
     if (!el) {
       el = document.createElement('div');
@@ -207,7 +217,10 @@
     const url = encodeURI((window.SITE_ROOT || '') + FAV_PAGE);
     el.innerHTML = added
       ? `<span>お気に入りに追加しました</span><a href="${url}">一覧を見る ›</a>`
-      : '<span>お気に入りから外しました</span>';
+      : '<span>お気に入りから外しました</span><a href="#" class="sn-fav-undo">元に戻す</a>';
+    // 外したときは「元に戻す」で登録し直せるようにする（☆の押し間違いに気づけるように。2026-12-08）
+    const undo = el.querySelector('.sn-fav-undo');
+    if (undo) undo.addEventListener('click', (e) => { e.preventDefault(); if (!has(key)) { restore(key); toast(true, key); } });
     // 表示を一度外してから付け直す（続けて押したときもアニメーションさせる）
     el.classList.remove('sn-show');
     void el.offsetWidth;
@@ -240,7 +253,7 @@
     };
     sync();
     onChange(sync);
-    btn.addEventListener('click', () => toast(toggle(key)));
+    btn.addEventListener('click', () => toast(toggle(key), key));
     const br = document.createElement('span');
     br.className = 'sn-fav-break';
     crumb.appendChild(br);

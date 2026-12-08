@@ -93,6 +93,8 @@
       .rv-list li::before { content:"・"; color:var(--ink-3); }
       .rv-list a { font-size:14px; font-weight:500; color:var(--main); }
       .rv-list a:hover { text-decoration:underline; }
+      /* スマホは指で押すので行の高さを取る（隣の行の押し間違いを防ぐ。2026-12-08） */
+      @media (max-width:640px) { .rv-list li { display:flex; align-items:center; } .rv-list a { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; padding:7px 0; line-height:1.4; } }
 
       .hero h1 { font-size:clamp(28px, 4vw, 44px); font-weight:900; line-height:1.4; letter-spacing:-.01em; }
       .hero h1 .nb { display:inline-block; }
@@ -390,11 +392,11 @@
       <div class="wrap">
         <div class="sec-head"><p class="sec-en">UPDATES</p><h2 class="sec-ja">更新情報</h2></div>
         <div class="updates">
+          <a class="u-row" href="加算まとめ.html"><span class="u-date">12/8</span><span class="u-title">加算ページの目次から原文・疑義解釈へすぐ飛べるようにしました。</span></a>
           <a class="u-row" href="ツール/OTC類似薬_対象品目の一覧表.html"><span class="u-date">12/8</span><span class="u-title">OTC類似薬の一覧表で、料金の目安の追加欄と薬局用の保存ボタンを見つけやすくしました。</span></a>
           <a class="u-row" href="ツール/OTC類似薬_対象品目の一覧表.html"><span class="u-date">12/7</span><span class="u-title">門前の医療機関に渡すOTC類似薬の対象品目の一覧表を、Excelで作成できるツールを公開しました。</span></a>
           <a class="u-row" href="お気に入り.html"><span class="u-date">12/6</span><span class="u-title">よく使うページを☆でお気に入りに登録し、スマホのホーム画面から開けるようにしました。</span></a>
           <a class="u-row" href="ナレッジ/調剤報酬QA.html#c-kensayaku"><span class="u-date">12/4</span><span class="u-title">調剤報酬Q&amp;Aに、大腸内視鏡検査の前処置薬だけの処方箋の算定を追加しました。</span></a>
-          <a class="u-row" href="ナレッジ/調剤報酬QA.html#q-follow-4"><span class="u-date">12/4</span><span class="u-title">調剤報酬Q&amp;Aに、フォローアップ加算を算定し忘れたときの扱いを追加しました。</span></a>
           <div class="u-all"><a class="cta" href="updates.html">すべての更新履歴を見る<span class="arrow"></span></a></div>
         </div>
       </div>

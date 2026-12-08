@@ -45,6 +45,13 @@
         <p class="note" style="margin-top:16px;">算定する場面や相互作用の書き方は <a href="ハイリスク_薬歴の書き方.html">ハイリスク薬 薬歴記載の考え方</a> にまとめた。</p>
       </div>
 
+      <div class="card finder" id="find">
+        <div class="card-title">薬剤名で探す</div>
+        <input type="search" id="q" placeholder="商品名を入力（例：リクシアナ、デパケン）" autocomplete="off" />
+        <div class="res" id="res"></div>
+        <div class="empty" id="empty" hidden>見つからない場合は、先発品の商品名で探す。</div>
+      </div>
+
       <div class="card" id="groups">
         <div class="card-title">薬効群ごとの記載例</div>
         <p style="font-size:var(--text-sm); margin-bottom:10px;">記載例があるのは次の7つの薬効群。抗悪性腫瘍剤・免疫抑制剤・不整脈用剤・テオフィリン製剤・抗HIV薬などは載せていない。</p>
@@ -60,12 +67,6 @@
         <p class="note-xs" style="margin-top:12px;">バルプロ酸・カルバマゼピン・ラモトリギンは、気分安定薬と抗てんかん薬の両方のページに記載例がある。</p>
       </div>
 
-      <div class="card finder" id="find">
-        <div class="card-title">薬剤名で探す</div>
-        <input type="search" id="q" placeholder="商品名を入力（例：リクシアナ、デパケン）" autocomplete="off" />
-        <div class="res" id="res"></div>
-        <div class="empty" id="empty" hidden>見つからない場合は、先発品の商品名で探す。</div>
-      </div>
 
     </div>
 

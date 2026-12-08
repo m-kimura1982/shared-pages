@@ -206,7 +206,7 @@ select.filter-select:focus{border-color:var(--blue)}
       </select>
       <select class="filter-select" id="filterBunrui">
         <option value="">分類（すべて）</option>
-        <option value="調剤">調剤</option>
+        <option value="調剤" selected>調剤</option>
         <option value="医科">医科</option>
         <option value="歯科">歯科</option>
         <option value="医科・歯科">医科・歯科</option>
@@ -264,6 +264,7 @@ select.filter-select:focus{border-color:var(--blue)}
     <div class="empty-state" id="emptyState">
       <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
       <p>該当する疑義解釈が見つかりませんでした。<br>キーワードを変えてお試しください。</p>
+      <p id="emptyBunruiHint" style="display:none;margin-top:10px">分類を「調剤」に絞っています。<a href="#" onclick="document.getElementById('filterBunrui').value='';doSearch();return false;" style="color:var(--blue);font-weight:700">分類を「すべて」にして探す ›</a></p>
     </div>
     <div class="results-list" id="resultsList"></div>
     <div class="pagination" id="pagination"></div>
@@ -533,6 +534,7 @@ function doSearch() {
 
     if (!searchResults.length) {
       document.getElementById('emptyState').classList.add('show');
+      document.getElementById('emptyBunruiHint').style.display = bunruiFilter ? '' : 'none';
     } else {
       document.getElementById('resultsHeader').style.display = '';
       document.getElementById('resultsCount').textContent = total > 300

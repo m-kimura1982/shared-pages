@@ -24,7 +24,17 @@
      ページを見分ける手がかりにならないのに、15項目のうち4〜5個を占めていた
      （検索索引の SKIP_TERMS と同じ考え方。2026-09-02）。
      「レセプト摘要欄記載事項」「薬歴記載事項」はページごとに中身が違うので残す。 */
-  var SKIP_TITLES = /^(原文|原文を見る|関連する疑義解釈|関連する過去の疑義解釈|関連する社内Q&A|関連ページ|関連する社内Q＆A)/;
+  var SKIP_TITLES = /^(関連ページ)/;
+
+  /* ただし「原文」「疑義解釈」「社内Q&A」は、1点だけ確かめに来た人がいちばん使う所なのに
+     ページの最後にあって遠い（2026-12-08 読者係の指摘・本人了承）。短い名前で1つずつだけ出す。
+     原文の折りたたみが2つあるページ（服薬管理指導料など）も、チップは最初の1つへの1個にする。 */
+  var SHORT_TITLES = [
+    [/^原文/, '原文'],
+    [/^関連する過去の疑義解釈/, '過去の疑義解釈'],
+    [/^関連する疑義解釈/, '疑義解釈'],
+    [/^関連する社内Q[&＆]A/, '社内Q&A']
+  ];
 
   var STYLE = [
     '.page-toc { display:flex; flex-wrap:wrap; gap:7px; }',
@@ -114,6 +124,12 @@
       name = name.replace(/\s+/g, ' ').trim();
       if (!name) return;
       if (SKIP_TITLES.test(name)) return;
+      for (var s = 0; s < SHORT_TITLES.length; s++) {
+        if (SHORT_TITLES[s][0].test(name)) { name = SHORT_TITLES[s][1]; break; }
+      }
+      for (var d = 0; d < items.length; d++) {
+        if (items[d].name === name) return;
+      }
 
       if (!sec.id) sec.id = 'sec-toc-' + (i + 1);
       items.push({ id: sec.id, name: name });
@@ -131,6 +147,11 @@
       var a = document.createElement('a');
       a.href = '#' + it.id;
       a.textContent = it.name;
+      /* 飛び先が折りたたみ（原文を見る など）なら開いておく。閉じた帯だけ見えても1手増えるだけなので */
+      a.addEventListener('click', function () {
+        var t = document.getElementById(it.id);
+        if (t && t.matches('details') && !t.open) t.open = true;
+      });
       box.appendChild(a);
     });
 
