@@ -53,6 +53,16 @@
       .filter-status button:hover { background:#f2f7fc; }
       .qa.hidden, .card.hidden { display:none; }
 
+      /* 言葉で絞る欄（2026-12-08。発出回と組み合わせて使う） */
+      .find-bar { display:flex; align-items:center; gap:10px; background:var(--white); border:var(--bw) solid var(--border); border-radius:var(--radius); padding:12px 16px; }
+      .find-bar input { flex:1; min-width:0; font-family:inherit; font-size:16px; padding:8px 12px; border:1px solid var(--border-dk); border-radius:8px; color:var(--ink); background:var(--white); }
+      .find-bar input::placeholder { color:#6b7280; }
+      .find-bar input:focus { outline:2px solid var(--blue); outline-offset:1px; border-color:var(--blue); }
+      /* 当たった語の印は藤色（図解の淡色パレット）。黄色は結論のマーカーで使っているので、見分けられるようにする */
+      mark.find-hit { background:#e5e0f2; color:#4b3f80; padding:0 1px; border-radius:2px; }
+      .find-empty { background:var(--white); border:var(--bw) solid var(--border); border-radius:var(--radius); padding:14px 16px; font-size:var(--text-sm); color:var(--txt-2); }
+      .find-empty[hidden] { display:none; }
+
       /* 目次 */
       .toc { display:grid; grid-template-columns:1fr 1fr; gap:4px 18px; }
       .toc a { display:flex; gap:7px; align-items:baseline; color:var(--blue); text-decoration:none; font-size:var(--text-sm); font-weight:700; padding:3px 0; }
@@ -155,6 +165,11 @@
           厚労省の疑義解釈（事務連絡）のうち、薬局に関係する問を項目別に整理しています。<strong>要旨と結論は常時表示</strong>し、原文の全文とポイントは「原文とポイント」を開くと確認できます。廃止・訂正された問は最新の内容に置き換えて掲載しています。全診療科・過去年度分は<a href="../ツール/gigi-search.html" style="color:var(--blue); font-weight:700;">疑義解釈 全文検索</a>から検索できます。
         </div>
         <button type="button" class="toggle-all" id="toggleAll">すべて開く</button>
+      </div>
+
+      <!-- 言葉で絞る欄 -->
+      <div class="find-bar">
+        <input type="search" id="findQ" placeholder="言葉で絞り込む（例：分割、ベア）" autocomplete="off" aria-label="問を言葉で絞り込む" />
       </div>
 
       <!-- 発出回フィルタ -->
@@ -2025,10 +2040,101 @@
         mkBtn('all', 'すべて');
         kaiList.forEach(k => mkBtn(k, 'その' + k));
 
-        function applyFilter(kai) {
-          allQa().forEach(qa => {
-            qa.classList.toggle('hidden', kai !== 'all' && kaiOf(qa) !== kai);
+        // ===== 言葉で絞る（発出回と組み合わせる。2026-12-08） =====
+        // 問の全文（折りたたみの中の原文・ポイントも含む）で探す。全角半角・ひらがなカタカナは区別しない。
+        const findQ = document.getElementById('findQ');
+        const norm = s => s.normalize('NFKC').toLowerCase()
+          .replace(/[ぁ-ゖ]/g, c => String.fromCharCode(c.charCodeAt(0) + 0x60))
+          .replace(/\s+/g, '');
+        // 現場の言い方 → 問の中の正式な言い方
+        const ALIAS = {
+          '特管': '特定薬剤管理指導', 'トッカン': '特定薬剤管理指導', '服情提': '服薬情報等提供',
+          '在総': '在宅薬学総合体制', '地支体': '地域支援', 'ジェネリック': '後発', 'ベア': 'ベースアップ',
+          '医療DX': '電子的調剤情報連携', 'バイオシミラー': 'バイオ後続品'
+        };
+        const expand = w => {
+          for (const k in ALIAS) if (norm(k) === w) return [w, norm(ALIAS[k])];
+          return [w];
+        };
+        const qaText = new Map();
+        allQa().forEach(qa => qaText.set(qa, norm(qa.textContent)));
+        let curKai = 'all';
+        let curSets = [];
+        const origHTML = new Map();
+        const openedBySearch = new Set();
+        const empty = document.createElement('div');
+        empty.className = 'find-empty';
+        empty.hidden = true;
+        empty.textContent = '当てはまる問がありません。別の言い方で試すか、発出回を「すべて」に戻してください。過去の年度や医科の問は「疑義解釈 全文検索」で探せます。';
+        statusEl.after(empty);
+
+        function unmark() {
+          origHTML.forEach((html, el) => { el.innerHTML = html; });
+          origHTML.clear();
+          openedBySearch.forEach(d => { d.open = false; });
+          openedBySearch.clear();
+        }
+        // 打った語に印を付ける（文字だけの所に限る。リンクと折りたたみの見出しの中は触らない）
+        function markIn(el, words) {
+          const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, {
+            acceptNode: n => n.parentNode.closest('a, summary') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT
           });
+          const nodes = [];
+          while (walker.nextNode()) nodes.push(walker.currentNode);
+          let saved = false;
+          nodes.forEach(n => {
+            const t = n.nodeValue;
+            const low = norm(t.replace(/\s/g, '_'));
+            if (low.length !== t.length) return;
+            const hits = [];
+            words.forEach(w => { let i = low.indexOf(w); while (i !== -1) { hits.push([i, i + w.length]); i = low.indexOf(w, i + w.length); } });
+            if (!hits.length) return;
+            if (!saved) { origHTML.set(el, el.innerHTML); saved = true; }
+            hits.sort((a, b) => a[0] - b[0]);
+            const frag = document.createDocumentFragment();
+            let pos = 0;
+            hits.forEach(([a, b]) => {
+              if (a < pos) return;
+              frag.appendChild(document.createTextNode(t.slice(pos, a)));
+              const m = document.createElement('mark');
+              m.className = 'find-hit';
+              m.textContent = t.slice(a, b);
+              frag.appendChild(m);
+              pos = b;
+            });
+            frag.appendChild(document.createTextNode(t.slice(pos)));
+            n.parentNode.replaceChild(frag, n);
+          });
+        }
+
+        function applyFilter(kai) {
+          curKai = kai;
+          render();
+        }
+
+        function render() {
+          const kai = curKai;
+          unmark();
+          allQa().forEach(qa => {
+            const t = qaText.get(qa);
+            const okKai = kai === 'all' || kaiOf(qa) === kai;
+            const okWord = curSets.every(set => set.some(w => t.includes(w)));
+            qa.classList.toggle('hidden', !(okKai && okWord));
+          });
+          const shownQa = document.querySelectorAll('.qa:not(.hidden)');
+          if (curSets.length) {
+            const words = [].concat(...curSets);
+            shownQa.forEach(qa => {
+              const head = qa.querySelector('.qa-head'), concl = qa.querySelector('.qa-concl');
+              const det = qa.querySelector('details.qa-detail'), body = det && det.querySelector('.qa-body');
+              [head, concl, body].forEach(el => { if (el) markIn(el, words); });
+              // 要旨・結論に語が見えないときは、原文とポイントを開いて当たった所を見せる（件数が少ないときだけ）
+              const visibleHit = [head, concl].some(el => el && el.querySelector('mark.find-hit'));
+              if (det && !det.open && !visibleHit && shownQa.length <= 10) { det.open = true; openedBySearch.add(det); }
+            });
+          }
+          refreshLabel();
+          empty.hidden = !(curSets.length && !shownQa.length);
           // 問を含むカテゴリカードのうち、表示中の問が無いものは隠す
           document.querySelectorAll('.card').forEach(card => {
             if (!card.querySelector('.qa')) return;
@@ -2037,17 +2143,25 @@
             card.classList.toggle('hidden', !anyVisible);
           });
           // 絞り込み中は項目一覧を隠す
-          if (tocCard) tocCard.classList.toggle('hidden', kai !== 'all');
+          const filtered = kai !== 'all' || curSets.length > 0;
+          if (tocCard) tocCard.classList.toggle('hidden', filtered);
           // ステータス表示
-          if (kai === 'all') {
+          if (!filtered) {
             statusEl.classList.remove('on');
             statusEl.innerHTML = '';
           } else {
-            const n = document.querySelectorAll('.qa:not(.hidden)').length;
+            const n = shownQa.length;
+            const kaiLabel = kai !== 'all' ? '「その' + kai + '」の' : '';
+            const wordLabel = curSets.length ? '「' + findQ.value.trim().replace(/[<>&"]/g, '') + '」を含む' : '';
+            const label = kaiLabel && wordLabel ? '「その' + kai + '」のうち' + wordLabel : (kaiLabel || wordLabel);
             statusEl.classList.add('on');
-            statusEl.innerHTML = '<span>「その' + kai + '」の' + n + '問を表示中</span>'
+            statusEl.innerHTML = '<span>' + label + n + '問を表示中</span>'
               + '<button type="button" id="clearFilter">すべて表示に戻す</button>';
-            document.getElementById('clearFilter').addEventListener('click', () => setFilter('all'));
+            document.getElementById('clearFilter').addEventListener('click', () => {
+              findQ.value = '';
+              curSets = [];
+              setFilter('all');
+            });
           }
           // ボタンのアクティブ表示
           bar.querySelectorAll('button').forEach(b => b.classList.toggle('active', b.dataset.kai === kai));
@@ -2084,6 +2198,15 @@
           refreshLabel();
         }
         window.addEventListener('hashchange', openFromHash);
+
+        let findTimer;
+        findQ.addEventListener('input', () => {
+          clearTimeout(findTimer);
+          findTimer = setTimeout(() => {
+            curSets = findQ.value.split(/[\s　]+/).map(norm).filter(Boolean).map(expand);
+            render();
+          }, 150);
+        });
 
         // 初期表示：#kai-N または ?kai=N を反映
         (function initFilter() {

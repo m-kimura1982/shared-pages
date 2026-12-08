@@ -71,7 +71,8 @@ body {
 .find-count { font-size: 13px; font-weight: 700; color: #5e6470; white-space: nowrap; }
 .find-empty { background: var(--white); border: 1px solid var(--border); border-radius: 8px; padding: 14px; font-size: 14px; color: #444; }
 .find-empty[hidden] { display: none; }
-mark.find-hit { background: #fff59d; color: inherit; padding: 0; }
+/* 当たった語の印は藤色（図解の淡色パレット。疑義解釈まとめと同じ。黄色は本文のマーカー専用） */
+mark.find-hit { background: #e5e0f2; color: #4b3f80; padding: 0 1px; border-radius: 2px; }
 
 /* テーブル */
 .tbl-wrap { overflow-x: auto; background: var(--white); border: 1px solid var(--border); border-radius: 8px; }
