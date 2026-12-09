@@ -7,16 +7,16 @@ window.__pageMeta = {
     "lastUpdated": "2026-10-29"
   },
   "事務スタッフ向け.html": {
-    "lastUpdated": "2026-11-08"
+    "lastUpdated": "2026-12-10"
   },
   "updates.html": {
-    "lastUpdated": "2026-12-09"
+    "lastUpdated": "2026-12-10"
   },
   "tools.html": {
     "lastUpdated": "2026-12-07"
   },
   "index.html": {
-    "lastUpdated": "2026-12-09"
+    "lastUpdated": "2026-12-10"
   },
   "加算まとめ.html": {
     "lastUpdated": "2026-12-08"
