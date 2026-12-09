@@ -128,7 +128,104 @@ table.main-tbl tbody > tr:first-child td { border-top: 1px solid var(--border); 
 .notes { font-size: 12px; color: #555; border-top: 1px solid var(--border); padding-top: 8px; }
 .notes p { margin-bottom: 4px; }
 
+/* ========= 項目カード（2026-12-09） =========
+   画面では表の代わりに項目ごとのカードで見せる（表は印刷用と、スクリプトが動かないときの控え）。
+   カードは下の表から組み立てるので、中身を直すときは表だけを直す。
+   ・加算名の帯はスクロールしても上に残る（在宅２のイのように長い項目で、何の項目か見失わないように）
+   ・表示文言の書き出しが「：」まで同じ行が続くときは、書き出しを1回だけ出して違う部分を並べる
+   ・☆「よく使う」で項目を登録し、登録した項目だけに絞れる（このページだけ。端末のブラウザに保存） */
+body.cards-on .tbl-wrap { display: none; }
+body.cards-on .page { max-width: 1000px; }
+/* PCの「表で一覧」：全体を見渡すときは表に戻す（スマホでは出さない） */
+@media (min-width: 641px) {
+  body.cards-on.table-mode .tbl-wrap { display: block; }
+  body.cards-on.table-mode .cards { display: none; }
+  body.cards-on.table-mode .page { max-width: 1400px; }
+}
+/* 絞り込み欄の下のボタン行 */
+.tool-row { flex-basis: 100%; display: flex; align-items: center; gap: 8px 10px; flex-wrap: wrap; }
+.tool-right { margin-left: auto; display: inline-flex; gap: 8px; flex-wrap: wrap; }
+.tool-row .toggle-btn { padding: 5px 14px; }
+/* 「よく使う項目だけ表示」にしている間、カードの上に出す */
+.fav-status { display: flex; align-items: center; gap: 6px 12px; flex-wrap: wrap; background: #fff8e6; border: 1px solid #ecd9a6; border-radius: 8px; padding: 8px 14px; font-size: 14px; font-weight: 700; }
+.fav-status[hidden] { display: none; }
+.fav-status svg { width: 15px; height: 15px; fill: #c99a2e; stroke: #c99a2e; stroke-width: 2; stroke-linejoin: round; vertical-align: -2px; margin-right: 4px; }
+.fav-status button { font-family: inherit; font-size: 13.5px; font-weight: 700; color: var(--blue); background: #fff; border: 1px solid var(--blue); border-radius: 20px; padding: 4px 14px; cursor: pointer; margin-left: auto; }
+/* 項目を読み進めて見出しが上に消えたら、番号と名前を1行にした帯を上に出す（高さ0の sticky に重ねるので本文は動かない） */
+.it-pin { position: sticky; top: var(--sn-header-h, 66px); z-index: 5; height: 0; }
+.it-pin-bar { position: absolute; left: -14px; right: -14px; top: 0; display: flex; align-items: center; gap: 8px; background: var(--white); border-bottom: 1px solid var(--border-dk); box-shadow: 0 2px 6px rgba(0,0,0,.06); padding: 6px 14px; visibility: hidden; }
+.it.pinned .it-pin-bar { visibility: visible; }
+.it-pin-bar .it-no { min-width: 22px; height: 22px; font-size: 12px; margin: 0; }
+.it-pin-name { flex: 1; min-width: 0; font-size: 14px; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cards { display: flex; flex-direction: column; gap: 14px; }
+.it { background: var(--white); border: 1px solid var(--border); border-radius: 10px; scroll-margin-top: calc(var(--sn-header-h, 66px) + 10px); }
+.it-head {
+  display: flex; align-items: flex-start; gap: 10px;
+  background: var(--white); border-bottom: 1px solid var(--border-dk); border-radius: 10px 10px 0 0;
+  padding: 10px 14px 9px;
+}
+.it-no { flex-shrink: 0; min-width: 26px; height: 26px; padding: 0 5px; border-radius: 7px; background: #dfe9f6; color: #2a5580; font-size: 13px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; margin-top: 1px; }
+.it-ttl { flex: 1; min-width: 0; }
+.it-act { font-size: 16px; font-weight: 900; line-height: 1.5; }
+.it-meta { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+.it-meta .it-fav { margin-left: auto; }
+.it-sub { font-size: 12px; color: #5e6470; font-weight: 500; }
+.it-sub span + span::before { content: "｜"; margin: 0 6px; color: #9ca3af; }
+.it-fav {
+  flex-shrink: 0; display: inline-flex; align-items: center; gap: 4px;
+  background: #fff; border: 1px solid var(--blue); border-radius: 100px;
+  padding: 4px 11px 4px 9px; cursor: pointer;
+  font-family: inherit; font-size: 12.5px; font-weight: 700; color: var(--blue); line-height: 1.5; white-space: nowrap;
+}
+.it-fav:hover { background: #f0f4fa; }
+.it-fav svg, .fav-only svg { width: 14px; height: 14px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linejoin: round; }
+/* 登録済みはサイトのお気に入りと同じ色（淡い黄＋薄い枠＋金の★＋黒文字） */
+.it-fav[aria-pressed="true"], .fav-only[aria-pressed="true"] { background: #fff8e6; border-color: #ecd9a6; color: #222; }
+.it-fav[aria-pressed="true"] svg, .fav-only[aria-pressed="true"] svg { fill: #c99a2e; stroke: #c99a2e; }
+.it-body { padding: 4px 14px 12px; position: relative; }
+.blk { display: grid; grid-template-columns: 2fr 3fr; gap: 6px 18px; padding: 10px 0; }
+.blk + .blk { border-top: 1px dashed var(--border); }
+.blk-lbl { font-size: 12px; font-weight: 700; color: #5e6470; margin-bottom: 3px; }
+.blk-desc-body { font-size: 14px; line-height: 1.75; }
+.cmts { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+.cmt { display: flex; align-items: baseline; gap: 8px; background: var(--box-gray); border-radius: 6px; padding: 5px 10px; font-size: 14px; line-height: 1.6; }
+.cmt-text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.cmt-code { flex-shrink: 0; font-size: 11.5px; color: #5e6470; font-variant-numeric: tabular-nums; }
+.cmt-kami { flex-shrink: 0; font-size: 11.5px; font-weight: 700; color: #444; border: 1px solid var(--border-dk); border-radius: 4px; padding: 0 5px; }
+.codes-hidden .cmt-code, .codes-hidden .cmt-kami { display: none; }
+/* 書き出しが同じ行のまとまり：書き出しを1回だけ出し、下に違う部分を並べる */
+.cmt-grp { background: var(--box-gray); border-radius: 6px; padding: 6px 10px 8px; }
+.cmt-head { font-size: 13px; font-weight: 700; color: #444; margin-bottom: 4px; overflow-wrap: anywhere; }
+.cmt-grp .cmts { gap: 3px; }
+.cmt-grp .cmt { background: var(--white); border: 1px solid var(--border); padding: 4px 10px; }
+
+.fav-only {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-family: inherit; font-size: 13px; font-weight: 700; color: var(--blue);
+  background: #fff; border: 1px solid var(--blue); border-radius: 20px; padding: 6px 14px 6px 12px; cursor: pointer;
+}
+.fav-only:hover { background: #f0f4fa; }
+.fav-only[hidden], .toggle-btn[hidden] { display: none; }
+.fav-note { font-size: 12px; color: #5e6470; }
+.find-empty .fav-reset { font-family: inherit; font-size: 13px; font-weight: 700; color: var(--blue); background: none; border: none; padding: 0; margin-left: 6px; cursor: pointer; text-decoration: underline; }
+
 /* ========= モバイル ========= */
+@media (max-width: 640px) {
+  body.cards-on { font-size: 14px; }
+  .it-head { padding: 8px 10px 7px; gap: 8px; }
+  .it-pin { top: var(--sn-header-h, 57px); }
+  .lbl-long { display: none; }
+  .it-pin-bar { left: -10px; right: -10px; padding: 6px 10px; }
+  .find-bar { padding: 10px 12px; gap: 8px; }
+  .tool-row .toggle-btn, .fav-only { font-size: 12.5px; padding: 6px 12px; }
+  .it-act { font-size: 15px; }
+  .it-fav { padding: 6px 10px 6px 8px; }   /* 指で押せる高さ */
+  .it-body { padding: 2px 10px 10px; }
+  .blk { grid-template-columns: 1fr; gap: 8px; }
+  .blk-desc-body, .cmt { font-size: 14px; }
+  .cmt-grp { padding: 6px 8px 8px; }
+  .cmt-grp .cmt { padding: 4px 8px; }
+}
 @media (max-width: 768px) {
   body { font-size: 13px; padding: 14px 10px 40px; }
   .title-wrap h1 { font-size: 16px; }
@@ -154,7 +251,8 @@ table.main-tbl tbody > tr:first-child td { border-top: 1px solid var(--border); 
   .page { gap: 5px; max-width: none; }
   .title-wrap h1 { font-size: 11px; }
   .title-wrap p  { font-size: 7.5px; }
-  .toggle-bar { display: none; }
+  .toggle-bar, .find-bar, .find-empty, .fav-status, .cards { display: none !important; }
+  body.cards-on .tbl-wrap { display: block; }   /* 印刷は今までどおり表で出す */
   .tbl-wrap  { border-radius: 0; overflow: visible; border: 1px solid var(--border-dk); }
   table.main-tbl { font-size: 7.5px; }
   table.main-tbl thead th { font-size: 7px; padding: 4px 3px; }
@@ -178,13 +276,19 @@ table.main-tbl tbody > tr:first-child td { border-top: 1px solid var(--border); 
 <div class="find-bar">
   <input type="search" id="find-q" placeholder="加算名で絞り込む（例：残薬、特管）" autocomplete="off" aria-label="項目を絞り込む">
   <span class="find-count" id="find-count" aria-live="polite"></span>
+  <div class="tool-row">
+    <button class="fav-only" id="fav-only" type="button" aria-pressed="false" hidden></button>
+    <span class="fav-note" id="fav-note" hidden>☆で「よく使う」に登録できます</span>
+    <span class="tool-right">
+      <button class="toggle-btn" id="toggle-codes" type="button" aria-pressed="false">コ<span class="lbl-long">メントコ</span>ードも表示</button>
+      <button class="toggle-btn" id="toggle-table" type="button" aria-pressed="false" hidden>表で一覧</button>
+    </span>
+  </div>
 </div>
 
-<div class="toggle-bar">
-  <span class="toggle-label">表示モード：</span>
-  <button class="toggle-btn active" id="toggle-codes" aria-pressed="true">記載事項のみ表示（推奨）</button>
-  <span class="toggle-note">クリックでコード列（レセ電算コード等）の表示／非表示を切替</span>
-</div>
+<div class="fav-status" id="fav-status" hidden></div>
+
+<div class="cards" id="cards"></div>
 
 <div class="tbl-wrap">
 <table class="main-tbl">
@@ -504,56 +608,238 @@ table.main-tbl tbody > tr:first-child td { border-top: 1px solid var(--border); 
   // 各項目の先頭行（c-noを持つ行）にitem-startクラスを付与＋項番を自動採番（DOM順）
   // → 項目を挿入/削除しても番号は自動で振り直される（手動の番号ずらし不要）
   const tbody = document.querySelector('table.main-tbl tbody');
-  if (tbody) {
-    let itemNo = 0;
-    tbody.querySelectorAll('tr').forEach(tr => {
-      const noCell = tr.querySelector('td.c-no');
-      if (noCell) { tr.classList.add('item-start'); noCell.textContent = ++itemNo; }
-    });
-    // 見出しの項目数も同じ数え方で出す（手書きの数がずれないように）
-    const total = document.getElementById('item-total');
-    if (total) total.textContent = itemNo;
-  }
+  if (!tbody) return;
+  let itemNo = 0;
+  tbody.querySelectorAll('tr').forEach(tr => {
+    const noCell = tr.querySelector('td.c-no');
+    if (noCell) { tr.classList.add('item-start'); noCell.textContent = ++itemNo; }
+  });
+  // 見出しの項目数も同じ数え方で出す（手書きの数がずれないように）
+  const totalEl = document.getElementById('item-total');
+  if (totalEl) totalEl.textContent = itemNo;
 
   const body = document.body;
-  const btn = document.getElementById('toggle-codes');
-  // 初期状態：コード列を隠す（記載事項のみ表示）
-  body.classList.add('codes-hidden');
-  function update() {
-    const hidden = body.classList.contains('codes-hidden');
-    btn.textContent = hidden ? '記載事項のみ表示（推奨）' : 'コード詳細を含めて表示';
-    btn.setAttribute('aria-pressed', hidden ? 'true' : 'false');
-    btn.classList.toggle('active', hidden);
-  }
-  btn.addEventListener('click', function() {
-    body.classList.toggle('codes-hidden');
-    update();
-  });
-  update();
-
-  // ---- 打てば絞れる欄 ----
-  // 項目（先頭行 item-start から次の先頭行の手前まで）を1まとまりにして、その中の文字で絞る。
-  // 全角半角・ひらがなカタカナの違いは無視する（「ざんやく」では当たらない。漢字の読みは持っていない）。
-  const q = document.getElementById('find-q');
-  const count = document.getElementById('find-count');
-  const tbl = document.querySelector('.tbl-wrap');
-  if (!tbody || !q) return;
-  const empty = document.createElement('div');
-  empty.className = 'find-empty';
-  empty.hidden = true;
-  tbl.parentNode.insertBefore(empty, tbl.nextSibling);
-
   const norm = s => s.normalize('NFKC').toLowerCase()
     .replace(/[ぁ-ゖ]/g, c => String.fromCharCode(c.charCodeAt(0) + 0x60))
     .replace(/\s+/g, '');
-  const groups = [];
+  const txt = el => (el ? el.textContent.trim() : '');
+
+  // ---- 表を読む：項目 → 記載事項のまとまり → 表示文言の行 ----
+  const items = [];
+  let it = null, blk = null;
   tbody.querySelectorAll('tr').forEach(tr => {
-    if (tr.classList.contains('item-start') || !groups.length) groups.push({ rows: [], text: '' });
-    const g = groups[groups.length - 1];
-    g.rows.push(tr);
-    g.text += norm(tr.textContent);
+    const no = tr.querySelector('td.c-no');
+    if (no) {
+      const ku = tr.querySelector('td.c-ku');
+      it = {
+        no: no.textContent,
+        actHTML: tr.querySelector('td.c-act').innerHTML,
+        act: txt(tr.querySelector('td.c-act')),
+        ku: ku ? ku.innerHTML.split(/<br\s*\/?>/i).map(s => s.trim()).filter(Boolean).join('・') : '',
+        r8: txt(tr.querySelector('td.c-r8')),
+        blocks: [],
+        rows: []
+      };
+      items.push(it);
+    }
+    if (!it) return;
+    it.rows.push(tr);
+    const desc = tr.querySelector('td.c-desc');
+    if (desc || !blk) { blk = { descHTML: desc ? desc.innerHTML : '', desc: txt(desc), cmts: [] }; it.blocks.push(blk); }
+    blk.cmts.push({ code: txt(tr.querySelector('td.c-code')), disp: txt(tr.querySelector('td.c-disp')), kami: txt(tr.querySelector('td.c-kami')) });
   });
-  const total = groups.length;
+
+  // ---- カードを組み立てる ----
+  const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2.8 14.9 8.9 21.5 9.7 16.6 14.2 17.9 20.8 12 17.5 6.1 20.8 7.4 14.2 2.5 9.7 9.1 8.9" /></svg>';
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  function cmtRow(c, text) {
+    const li = el('li', 'cmt');
+    li.appendChild(el('span', 'cmt-text', text));
+    if (c.kami) li.appendChild(el('span', 'cmt-kami', '紙レセのみ記載'));
+    if (c.code) li.appendChild(el('span', 'cmt-code', c.code));
+    return li;
+  }
+  // 書き出し（最初の全角「：」まで）が同じ行が2行以上続いたら、書き出しを1回だけ出す
+  function buildCmts(cmts) {
+    const ul = el('ul', 'cmts');
+    const head = c => { const i = c.disp.indexOf('：'); return i > 0 ? c.disp.slice(0, i + 1) : ''; };
+    for (let i = 0; i < cmts.length;) {
+      const h = head(cmts[i]);
+      let j = i + 1;
+      if (h) while (j < cmts.length && head(cmts[j]) === h) j++;
+      if (h && j - i >= 2) {
+        const li = el('li', 'cmt-grp');
+        li.appendChild(el('div', 'cmt-head', h));
+        const sub = el('ul', 'cmts');
+        cmts.slice(i, j).forEach(c => sub.appendChild(cmtRow(c, c.disp.slice(h.length))));
+        li.appendChild(sub);
+        ul.appendChild(li);
+        i = j;
+      } else { ul.appendChild(cmtRow(cmts[i], cmts[i].disp)); i++; }
+    }
+    return ul;
+  }
+
+  const FAV_KEY = 'beppyo1-tekiyo-fav-v1';
+  const FAVONLY_KEY = 'beppyo1-tekiyo-favonly-v1';
+  const loadFav = () => { try { return new Set(JSON.parse(localStorage.getItem(FAV_KEY) || '[]')); } catch (e) { return new Set(); } };
+  const saveFav = () => { try { localStorage.setItem(FAV_KEY, JSON.stringify([...fav])); } catch (e) {} };
+  let fav = loadFav();
+
+  const wrap = document.getElementById('cards');
+  const seen = {};
+  items.forEach(it => {
+    // 登録の鍵は名称（項番は項目の追加で変わるため）。同じ名称があれば区分を足す
+    let key = norm(it.act);
+    if (seen[key]) key += '|' + norm(it.ku);
+    seen[key] = true;
+    it.key = key;
+
+    const sec = el('section', 'it');
+    sec.id = 'item-' + it.no;
+    const head = el('div', 'it-head');
+    head.appendChild(el('span', 'it-no', it.no));
+    const ttl = el('div', 'it-ttl');
+    const act = el('h2', 'it-act'); act.innerHTML = it.actHTML; ttl.appendChild(act);
+    const sub = el('div', 'it-sub');
+    if (it.ku) sub.appendChild(el('span', '', '区分 ' + it.ku));
+    if (it.r8 === '※') sub.appendChild(el('span', '', '※ 段階的施行'));
+    // 「よく使う」は区分の行の右端に置く（名前の横に置くと、長い名前が細く折り返される）
+    const meta = el('div', 'it-meta');
+    meta.appendChild(sub);
+    const btn = el('button', 'it-fav');
+    btn.type = 'button';
+    meta.appendChild(btn);
+    ttl.appendChild(meta);
+    head.appendChild(ttl);
+    sec.appendChild(head);
+
+    const bodyEl = el('div', 'it-body');
+    const pin = el('div', 'it-pin');
+    pin.setAttribute('aria-hidden', 'true');
+    const pinBar = el('div', 'it-pin-bar');
+    pinBar.appendChild(el('span', 'it-no', it.no));
+    pinBar.appendChild(el('span', 'it-pin-name', it.act));
+    pin.appendChild(pinBar);
+    bodyEl.appendChild(pin);
+    it.blocks.forEach(b => {
+      const bl = el('div', 'blk');
+      const d = el('div', 'blk-desc');
+      d.appendChild(el('div', 'blk-lbl', '記載事項'));
+      const db = el('div', 'blk-desc-body'); db.innerHTML = b.descHTML; d.appendChild(db);
+      const c = el('div', 'blk-cmts');
+      c.appendChild(el('div', 'blk-lbl', 'レセプトの表示文言'));
+      c.appendChild(buildCmts(b.cmts));
+      bl.appendChild(d); bl.appendChild(c);
+      bodyEl.appendChild(bl);
+    });
+    sec.appendChild(bodyEl);
+    wrap.appendChild(sec);
+
+    it.el = sec;
+    it.btn = btn;
+    it.text = norm([it.act, it.ku].concat(...it.blocks.map(b => [b.desc].concat(b.cmts.map(c => c.code + c.disp)))).join(' '));
+    btn.addEventListener('click', () => {
+      if (fav.has(it.key)) fav.delete(it.key); else fav.add(it.key);
+      saveFav(); syncFav(it); syncFavBar();
+    });
+    syncFav(it);
+  });
+  body.classList.add('cards-on');
+
+  function syncFav(it) {
+    const on = fav.has(it.key);
+    it.btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    it.btn.setAttribute('aria-label', (on ? 'よく使う項目から外す：' : 'よく使う項目に登録：') + it.act);
+    it.btn.title = on ? '押すと「よく使う」から外れます' : '「よく使う」に登録';
+    it.btn.innerHTML = STAR + '<span class="lbl">' + (on ? '登録済み' : 'よく使う') + '</span>';
+  }
+
+  // ---- 表示の切り替え ----
+  const codesBtn = document.getElementById('toggle-codes');
+  body.classList.add('codes-hidden');   // 初期状態：コードは隠す（表示文言だけ）
+  codesBtn.style.marginLeft = 'auto';
+  codesBtn.addEventListener('click', () => {
+    const show = body.classList.toggle('codes-hidden') === false;
+    codesBtn.setAttribute('aria-pressed', show ? 'true' : 'false');
+    codesBtn.classList.toggle('active', show);
+  });
+
+  const favOnlyBtn = document.getElementById('fav-only');
+  const favNote = document.getElementById('fav-note');
+  let favOnly = false;
+  try { favOnly = localStorage.getItem(FAVONLY_KEY) === '1'; } catch (e) {}
+  if (![...fav].length) favOnly = false;
+  const favStatus = document.getElementById('fav-status');
+  const favCount = () => items.filter(it => fav.has(it.key)).length;
+  function syncFavBar() {
+    const n = favCount();
+    // 1件も登録がないときはボタンを出さず、登録のしかただけを出す
+    favOnlyBtn.hidden = n === 0;
+    favNote.hidden = n > 0;
+    favOnlyBtn.setAttribute('aria-pressed', favOnly ? 'true' : 'false');
+    favOnlyBtn.innerHTML = STAR + '<span>よく使う項目だけ表示（' + n + '）</span>';
+    // 絞っている間は、カードの上に「表示中」と戻し方を出す
+    favStatus.hidden = !favOnly;
+    favStatus.innerHTML = '<span>' + STAR + 'よく使う項目だけ表示中（' + n + '件）</span><button type="button">すべての項目を表示</button>';
+    favStatus.querySelector('button').addEventListener('click', () => setFavOnly(false));
+  }
+  function setFavOnly(on) {
+    favOnly = on;
+    try { localStorage.setItem(FAVONLY_KEY, favOnly ? '1' : '0'); } catch (e) {}
+    syncFavBar(); run();
+  }
+  favOnlyBtn.addEventListener('click', () => setFavOnly(!favOnly));
+  syncFavBar();
+
+  // ---- PCの「表で一覧」（全体を見渡すとき用。スマホでは CSS で効かない） ----
+  const TABLE_KEY = 'beppyo1-tekiyo-table-v1';
+  const tableBtn = document.getElementById('toggle-table');
+  const mqPC = window.matchMedia('(min-width: 641px)');
+  function setTable(on, save) {
+    body.classList.toggle('table-mode', on);
+    tableBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    tableBtn.classList.toggle('active', on);
+    tableBtn.textContent = on ? 'カードで表示' : '表で一覧';
+    if (save) try { localStorage.setItem(TABLE_KEY, on ? '1' : '0'); } catch (e) {}
+  }
+  const syncTableBtn = () => { tableBtn.hidden = !mqPC.matches; };
+  mqPC.addEventListener('change', syncTableBtn); syncTableBtn();
+  let tableOn = false;
+  try { tableOn = localStorage.getItem(TABLE_KEY) === '1'; } catch (e) {}
+  setTable(tableOn, false);
+  tableBtn.addEventListener('click', () => setTable(!body.classList.contains('table-mode'), true));
+
+  // ---- 見出しが上に消えたら、1行の帯を出す ----
+  let ticking = false;
+  function updatePins() {
+    ticking = false;
+    const top = document.querySelector('.sn-header');
+    const hb = top ? top.getBoundingClientRect().bottom : 0;
+    items.forEach(it => {
+      if (it.el.hidden) return;
+      const r = it.el.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > innerHeight) { it.el.classList.remove('pinned'); return; }
+      const head = it.el.firstChild.getBoundingClientRect();
+      // 見出しが隠れ、かつカードの残りが帯より十分あるときだけ出す
+      it.el.classList.toggle('pinned', head.bottom < hb + 4 && r.bottom > hb + 60);
+    });
+  }
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(updatePins); } };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+
+  // ---- 打てば絞れる欄 ----
+  // 項目ごとに、その中の文字で絞る。
+  // 全角半角・ひらがなカタカナの違いは無視する（「ざんやく」では当たらない。漢字の読みは持っていない）。
+  const q = document.getElementById('find-q');
+  const count = document.getElementById('find-count');
+  const empty = document.createElement('div');
+  empty.className = 'find-empty';
+  empty.hidden = true;
+  wrap.parentNode.insertBefore(empty, wrap.nextSibling);
+
+  const total = items.length;
   const origHTML = new Map();
   // 現場の言い方 → 表の中の正式な言い方（表にない言葉で打っても当たるように）
   // 「ハイリスク」は入れない（特定薬剤管理指導加算１は摘要欄の記載がなく、２・３だけが出て誤解を招く）
@@ -568,10 +854,10 @@ table.main-tbl tbody > tr:first-child td { border-top: 1px solid var(--border); 
   const expand = w => { const a = aliasOf(w); return a ? [w, a] : [w]; };
 
   function unmark() {
-    origHTML.forEach((html, td) => { td.innerHTML = html; });
+    origHTML.forEach((html, node) => { node.innerHTML = html; });
     origHTML.clear();
   }
-  // 記載事項・名称のセルの中で、打った語に印を付ける（文字だけの所に限る）
+  // 名称・記載事項・表示文言の中で、打った語に印を付ける（文字だけの所に限る）
   function markIn(td, words) {
     const walker = document.createTreeWalker(td, NodeFilter.SHOW_TEXT);
     const nodes = [];
@@ -608,23 +894,39 @@ table.main-tbl tbody > tr:first-child td { border-top: 1px solid var(--border); 
     const sets = words.map(expand);
     const marks = [].concat(...sets);
     let shown = 0;
-    groups.forEach(g => {
-      const ok = sets.every(set => set.some(w => g.text.includes(w)));
-      g.rows.forEach(tr => { tr.style.display = ok ? '' : 'none'; });
+    items.forEach(it => {
+      const ok = sets.every(set => set.some(w => it.text.includes(w))) && (!favOnly || fav.has(it.key));
+      it.el.hidden = !ok;
+      it.rows.forEach(tr => { tr.style.display = ok ? '' : 'none'; });
       if (ok) {
         shown++;
-        if (words.length) g.rows.forEach(tr => tr.querySelectorAll('td.c-act, td.c-desc, td.c-disp').forEach(td => markIn(td, marks)));
+        if (words.length) it.el.querySelectorAll('.it-act, .blk-desc-body, .cmt-head, .cmt-text').forEach(n => markIn(n, marks));
       }
     });
-    count.textContent = words.length ? total + '項目中 ' + shown + '項目' : '';
-    empty.hidden = !(words.length && !shown);
-    empty.textContent = '当てはまる項目がありません。加算名の一部（例：「残薬」「服用薬剤」）や別の言い方で試してください。';
+    count.textContent = (words.length || favOnly) ? total + '項目中 ' + shown + '項目' : '';
+    empty.hidden = shown > 0;
+    empty.textContent = '';
+    if (!shown && favOnly && !fav.size) {
+      empty.append('「よく使う」に登録した項目がまだありません。各項目の右上の☆で登録できます。');
+    } else if (!shown) {
+      empty.append(favOnly ? '「よく使う」に登録した項目の中に、当てはまるものがありません。'
+        : '当てはまる項目がありません。加算名の一部（例：「残薬」「服用薬剤」）や別の言い方で試してください。');
+    }
+    if (!shown && favOnly) {
+      const b = el('button', 'fav-reset', 'すべての項目を表示する');
+      b.type = 'button';
+      b.addEventListener('click', () => setFavOnly(false));
+      empty.appendChild(b);
+    }
   }
   let timer;
   q.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(run, 120); });
   // ?q=○○ で開いたら、その言葉で絞った状態にする（加算ページからのリンク用）
   const pre = new URLSearchParams(location.search).get('q');
-  if (pre) { q.value = pre; run(); }
+  // 加算ページから来たときは、「よく使う項目だけ」にしていても全項目から探す（今回だけ。設定は残す）
+  if (pre) { q.value = pre; favOnly = false; syncFavBar(); }
+  run();
+  updatePins();
 })();
 </script>
 
