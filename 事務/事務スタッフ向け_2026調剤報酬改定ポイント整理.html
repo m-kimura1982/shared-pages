@@ -100,7 +100,7 @@ tr:last-child td { border-bottom:none; }
 .sticky-toc { display:none; }
 
 /* アンカーリンクのスクロール位置をヘッダー分ずらす */
-[id] { scroll-margin-top: 72px; }
+[id] { scroll-margin-top: calc(var(--sn-header-h, 66px) + 6px); }
 
 /* ===== PC 2カラム＋スティッキー目次（880px以上） ===== */
 @media (min-width:880px) {

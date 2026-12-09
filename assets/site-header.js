@@ -685,6 +685,21 @@
   container.innerHTML = headerHtml.trim();
   document.body.insertBefore(container.firstChild, document.body.firstChild);
 
+  // ヘッダーの実際の高さを --sn-header-h に入れる（2026-12-09）。
+  // 約700〜900pxの幅ではメニューが2段に折り返して高さが111pxほどになり、
+  // CSSの決め打ち（66px）では #見出し へ飛んだとき見出しがヘッダーの裏に隠れていた。
+  // 幅を変えたときやフォントの読み込みで高さが変わっても追いかける。
+  const snHeader = document.querySelector('.sn-header');
+  if (snHeader) {
+    const setH = () => {
+      const h = Math.round(snHeader.getBoundingClientRect().height);
+      if (h > 0) document.documentElement.style.setProperty('--sn-header-h', h + 'px');
+    };
+    setH();
+    if (window.ResizeObserver) new ResizeObserver(setH).observe(snHeader);
+    else window.addEventListener('resize', setH);
+  }
+
   // スマホで柱が横に流れるとき、いまいる柱が見える位置まで送っておく
   const pillarHere = document.querySelector('.sn-pillars-list a.sn-here');
   if (pillarHere) {

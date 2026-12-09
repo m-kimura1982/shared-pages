@@ -43,7 +43,7 @@
     '  white-space:nowrap; max-width:100%; }',
     '.page-toc a:hover { background:#f2f7fc; }',
     /* 共通ヘッダーが sticky なので、アンカーで飛んだとき見出しが隠れないようにする */
-    '.page .card, .page details.fold, section[id] { scroll-margin-top:76px; }',
+    '.page .card, .page details.fold, section[id] { scroll-margin-top:calc(var(--sn-header-h, 66px) + 10px); }',
     /* 目次の開閉（スマホだけ閉じる）。
        PC は open のままで取っ手を隠すので、今までのチップ表示と同じ。
        375px幅では目次チップが137〜351pxあり、服薬管理指導料（15項目）は
@@ -68,7 +68,7 @@
     '  details.toc-fold > .page-toc { padding:11px 11px 12px; }',
     /* 長い見出しのチップが画面幅を超えて横スクロールを起こすので、狭い画面では折り返す */
     '  .page-toc a { font-size:11.5px; padding:4px 10px; white-space:normal; border-radius:14px; }',
-    '  .page .card, .page details.fold, section[id] { scroll-margin-top:64px; }',
+    '  .page .card, .page details.fold, section[id] { scroll-margin-top:calc(var(--sn-header-h, 57px) + 7px); }',
     '}',
     '@media print { .page-toc-wrap { display:none; } }'
   ].join('\n');

@@ -56,7 +56,7 @@ body { font-family:"Noto Sans JP",sans-serif; background:var(--bg); color:var(--
 .grp { background:var(--white); border:var(--bw) solid var(--border); border-radius:var(--radius); overflow:hidden; }
 .grp + .grp { margin-top:10px; }
 /* 開いたカテゴリーへスクロールしたとき、共通ヘッダーに隠れないようにする */
-.grp { scroll-margin-top:70px; }
+.grp { scroll-margin-top:calc(var(--sn-header-h, 66px) + 4px); }
 details.grp.fold-in { border:var(--bw) solid var(--border); border-radius:var(--radius); overflow:hidden; }
 details.grp.fold-in > summary { padding:12px 14px 12px var(--pad-card); gap:11px; flex-wrap:wrap; }
 /* 「まとめページへ」を右に寄せ、「開く」はその右隣に置く（両方が左の余白を取り合って中央に寄るため） */

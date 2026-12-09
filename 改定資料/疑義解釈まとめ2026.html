@@ -27,7 +27,7 @@
       .page-title-left h1 { font-size:var(--text-xl); font-weight:900; letter-spacing:-0.01em; }
       .page-title-left p { font-size:var(--text-sm); font-weight:500; color:var(--txt-2); margin-top:4px; }
 
-      .card { background:var(--white); border:var(--bw) solid var(--border); border-radius:var(--radius); padding:var(--pad-card); scroll-margin-top:76px; }
+      .card { background:var(--white); border:var(--bw) solid var(--border); border-radius:var(--radius); padding:var(--pad-card); scroll-margin-top:calc(var(--sn-header-h, 66px) + 10px); }
       .card-title { font-size:var(--text-lg); font-weight:900; border-bottom:var(--bw-h) solid var(--border-dk); padding-bottom:8px; margin-bottom:14px; display:flex; align-items:center; gap:11px; flex-wrap:wrap; }
       .card-title::before { content:""; width:4px; height:1.05em; border-radius:2px; background:var(--blue); flex-shrink:0; }
       .card-title .qual { font-size:var(--text-sm); font-weight:700; color:var(--txt-3); }
@@ -76,7 +76,7 @@
       .issue-table tr:last-child td { border-bottom:none; }
 
       /* ===== Q&A（Q要旨＋結論は常時表示、原文とポイントは折りたたみ） ===== */
-      .qa { border:var(--bw-h) solid var(--border); border-radius:var(--radius); overflow:hidden; margin-bottom:12px; scroll-margin-top:76px; }
+      .qa { border:var(--bw-h) solid var(--border); border-radius:var(--radius); overflow:hidden; margin-bottom:12px; scroll-margin-top:calc(var(--sn-header-h, 66px) + 10px); }
       .qa:last-child { margin-bottom:0; }
       .qa-head { background:#eef4fb; padding:13px 15px; display:flex; gap:11px; align-items:flex-start; font-size:var(--text-sm); font-weight:700; flex-wrap:wrap; }
       .qa-head .qtext { flex:1; min-width:200px; }
