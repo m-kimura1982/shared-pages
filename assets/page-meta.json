@@ -6,9 +6,6 @@
   "404.html": {
     "lastUpdated": "2026-10-29"
   },
-  "事務スタッフ向け.html": {
-    "lastUpdated": "2026-12-10"
-  },
   "updates.html": {
     "lastUpdated": "2026-12-10"
   },
@@ -20,6 +17,9 @@
   },
   "加算まとめ.html": {
     "lastUpdated": "2026-12-08"
+  },
+  "事務スタッフ向け.html": {
+    "lastUpdated": "2026-12-10"
   },
   "checklists.html": {
     "lastUpdated": "2026-12-03"
@@ -190,13 +190,13 @@
   "加算まとめ/服用薬剤調整支援料２_2026改定.html": {
     "lastUpdated": "2026-10-28"
   },
-  "加算まとめ/在宅患者訪問薬剤管理指導料.html": {
-    "lastUpdated": "2026-11-08",
-    "newUntil": "2026-08-26"
-  },
   "加算まとめ/外来服薬支援料2.html": {
     "lastUpdated": "2026-10-28",
     "newUntil": "2026-08-20"
+  },
+  "加算まとめ/在宅患者訪問薬剤管理指導料.html": {
+    "lastUpdated": "2026-12-10",
+    "newUntil": "2026-08-26"
   },
   "加算まとめ/在宅患者医療用麻薬持続注射療法加算.html": {
     "lastUpdated": "2026-10-27",
@@ -329,11 +329,11 @@
     "lastUpdated": "2026-12-08"
   },
   "改定資料/疑義解釈まとめ2026.html": {
-    "lastUpdated": "2026-12-08",
+    "lastUpdated": "2026-12-10",
     "newUntil": "2026-11-04"
   },
   "改定資料/別表Ⅰ_調剤報酬明細書摘要欄記載事項2026.html": {
-    "lastUpdated": "2026-12-09"
+    "lastUpdated": "2026-12-10"
   },
   "チェックリスト/選定療養_実務チェックリスト.html": {
     "lastUpdated": "2026-12-03",
@@ -409,7 +409,7 @@
     "newUntil": "2026-12-14"
   },
   "ツール/gigi-search.html": {
-    "lastUpdated": "2026-12-09",
+    "lastUpdated": "2026-12-10",
     "newUntil": "2026-07-25"
   },
   "ナレッジ/調剤報酬QA.html": {
