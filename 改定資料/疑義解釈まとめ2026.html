@@ -162,7 +162,7 @@
 
       <div class="intro-bar">
         <div class="intro">
-          厚労省の疑義解釈（事務連絡）のうち、薬局に関係する問を項目別に整理しています。<strong>要旨と結論は常時表示</strong>し、原文の全文とポイントは「原文とポイント」を開くと確認できます。廃止・訂正された問は最新の内容に置き換えて掲載しています。全診療科・過去年度分は<a href="../ツール/gigi-search.html" style="color:var(--blue); font-weight:700;">疑義解釈 全文検索</a>から検索できます。
+          厚労省の疑義解釈（事務連絡）のうち、薬局に関係する問を項目別に整理しています。<strong>要旨と結論は常時表示</strong>し、原文の全文とポイントは「原文とポイント」を開くと確認できます。廃止・訂正された問は最新の内容に置き換えて掲載しています。全診療科・過去年度分は<a href="../ツール/gigi-search.html" style="color:var(--blue); font-weight:700;">疑義解釈 検索ツール</a>から検索できます。
         </div>
         <button type="button" class="toggle-all" id="toggleAll">すべて開く</button>
       </div>
@@ -1975,7 +1975,7 @@
     <div class="ref-links">
       <div class="row">
         <span class="lab">関連：</span>
-        <a href="../ツール/gigi-search.html">疑義解釈 全文検索</a>
+        <a href="../ツール/gigi-search.html">疑義解釈 検索ツール</a>
         <a href="別添3_調剤報酬点数表に関する事項2026.html">別添３ 調剤報酬点数表に関する事項</a>
         <a href="../kaitei2026.html">2026改定 資料一覧</a>
       </div>
@@ -2065,7 +2065,7 @@
         const empty = document.createElement('div');
         empty.className = 'find-empty';
         empty.hidden = true;
-        empty.textContent = '当てはまる問がありません。別の言い方で試すか、発出回を「すべて」に戻してください。過去の年度や医科の問は「疑義解釈 全文検索」で探せます。';
+        empty.textContent = '当てはまる問がありません。別の言い方で試すか、発出回を「すべて」に戻してください。過去の年度や医科の問は「疑義解釈 検索ツール」で探せます。';
         statusEl.after(empty);
 
         function unmark() {

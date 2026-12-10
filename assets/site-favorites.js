@@ -1,7 +1,8 @@
 /**
  * お気に入り（localStorage）
  *
- * - 共通ヘッダーの右に「☆ お気に入り」ボタンを出す。押すと登録、もう一度押すと外す
+ * - パンくずの行の右端に「☆ お気に入りに追加」ボタンを出す。押すと登録、もう一度押すと外す
+ * - 登録は MAX 件まで。いっぱいのときは追加せず、一覧で外すよう知らせる（2026-12-10）
  * - 一覧は お気に入り.html（並べ替え・外す）と、トップの「探す」の欄に出す
  * - 保存はその端末のブラウザの中だけ（ログインなし）。ブラウザのデータを消すと消える
  * - 保険として、お気に入り.html のURLの末尾（?f=…。以前は #f=）に一覧を書き込む。
@@ -47,15 +48,19 @@
   /** 外したページを、外す前と同じ位置に戻す（お知らせの「元に戻す」） */
   function restore(file) {
     const list = load();
-    if (list.indexOf(file) !== -1) return;
+    if (list.indexOf(file) !== -1 || list.length >= MAX) return;
     const at = lastRemoved && lastRemoved.file === file ? Math.min(lastRemoved.at, list.length) : list.length;
     list.splice(at, 0, file);
     save(list);
   }
 
+  /** 戻り値：true＝追加した／false＝外した／null＝いっぱいで追加しなかった */
   function toggle(file) {
-    const list = load();
+    // 改名・削除されたページは数に入れない（いっぱいのまま外せなくなるのを防ぐ）
+    const PAGES = window.SITE_PAGES;
+    const list = PAGES ? load().filter((f) => PAGES[f] || f === file) : load();
     const i = list.indexOf(file);
+    if (i === -1 && list.length >= MAX) return null;
     if (i === -1) list.push(file);
     else { list.splice(i, 1); lastRemoved = { file: file, at: i }; }
     save(list);
@@ -215,7 +220,9 @@
       document.body.appendChild(el);
     }
     const url = encodeURI((window.SITE_ROOT || '') + FAV_PAGE);
-    el.innerHTML = added
+    el.innerHTML = added === null
+      ? `<span>お気に入りは${MAX}件までです。一覧で外してから追加してください</span><a href="${url}">一覧を見る ›</a>`
+      : added
       ? `<span>お気に入りに追加しました</span><a href="${url}">一覧を見る ›</a>`
       : '<span>お気に入りから外しました</span><a href="#" class="sn-fav-undo">元に戻す</a>';
     // 外したときは「元に戻す」で登録し直せるようにする（☆の押し間違いに気づけるように。2026-12-08）

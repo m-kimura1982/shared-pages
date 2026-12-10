@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>別表Ⅰ　調剤報酬明細書の「摘要」欄への記載事項等一覧</title>
-<meta name="search-keywords" content="摘要欄,レセコメ,コメントコード,レセプト表示文言,記載事項" />
+<meta name="search-keywords" content="別表1,別表一,摘要欄,レセコメ,コメントコード,レセプト表示文言,記載事項" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -133,7 +133,7 @@ table.main-tbl tbody > tr:first-child td { border-top: 1px solid var(--border); 
    カードは下の表から組み立てるので、中身を直すときは表だけを直す。
    ・加算名の帯はスクロールしても上に残る（在宅２のイのように長い項目で、何の項目か見失わないように）
    ・表示文言の書き出しが「：」まで同じ行が続くときは、書き出しを1回だけ出して違う部分を並べる
-   ・「ブックマーク」（しおりの印）で項目に印を付け、印を付けた項目だけに絞れる（このページだけ。端末のブラウザに保存）
+   ・「しおり」で項目に印を付け、印を付けた項目だけに絞れる（このページだけ。端末のブラウザに保存）
    ・押した後の色は淡い青。淡い黄と金の★はサイトの「お気に入り」専用なので使わない（2026-12-09 本人） */
 body.cards-on .tbl-wrap { display: none; }
 body.cards-on .page { max-width: 1000px; }
@@ -147,7 +147,7 @@ body.cards-on .page { max-width: 1000px; }
 .tool-row { flex-basis: 100%; display: flex; align-items: center; gap: 8px 10px; flex-wrap: wrap; }
 .tool-right { margin-left: auto; display: inline-flex; gap: 8px; flex-wrap: wrap; }
 .tool-row .toggle-btn { padding: 5px 14px; }
-/* 「ブックマークだけ表示」にしている間、カードの上に出す */
+/* 「しおりだけ表示」にしている間、カードの上に出す */
 .fav-status { display: flex; align-items: center; gap: 6px 12px; flex-wrap: wrap; background: #dfe9f6; border: 1px solid #9fbde0; border-radius: 8px; padding: 8px 14px; font-size: 14px; font-weight: 700; color: #2a5580; }
 .fav-status[hidden] { display: none; }
 .fav-status svg { width: 15px; height: 15px; fill: #1e5fa8; stroke: #1e5fa8; stroke-width: 2; stroke-linejoin: round; vertical-align: -2px; margin-right: 4px; }
@@ -280,7 +280,7 @@ body.cards-on .page { max-width: 1000px; }
   <span class="find-count" id="find-count" aria-live="polite"></span>
   <div class="tool-row">
     <button class="fav-only" id="fav-only" type="button" aria-pressed="false" hidden></button>
-    <span class="fav-note" id="fav-note" hidden>各項目の「ブックマーク」で印を付けられます</span>
+    <span class="fav-note" id="fav-note" hidden>各項目の「しおり」で印を付けられます</span>
     <span class="tool-right">
       <button class="toggle-btn" id="toggle-codes" type="button" aria-pressed="false">コ<span class="lbl-long">メントコ</span>ードも表示</button>
       <button class="toggle-btn" id="toggle-table" type="button" aria-pressed="false" hidden>表で一覧</button>
@@ -707,7 +707,7 @@ body.cards-on .page { max-width: 1000px; }
     const sub = el('div', 'it-sub');
     if (it.ku) sub.appendChild(el('span', '', '区分 ' + it.ku));
     if (it.r8 === '※') sub.appendChild(el('span', '', '※ 段階的施行'));
-    // 「ブックマーク」は区分の行の右端に置く（名前の横に置くと、長い名前が細く折り返される）
+    // 「しおり」は区分の行の右端に置く（名前の横に置くと、長い名前が細く折り返される）
     const meta = el('div', 'it-meta');
     meta.appendChild(sub);
     const btn = el('button', 'it-fav');
@@ -753,9 +753,9 @@ body.cards-on .page { max-width: 1000px; }
   function syncFav(it) {
     const on = fav.has(it.key);
     it.btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    it.btn.setAttribute('aria-label', (on ? 'ブックマークを外す：' : 'ブックマークする：') + it.act);
-    it.btn.title = on ? '押すとブックマークが外れます' : 'ブックマークする';
-    it.btn.innerHTML = MARK + '<span class="lbl">ブックマーク</span>';
+    it.btn.setAttribute('aria-label', (on ? 'しおりを外す：' : 'しおりを付ける：') + it.act);
+    it.btn.title = on ? '押すとしおりが外れます' : 'しおりを付ける';
+    it.btn.innerHTML = MARK + '<span class="lbl">しおり</span>';
   }
 
   // ---- 表示の切り替え ----
@@ -781,10 +781,10 @@ body.cards-on .page { max-width: 1000px; }
     favOnlyBtn.hidden = n === 0;
     favNote.hidden = n > 0;
     favOnlyBtn.setAttribute('aria-pressed', favOnly ? 'true' : 'false');
-    favOnlyBtn.innerHTML = MARK + '<span>ブックマークだけ表示（' + n + '）</span>';
+    favOnlyBtn.innerHTML = MARK + '<span>しおりだけ表示（' + n + '）</span>';
     // 絞っている間は、カードの上に「表示中」と戻し方を出す
     favStatus.hidden = !favOnly;
-    favStatus.innerHTML = '<span>' + MARK + 'ブックマークした項目だけ表示中（' + n + '件）</span><button type="button">すべての項目を表示</button>';
+    favStatus.innerHTML = '<span>' + MARK + 'しおりを付けた項目だけ表示中（' + n + '件）</span><button type="button">すべての項目を表示</button>';
     favStatus.querySelector('button').addEventListener('click', () => setFavOnly(false));
   }
   function setFavOnly(on) {
@@ -910,9 +910,9 @@ body.cards-on .page { max-width: 1000px; }
     empty.hidden = shown > 0;
     empty.textContent = '';
     if (!shown && favOnly && !fav.size) {
-      empty.append('ブックマークした項目がまだありません。各項目の「ブックマーク」を押すと印が付きます。');
+      empty.append('しおりを付けた項目がまだありません。各項目の「しおり」を押すと印が付きます。');
     } else if (!shown) {
-      empty.append(favOnly ? 'ブックマークした項目の中に、当てはまるものがありません。'
+      empty.append(favOnly ? 'しおりを付けた項目の中に、当てはまるものがありません。'
         : '当てはまる項目がありません。加算名の一部（例：「残薬」「服用薬剤」）や別の言い方で試してください。');
     }
     if (!shown && favOnly) {
@@ -926,7 +926,7 @@ body.cards-on .page { max-width: 1000px; }
   q.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(run, 120); });
   // ?q=○○ で開いたら、その言葉で絞った状態にする（加算ページからのリンク用）
   const pre = new URLSearchParams(location.search).get('q');
-  // 加算ページから来たときは、「ブックマークだけ」にしていても全項目から探す（今回だけ。設定は残す）
+  // 加算ページから来たときは、「しおりだけ」にしていても全項目から探す（今回だけ。設定は残す）
   if (pre) { q.value = pre; favOnly = false; syncFavBar(); }
   run();
   updatePins();

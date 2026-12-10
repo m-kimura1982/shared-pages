@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>疑義解釈 検索ツール</title>
-<meta name="search-keywords" content="疑義解釈,全文検索,事務連絡,過去改定,長収品,ベア評価料,廃止済み,ブックマーク" />
+<meta name="search-keywords" content="疑義解釈,全文検索,事務連絡,過去改定,長収品,ベア評価料,廃止済み,しおり,ブックマーク" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -117,6 +117,9 @@ select.filter-select:focus{border-color:var(--blue)}
 /* Bookmark panel */
 .bookmark-panel{background:var(--white);border:.5px solid var(--border);border-radius:var(--radius);padding:20px;display:none}
 .bookmark-panel.show{display:block}
+.bm-star{background:none;border:none;cursor:pointer;padding:2px 4px;flex-shrink:0;display:inline-flex;align-items:center}
+.bm-star svg{width:17px;height:17px;fill:none;stroke:#5e6470;stroke-width:2;stroke-linejoin:round}
+.bm-star[aria-pressed="true"] svg{fill:#1e5fa8;stroke:#1e5fa8}
 .bookmark-empty{font-size:var(--sm);color:#5e6470;padding:12px 0;text-align:center}
 .bookmark-item{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:.5px solid var(--border);font-size:var(--sm);flex-wrap:wrap}
 .bookmark-item:last-child{border-bottom:none}
@@ -239,7 +242,7 @@ select.filter-select:focus{border-color:var(--blue)}
   <!-- Tab bar -->
   <div class="tab-bar">
     <button class="tab-btn active" id="tabSearch" onclick="switchTab('search')"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>検索結果</button>
-    <button class="tab-btn" id="tabBookmark" onclick="switchTab('bookmark')"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>ブックマーク <span id="bookmarkCount"></span></button>
+    <button class="tab-btn" id="tabBookmark" onclick="switchTab('bookmark')"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>しおり <span id="bookmarkCount"></span></button>
     <button class="tab-btn" id="tabHistory" onclick="switchTab('history')"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>検索履歴</button>
   </div>
 
@@ -277,9 +280,9 @@ select.filter-select:focus{border-color:var(--blue)}
   <div class="card bookmark-panel" id="bookmarkPanel">
     <div class="card-title">
       <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-      ブックマーク
+      しおり
     </div>
-    <div id="bookmarkList"><p class="bookmark-empty">ブックマークはありません。<br>検索結果の ☆ アイコンをクリックして保存できます。</p></div>
+    <div id="bookmarkList"><p class="bookmark-empty">しおりを付けた問はありません。<br>検索結果の右端の印を押すと、しおりを付けられます。</p></div>
     <div style="margin-top:12px;display:flex;gap:8px;justify-content:flex-end">
       <button class="expand-all-btn" onclick="exportBookmarks()" style="background:var(--box-blue);border-color:var(--blue);color:var(--blue);display:inline-flex;align-items:center;gap:4px"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>テキストでコピー</button>
       <button class="expand-all-btn" onclick="clearBookmarks()" style="color:#444444;display:inline-flex;align-items:center;gap:4px"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>すべて削除</button>
@@ -382,6 +385,13 @@ function saveHistory(hist) {
   try { localStorage.setItem('gigi_hist', JSON.stringify(hist)); } catch {}
 }
 
+// ページ内の印は「しおり」（サイト全体の☆＝お気に入りと分ける。2026-12-10）
+const BM_MARK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>';
+function syncBmBtn(el, on) {
+  el.setAttribute('aria-pressed', on ? 'true' : 'false');
+  el.title = on ? 'しおりを外す' : 'しおりを付ける';
+  el.setAttribute('aria-label', el.title);
+}
 function isBookmarked(no) {
   return getBookmarks().some(b => b.no === no);
 }
@@ -397,7 +407,7 @@ function toggleBookmark(no) {
   updateBookmarkCount();
   // Re-render star in results list
   const el = document.querySelector(`.bm-star[data-no="${no}"]`);
-  if (el) el.textContent = isBookmarked(no) ? '★' : '☆';
+  if (el) syncBmBtn(el, isBookmarked(no));
 }
 function updateBookmarkCount() {
   const cnt = getBookmarks().length;
@@ -415,14 +425,14 @@ function clearHistory() {
   renderHistoryPanel();
 }
 function clearBookmarks() {
-  if (!confirm('すべてのブックマークを削除しますか？')) return;
+  if (!confirm('すべてのしおりを外しますか？')) return;
   saveBookmarks([]);
   updateBookmarkCount();
   renderBookmarkPanel();
 }
 function exportBookmarks() {
   const bms = getBookmarks();
-  if (!bms.length) { toast('ブックマークがありません'); return; }
+  if (!bms.length) { toast('しおりを付けた問がありません'); return; }
   const text = bms.map(b =>
     `【No.${b.no}】${b.nendo} / ${b.bunrui}\n${b.title} 問${b.mondai}\nQ: ${b.q}…\n`
   ).join('\n---\n');
@@ -458,13 +468,13 @@ function switchTab(tab) {
 function renderBookmarkPanel() {
   const bms = getBookmarks();
   const el = document.getElementById('bookmarkList');
-  if (!bms.length) { el.innerHTML = '<p class="bookmark-empty">ブックマークはありません。<br>検索結果の ☆ アイコンをクリックして保存できます。</p>'; return; }
+  if (!bms.length) { el.innerHTML = '<p class="bookmark-empty">しおりを付けた問はありません。<br>検索結果の右端の印を押すと、しおりを付けられます。</p>'; return; }
   el.innerHTML = bms.map(b => `
     <div class="bookmark-item">
       <span class="badge badge-nendo">${b.nendo.replace('年度診療報酬改定','')}</span>
       <span class="badge badge-bunrui">${b.bunrui}</span>
       <span class="bookmark-link" onclick="jumpToRecord(${b.no})">No.${b.no} 問${b.mondai} ${escHtml(b.q)}…</span>
-      <button class="bookmark-remove" onclick="toggleBookmark(${b.no});renderBookmarkPanel()" title="削除">✕</button>
+      <button class="bookmark-remove" onclick="toggleBookmark(${b.no});renderBookmarkPanel()" title="しおりを外す">✕</button>
     </div>
   `).join('');
 }
@@ -610,9 +620,8 @@ function makeResultItem(d, forceOpen) {
       ${haishiBadge}
       <span class="result-title-text">${titleHl} ／ 問${d.mondai} ${qShort}</span>
       <span class="result-date">${d.date}</span>
-      <button class="bm-star" data-no="${d.no}" title="${bm?'ブックマーク解除':'ブックマーク追加'}"
-        onclick="event.stopPropagation();toggleBookmark(${d.no});this.textContent=isBookmarked(${d.no})?'★':'☆'"
-        style="background:none;border:none;cursor:pointer;font-size:16px;color:${bm?'#f5a623':'#ccc'};padding:0 4px;flex-shrink:0">${bm?'★':'☆'}</button>
+      <button type="button" class="bm-star" data-no="${d.no}" aria-pressed="${bm?'true':'false'}" title="${bm?'しおりを外す':'しおりを付ける'}" aria-label="${bm?'しおりを外す':'しおりを付ける'}"
+        onclick="event.stopPropagation();toggleBookmark(${d.no})">${BM_MARK}</button>
       <svg class="arrow-icon" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="flex-shrink:0;transition:transform .2s;color:#888"><polyline points="6 9 12 15 18 9"/></svg>
     </div>
     <div class="result-body ${forceOpen ? 'open' : ''}">
