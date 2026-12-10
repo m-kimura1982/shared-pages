@@ -16,7 +16,7 @@ window.__pageMeta = {
     "lastUpdated": "2026-12-10"
   },
   "加算まとめ.html": {
-    "lastUpdated": "2026-12-08"
+    "lastUpdated": "2026-12-10"
   },
   "事務スタッフ向け.html": {
     "lastUpdated": "2026-12-10"
@@ -131,7 +131,7 @@ window.__pageMeta = {
     "newUntil": "2026-09-01"
   },
   "加算まとめ/薬剤調製料.html": {
-    "lastUpdated": "2026-11-08",
+    "lastUpdated": "2026-12-10",
     "newUntil": "2026-10-09"
   },
   "加算まとめ/経管投薬支援料.html": {
@@ -172,9 +172,9 @@ window.__pageMeta = {
   "加算まとめ/かかりつけ薬剤師訪問加算.html": {
     "lastUpdated": "2026-10-22"
   },
-  "加算まとめ/夜間・休日・深夜訪問加算.html": {
-    "lastUpdated": "2026-10-27",
-    "newUntil": "2026-09-01"
+  "加算まとめ/時間外加算・休日加算・深夜加算.html": {
+    "lastUpdated": "2026-12-10",
+    "newUntil": "2026-12-17"
   },
   "加算まとめ/バイオ後続品調剤体制加算.html": {
     "lastUpdated": "2026-10-27"
@@ -189,6 +189,10 @@ window.__pageMeta = {
   },
   "加算まとめ/服用薬剤調整支援料２_2026改定.html": {
     "lastUpdated": "2026-10-28"
+  },
+  "加算まとめ/夜間・休日・深夜訪問加算.html": {
+    "lastUpdated": "2026-12-10",
+    "newUntil": "2026-09-01"
   },
   "加算まとめ/外来服薬支援料2.html": {
     "lastUpdated": "2026-10-28",
