@@ -191,7 +191,7 @@ window.__pageMeta = {
     "lastUpdated": "2026-10-28"
   },
   "加算まとめ/夜間・休日・深夜訪問加算.html": {
-    "lastUpdated": "2026-12-10",
+    "lastUpdated": "2026-12-11",
     "newUntil": "2026-09-01"
   },
   "加算まとめ/外来服薬支援料2.html": {
