@@ -6,14 +6,14 @@ window.__pageMeta = {
   "404.html": {
     "lastUpdated": "2026-10-29"
   },
-  "updates.html": {
-    "lastUpdated": "2026-12-10"
+  "index.html": {
+    "lastUpdated": "2026-12-11"
   },
   "tools.html": {
     "lastUpdated": "2026-12-07"
   },
-  "index.html": {
-    "lastUpdated": "2026-12-10"
+  "updates.html": {
+    "lastUpdated": "2026-12-11"
   },
   "加算まとめ.html": {
     "lastUpdated": "2026-12-10"
@@ -224,6 +224,10 @@ window.__pageMeta = {
   "加算まとめ/服薬管理指導料.html": {
     "lastUpdated": "2026-11-08"
   },
+  "加算まとめ/服用薬剤調整支援料１.html": {
+    "lastUpdated": "2026-12-11",
+    "newUntil": "2026-09-10"
+  },
   "加算まとめ/在宅患者緊急訪問薬剤管理指導料.html": {
     "lastUpdated": "2026-10-27",
     "newUntil": "2026-09-01"
@@ -238,10 +242,6 @@ window.__pageMeta = {
   },
   "加算まとめ/手帳の活用実績が少ない保険薬局.html": {
     "lastUpdated": "2026-10-29",
-    "newUntil": "2026-09-10"
-  },
-  "加算まとめ/服用薬剤調整支援料１.html": {
-    "lastUpdated": "2026-10-28",
     "newUntil": "2026-09-10"
   },
   "加算まとめ/調剤管理料_2026改定.html": {
