@@ -24,7 +24,6 @@ body { font-family:"Noto Sans JP",sans-serif; background:var(--bg); color:var(--
 
 .card { background:var(--white); border:var(--bw) solid var(--border); border-radius:var(--radius); padding:var(--pad-card); scroll-margin-top:calc(var(--sn-header-h, 0px) + 16px); }
 .card-title { font-size:var(--text-lg); font-weight:900; border-bottom:var(--bw-h) solid var(--border-dk); padding-bottom:8px; margin-bottom:16px; display:flex; align-items:center; gap:11px; flex-wrap:wrap; }
-.card-title::before { content:""; width:4px; height:1.05em; border-radius:2px; background:var(--blue); flex-shrink:0; }
 .card-title .qual { font-size:var(--text-sm); font-weight:700; color:var(--txt-3); }
 
 .sub-title { font-weight:900; font-size:var(--text-md); display:flex; align-items:center; gap:9px; margin-bottom:10px; }
@@ -144,12 +143,8 @@ a { color:var(--blue); }
 .rev-bar button:hover { background:#f2f7fc; }
 .rev-bar button.on { background:var(--blue); color:#fff; border-color:var(--blue); }
 .rev-bar .hint { font-size:var(--text-xs); color:var(--txt-3); }
-/* 絞り込み中：該当箇所以外を薄くし、該当箇所に青の縦棒を付ける */
+/* 絞り込み中：該当箇所以外を薄くする */
 .dim { opacity:.22; }
-body.rev-focus .rev-latest:not(tr) { box-shadow:inset 3px 0 0 var(--blue); }
-/* 自前の余白を持たない要素にだけ足す。box-gray / box-blue は元から余白があるので触らない */
-body.rev-focus .rev-latest:not(tr):not(.box-gray):not(.box-blue) { padding:10px 14px; }
-body.rev-focus tr.rev-latest td:first-child { box-shadow:inset 3px 0 0 var(--blue); }
 
 @media (max-width:640px) {
   body { font-size:14px; padding:14px 12px 40px; line-height:1.75; }

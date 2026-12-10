@@ -44,7 +44,6 @@
 
     .card { background:var(--white); border:var(--bw) solid var(--border); border-radius:var(--radius); padding:var(--pad-card); }
     .card-title { font-size:var(--text-lg); font-weight:900; border-bottom:var(--bw-h) solid var(--border-dk); padding-bottom:8px; margin-bottom:14px; display:flex; align-items:center; gap:11px; flex-wrap:wrap; }
-    .card-title::before { content:""; width:4px; height:1.05em; border-radius:2px; background:var(--blue); flex-shrink:0; }
     .card-title .qual { font-size:var(--text-sm); font-weight:700; color:var(--txt-3); }
     .card-title .right { margin-left:auto; }
     .marker { background:linear-gradient(transparent 62%, #fff59d 62%); font-weight:700; }
@@ -99,13 +98,10 @@
     .grp-head { display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:8px 12px; background:#f8f9fb; border-bottom:var(--bw-h) solid var(--border); font-size:var(--text-sm); }
     .grp-head .gname { font-size:var(--text-md); font-weight:900; }
     /* 剤の帯：区分の色（内服＝青／外用・注射＝クリーム／頓服＝藤）で帯を塗り、左に線。剤の番号ごとに色は変えない */
-    .grp.k-in  { border-left:4px solid var(--kind-in-tx); }
     .grp.k-in  .grp-head { background:var(--kind-in-bg); }
     .grp.k-in  .gname { color:var(--kind-in-tx); }
-    .grp.k-ex  { border-left:4px solid var(--kind-ex-tx); }
     .grp.k-ex  .grp-head { background:var(--kind-ex-bg); }
     .grp.k-ex  .gname { color:var(--kind-ex-tx); }
-    .grp.k-ton { border-left:4px solid var(--kind-ton-tx); }
     .grp.k-ton .grp-head { background:var(--kind-ton-bg); }
     .grp.k-ton .gname { color:var(--kind-ton-tx); }
     .grp-head .gnote { color:var(--txt-2); }

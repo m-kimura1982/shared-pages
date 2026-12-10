@@ -30,11 +30,9 @@ body { font-family:"Noto Sans JP",sans-serif; background:var(--bg); color:var(--
 .card { background:var(--white); border:var(--bw) solid var(--border); border-radius:var(--radius); padding:var(--pad-card); }
 /* H2：短い青縦棒＋下線。バッジは右寄せ（新デザイン） */
 .card-title { font-size:var(--text-lg); font-weight:900; border-bottom:var(--bw-h) solid var(--border-dk); padding-bottom:8px; margin-bottom:16px; display:flex; align-items:center; flex-wrap:wrap; gap:11px; }
-.card-title::before { content:""; width:4px; height:1.05em; border-radius:2px; background:var(--blue); flex-shrink:0; }
 .card-title > div:last-child { margin-left:auto; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
 /* 在宅ブロック内の小見出し（H2相当）も青縦棒に統一 */
 .block-title { font-size:var(--text-lg); font-weight:900; border-bottom:var(--bw-h) solid var(--border-dk); padding-bottom:6px; margin-bottom:12px; display:flex; align-items:center; flex-wrap:wrap; gap:11px; }
-.block-title::before { content:""; width:4px; height:1.05em; border-radius:2px; background:var(--blue); flex-shrink:0; }
 .block-title > div:last-child { margin-left:auto; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
 .badge { font-size:var(--text-xs); font-weight:700; padding:2px 10px; border-radius:4px; }
 .badge-new { background:var(--blue); color:#fff; } /* 新設＝塗り青（変更＝薄青 badge-blue と濃淡で区別。赤・アンバーは使わない） */
@@ -172,7 +170,6 @@ tr:last-child td { border-bottom:none; }
     padding:8px 12px;
     border-radius:4px;
     line-height:1.45;
-    border-left:3px solid transparent;
     transition:background 0.12s, color 0.12s, border-color 0.12s;
   }
   /* ☑アイコン枠（全リンク共通で幅を確保） */
@@ -187,14 +184,12 @@ tr:last-child td { border-bottom:none; }
   .sticky-toc a.reseko::before { content:"☑"; }
 
   .sticky-toc a:hover {
-    background:var(--box-blue);
     color:var(--blue);
   }
   .sticky-toc a.is-active {
     background:var(--box-blue);
     color:var(--blue);
     font-weight:700;
-    border-left-color:var(--blue);
   }
 
   /* PCでは .page の max-width をリセット（grid内） */
@@ -247,7 +242,7 @@ tr:last-child td { border-bottom:none; }
 
 <!-- スティッキー目次（PC表示） -->
 <nav class="sticky-toc" aria-label="目次">
-  <a href="../改定資料/別表Ⅰ_調剤報酬明細書摘要欄記載事項2026.html" style="display:flex; align-items:center; font-size:15px; color:var(--blue); text-decoration:none; padding:7px 12px 9px; border-radius:4px; font-weight:700; margin-bottom:4px; border-left:3px solid transparent;">別表Ⅰ　レセコメ一覧はこちら</a>
+  <a href="../改定資料/別表Ⅰ_調剤報酬明細書摘要欄記載事項2026.html" style="display:flex; align-items:center; font-size:15px; color:var(--blue); text-decoration:none; padding:7px 12px 9px; border-radius:4px; font-weight:700; margin-bottom:4px;">別表Ⅰ　レセコメ一覧はこちら</a>
   <div class="sticky-toc-head">
     <span class="sticky-toc-label">CONTENTS</span>
     <div class="sticky-toc-legend">
@@ -876,7 +871,7 @@ tr:last-child td { border-bottom:none; }
   </div>
 
   <!-- 在宅関係ブロック -->
-  <div class="card avoid-break" style="border-left:var(--bw-t) solid var(--border-dk);">
+  <div class="card avoid-break">
     <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;"><span class="tag tag-zaitaku">在宅のみ</span><span style="font-size:var(--text-sm); font-weight:700;">以下は在宅に関わる点数です</span></div>
 
     <!-- 訪問薬剤管理医師同時指導料 -->

@@ -39,7 +39,7 @@
     .change-badge.strict { background:var(--txt-2); }
     .change-badge.new-req { background:#b45309; }
     .section-title { font-weight:900; font-size:var(--text-md); margin-bottom:8px; }
-    .sub-title { font-weight:900; font-size:var(--text-md); padding:6px 0 6px 12px; border-left:var(--bw-t) solid var(--blue); margin-bottom:10px; }
+    .sub-title { font-weight:900; font-size:var(--text-md); padding:6px 0 6px 0; margin-bottom:10px; }
     table { width:100%; border-collapse:collapse; font-size:var(--text-sm); }
     th { background:var(--box-gray); color:var(--ink); font-weight:900; padding:8px 12px; text-align:left; border-bottom:2px solid var(--border-dk); }
     td { padding:8px 12px; border-bottom:var(--bw-h) solid var(--border); vertical-align:middle; }
@@ -56,8 +56,7 @@
       padding: 6px 0;
     }
     .page-title-left {
-      border-left: var(--bw-t) solid var(--blue);
-      padding: 4px 0 4px 18px;
+      padding:4px 0 4px 0;
       flex: 1;
     }
     .page-title-left h1 { font-size: var(--text-xl); font-weight: 900; }
@@ -139,13 +138,13 @@
       .divider { margin:8px 0; }
       .score-block .score-num { font-size:21px; }
     }
-  </style>
+    .sub-title { display:flex; align-items:center; gap:9px; }
+  .sub-title::before { content:""; width:9px; height:9px; border-radius:2px; background:var(--blue); flex-shrink:0; }
+</style>
 <style>
 /* 見出しの型をサイトの基準に揃える（2026-09-11）：ページの題名は飾りなし、段落の見出し（.card-title）に青い縦棒。
    既存の見出しCSSは書き方がページごとに違うので、ここで上書きする */
 .page-title, .page-title-left { border-left:0; padding-left:0; }
-.card-title { position:relative; padding-left:15px; }
-.card-title::before { content:""; position:absolute; left:0; top:.38em; top:calc((1lh - 1.05em) / 2); width:4px; height:1.05em; border-radius:2px; background:var(--blue, #1e5fa8); }
 </style>
 </head>
 <body>

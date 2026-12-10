@@ -26,9 +26,8 @@
     .page-title-wrap p  { font-size:var(--text-sm); font-weight:500; color:var(--txt-2); margin-top:4px; }
     .card { background:var(--white); border:var(--bw) solid var(--border); border-radius:var(--radius); padding:var(--pad-card); }
     .card-title { font-size:var(--text-lg); font-weight:900; border-bottom:var(--bw-h) solid var(--border-dk); padding-bottom:8px; margin-bottom:14px; display:flex; align-items:center; gap:11px; flex-wrap:wrap; }
-    .card-title::before { content:""; width:4px; height:1.05em; border-radius:2px; background:var(--blue); flex-shrink:0; }
     .card-title .qual { font-size:var(--text-sm); font-weight:700; color:var(--txt-3); }
-    .card-when { font-size:var(--text-sm); color:var(--txt-2); margin-bottom:14px; padding-left:11px; border-left:var(--bw-a) solid var(--box-blue); }
+    .card-when { font-size:var(--text-sm); color:var(--txt-2); margin-bottom:14px; }
     .card-when b { color:var(--blue); margin-right:7px; }
     .premise { background:var(--box-gray); border-radius:var(--radius-sm); padding:12px 16px; margin-bottom:14px; }
     .premise .k { font-size:var(--text-xs); font-weight:700; color:var(--txt-2); margin-bottom:4px; }
@@ -49,7 +48,7 @@
     .check:has(> input:checked) .check-main { color:var(--txt-3); }
     .arrow { display:flex; align-items:center; gap:7px; padding:6px 0 6px 16px; font-size:var(--text-xs); font-weight:800; color:var(--blue); }
     .arrow::before { content:"↓"; font-weight:900; font-size:15px; line-height:1; }
-    .guard { display:block; margin-top:8px; padding:9px 12px; background:var(--warn-bg); border-left:var(--bw-a) solid var(--warn-bd); border-radius:4px; font-size:var(--text-xs); line-height:1.6; }
+    .guard { display:block; margin-top:8px; padding:9px 12px; background:var(--warn-bg); border-radius:4px; font-size:var(--text-xs); line-height:1.6; }
     .guard b { font-weight:900; }
     .pick { display:block; margin-top:9px; border:var(--bw-h) solid var(--border); border-radius:var(--radius-sm); overflow:hidden; }
     .pick .row { display:flex; gap:10px; padding:8px 12px; font-size:var(--text-xs); line-height:1.55; border-top:var(--bw-h) solid var(--border); }
@@ -122,7 +121,7 @@
         <span class="check-body">
           <span class="check-main"><span class="n">1</span>患家を訪問し、<strong class="marker">服薬管理の指導・残薬整理等</strong>を実施したか</span>
           <span class="check-note">きっかけは患者・家族等の求め。<strong>残薬の整理に限らず</strong>、患家でしか確認・提案できない服薬管理上の課題に対応する。</span>
-          <span class="check-note" style="display:block; margin-top:6px; padding:8px 10px; background:var(--box-gray); border-radius:var(--radius-sm); border-left:var(--bw-a) solid var(--border-dk);"><strong>実務メモ：</strong>薬剤師から「一度お薬を整理しに伺いましょうか」と提案することが多い。その場合も、患者・家族の訪問希望を確かめてから訪問する。</span>
+          <span class="check-note" style="display:block; margin-top:6px; padding:8px 10px; background:var(--box-gray); border-radius:var(--radius-sm);"><strong>実務メモ：</strong>薬剤師から「一度お薬を整理しに伺いましょうか」と提案することが多い。その場合も、患者・家族の訪問希望を確かめてから訪問する。</span>
           <span class="rei">
             <span class="ttl">訪問時に行う業務（例）</span>
             <p><span class="dot">・</span><strong>服薬状況の確認</strong>　指示どおり飲めているか、カレンダー・お薬箱の使用状況、飲み忘れの有無</p>

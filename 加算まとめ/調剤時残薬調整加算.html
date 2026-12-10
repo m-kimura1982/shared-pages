@@ -37,7 +37,6 @@
       .page-title-left p { font-size:var(--text-sm); font-weight:500; color:var(--txt-2); margin-top:4px; }
       /* H2：短い青縦棒＋下線 */
       .card-title { font-size:var(--text-lg); font-weight:900; border-bottom:var(--bw-h) solid var(--border-dk); padding-bottom:8px; margin-bottom:14px; display:flex; align-items:center; gap:11px; flex-wrap:wrap; }
-      .card-title::before { content:""; width:4px; height:1.05em; border-radius:2px; background:var(--blue); flex-shrink:0; }
       .card-title .qual { font-size:var(--text-sm); font-weight:700; color:var(--txt-3); }
       .card-title .badge { margin-left:auto; font-size:var(--text-xs); font-weight:700; background:var(--box-gray); color:var(--txt-2); padding:3px 12px; border-radius:4px; }
       /* H3：小さな青い四角 */
@@ -233,7 +232,7 @@
         <div class="card-title">点数・区分<span class="qual">処方箋受付1回につき</span></div>
 
         <!-- 在宅 イ・ロ（青） -->
-        <div class="grp" style="border:var(--bw-h) solid #c5d8ef; border-left:4px solid var(--grp-zaitaku);">
+        <div class="grp" style="border:var(--bw-h) solid #c5d8ef;">
           <div class="grp-head" style="background:#eaf1fb;">
             <span style="color:var(--grp-zaitaku);">在宅患者　イ・ロ</span>
             <span style="color:var(--grp-zaitaku);">50点</span>
@@ -257,7 +256,7 @@
         </div>
 
         <!-- かかりつけ ハ（紫） -->
-        <div class="grp" style="border:var(--bw-h) solid #c4bce0; border-left:4px solid var(--grp-kakari);">
+        <div class="grp" style="border:var(--bw-h) solid #c4bce0;">
           <div class="grp-head" style="background:#f0eef8;">
             <span style="color:var(--grp-kakari);">かかりつけ薬剤師担当患者　ハ</span>
             <span style="color:var(--grp-kakari);">50点</span>
@@ -273,7 +272,7 @@
         </div>
 
         <!-- その他 ニ（グレー） -->
-        <div class="grp" style="border:var(--bw-h) solid #cdd0d4; border-left:4px solid var(--grp-other); margin-bottom:14px;">
+        <div class="grp" style="border:var(--bw-h) solid #cdd0d4; margin-bottom:14px;">
           <div class="grp-head" style="background:#f0f1f2;">
             <span style="color:var(--grp-other);">上記以外　ニ</span>
             <span style="color:var(--grp-other);">30点</span>

@@ -91,7 +91,6 @@ section { margin-bottom: 40px; }
 }
 .section-title {
   font-size: 20px; font-weight: 700; color: var(--ink);
-  border-left: 4px solid var(--blue); padding-left: 12px;
   margin-bottom: 16px; line-height: 1.5;
 }
 .subsection-title {
@@ -274,8 +273,7 @@ section { margin-bottom: 40px; }
 /* ── 社内ルールボックス（lead 風） ── */
 .rule-box {
   background: #eef4fb;
-  border-left: 4px solid var(--blue);
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  border-radius: var(--radius-sm);
   padding: 14px 18px;
   font-size: 14px;
   margin: 14px 0;
@@ -410,7 +408,6 @@ footer {
 /* 算定根拠として不十分になりやすい例（黄guard） */
 .guard-note {
   background: var(--warn-bg);
-  border-left: 3px solid var(--warn-border);
   border-radius: 4px;
   padding: 9px 13px; margin-top: 12px;
   font-size: 13px; line-height: 1.7; color: var(--ink);
@@ -454,7 +451,7 @@ footer {
 .cl-item input[type=checkbox]:checked + span { color: var(--sub); }
 
 /* ── 個別指導の引用 ── */
-.kobetsu-quote { border-left: 3px solid #9ca3af; padding: 4px 0 4px 14px; margin-top: 12px; }
+.kobetsu-quote { background: var(--box-gray); border-radius: 6px; padding: 8px 12px; margin-top: 12px; }
 .kobetsu-quote .kq-k { font-size: 11px; font-weight: 700; color: var(--sub); margin-right: 8px; }
 .kobetsu-quote .kq-t { font-size: 13.5px; line-height: 1.75; color: var(--ink); }
 .kobetsu-quote .kq-cite { display: block; font-size: 11px; color: var(--sub); margin-top: 5px; }
@@ -562,13 +559,12 @@ body { font-size: 15px; line-height: 1.8; }
 main { max-width: 900px; padding: 0 16px; }
 @media (min-width: 880px) { main.yk-zoom { max-width: 811px; } }   /* 1.11倍して見かけ上900px */
 
-/* H2：短い青縦棒＋下線（.card-title と同じ型） */
+/* H2：太字＋下線（.card-title と同じ型。左の縦棒は2026-12-10に廃止） */
 .section-title {
   font-size: 18px; font-weight: 900; border-left: 0; padding-left: 0;
   border-bottom: 1px solid var(--border-dk, #9ca3af); padding-bottom: 8px; margin-bottom: 16px;
   display: flex; align-items: center; gap: 11px; flex-wrap: wrap; line-height: 1.5;
 }
-.section-title::before { content: ""; width: 4px; height: 1.05em; border-radius: 2px; background: var(--blue); flex-shrink: 0; }
 /* H3：小さな青い四角（.sub-title と同じ型） */
 .subsection-title { font-size: 16px; font-weight: 900; display: flex; align-items: center; gap: 9px; margin: 20px 0 10px; }
 .subsection-title::before { content: ""; width: 9px; height: 9px; border-radius: 2px; background: var(--blue); flex-shrink: 0; }

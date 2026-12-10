@@ -27,7 +27,6 @@
 
     .card { background:var(--white); border:var(--bw) solid var(--border); border-radius:var(--radius); padding:var(--pad-card); }
     .card-title { font-size:var(--text-lg); font-weight:900; border-bottom:var(--bw-h) solid var(--border-dk); padding-bottom:8px; margin-bottom:16px; display:flex; align-items:center; gap:11px; flex-wrap:wrap; }
-    .card-title::before { content:""; width:4px; height:1.05em; border-radius:2px; background:var(--blue); flex-shrink:0; }
     .card-title .qual { font-size:var(--text-sm); font-weight:700; color:var(--txt-3); }
 
     .marker { background:linear-gradient(transparent 62%, #fff59d 62%); font-weight:700; }
@@ -73,7 +72,7 @@
       .flow { grid-template-columns:1fr; }
       .flow .col-head { display:none; }
       .st { padding:11px 0 6px; }
-      .nt { margin:0 0 5px 38px; padding:0 0 0 11px; border-top:none; border-left:var(--bw-a) solid var(--box-blue); }
+      .nt { margin:0 0 5px 38px; padding:0 0 0 11px; border-top:none; }
       .nt:empty { display:none; }
     }
     @media print {

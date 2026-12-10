@@ -47,7 +47,7 @@
 
     .page { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: var(--gap-card); }
 
-    .page-title { border-left: var(--bw-t) solid var(--blue); padding: 6px 0 6px 18px; }
+    .page-title { padding:6px 0 6px 0; }
     .page-title h1 { font-size: var(--text-xl); font-weight: 900; }
     .page-title p  { font-size: var(--text-sm); font-weight: 500; margin-top: 4px; }
 
@@ -72,7 +72,6 @@
     .em-blue { color: var(--blue); font-weight: 900; }
     .marker { background: linear-gradient(transparent 62%, #fff59d 62%); font-weight: 700; }
 
-    .left-accent     { border-left: var(--bw-a) solid var(--blue); padding-left: 12px; }
 
     .bullet-list { display: flex; flex-direction: column; gap: 8px; list-style: none; }
     .bullet-list li { display: flex; align-items: flex-start; gap: 8px; font-size: var(--text-sm); }
@@ -151,8 +150,6 @@
 /* 見出しの型をサイトの基準に揃える（2026-09-11）：ページの題名は飾りなし、段落の見出し（.card-title）に青い縦棒。
    既存の見出しCSSは書き方がページごとに違うので、ここで上書きする */
 .page-title, .page-title-left { border-left:0; padding-left:0; }
-.card-title { position:relative; padding-left:15px; }
-.card-title::before { content:""; position:absolute; left:0; top:.38em; top:calc((1lh - 1.05em) / 2); width:4px; height:1.05em; border-radius:2px; background:var(--blue, #1e5fa8); }
 </style>
 </head>
 <body>
@@ -202,7 +199,7 @@
       <div style="font-size:var(--text-md); display:flex; flex-direction:column; gap:8px;">
         <div style="font-weight:900; font-size:var(--text-lg); text-align:center; padding-bottom:6px; border-bottom:var(--bw-h) solid var(--border-dk);">一般名処方の場合</div>
         <div>原則として後発医薬品またはバイオ後続品を調剤すること。</div>
-        <div style="font-size:var(--text-sm); border-left:var(--bw-a) solid var(--blue); padding-left:10px;">
+        <div style="font-size:var(--text-sm); background:var(--box-gray); border-radius:var(--radius-sm); padding:8px 12px;">
           2026改定より、バイオ後続品のあるバイオ医薬品も<strong>一般名処方加算の対象に追加</strong>。これにより処方医は先行品を銘柄名処方し続けると加算が取れなくなるため、一般名処方への移行が促される。
         </div>
         <div class="box-gray">
@@ -220,7 +217,7 @@
         <div class="box-gray">※必ず事前の疑義照会（同意取得）が必要。</div>
       </div>
     </div>
-    <div style="border-left:var(--bw-a) solid var(--blue); padding-left:12px; font-size:var(--text-sm);">
+    <div style="font-size:var(--text-sm); background:var(--box-gray); border-radius:var(--radius-sm); padding:8px 12px;">
       先行品とバイオ後続品の<span class="em-blue">効能・効果が異なる</span>バイオ医薬品の一般的名称が記載された処方箋を受け付けた場合は、後発医薬品の調剤と同様に適切な対応を行うこと。
     </div>
   </div>
@@ -294,7 +291,7 @@
         <span style="font-size:var(--text-xs); margin-top:6px; display:block;">※様式には調剤割合の記載欄があるが、60%以上は「望ましい」とされる努力目標であり必須条件ではない。</span>
       </div>
       <hr class="divider">
-      <div style="border-left:var(--bw-a) solid var(--blue); padding-left:12px; font-size:var(--text-sm);">
+      <div style="font-size:var(--text-sm); background:var(--box-gray); border-radius:var(--radius-sm); padding:8px 12px;">
         <strong>加算の評価対象と届出の注意：</strong>本加算はバイオ後続品を適切に調剤・提供できる<strong>体制</strong>に対する評価であり、調剤のたびに必ず特定の説明を行うことを求めるものではない。個別の説明行為は別途、特定薬剤管理指導加算３（ロ）で評価される。なお、届出の必須要件は掲示のみだが、保管体制・説明記録が伴っていない状態での申請は個別指導で指摘を受けるおそれがあるため、体制整備を前提に届出を検討すること。
       </div>
     </div>

@@ -59,8 +59,7 @@
         gap: var(--gap-card);
       }
       .page-title {
-        border-left: var(--bw-t) solid var(--blue);
-        padding: 6px 0 6px 18px;
+        padding:6px 0 6px 0;
       }
       .page-title h1 {
         font-size: var(--text-xl);
@@ -107,8 +106,7 @@
         flex-shrink: 0;
       }
       .section-header {
-        border-left: var(--bw-t) solid var(--blue);
-        padding: 6px 0 6px 16px;
+        padding:6px 0 6px 0;
       }
       .section-header h2 {
         font-size: var(--text-lg);
@@ -118,8 +116,7 @@
       .sub-section-title {
         font-weight: 900;
         font-size: var(--text-md);
-        padding: 6px 0 6px 12px;
-        border-left: var(--bw-t) solid var(--blue);
+        padding:6px 0 6px 0;
         margin: 12px 0 8px;
         color: var(--ink);
       }
@@ -345,8 +342,6 @@
 /* 見出しの型をサイトの基準に揃える（2026-09-11）：ページの題名は飾りなし、段落の見出し（.card-title）に青い縦棒。
    既存の見出しCSSは書き方がページごとに違うので、ここで上書きする */
 .page-title, .page-title-left { border-left:0; padding-left:0; }
-.card-title { position:relative; padding-left:15px; }
-.card-title::before { content:""; position:absolute; left:0; top:.38em; top:calc((1lh - 1.05em) / 2); width:4px; height:1.05em; border-radius:2px; background:var(--blue, #1e5fa8); }
 </style>
 </head>
   <body>

@@ -21,7 +21,7 @@
     }
     body { font-family:"Noto Sans JP",sans-serif; background:var(--bg); color:var(--ink); font-size:var(--text-md); line-height:1.8; padding:32px 16px 60px; }
     .page { max-width:900px; margin:0 auto; display:flex; flex-direction:column; gap:var(--gap-card); }
-    .page-title { border-left:var(--bw-t) solid var(--blue); padding:6px 0 6px 18px; }
+    .page-title { padding:6px 0 6px 0; }
     .page-title h1 { font-size:var(--text-xl); font-weight:900; }
     .page-title p { font-size:var(--text-sm); font-weight:500; margin-top:4px; }
     .card { background:var(--white); border:var(--bw) solid var(--border); border-radius:var(--radius); padding:var(--pad-card); }
@@ -33,7 +33,7 @@
     .box-blue { background:var(--box-blue); border-radius:var(--radius-sm); padding:14px 18px; }
     .box-gray { background:var(--box-gray); border-radius:var(--radius-sm); padding:14px 18px; border:var(--bw) solid var(--border); }
     .em-red { color:var(--amber); font-weight:900; }
-    .sub-title { font-weight:900; font-size:var(--text-md); padding:6px 0 6px 12px; border-left:var(--bw-t) solid var(--blue); margin-bottom:10px; }
+    .sub-title { font-weight:900; font-size:var(--text-md); padding:6px 0 6px 0; margin-bottom:10px; }
     .divider { border:none; border-top:var(--bw-h) solid var(--border); margin:12px 0; }
 
     /* ステップ行 */
@@ -56,7 +56,7 @@
     .bullet-list li::before { content:"・"; flex-shrink:0; font-weight:700; }
 
     /* 注意ボックス */
-    .notice-box { border-left:var(--bw-t) solid var(--amber); background:var(--box-gray); padding:10px 14px; border-radius:0 var(--radius-sm) var(--radius-sm) 0; font-size:var(--text-sm); font-weight:500; line-height:1.75; }
+    .notice-box { background:var(--box-gray); padding:10px 14px; border-radius:var(--radius-sm); font-size:var(--text-sm); font-weight:500; line-height:1.75; }
 
     /* 3カラム */
     .grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-top:8px; }
@@ -106,13 +106,13 @@
       .step-num { min-width:22px; height:22px; font-size:10px; }
       .notice-box { padding:7px 11px; }
     }
-  </style>
+    .sub-title { display:flex; align-items:center; gap:9px; }
+  .sub-title::before { content:""; width:9px; height:9px; border-radius:2px; background:var(--blue); flex-shrink:0; }
+</style>
 <style>
 /* 見出しの型をサイトの基準に揃える（2026-09-11）：ページの題名は飾りなし、段落の見出し（.card-title）に青い縦棒。
    既存の見出しCSSは書き方がページごとに違うので、ここで上書きする */
 .page-title, .page-title-left { border-left:0; padding-left:0; }
-.card-title { position:relative; padding-left:15px; }
-.card-title::before { content:""; position:absolute; left:0; top:.38em; top:calc((1lh - 1.05em) / 2); width:4px; height:1.05em; border-radius:2px; background:var(--blue, #1e5fa8); }
 </style>
 </head>
 <body>

@@ -23,7 +23,7 @@
 }
 body { font-family:"Noto Sans JP",sans-serif; background:var(--bg); color:var(--ink); font-size:var(--text-md); line-height:1.8; padding:32px 16px 60px; }
 .page { max-width:900px; margin:0 auto; display:flex; flex-direction:column; gap:var(--gap-card); }
-.page-title { border-left:var(--bw-t) solid var(--blue); padding:6px 0 6px 18px; }
+.page-title { padding:6px 0 6px 0; }
 .page-title h1 { font-size:var(--text-xl); font-weight:900; }
 .page-title p { font-size:var(--text-sm); font-weight:500; margin-top:4px; }
 .card { background:var(--white); border:var(--bw) solid var(--border); border-radius:var(--radius); padding:var(--pad-card); }
@@ -38,7 +38,7 @@ body { font-family:"Noto Sans JP",sans-serif; background:var(--bg); color:var(--
 .change-badge.up { background:var(--blue); }
 .change-badge.new-req { background:#b45309; }
 .section-title { font-weight:900; font-size:var(--text-md); margin-bottom:8px; }
-.sub-title { font-weight:900; font-size:var(--text-md); padding:6px 0 6px 12px; border-left:var(--bw-t) solid var(--blue); margin-bottom:10px; }
+.sub-title { font-weight:900; font-size:var(--text-md); padding:6px 0 6px 0; margin-bottom:10px; }
 table { width:100%; border-collapse:collapse; font-size:var(--text-sm); }
 th { background:var(--box-gray); color:var(--ink); font-weight:900; padding:8px 12px; text-align:left; border-bottom:2px solid var(--border-dk); }
 td { padding:8px 12px; border-bottom:var(--bw-h) solid var(--border); vertical-align:middle; }
@@ -46,7 +46,7 @@ tr:last-child td { border-bottom:none; }
 .divider { border:none; border-top:var(--bw-h) solid var(--border); margin:12px 0; }
 /* ページタイトル（点数バッジ付き） */
 .page-title-wrap { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; flex-wrap:wrap; padding:6px 0; }
-.page-title-left { border-left:var(--bw-t) solid var(--blue); padding:4px 0 4px 18px; flex:1; }
+.page-title-left { padding:4px 0 4px 0; flex:1; }
 .page-title-left h1 { font-size:var(--text-xl); font-weight:900; }
 .page-title-left p { font-size:var(--text-sm); font-weight:500; margin-top:4px; }
 .score-block { display:flex; align-items:center; gap:0; flex-shrink:0; border:var(--bw-h) solid var(--border-dk); border-radius:var(--radius-sm); overflow:hidden; background:var(--white); }
@@ -66,7 +66,7 @@ tr:last-child td { border-bottom:none; }
 .deleted-note { color:#5e6470; font-size:var(--text-sm); font-style:italic; }
 ol.reg-list { padding-left:1.5em; display:flex; flex-direction:column; gap:10px; }
 ol.reg-list li { font-size:var(--text-sm); line-height:1.8; }
-.section-header { padding:6px 0 6px 18px; border-left:var(--bw-t) solid var(--blue); }
+.section-header { padding:6px 0 6px 0; }
 .section-header h2 { font-size:var(--text-xl); font-weight:900; }
 
 @media print {
@@ -183,6 +183,8 @@ ol.reg-list li { font-size:var(--text-sm); line-height:1.8; }
   .toc-child-arrow { display: none; }
 }
 
+  .sub-title { display:flex; align-items:center; gap:9px; }
+  .sub-title::before { content:""; width:9px; height:9px; border-radius:2px; background:var(--blue); flex-shrink:0; }
 </style>
 <style>
 /* 見出しの型をサイトの基準に揃える（2026-09-11）：ページの題名は飾りなし。

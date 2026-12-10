@@ -47,7 +47,7 @@
 
     .page { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: var(--gap-card); }
 
-    .page-title { border-left: var(--bw-t) solid var(--amber); padding: 6px 0 6px 18px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    .page-title { padding:6px 0 6px 0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
     .page-title h1 { font-size: var(--text-xl); font-weight: 900; }
     .page-title p  { font-size: var(--text-sm); font-weight: 500; margin-top: 4px; }
 
@@ -186,8 +186,6 @@
 /* 見出しの型をサイトの基準に揃える（2026-09-11）：ページの題名は飾りなし、段落の見出し（.card-title）に青い縦棒。
    既存の見出しCSSは書き方がページごとに違うので、ここで上書きする */
 .page-title, .page-title-left { border-left:0; padding-left:0; }
-.card-title { position:relative; padding-left:15px; }
-.card-title::before { content:""; position:absolute; left:0; top:.38em; top:calc((1lh - 1.05em) / 2); width:4px; height:1.05em; border-radius:2px; background:var(--blue, #1e5fa8); }
 </style>
 </head>
 <body>
@@ -304,8 +302,8 @@
       <div class="keika-title">既存の薬局は「当面の間」対象外</div>
       <div style="font-size:var(--text-sm);">
         <span class="em-red">令和８年５月31日時点</span>で保険指定を受けている保険薬局は、上記の基準を満たしていても当面の間は減算されない。
-        <div style="margin-top:8px; font-size:var(--text-xs); border-left:var(--bw-a) solid var(--border-dk); padding-left:10px;">
-          開設者変更（親から子・個人から法人等）または改築等による再指定の場合も、同様に当面の間は対象外。
+        <div style="margin-top:8px; font-size:var(--text-xs); color:var(--txt-2);">
+          ※開設者変更（親から子・個人から法人等）または改築等による再指定の場合も、同様に当面の間は対象外。
         </div>
       </div>
     </div>
@@ -313,13 +311,13 @@
     <div class="card" style="padding:18px 22px;">
       <div class="card-title" style="margin-bottom:12px;">その他の留意点</div>
       <div style="display:flex; flex-direction:column; gap:8px; font-size:var(--text-sm);">
-        <div style="border-left:var(--bw-a) solid var(--amber); padding-left:12px;">
+        <div style="background:var(--box-gray); border-radius:var(--radius-sm); padding:8px 12px;">
           <strong>特別調剤基本料Ａ</strong>を算定する保険薬局には、この減算は適用しない
         </div>
-        <div style="border-left:var(--bw-a) solid var(--ink); padding-left:12px;">
+        <div style="background:var(--box-gray); border-radius:var(--radius-sm); padding:8px 12px;">
           計算の順序：妥結率による減算（50%）など割合で減らす減算を先に計算し、そのあとでこの減算を含む加算・減算を行う
         </div>
-        <div style="border-left:var(--bw-a) solid var(--blue); padding-left:12px;">
+        <div style="background:var(--box-gray); border-radius:var(--radius-sm); padding:8px 12px;">
           最低点数保障：加算・減算後の点数が<span class="em-blue">３点未満</span>になる場合は<span class="em-blue">３点</span>を算定
         </div>
       </div>

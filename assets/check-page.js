@@ -148,6 +148,24 @@ const CHECKS = [
     test: (c) => /class="fold(-in)?"/.test(c.html) && !/fold\.css/.test(c.html) ? ['fold.css'] : [],
   },
   {
+    // 2026-12-10：左端の太い色の縦線は使わない（デザインルール「左端の太い縦線は使わない」）。
+    // 字下げの階層線・流れ図の線など構造の線は残してよいので、要修正ではなく確認にとどめる
+    level: 'check', name: '左端に太い色の縦線がある（背景色・太字・■で区別する）',
+    test: (c) => {
+      const color = /var\(--(blue|amber|warn[\w-]*|ink|box-blue|grp-[\w-]+|kind-[\w-]+|accent)\)|#1e5fa8/;
+      const thick = /(var\(--bw-[at]\)|\b[3-6]px)/;
+      const bl = [...c.css.matchAll(/([^{}]*)\{([^{}]*border-left\s*:[^;}]*)/g)]
+        .filter(m => { const v = (m[2].match(/border-left\s*:([^;}]*)/) || [])[1] || ''; return thick.test(v) && color.test(v) && !/transparent/.test(v) && !/day-boundary/.test(m[1]); })
+        .map(m => m[1].trim().split('\n').pop().trim() + ' { border-left }');
+      const inline = (c.html.match(/style="[^"]*border-left\s*:[^";]*/g) || [])
+        .filter(s => { const v = s.split(/border-left\s*:/)[1]; return thick.test(v) && color.test(v); }).map(s => s.slice(0, 70));
+      const bar = [...c.css.matchAll(/([^{}]*::before)\s*\{([^{}]*)\}/g)]
+        .filter(m => /width\s*:\s*[3-5]px/.test(m[2]) && /height\s*:\s*1(\.\d+)?em/.test(m[2]) && !/display\s*:\s*none/.test(m[2]))
+        .map(m => m[1].trim().split('\n').pop().trim() + '（見出し前の短い棒）');
+      return [...bl, ...inline, ...bar];
+    },
+  },
+  {
     level: 'check', name: '入力欄の案内文が薄い（#6b7280 にする）',
     test: (c) => (c.css.match(/::?placeholder[^{]*\{[^}]*color\s*:\s*#(a{3}|b{3}|9{3}|a{6}|b{6}|9{6}|ccc)\b[^}]*\}/gi) || [])
       .map(s => s.replace(/\s+/g, ' ').slice(0, 70)),

@@ -116,14 +116,6 @@
         flex-wrap: wrap;
         gap: 11px;
       }
-      .card-title::before {
-        content: "";
-        width: 4px;
-        height: 1.05em;
-        border-radius: 2px;
-        background: var(--blue);
-        flex-shrink: 0;
-      }
       .card-title .qual {
         font-size: var(--text-sm);
         font-weight: 700;
@@ -341,10 +333,7 @@
       }
 
       /* ─── 左ボーダーアクセント ─── */
-      .left-accent-blue {
-        border-left: var(--bw-a) solid var(--blue);
-        padding-left: 12px;
-      }
+      .left-accent-blue { background:var(--box-gray); border-radius:var(--radius-sm); padding:10px 14px; }
 
       /* ─── 印刷 ─── */
       @media print {
@@ -551,7 +540,7 @@
       <!-- 点数早見表 -->
       <div class="card avoid-break" id="tensu">
         <div class="card-title">服薬管理指導料　2026改定</div>
-        <div style="border-left: var(--bw-a) solid var(--blue); padding: 6px 0 6px 12px; margin-bottom: 14px; font-weight: 700;">
+        <div style="margin-bottom: 14px; font-weight: 700; background:var(--box-gray); border-radius:var(--radius-sm); padding:8px 12px;">
           従来の<span style="text-decoration: line-through; color: var(--txt-3);">かかりつけ薬剤師指導料 76点</span>が廃止され、<span class="em-blue">かかりつけ薬剤師もかかりつけ以外も同額</span>に統一。<br>
           <span style="font-size: var(--text-sm); font-weight: 500;">点数差がなくなったことで、かかりつけを患者に推奨しやすくなった。</span>
         </div>
@@ -645,7 +634,7 @@
       <!-- 同意取得後に行うこと -->
       <div class="card avoid-break" id="doui">
         <div class="card-title">同意取得後に行うこと<span class="qual">別添3 ２の(２)ウ</span></div>
-        <div style="border-left: var(--bw-a) solid var(--blue); padding: 6px 0 6px 12px; margin-bottom: 16px; font-weight: 700;">
+        <div style="margin-bottom: 16px; font-weight: 700; background:var(--box-gray); border-radius:var(--radius-sm); padding:8px 12px;">
           <span class="em-change">書面での同意書は廃止</span>。手帳への記入＋コピー保管が新たな同意取得の方法。
         </div>
         <div class="box-gray" style="margin-bottom: 18px; font-size: var(--text-sm);">
@@ -1006,7 +995,7 @@
         <!-- レセプト摘要欄記載事項 -->
         <div class="card col-span-2 avoid-break">
           <div class="card-title">レセプト摘要欄記載事項</div>
-          <div style="border-left: var(--bw-a) solid var(--blue); padding: 6px 0 6px 12px; margin-bottom: 14px; font-size: var(--text-sm);">
+          <div style="margin-bottom: 14px; font-size: var(--text-sm); background:var(--box-gray); border-radius:var(--radius-sm); padding:8px 12px;">
             通常の算定では<strong>摘要欄記載は不要</strong>。以下の特定ケースのみ算定年月日の記載が必要。
           </div>
           <div class="box-gray" style="font-size: var(--text-sm);">

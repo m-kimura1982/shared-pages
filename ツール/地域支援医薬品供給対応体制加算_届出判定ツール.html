@@ -24,7 +24,7 @@
       }
       body { font-family:"Noto Sans JP",sans-serif; background:var(--bg); color:var(--ink); font-size:var(--text-md); line-height:1.8; padding:32px 16px 60px; }
       .page { max-width:900px; margin:0 auto; display:flex; flex-direction:column; gap:var(--gap-card); }
-      .page-title { border-left:var(--bw-t) solid var(--blue); padding:6px 0 6px 18px; }
+      .page-title { padding:6px 0 6px 0; }
       .page-title h1 { font-size:var(--text-xl); font-weight:900; }
       .page-title p { font-size:var(--text-sm); font-weight:500; margin-top:4px; }
       .card { background:var(--white); border:var(--bw) solid var(--border); border-radius:var(--radius); padding:var(--pad-card); }
@@ -38,7 +38,7 @@
       .em-red { color:var(--blue); font-weight:900; }
       .em-blue { color:var(--blue); font-weight:900; }
       .section-title { font-weight:900; font-size:var(--text-md); margin-bottom:8px; }
-      .sub-title { font-weight:900; font-size:var(--text-md); padding:6px 0 6px 12px; border-left:var(--bw-t) solid var(--blue); margin-bottom:10px; }
+      .sub-title { font-weight:900; font-size:var(--text-md); padding:6px 0 6px 0; margin-bottom:10px; }
       table { width:100%; border-collapse:collapse; font-size:var(--text-sm); }
       th { background:var(--box-gray); color:var(--ink); font-weight:900; padding:8px 12px; text-align:left; border-bottom:2px solid var(--border-dk); }
       td { padding:8px 12px; border-bottom:var(--bw-h) solid var(--border); vertical-align:middle; }
@@ -267,7 +267,7 @@
         .divider { margin:6px 0; }
         .badge, .req-badge { font-size:9.5px; padding:1px 6px; }
         .section-title { font-size:11px; margin-bottom:5px; }
-        .sub-title { font-size:11px; padding:4px 0 4px 10px; margin-bottom:7px; }
+        .sub-title { font-size:11px; padding:4px 0; margin-bottom:7px; }
         .check-all-btn { display:none; }
         .judge-panel { display:none; }
         .toc { display:none; }
@@ -275,13 +275,13 @@
         .rxcount-wrap input[type="number"] { border:0.5px solid #999; }
         .achieved-bar { padding:7px 10px; }
       }
-    </style>
+      .sub-title { display:flex; align-items:center; gap:9px; }
+  .sub-title::before { content:""; width:9px; height:9px; border-radius:2px; background:var(--blue); flex-shrink:0; }
+</style>
   <style>
 /* 見出しの型をサイトの基準に揃える（2026-09-11）：ページの題名は飾りなし、段落の見出し（.card-title）に青い縦棒。
    既存の見出しCSSは書き方がページごとに違うので、ここで上書きする */
 .page-title, .page-title-left { border-left:0; padding-left:0; }
-.card-title { position:relative; padding-left:15px; }
-.card-title::before { content:""; position:absolute; left:0; top:.38em; top:calc((1lh - 1.05em) / 2); width:4px; height:1.05em; border-radius:2px; background:var(--blue, #1e5fa8); }
 </style>
 </head>
   <body style="padding:24px 16px 60px;">
@@ -379,7 +379,7 @@
                 <input type="number" id="rx2" min="0" placeholder="例：8000" oninput="onRxInput(this); calcAll2()">
                 <span class="rxcount-note">入力すると各項目の判定回数（1万回換算値）と1か月目安が自動計算されます。</span>
               </div>
-              <div style="margin-bottom:12px;font-size:var(--text-sm);padding-left:14px;border-left:4px solid var(--blue);">
+              <div style="margin-bottom:12px;font-size:var(--text-sm); background:var(--box-gray); border-radius:var(--radius-sm); padding:8px 12px;">
                 <strong>加算２：</strong>ア〜ケのうち、<span class="em-red">エを必ず含めた3項目以上</span>を達成<br>
                 <strong>加算３：</strong>ア〜ケのうち、<span class="em-red">7項目以上</span>を達成
               </div>
@@ -513,7 +513,7 @@
                 <input type="number" id="rx4" min="0" placeholder="例：15000" oninput="onRxInput(this); calcAll4()">
                 <span class="rxcount-note">入力すると各項目の判定回数（1万回換算値）と1か月目安が自動計算されます。</span>
               </div>
-              <div style="margin-bottom:12px;font-size:var(--text-sm);padding-left:14px;border-left:4px solid var(--blue);">
+              <div style="margin-bottom:12px;font-size:var(--text-sm); background:var(--box-gray); border-radius:var(--radius-sm); padding:8px 12px;">
                 <strong>加算４：</strong>ア〜ケのうち、<span class="em-red">エ・カを必ず含めた3項目以上</span>を達成<br>
                 <strong>加算５：</strong>ア〜ケのうち、<span class="em-red">7項目以上</span>を達成
               </div>
@@ -1372,7 +1372,7 @@
         <title>実績入力サマリー</title>
         <style>
           body{font-family:'Noto Sans JP',sans-serif;font-size:12px;padding:20px;color:#222;}
-          h2{font-size:16px;border-left:4px solid #1e5fa8;padding-left:12px;margin-bottom:16px;}
+          h2{font-size:16px;border-bottom:1px solid #9ca3af;padding-bottom:4px;margin-bottom:16px;}
           h3{font-size:13px;margin:16px 0 6px;border-bottom:1px solid #ccc;padding-bottom:4px;}
           table{width:100%;border-collapse:collapse;margin-bottom:16px;}
           th{background:#f2f2f2;padding:6px 10px;text-align:left;font-size:11px;border-bottom:2px solid #999;}
