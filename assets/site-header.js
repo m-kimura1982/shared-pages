@@ -94,6 +94,7 @@
     '加算まとめ/小児特定加算.html': { category: 'kasan', title: '小児特定加算' },
     '加算まとめ/手帳の活用実績が少ない保険薬局.html': { category: 'kasan', title: '手帳の活用実績が少ない保険薬局' },
     '加算まとめ/薬剤調製料.html': { category: 'kasan', title: '薬剤調製料' },
+    '加算まとめ/時間外加算・休日加算・深夜加算.html': { category: 'kasan', title: '時間外加算・休日加算・深夜加算' },
     '加算まとめ/調剤管理料_2026改定.html': { category: 'kasan', title: '調剤管理料' },
     '加算まとめ/調剤時残薬調整加算.html': { category: 'kasan', title: '調剤時残薬調整加算' },
     '加算まとめ/薬学的有害事象等防止加算.html': { category: 'kasan', title: '薬学的有害事象等防止加算' },

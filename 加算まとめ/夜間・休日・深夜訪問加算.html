@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="../assets/gigi-list.css" />
     <link rel="stylesheet" href="../assets/source-refs.css" />
     <link rel="stylesheet" href="../assets/fold.css" />
+    <link rel="stylesheet" href="../assets/time-band.css" />
     <style>
       *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
       :root {
@@ -21,13 +22,9 @@
         --border:#d1d5db; --border-dk:#9ca3af;
         --radius:10px; --radius-sm:6px; --bw:0.5px; --bw-h:1px; --bw-a:3px; --bw-t:4px;
         --txt-2:#444444; --txt-3:#5e6470;
-        /* 時間帯の図解だけで使う分類色。夜間・休日・深夜は「量の差」ではなく「別の時間帯」なので、
-           濃淡ではなく同じ明度の淡色3色で分ける。優先順位（深夜＞休日＞夜間）は色ではなく本文で示す。
-           値は CLAUDE.md「図解の淡色パレット」から取る（ページごとに調色しない） */
-        --tl-yakan-bg:#f3e8d0;    --tl-yakan-ink:#7a5718;    /* クリーム：夜間＝朝夕の光 */
-        --tl-shinya-bg:#e5e0f2;   --tl-shinya-ink:#4b3f80;   /* 藤：深夜＝夜（--grp-kakari の淡い版） */
-        --tl-kyujitsu-bg:#dfe9f6; --tl-kyujitsu-ink:#2a5580; /* 青：休日 */
-        /* 縦に隣り合うのは深夜と夜間なので、この2つを暖寒で割る。休日は別行なので隣接しない */
+        /* 時間帯の図解（assets/time-band.css）の色の意味：藤＝深夜訪問加算／クリーム＝夜間訪問加算／青＝休日訪問加算／グレー＝加算なし。
+           夜間・休日・深夜は量の差ではなく別の時間帯なので、同じ明度の淡色で分ける。優先順位（深夜＞休日＞夜間）は本文で示す。
+           時間外加算・休日加算・深夜加算のページと、深夜・夜間・休日の色をそろえている */
         /* 黄ボックス（.guard）を使うときだけ有効化。原則は使わない */
         /* --warn-bg:#fffbe6; --warn-bd:#e0b000; */
         /* アンバーはパターン分岐の対比が要るときだけ有効化。注意の意味では使わない */
@@ -150,34 +147,6 @@
       .rel a:hover { background:#fafbfc; border-color:#bcd3ee; }
       .rel a .sub { font-weight:400; color:var(--txt-3); font-size:var(--text-xs); margin-left:auto; }
 
-      /* ── 時間帯の図解（縦のタイムライン）。区切りの時刻を左に、帯に加算名を置く。
-         色は同じ明度の淡色3色（クリーム・藤・青）。濃淡にすると「量の差」に読めるので使わない。
-         優先順位（深夜 ＞ 休日 ＞ 夜間）は色ではなく図の下の本文で示す ── */
-      /* 平日・休日のラベル。縦のタイムラインは平日の話なので、範囲を明示しないと
-         「加算なし」の帯が休日にも当てはまるように読める */
-      .tl-cap { margin-left:74px; font-size:var(--text-xs); font-weight:700; color:var(--txt-2); margin-bottom:5px; }
-      .tl-note { font-size:var(--text-xs); color:var(--txt-3); margin-top:7px; }
-      .tl { display:flex; flex-direction:column; }
-      .tl-row { display:flex; align-items:flex-start; gap:10px; }
-      .tl-t { width:64px; flex-shrink:0; font-size:var(--text-xs); font-weight:700; color:var(--txt-2); text-align:right; transform:translateY(-0.6em); }
-      .tl-b { flex:1; min-height:48px; display:flex; align-items:center; padding:0 14px; font-size:var(--text-sm); font-weight:700; border-top:var(--bw-h) solid var(--border-dk); }
-      .tl-b .pt { margin-left:auto; font-weight:900; }
-      .tl-b.shinya { background:var(--tl-shinya-bg); color:var(--tl-shinya-ink); }
-      .tl-b.yakan { background:var(--tl-yakan-bg); color:var(--tl-yakan-ink); }
-      .tl-b.none { background:var(--box-gray); color:var(--txt-2); font-weight:500; }
-      .tl-row.end .tl-b { min-height:0; padding:0; }
-      .tl-holi { display:flex; align-items:flex-start; gap:10px; margin-top:14px; }
-      .tl-holi .tl-b { background:var(--tl-kyujitsu-bg); color:var(--tl-kyujitsu-ink); border-top:none; border-radius:var(--radius-sm); flex-direction:column; align-items:flex-start; justify-content:center; padding:11px 14px; }
-      .tl-holi .tl-b .hd { display:flex; width:100%; align-items:center; }
-      .tl-holi .tl-b .nt { font-weight:500; font-size:var(--text-xs); margin-top:3px; }
-      .tl-holi .tl-t { transform:none; padding-top:12px; }
-      @media (max-width:640px) {
-        .tl-cap { margin-left:62px; }
-        .tl-t, .tl-holi .tl-t { width:52px; }
-        .tl-b { min-height:42px; padding:0 10px; }
-        .tl-holi .tl-b { padding:9px 10px; }
-      }
-
       @media (max-width:640px) {
         body { font-size:14px; padding:14px 12px 40px; line-height:1.75; }
         :root { --text-xs:11.5px; --text-sm:13.5px; --text-md:14px; --text-lg:16px; --text-xl:18px; --pad-card:14px; --gap-card:11px; }
@@ -216,7 +185,7 @@
       <div class="page-title-wrap">
         <div class="page-title-left">
           <h1>夜間・休日・深夜訪問加算</h1>
-          <p>在宅患者緊急訪問薬剤管理指導料１の加算。外来の処方箋の時間外・休日・深夜は <a href="薬剤調製料.html">薬剤調製料</a>の時間外加算等</p>
+          <p>在宅患者緊急訪問薬剤管理指導料１の加算。外来の処方箋の時間外・休日・深夜は <a href="時間外加算・休日加算・深夜加算.html">時間外加算・休日加算・深夜加算</a> を参照</p>
         </div>
         <div class="score-block">
           <div class="score-label">１回ごと</div>
@@ -225,30 +194,46 @@
       </div>
 
       <div class="lead-note">
-        <span class="marker">加算できるのは在宅患者緊急訪問薬剤管理指導料１だけ</span>で、対象は末期の悪性腫瘍の患者と注射による麻薬の投与が必要な患者に限られる。届出は不要。
+        <span class="marker">加算できるのは在宅患者緊急訪問薬剤管理指導料１だけ</span>で、対象は<span class="marker">末期の悪性腫瘍の患者と注射による麻薬の投与が必要な患者</span>に限られる。届出は不要。
       </div>
 
       <div id="kubun" class="card">
         <div class="card-title">点数・区分<span class="qual">時間帯で分かれる</span></div>
-        <div class="tl-cap">平日</div>
+        <div class="tb">
+          <div class="tb-scale"><span style="--t:0">0</span><span style="--t:6">6</span><span style="--t:8">8</span><span style="--t:18">18</span><span style="--t:22">22</span><span style="--t:24">24</span></div>
+          <div class="tb-row"><div class="tb-lab">平日<br>土曜</div><div class="tb-track"><div class="tb-bar"><span class="seg c-fuji" style="--s:0;--e:6">深夜</span><span class="seg c-cream sm" style="--s:6;--e:8">夜間</span><span class="seg c-none" style="--s:8;--e:18">加算なし</span><span class="seg c-cream" style="--s:18;--e:22">夜間</span><span class="seg c-fuji sm" style="--s:22;--e:24">深夜</span></div></div></div>
+          <div class="tb-row"><div class="tb-lab">休日</div><div class="tb-track"><div class="tb-bar"><span class="seg c-fuji" style="--s:0;--e:6">深夜</span><span class="seg c-ao" style="--s:6;--e:22">休日</span><span class="seg c-fuji sm" style="--s:22;--e:24">深夜</span></div></div></div>
+          <div class="tb-key"><span><i class="c-fuji"></i>深夜訪問加算 1,000点（午後10時〜午前６時）</span><span><i class="c-cream"></i>夜間訪問加算 400点（午前６時〜８時・午後６時〜10時）</span><span><i class="c-ao"></i>休日訪問加算 600点</span></div>
+        </div>
+        <div class="list" style="margin-top:14px;">
+          <div class="li">休日は、日曜日・祝日（振替休日などを含む）と、１月２日・３日、12月29日〜31日。土曜日は、これらに当たる日を除いて平日と同じ時間帯で判断する。</div>
+          <div class="li">条件が重なるときは <span class="marker">深夜 ＞ 休日 ＞ 夜間</span> の順で算定する。</div>
+          <div class="li">その時間帯を開局時間にしている薬局は算定できない（下の「開局時間ごとの例」）。</div>
+        </div>
+      </div>
 
-        <div class="tl">
-          <div class="tl-row"><div class="tl-t">午前０時</div><div class="tl-b shinya">深夜訪問加算<span class="pt">1,000点</span></div></div>
-          <div class="tl-row"><div class="tl-t">午前６時</div><div class="tl-b yakan">夜間訪問加算<span class="pt">400点</span></div></div>
-          <div class="tl-row"><div class="tl-t">午前８時</div><div class="tl-b none">加算なし</div></div>
-          <div class="tl-row"><div class="tl-t">午後６時</div><div class="tl-b yakan">夜間訪問加算<span class="pt">400点</span></div></div>
-          <div class="tl-row"><div class="tl-t">午後10時</div><div class="tl-b shinya">深夜訪問加算<span class="pt">1,000点</span></div></div>
-          <div class="tl-row end"><div class="tl-t">午前０時</div><div class="tl-b"></div></div>
+      <div id="rei" class="card">
+        <div class="card-title">開局時間ごとの例</div>
+        <p style="font-size:var(--text-sm); line-height:1.8;">帯の色は、その時刻に計画外の訪問をしたときに算定する加算。</p>
+        <div class="tb">
+          <div class="tb-cap">例１　平日、午前９時〜午後８時に開局</div>
+          <div class="tb-scale"><span style="--t:0">0</span><span style="--t:6">6</span><span class="pv" style="--t:8">8</span><span class="nx" style="--t:9">9</span><span style="--t:20">20</span><span style="--t:22">22</span><span style="--t:24">24</span></div>
+          <div class="tb-row"><div class="tb-lab">平日</div><div class="tb-track"><div class="tb-opens"><div class="tb-open" style="--s:9;--e:20">開局時間</div></div><div class="tb-bar"><span class="seg c-fuji" style="--s:0;--e:6">深夜</span><span class="seg c-cream sm" style="--s:6;--e:8">夜間</span><span class="seg c-none" style="--s:8;--e:20"></span><span class="seg c-cream sm" style="--s:20;--e:22">夜間</span><span class="seg c-fuji sm" style="--s:22;--e:24">深夜</span></div><div class="tb-pins"><span class="tb-pin" style="--t:2">1</span><span class="tb-pin" style="--t:19">2</span><span class="tb-pin" style="--t:21">3</span></div></div></div>
+          <div class="tb-cases"><div class="cs"><span class="n">1</span><span>午前２時に訪問 → <b>深夜訪問加算</b>。</span></div><div class="cs"><span class="n">2</span><span>午後７時に訪問 → <b>加算なし</b>。夜間の時間帯でも開局時間内。</span></div><div class="cs"><span class="n">3</span><span>閉局後の午後９時に訪問 → <b>夜間訪問加算</b>。</span></div></div>
         </div>
-        <div class="tl-holi">
-          <div class="tl-t">休日</div>
-          <div class="tl-b">
-            <div class="hd">休日訪問加算<span class="pt">600点</span></div>
-            <div class="nt">日曜日・祝日（国民の祝日に関する法律第３条の休日）と、１月２日・３日、12月29日〜31日。終日が対象で、深夜（午後10時〜午前６時）だけは深夜訪問加算。</div>
-            <div class="nt">土曜日は、祝日や年末年始に当たる日を除いて休日ではない。平日と同じ時間帯で判断する。</div>
-          </div>
+        <div class="tb">
+          <div class="tb-cap">例２　平日、午後５時〜翌午前１時に開局</div>
+          <div class="tb-scale"><span class="pv" style="--t:0">0</span><span class="nx" style="--t:1">1</span><span style="--t:6">6</span><span style="--t:8">8</span><span style="--t:17">17</span><span style="--t:24">24</span></div>
+          <div class="tb-row"><div class="tb-lab">平日</div><div class="tb-track"><div class="tb-opens"><div class="tb-open wrap-l" style="--s:0;--e:1"></div><div class="tb-open wrap-r" style="--s:17;--e:24">開局時間</div></div><div class="tb-bar"><span class="seg c-none xs" style="--s:0;--e:1"></span><span class="seg c-fuji" style="--s:1;--e:6">深夜</span><span class="seg c-cream sm" style="--s:6;--e:8">夜間</span><span class="seg c-none" style="--s:8;--e:24"></span></div><div class="tb-pins"><span class="tb-pin" style="--t:7">1</span><span class="tb-pin" style="--t:23">2</span></div></div></div>
+          <div class="tb-cases"><div class="cs"><span class="n">1</span><span>午前７時に訪問 → <b>夜間訪問加算</b>。</span></div><div class="cs"><span class="n">2</span><span>午後11時に訪問 → <b>加算なし</b>。深夜の時間帯でも開局時間内。</span></div></div>
         </div>
-        <p style="font-size:var(--text-sm); line-height:1.8; margin-top:14px;">条件が重なるときは <span class="marker">深夜 ＞ 休日 ＞ 夜間</span> の順で算定する。</p>
+        <div class="tb">
+          <div class="tb-cap">例３　日曜日（定休日）</div>
+          <div class="tb-scale"><span style="--t:0">0</span><span style="--t:6">6</span><span style="--t:22">22</span><span style="--t:24">24</span></div>
+          <div class="tb-row"><div class="tb-lab">日曜</div><div class="tb-track"><div class="tb-bar"><span class="seg c-fuji" style="--s:0;--e:6">深夜</span><span class="seg c-ao" style="--s:6;--e:22">休日</span><span class="seg c-fuji sm" style="--s:22;--e:24">深夜</span></div><div class="tb-pins"><span class="tb-pin" style="--t:10">1</span><span class="tb-pin" style="--t:23">2</span></div></div></div>
+          <div class="tb-cases"><div class="cs"><span class="n">1</span><span>午前10時に訪問 → <b>休日訪問加算</b>。</span></div><div class="cs"><span class="n">2</span><span>午後11時に訪問 → <b>深夜訪問加算</b>。</span></div></div>
+          <div class="tb-key">日曜日も開局している薬局は、開局時間内の訪問に休日訪問加算を算定できない。</div>
+        </div>
       </div>
 
       <div class="card">
@@ -324,7 +309,7 @@
           <div><a href="在宅患者緊急訪問薬剤管理指導料.html">在宅患者緊急訪問薬剤管理指導料</a>　この加算を付ける指導料</div>
           <div><a href="在宅協力薬局.html">在宅協力薬局</a>　代わって訪問した場合の扱い</div>
           <div><a href="麻薬管理指導加算.html">麻薬管理指導加算</a>　同じ指導料に付く、麻薬の管理指導の加算</div>
-          <div><a href="薬剤調製料.html">薬剤調製料</a>　外来の処方箋を開局時間外に受けた場合の時間外加算等</div>
+          <div><a href="時間外加算・休日加算・深夜加算.html">時間外加算・休日加算・深夜加算</a>　外来の処方箋を開局時間外に受けた場合</div>
         </div>
       </div>
 
