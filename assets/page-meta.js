@@ -7,13 +7,13 @@ window.__pageMeta = {
     "lastUpdated": "2026-10-29"
   },
   "index.html": {
-    "lastUpdated": "2026-12-14"
-  },
-  "updates.html": {
-    "lastUpdated": "2026-12-14"
+    "lastUpdated": "2026-12-15"
   },
   "tools.html": {
     "lastUpdated": "2026-12-07"
+  },
+  "updates.html": {
+    "lastUpdated": "2026-12-15"
   },
   "加算まとめ.html": {
     "lastUpdated": "2026-12-10"
@@ -392,7 +392,7 @@ window.__pageMeta = {
     "newUntil": "2026-11-30"
   },
   "ツール/服薬管理指導料等を算定する場合における他の薬学管理料の算定の可否.html": {
-    "lastUpdated": "2026-08-06"
+    "lastUpdated": "2026-12-15"
   },
   "ツール/地域支援医薬品供給対応体制加算_届出判定ツール.html": {
     "lastUpdated": "2026-07-12"
