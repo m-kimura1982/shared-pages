@@ -7,13 +7,13 @@ window.__pageMeta = {
     "lastUpdated": "2026-10-29"
   },
   "index.html": {
-    "lastUpdated": "2026-12-11"
+    "lastUpdated": "2026-12-14"
   },
   "tools.html": {
     "lastUpdated": "2026-12-07"
   },
   "updates.html": {
-    "lastUpdated": "2026-12-11"
+    "lastUpdated": "2026-12-14"
   },
   "加算まとめ.html": {
     "lastUpdated": "2026-12-10"
@@ -25,7 +25,7 @@ window.__pageMeta = {
     "lastUpdated": "2026-12-03"
   },
   "kaitei2026.html": {
-    "lastUpdated": "2026-12-10"
+    "lastUpdated": "2026-12-14"
   },
   "お気に入り.html": {
     "lastUpdated": "2026-12-07",
@@ -288,10 +288,6 @@ window.__pageMeta = {
   "改定資料/服用薬剤調整支援料２_資格取得ステップ.html": {
     "lastUpdated": "2026-12-03"
   },
-  "改定資料/別表Ⅴ_調剤行為名称等の略号一覧2026改定.html": {
-    "lastUpdated": "2026-06-20",
-    "newUntil": "2026-12-21"
-  },
   "改定資料/選定療養_概要2026.html": {
     "lastUpdated": "2026-12-03",
     "newUntil": "2026-09-16"
@@ -339,6 +335,10 @@ window.__pageMeta = {
   "改定資料/疑義解釈まとめ2026.html": {
     "lastUpdated": "2026-12-10",
     "newUntil": "2026-11-04"
+  },
+  "改定資料/別表Ⅴ_調剤行為名称等の略号一覧2026改定.html": {
+    "lastUpdated": "2026-12-14",
+    "newUntil": "2026-12-21"
   },
   "チェックリスト/選定療養_実務チェックリスト.html": {
     "lastUpdated": "2026-12-03",
