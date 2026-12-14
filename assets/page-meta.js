@@ -9,11 +9,11 @@ window.__pageMeta = {
   "index.html": {
     "lastUpdated": "2026-12-14"
   },
-  "tools.html": {
-    "lastUpdated": "2026-12-07"
-  },
   "updates.html": {
     "lastUpdated": "2026-12-14"
+  },
+  "tools.html": {
+    "lastUpdated": "2026-12-07"
   },
   "加算まとめ.html": {
     "lastUpdated": "2026-12-10"
@@ -383,12 +383,12 @@ window.__pageMeta = {
     "lastUpdated": "2026-12-03",
     "newUntil": "2026-08-13"
   },
-  "チェックリスト/麻薬の取扱い_自己点検リスト.html": {
+  "チェックリスト/薬局間の麻薬の譲渡_実務チェックリスト.html": {
     "lastUpdated": "2026-12-03",
     "newUntil": "2026-11-30"
   },
-  "チェックリスト/薬局間の麻薬の譲渡_実務チェックリスト.html": {
-    "lastUpdated": "2026-12-03",
+  "チェックリスト/麻薬の取扱い_自己点検リスト.html": {
+    "lastUpdated": "2026-12-14",
     "newUntil": "2026-11-30"
   },
   "ツール/服薬管理指導料等を算定する場合における他の薬学管理料の算定の可否.html": {
@@ -449,6 +449,10 @@ window.__pageMeta = {
   "ナレッジ/OTC類似薬_処方箋と窓口対応.html": {
     "lastUpdated": "2026-11-22"
   },
+  "ナレッジ/薬局の麻薬管理.html": {
+    "lastUpdated": "2026-12-14",
+    "newUntil": "2026-11-30"
+  },
   "ナレッジ/薬局間の麻薬の譲渡.html": {
     "lastUpdated": "2026-12-03",
     "newUntil": "2026-11-30"
@@ -462,10 +466,6 @@ window.__pageMeta = {
   "ナレッジ/OTC医薬品の区分と販売ルール.html": {
     "lastUpdated": "2026-12-03",
     "newUntil": "2026-09-30"
-  },
-  "ナレッジ/薬局の麻薬管理.html": {
-    "lastUpdated": "2026-12-05",
-    "newUntil": "2026-11-30"
   },
   "ナレッジ/麻薬の年間届の書き方.html": {
     "lastUpdated": "2026-12-03",
