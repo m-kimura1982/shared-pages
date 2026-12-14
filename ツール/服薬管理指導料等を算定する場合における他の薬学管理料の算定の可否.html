@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>別表１　服薬管理指導料等・他の薬学管理料 算定可否表</title>
-    <meta name="search-keywords" content="併算定,同時算定,別表1,算定できない組み合わせ,一緒に算定,かかりつけ,オンライン,施設訪問,在宅訪問,緊急訪問,医師同時指導料" />
+    <meta name="search-keywords" content="併算定,同時算定,別表1,算定できない組み合わせ,一緒に算定,かかりつけ,オンライン,施設訪問,在宅訪問,緊急訪問,医師同時指導料,重複算定,重複,取れない,一緒に取れる" />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="../assets/fold.css" />
     <style>
@@ -28,6 +28,8 @@
       .page-title p { font-size:var(--text-sm); font-weight:500; color:var(--txt-2); margin-top:4px; }
       .card { background:var(--white); border:var(--bw) solid var(--border); border-radius:var(--radius); padding:var(--pad-card); }
       .card-title { font-size:var(--text-lg); font-weight:900; border-bottom:var(--bw-h) solid var(--border-dk); padding-bottom:8px; margin-bottom:14px; }
+      .card-title.tt { display:flex; align-items:center; gap:10px; }
+      .print { margin-left:auto; font:inherit; font-size:var(--text-xs); font-weight:700; color:var(--blue); background:var(--white); border:var(--bw-h) solid var(--blue); border-radius:var(--radius-sm); padding:3px 14px; cursor:pointer; }
       .lead { font-size:var(--text-sm); color:var(--txt-2); margin:-4px 0 12px; }
       .sub-title { font-weight:900; font-size:var(--text-sm); display:flex; align-items:center; gap:8px; margin:12px 0 8px; }
       .sub-title::before { content:""; width:9px; height:9px; border-radius:2px; background:var(--blue); flex-shrink:0; }
@@ -61,6 +63,7 @@
       .res-col .none { font-size:var(--text-xs); color:var(--txt-3); }
       .res-col .cnote { font-size:var(--text-xs); color:var(--cond-tx); margin-top:8px; line-height:1.6; }
       .li-note { font-size:var(--text-xs); color:var(--txt-3); display:block; }
+      .li-freq { font-size:var(--text-xs); color:var(--txt-3); margin-left:6px; white-space:nowrap; }
 
       /* ── 一覧表 ── */
       .legend { display:flex; flex-wrap:wrap; gap:6px 16px; font-size:var(--text-xs); color:var(--txt-2); margin-bottom:10px; align-items:center; }
@@ -145,7 +148,7 @@
             <button type="button" class="pick" data-c="1" aria-pressed="false">服薬管理指導料１ロ・２ロ<small>（通常対面）</small></button>
             <button type="button" class="pick" data-c="2" aria-pressed="false">服薬管理指導料３<small>（施設訪問）</small></button>
             <button type="button" class="pick" data-c="3" aria-pressed="false">服薬管理指導料４イ・４ニ<small>（オンライン）</small></button>
-            <button type="button" class="pick" data-c="4" aria-pressed="false">服薬管理指導料４ロ・４ハ<small>（オンライン・在宅）</small></button>
+            <button type="button" class="pick" data-c="4" aria-pressed="false">服薬管理指導料４ロ・４ハ<small>（在宅オンライン）</small></button>
         </div>
         <div class="sub-title">在宅患者訪問薬剤管理指導料など</div>
         <div class="picks">
@@ -170,7 +173,7 @@
       </div>
 
       <div class="card">
-        <div class="card-title">一覧表</div>
+        <div class="card-title tt">一覧表<button type="button" class="print no-print" onclick="window.print()">印刷</button></div>
         <div class="legend">
           <span><span class="k ok">○</span>併算定できる</span>
           <span><span class="k cond">×<sup class="nm">※3</sup></span>条件付きで併算定できる（※3）</span>
@@ -180,7 +183,7 @@
           <table class="bt" id="bt">
             <thead>
               <tr class="grp"><th rowspan="2" class="item corner" scope="col">項目<span class="freq">算定回数</span></th><th colspan="5" scope="colgroup">服薬管理指導料</th><th colspan="5" scope="colgroup" class="g1">在宅患者訪問薬剤管理指導料など</th></tr>
-              <tr class="cols"><th scope="col" data-c="0"><button type="button" class="colbtn" data-c="0" title="服薬管理指導料１イ・２イ（かかりつけ）">1イ<sup class="nm">※1</sup>・2イ<small>かかりつけ</small></button></th><th scope="col" data-c="1"><button type="button" class="colbtn" data-c="1" title="服薬管理指導料１ロ・２ロ（通常対面）">1ロ・2ロ<small>通常対面</small></button></th><th scope="col" data-c="2"><button type="button" class="colbtn" data-c="2" title="服薬管理指導料３（施設訪問）">３<small>施設訪問</small></button></th><th scope="col" data-c="3"><button type="button" class="colbtn" data-c="3" title="服薬管理指導料４イ・４ニ（オンライン）">4イ・4ニ<small>オンライン</small></button></th><th scope="col" data-c="4"><button type="button" class="colbtn" data-c="4" title="服薬管理指導料４ロ・４ハ（オンライン・在宅）">4ロ・4ハ<small>在宅オンライン</small></button></th><th scope="col" data-c="5" class="g1"><button type="button" class="colbtn" data-c="5" title="在宅患者訪問薬剤管理指導料１">在宅訪問<small>指導料１</small></button></th><th scope="col" data-c="6" class="g1"><button type="button" class="colbtn" data-c="6" title="在宅患者訪問薬剤管理指導料２・３">在宅訪問<small>指導料２・３</small></button></th><th scope="col" data-c="7" class="g1"><button type="button" class="colbtn" data-c="7" title="在宅患者緊急訪問薬剤管理指導料">在宅緊急<small>訪問指導料</small></button></th><th scope="col" data-c="8" class="g1"><button type="button" class="colbtn" data-c="8" title="在宅患者緊急時等共同指導料">緊急時等<small>共同指導料</small></button></th><th scope="col" data-c="9" class="g1"><button type="button" class="colbtn" data-c="9" title="訪問薬剤管理医師同時指導料">医師同時<small>指導料</small></button></th></tr>
+              <tr class="cols"><th scope="col" data-c="0"><button type="button" class="colbtn" data-c="0" title="服薬管理指導料１イ・２イ（かかりつけ）">1イ<sup class="nm">※1</sup>・2イ<small>かかりつけ</small></button></th><th scope="col" data-c="1"><button type="button" class="colbtn" data-c="1" title="服薬管理指導料１ロ・２ロ（通常対面）">1ロ・2ロ<small>通常対面</small></button></th><th scope="col" data-c="2"><button type="button" class="colbtn" data-c="2" title="服薬管理指導料３（施設訪問）">３<small>施設訪問</small></button></th><th scope="col" data-c="3"><button type="button" class="colbtn" data-c="3" title="服薬管理指導料４イ・４ニ（オンライン）">4イ・4ニ<small>オンライン</small></button></th><th scope="col" data-c="4"><button type="button" class="colbtn" data-c="4" title="服薬管理指導料４ロ・４ハ（在宅オンライン）">4ロ・4ハ<small>在宅オンライン</small></button></th><th scope="col" data-c="5" class="g1"><button type="button" class="colbtn" data-c="5" title="在宅患者訪問薬剤管理指導料１">在宅訪問<small>指導料１</small></button></th><th scope="col" data-c="6" class="g1"><button type="button" class="colbtn" data-c="6" title="在宅患者訪問薬剤管理指導料２・３">在宅訪問<small>指導料２・３</small></button></th><th scope="col" data-c="7" class="g1"><button type="button" class="colbtn" data-c="7" title="在宅患者緊急訪問薬剤管理指導料">在宅緊急<small>訪問指導料</small></button></th><th scope="col" data-c="8" class="g1"><button type="button" class="colbtn" data-c="8" title="在宅患者緊急時等共同指導料">緊急時等<small>共同指導料</small></button></th><th scope="col" data-c="9" class="g1"><button type="button" class="colbtn" data-c="9" title="訪問薬剤管理医師同時指導料">医師同時<small>指導料</small></button></th></tr>
             </thead>
             <tbody>
           <tr class="cat-row"><th colspan="11" scope="rowgroup"><span>調剤管理料等の加算</span></th></tr>
@@ -511,7 +514,7 @@
 
     <script>
       (function () {
-        var COLS = [{"full":"服薬管理指導料１イ・２イ（かかりつけ）","href":"../加算まとめ/服薬管理指導料.html"},{"full":"服薬管理指導料１ロ・２ロ（通常対面）","href":"../加算まとめ/服薬管理指導料.html"},{"full":"服薬管理指導料３（施設訪問）","href":"../加算まとめ/服薬管理指導料3・4_施設訪問・オンライン.html"},{"full":"服薬管理指導料４イ・４ニ（オンライン）","href":"../加算まとめ/服薬管理指導料3・4_施設訪問・オンライン.html"},{"full":"服薬管理指導料４ロ・４ハ（オンライン・在宅）","href":"../加算まとめ/服薬管理指導料3・4_施設訪問・オンライン.html"},{"full":"在宅患者訪問薬剤管理指導料１","href":"../加算まとめ/在宅患者訪問薬剤管理指導料.html"},{"full":"在宅患者訪問薬剤管理指導料２・３","href":"../加算まとめ/在宅患者訪問薬剤管理指導料.html"},{"full":"在宅患者緊急訪問薬剤管理指導料","href":"../加算まとめ/在宅患者緊急訪問薬剤管理指導料.html"},{"full":"在宅患者緊急時等共同指導料","href":"../加算まとめ/在宅患者緊急時等共同指導料.html"},{"full":"訪問薬剤管理医師同時指導料","href":"../加算まとめ/訪問薬剤管理医師同時指導料.html"}];
+        var COLS = [{"full":"服薬管理指導料１イ・２イ（かかりつけ）","href":"../加算まとめ/服薬管理指導料.html"},{"full":"服薬管理指導料１ロ・２ロ（通常対面）","href":"../加算まとめ/服薬管理指導料.html"},{"full":"服薬管理指導料３（施設訪問）","href":"../加算まとめ/服薬管理指導料3・4_施設訪問・オンライン.html"},{"full":"服薬管理指導料４イ・４ニ（オンライン）","href":"../加算まとめ/服薬管理指導料3・4_施設訪問・オンライン.html"},{"full":"服薬管理指導料４ロ・４ハ（在宅オンライン）","href":"../加算まとめ/服薬管理指導料3・4_施設訪問・オンライン.html"},{"full":"在宅患者訪問薬剤管理指導料１","href":"../加算まとめ/在宅患者訪問薬剤管理指導料.html"},{"full":"在宅患者訪問薬剤管理指導料２・３","href":"../加算まとめ/在宅患者訪問薬剤管理指導料.html"},{"full":"在宅患者緊急訪問薬剤管理指導料","href":"../加算まとめ/在宅患者緊急訪問薬剤管理指導料.html"},{"full":"在宅患者緊急時等共同指導料","href":"../加算まとめ/在宅患者緊急時等共同指導料.html"},{"full":"訪問薬剤管理医師同時指導料","href":"../加算まとめ/訪問薬剤管理医師同時指導料.html"}];
         var NOTES = { 1: 'かかりつけ薬剤師のみ算定可能', 2: '単一建物診療患者１名のみ算定可能' };
         var table = document.getElementById('bt');
         var rows = Array.prototype.slice.call(table.querySelectorAll('tbody tr[data-name]'));
@@ -523,7 +526,8 @@
           var a = tr.querySelector('th.item a');
           var name = tr.getAttribute('data-name');
           var note = tr.getAttribute('data-note');
-          var label = a ? '<a href="' + a.getAttribute('href') + '">' + name + '</a>' : name;
+          var freq = tr.querySelector('.freq');
+          var label = (a ? '<a href="' + a.getAttribute('href') + '">' + name + '</a>' : name) + (freq ? '<span class="li-freq">' + freq.textContent + '</span>' : '');
           if (note && NOTES[note]) label += '<span class="li-note">※' + note + '　' + NOTES[note] + '</span>';
           return '<li>' + label + '</li>';
         }
