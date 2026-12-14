@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>別表Ⅴ　調剤行為名称等の略号一覧　2026改定</title>
-<meta name="search-keywords" content="略号,略称,レセプト略称,調剤行為名称" />
+<meta name="search-keywords" content="略号,略称,レセプト略称,調剤行為名称,別表Ⅳ,別表4,別表5,調剤録,略号の意味,調ベ,調物" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -17,22 +17,17 @@
   --new-bg: #eef4fb; --new-bd: #a9c6e8;
   --chg-bg: #fffbeb; --chg-bd: #fcd34d;
   --del-bg: #f9fafb; --del-bd: #e5e7eb;
+  --txt-2: #444444; --txt-3: #5e6470;
 }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 body { font-family: 'Noto Sans JP', sans-serif; background: var(--bg); color: var(--ink); font-size: 15px; line-height: 1.75; padding: 24px 16px 60px; }
-.page { max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+.page { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
 
 .title-wrap { padding:6px 0 6px 0; }
 .title-wrap h1 { font-size: 20px; font-weight: 900; color: var(--ink); }
-.title-wrap p  { font-size: 13px; color: #555; margin-top: 2px; }
+.title-wrap p  { font-size: 13px; color: var(--txt-2); margin-top: 2px; }
 
-.summary-card { background: var(--white); border: 1px solid var(--border); border-radius: 8px; padding: 14px 18px; display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
-.sum-label { font-weight: 700; font-size: 13px; color: var(--blue); border-right: 1px solid var(--border); padding-right: 18px; }
-.sum-item  { display: flex; align-items: center; gap: 7px; font-size: 13px; }
-.sum-num   { font-size: 22px; font-weight: 900; }
 
-.legend { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; font-size: 13px; }
-.leg-item { display: flex; align-items: center; gap: 6px; }
 .leg-box  { width: 16px; height: 16px; border: 1px solid var(--border-dk); border-radius: 3px; flex-shrink: 0; }
 .lb-new { background: var(--new-bg); border-color: var(--new-bd); }
 .lb-chg { background: var(--chg-bg); border-color: var(--chg-bd); }
@@ -51,11 +46,40 @@ table.main-tbl thead th {
 }
 table.main-tbl td { border: 1px solid var(--border); padding: 8px 10px; vertical-align: top; line-height: 1.6; font-size: 13px; }
 
-.c-no     { width: 4em;  text-align: center; }
-.c-ku     { width: 12em; font-size: 12px; }
+.c-no     { width: 4.5em; text-align: center; white-space: nowrap; }
+.c-ryaku  { width: 7em;  text-align: center; font-weight: 700; font-size: 15px; }
 .c-komoku { width: auto; }
-.c-ryaku  { width: 6em;  text-align: center; font-weight: 700; font-size: 14px; }
-.c-ran    { width: 10em; text-align: center; font-size: 12px; }
+thead .c-ryaku { font-size: 12px; }
+
+/* 区分の見出し行（項目名＋区分番号・記載欄） */
+table.main-tbl tr.grp th {
+  background: var(--box-gray); text-align: left; padding: 9px 10px 7px; border: 1px solid var(--border);
+  font-weight: 900; font-size: 14px; line-height: 1.5;
+}
+.grp-meta { font-size: 12px; font-weight: 500; color: var(--txt-3); margin-left: 10px; white-space: nowrap; }
+
+/* 略号・項目名で引く */
+.lookup { background: var(--white); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; }
+.lookup-label { display: block; font-weight: 900; font-size: 15px; margin-bottom: 6px; }
+.lookup input {
+  width: 100%; font: inherit; font-size: 16px; padding: 9px 12px;
+  border: 1px solid var(--border-dk); border-radius: 6px; background: var(--white); color: var(--ink);
+}
+.lookup input::placeholder { color: #6b7280; }
+.lookup input:focus { outline: 2px solid var(--blue); outline-offset: 1px; border-color: var(--blue); }
+.lookup-hint { font-size: 12.5px; color: var(--txt-3); margin-top: 6px; line-height: 1.6; }
+.decode { margin-top: 12px; border-top: 1px solid var(--border); }
+.dc-row { display: flex; gap: 14px; align-items: baseline; padding: 6px 2px; border-bottom: 1px solid var(--border); }
+.dc-code { flex: 0 0 5.5em; font-weight: 900; font-size: 16px; color: var(--blue); line-height: 1.6; }
+.dc-body { flex: 1; min-width: 0; }
+.dc-cand { font-size: 14px; font-weight: 700; line-height: 1.6; }
+.dc-cand + .dc-cand { margin-top: 2px; }
+.dc-cand a { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.dc-cand a:hover { text-decoration-thickness: 2px; }
+.dc-meta { font-size: 12.5px; font-weight: 500; color: var(--txt-3); margin-left: 2px; }
+.dc-many { display: block; font-size: 12px; color: var(--txt-2); margin-bottom: 2px; }
+.dc-none { font-size: 13px; color: var(--txt-3); line-height: 1.5; padding-top: 2px; }
+.no-hit { font-size: 14px; color: var(--txt-2); background: var(--white); border: 1px solid var(--border); border-radius: 8px; padding: 12px 16px; }
 
 .row-new     td { background: var(--new-bg); border-color: var(--new-bd); }
 .row-changed td { background: var(--chg-bg); border-color: var(--chg-bd); }
@@ -64,7 +88,7 @@ table.main-tbl td { border: 1px solid var(--border); padding: 8px 10px; vertical
 .del-details { margin-top: 4px; }
 /* 折りたたみの枠の中に表を置くので、表側の枠と余白は消す（二重線になるため） */
 .del-details > .tbl-wrap { margin: 0; border: 0; border-radius: 0 0 8px 8px; }
-.notes { font-size: 12px; color: #555; border-top: 1px solid var(--border); padding-top: 8px; }
+.notes { font-size: 12px; color: var(--txt-3); border-top: 1px solid var(--border); padding-top: 8px; }
 .notes p { margin-bottom: 4px; }
 
 /* フィルターバー */
@@ -97,7 +121,8 @@ table.main-tbl td { border: 1px solid var(--border); padding: 8px 10px; vertical
 .filter-btn:hover { border-color: var(--blue); color: var(--blue); }
 .filter-btn.active { background: var(--blue); color: #fff; border-color: var(--blue); }
 .filter-btn .leg-box { width: 12px; height: 12px; }
-.filter-count { margin-left: auto; font-size: 12px; color: #555; white-space: nowrap; }
+.filter-count { margin-left: auto; font-size: 12px; color: var(--txt-3); white-space: nowrap; }
+.filter-note { flex-basis: 100%; font-size: 12px; color: var(--txt-3); line-height: 1.6; }
 
 /* フィルター非表示 */
 tr.filter-hidden { display: none; }
@@ -106,11 +131,14 @@ tr.filter-hidden { display: none; }
 @media (max-width: 768px) {
   body { font-size: 13px; padding: 14px 10px 40px; }
   .title-wrap h1 { font-size: 16px; }
-  .sum-label { border-right: none; width: 100%; }
   .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  table.main-tbl { font-size: 12px; min-width: 520px; }
+  table.main-tbl { font-size: 13px; }
   table.main-tbl thead th { font-size: 11px; padding: 6px 8px; }
-  table.main-tbl td { font-size: 12px; padding: 6px 8px; }
+  table.main-tbl td { font-size: 13px; padding: 6px 8px; }
+  .c-no { width: 3.6em; } .c-ryaku { width: 5.5em; font-size: 14px; }
+  table.main-tbl tr.grp th { font-size: 13.5px; }
+  .grp-meta { display: block; margin-left: 0; white-space: normal; }
+  .dc-row { gap: 10px; } .dc-code { flex-basis: 4.5em; font-size: 16px; }
 }
 
 @media print {
@@ -119,9 +147,9 @@ tr.filter-hidden { display: none; }
   .page { gap: 5px; max-width: none; }
   .title-wrap h1 { font-size: 12px; }
   .title-wrap p  { font-size: 8px; }
-  .summary-card { padding: 5px 10px; gap: 10px; }
-  .sum-label { font-size: 9px; } .sum-num { font-size: 13px; }
-  .legend { font-size: 8px; }
+  .lookup, .filter-bar, .no-hit { display: none; }
+  table.main-tbl tr.grp th { font-size: 9px; padding: 3px 5px; }
+  .grp-meta { font-size: 7.5px; }
   table.main-tbl { font-size: 8.5px; }
   table.main-tbl thead th { font-size: 8px; padding: 4px 5px; }
   table.main-tbl td { padding: 3px 5px; font-size: 8.5px; line-height: 1.4; }
@@ -139,196 +167,197 @@ tr.filter-hidden { display: none; }
 
 <div class="title-wrap">
   <h1>別表Ⅴ　調剤行為名称等の略号一覧</h1>
-  <p>2026年（令和8年）調剤報酬改定　｜　改定前（別表Ⅳ）との比較</p>
+  <p>調剤録・レセプトに表示される略号の一覧（2026年改定後。改定前は別表Ⅳ）</p>
 </div>
 
-<div class="summary-card">
-  <span class="sum-label">変更点サマリー（改定前 → 改定後）</span>
-  <div class="sum-item">
-    <span class="leg-box lb-new"></span>新設
-    <span class="sum-num" style="color:var(--blue)">43</span>件
-  </div>
-  <div class="sum-item">
-    <span class="leg-box lb-chg"></span>変更
-    <span class="sum-num" style="color:#92400e">0</span>件
-  </div>
-  <div class="sum-item">
-    <span class="leg-box lb-del"></span>廃止
-    <span class="sum-num" style="color:#444">66</span>件（末尾に掲載）
-  </div>
-</div>
-
-<div class="legend">
-  <div class="leg-item"><span class="leg-box lb-new"></span>新設</div>
-  <div class="leg-item"><span class="leg-box lb-chg"></span>変更</div>
-  <div class="leg-item"><span class="leg-box lb-del"></span>廃止（末尾掲載）</div>
+<div class="lookup">
+  <label class="lookup-label" for="q">略号・項目名で検索</label>
+  <input id="q" type="search" autocomplete="off" placeholder="例）調物　薬Aロ　調残D">
+  <p class="lookup-hint">複数の略号は、スペースか「、」で区切るとまとめて検索できます。</p>
+  <div class="decode" id="decode" hidden></div>
 </div>
 
 <div class="filter-bar">
-  <span class="filter-label">絞り込み：</span>
-  <button class="filter-btn active" data-filter="all">すべて表示</button>
-  <button class="filter-btn" data-filter="new"><span class="leg-box lb-new"></span>新設のみ</button>
-  <button class="filter-btn" data-filter="deleted"><span class="leg-box lb-del"></span>廃止のみ</button>
-  <button class="filter-btn" data-filter="unchanged">変更なしのみ</button>
+  <button class="filter-btn active" data-filter="all" type="button">すべて</button>
+  <button class="filter-btn" data-filter="new" type="button"><span class="leg-box lb-new"></span>新設のみ</button>
+  <button class="filter-btn" data-filter="deleted" type="button"><span class="leg-box lb-del"></span>廃止のみ</button>
   <span class="filter-count" id="filter-count"></span>
+  <p class="filter-note">2026年改定で新設43件・廃止66件。新設は「新設」と表示し、廃止は末尾にまとめています。</p>
 </div>
 
-<div class="tbl-wrap">
-<table class="main-tbl">
+<p class="no-hit" id="no-hit" hidden>該当する略号・項目はありません。</p>
+<div class="tbl-wrap" id="main-wrap">
+<table class="main-tbl" id="tbl-main">
 <thead><tr>
   <th class="c-no">項番</th>
-  <th class="c-ku">区分</th>
+  <th class="c-ryaku">略号</th>
   <th class="c-komoku">項目</th>
-  <th class="c-ryaku">略称</th>
-  <th class="c-ran">記載欄</th>
 </tr></thead>
 <tbody>
-<tr class=""><td class="c-no">1</td><td class="c-ku">区分番号０１</td><td class="c-komoku">麻薬加算を算定した場合</td><td class="c-ryaku">麻</td><td class="c-ran">「加算料」欄</td></tr>
-<tr class=""><td class="c-no">2</td><td class="c-ku">区分番号０１</td><td class="c-komoku">向精神薬加算を算定した場合</td><td class="c-ryaku">向</td><td class="c-ran">「加算料」欄</td></tr>
-<tr class=""><td class="c-no">3</td><td class="c-ku">区分番号０１</td><td class="c-komoku">覚醒剤原料加算を算定した場合</td><td class="c-ryaku">覚原</td><td class="c-ran">「加算料」欄</td></tr>
-<tr class=""><td class="c-no">4</td><td class="c-ku">区分番号０１</td><td class="c-komoku">毒薬加算を算定した場合</td><td class="c-ryaku">毒</td><td class="c-ran">「加算料」欄</td></tr>
-<tr class=""><td class="c-no">5</td><td class="c-ku">区分番号０１</td><td class="c-komoku">薬剤調製料に係る時間外加算を算定した場合</td><td class="c-ryaku">薬時</td><td class="c-ran">「加算料」欄</td></tr>
-<tr class=""><td class="c-no">6</td><td class="c-ku">区分番号０１</td><td class="c-komoku">薬剤調製料に係る休日加算を算定した場合</td><td class="c-ryaku">薬休</td><td class="c-ran">「加算料」欄</td></tr>
-<tr class=""><td class="c-no">7</td><td class="c-ku">区分番号０１</td><td class="c-komoku">薬剤調製料に係る深夜加算を算定した場合</td><td class="c-ryaku">薬深</td><td class="c-ran">「加算料」欄</td></tr>
-<tr class=""><td class="c-no">8</td><td class="c-ku">区分番号０１</td><td class="c-komoku">薬剤調製料に係る時間外加算の特例を算定した場合</td><td class="c-ryaku">薬特</td><td class="c-ran">「加算料」欄</td></tr>
-<tr class=""><td class="c-no">9</td><td class="c-ku">区分番号０１</td><td class="c-komoku">調剤管理料に係る時間外加算を算定した場合</td><td class="c-ryaku">調時</td><td class="c-ran">「加算料」欄</td></tr>
-<tr class=""><td class="c-no">10</td><td class="c-ku">区分番号０１</td><td class="c-komoku">調剤管理料に係る休日加算を算定した場合</td><td class="c-ryaku">調休</td><td class="c-ran">「加算料」欄</td></tr>
-<tr class=""><td class="c-no">11</td><td class="c-ku">区分番号０１</td><td class="c-komoku">調剤管理料に係る深夜加算を算定した場合</td><td class="c-ryaku">調深</td><td class="c-ran">「加算料」欄</td></tr>
-<tr class=""><td class="c-no">12</td><td class="c-ku">区分番号０１</td><td class="c-komoku">調剤管理料に係る時間外加算の特例を算定した場合</td><td class="c-ryaku">調特</td><td class="c-ran">「加算料」欄</td></tr>
-<tr class=""><td class="c-no">13</td><td class="c-ku">区分番号０１</td><td class="c-komoku">自家製剤加算を算定した場合</td><td class="c-ryaku">自</td><td class="c-ran">「加算料」欄</td></tr>
-<tr class=""><td class="c-no">14</td><td class="c-ku">区分番号０１</td><td class="c-komoku">自家製剤加算を算定した場合：錠剤を分割する場合（100分の20に該当する場合）</td><td class="c-ryaku">分自</td><td class="c-ran">「加算料」欄</td></tr>
-<tr class=""><td class="c-no">15</td><td class="c-ku">区分番号０１</td><td class="c-komoku">計量混合調剤加算を算定した場合</td><td class="c-ryaku">計</td><td class="c-ran">「加算料」欄</td></tr>
-<tr class=""><td class="c-no">16</td><td class="c-ku">区分番号０１</td><td class="c-komoku">予製剤加算を算定した場合</td><td class="c-ryaku">予</td><td class="c-ran">「加算料」欄</td></tr>
-<tr class=""><td class="c-no">17</td><td class="c-ku">区分番号０１</td><td class="c-komoku">無菌製剤処理加算を算定した場合</td><td class="c-ryaku">菌</td><td class="c-ran">「加算料」欄</td></tr>
-<tr class=""><td class="c-no">18</td><td class="c-ku">区分番号００</td><td class="c-komoku">調剤基本料１の場合</td><td class="c-ryaku">基Ａ</td><td class="c-ran">「調剤基本料」欄</td></tr>
-<tr class=""><td class="c-no">19</td><td class="c-ku">区分番号００</td><td class="c-komoku">調剤基本料２の場合</td><td class="c-ryaku">基Ｂ</td><td class="c-ran">「調剤基本料」欄</td></tr>
-<tr class=""><td class="c-no">20</td><td class="c-ku">区分番号００</td><td class="c-komoku">調剤基本料３のイの場合</td><td class="c-ryaku">基Ｃ</td><td class="c-ran">「調剤基本料」欄</td></tr>
-<tr class=""><td class="c-no">21</td><td class="c-ku">区分番号００</td><td class="c-komoku">調剤基本料３のロの場合</td><td class="c-ryaku">基Ｄ</td><td class="c-ran">「調剤基本料」欄</td></tr>
-<tr class=""><td class="c-no">22</td><td class="c-ku">区分番号００</td><td class="c-komoku">調剤基本料３のハの場合</td><td class="c-ryaku">基Ｅ</td><td class="c-ran">「調剤基本料」欄</td></tr>
-<tr class=""><td class="c-no">23</td><td class="c-ku">区分番号００</td><td class="c-komoku">特別調剤基本料Aの場合</td><td class="c-ryaku">特基A</td><td class="c-ran">「調剤基本料」欄</td></tr>
-<tr class=""><td class="c-no">24</td><td class="c-ku">区分番号００</td><td class="c-komoku">特別調剤基本料Bの場合</td><td class="c-ryaku">特基B</td><td class="c-ran">「調剤基本料」欄</td></tr>
-<tr class=""><td class="c-no">25</td><td class="c-ku">区分番号００</td><td class="c-komoku">調剤基本料注３（受付２回目以降）に該当する場合</td><td class="c-ryaku">同</td><td class="c-ran">「調剤基本料」欄</td></tr>
-<tr class=""><td class="c-no">26</td><td class="c-ku">区分番号００</td><td class="c-komoku">調剤基本料注４（未妥結減算等）に該当する場合</td><td class="c-ryaku">妥減</td><td class="c-ran">「調剤基本料」欄</td></tr>
-<tr class="row-new"><td class="c-no">27 <span class="badge badge-new">新設</span></td><td class="c-ku">区分番号００</td><td class="c-komoku">地域支援・医薬品供給対応体制加算１を算定した場合</td><td class="c-ryaku">地支Ａ</td><td class="c-ran">「調剤基本料」欄</td></tr>
-<tr class="row-new"><td class="c-no">28 <span class="badge badge-new">新設</span></td><td class="c-ku">区分番号００</td><td class="c-komoku">地域支援・医薬品供給対応体制加算２を算定した場合</td><td class="c-ryaku">地支Ｂ</td><td class="c-ran">「調剤基本料」欄</td></tr>
-<tr class="row-new"><td class="c-no">29 <span class="badge badge-new">新設</span></td><td class="c-ku">区分番号００</td><td class="c-komoku">地域支援・医薬品供給対応体制加算３を算定した場合</td><td class="c-ryaku">地支Ｃ</td><td class="c-ran">「調剤基本料」欄</td></tr>
-<tr class="row-new"><td class="c-no">30 <span class="badge badge-new">新設</span></td><td class="c-ku">区分番号００</td><td class="c-komoku">地域支援・医薬品供給対応体制加算４を算定した場合</td><td class="c-ryaku">地支Ｄ</td><td class="c-ran">「調剤基本料」欄</td></tr>
-<tr class="row-new"><td class="c-no">31 <span class="badge badge-new">新設</span></td><td class="c-ku">区分番号００</td><td class="c-komoku">地域支援・医薬品供給対応体制加算５を算定した場合</td><td class="c-ryaku">地支E</td><td class="c-ran">「調剤基本料」欄</td></tr>
-<tr class=""><td class="c-no">32</td><td class="c-ku">区分番号００</td><td class="c-komoku">連携強化加算を算定した場合</td><td class="c-ryaku">連強</td><td class="c-ran">「調剤基本料」欄</td></tr>
-<tr class="row-new"><td class="c-no">33 <span class="badge badge-new">新設</span></td><td class="c-ku">区分番号００</td><td class="c-komoku">バイオ後続品調剤体制加算を算定した場合</td><td class="c-ryaku">バ後体</td><td class="c-ran">「調剤基本料」欄</td></tr>
-<tr class="row-new"><td class="c-no">34 <span class="badge badge-new">新設</span></td><td class="c-ku">区分番号００</td><td class="c-komoku">地域支援・医薬品供給対応体制加算４を算定した場合：100分の10に該当する場合</td><td class="c-ryaku">地敷D</td><td class="c-ran">「調剤基本料」欄</td></tr>
-<tr class="row-new"><td class="c-no">35 <span class="badge badge-new">新設</span></td><td class="c-ku">区分番号００</td><td class="c-komoku">地域支援・医薬品供給対応体制加算５を算定した場合：100分の10に該当する場合</td><td class="c-ryaku">地敷E</td><td class="c-ran">「調剤基本料」欄</td></tr>
-<tr class="row-new"><td class="c-no">36 <span class="badge badge-new">新設</span></td><td class="c-ku">区分番号００</td><td class="c-komoku">バイオ後続品調剤体制加算を算定した場合：100分の10に該当する場合</td><td class="c-ryaku">バ後体敷</td><td class="c-ran">「調剤基本料」欄</td></tr>
-<tr class=""><td class="c-no">37</td><td class="c-ku">区分番号００</td><td class="c-komoku">調剤基本料注８（後発医薬品減算）に該当する場合</td><td class="c-ryaku">後減</td><td class="c-ran">「調剤基本料」欄</td></tr>
-<tr class=""><td class="c-no">38</td><td class="c-ku">区分番号００</td><td class="c-komoku">在宅薬学総合体制加算１を算定した場合</td><td class="c-ryaku">在総A</td><td class="c-ran">「調剤基本料」欄</td></tr>
-<tr class="row-new"><td class="c-no">39 <span class="badge badge-new">新設</span></td><td class="c-ku">区分番号００</td><td class="c-komoku">在宅薬学総合体制加算２イを算定した場合</td><td class="c-ryaku">在総Bイ</td><td class="c-ran">「調剤基本料」欄</td></tr>
-<tr class="row-new"><td class="c-no">40 <span class="badge badge-new">新設</span></td><td class="c-ku">区分番号００</td><td class="c-komoku">在宅薬学総合体制加算２ロを算定した場合</td><td class="c-ryaku">在総Bロ</td><td class="c-ran">「調剤基本料」欄</td></tr>
-<tr class=""><td class="c-no">41</td><td class="c-ku">区分番号００</td><td class="c-komoku">在宅薬学総合体制加算１を算定した場合：100分の10に該当する場合</td><td class="c-ryaku">在敷A</td><td class="c-ran">「調剤基本料」欄</td></tr>
-<tr class="row-new"><td class="c-no">42 <span class="badge badge-new">新設</span></td><td class="c-ku">区分番号００</td><td class="c-komoku">在宅薬学総合体制加算２イを算定した場合：100分の10に該当する場合</td><td class="c-ryaku">在敷Bイ</td><td class="c-ran">「調剤基本料」欄</td></tr>
-<tr class="row-new"><td class="c-no">43 <span class="badge badge-new">新設</span></td><td class="c-ku">区分番号００</td><td class="c-komoku">在宅薬学総合体制加算２ロを算定した場合：100分の10に該当する場合</td><td class="c-ryaku">在敷Bロ</td><td class="c-ran">「調剤基本料」欄</td></tr>
-<tr class="row-new"><td class="c-no">44 <span class="badge badge-new">新設</span></td><td class="c-ku">区分番号００</td><td class="c-komoku">電子的調剤情報連携体制整備加算を算定した場合</td><td class="c-ryaku">薬DX</td><td class="c-ran">「調剤基本料」欄</td></tr>
-<tr class=""><td class="c-no">45</td><td class="c-ku">区分番号００</td><td class="c-komoku">調剤基本料の加減算を行うと３点以下になり３点を算定した場合</td><td class="c-ryaku">基一定</td><td class="c-ran">「調剤基本料」欄</td></tr>
-<tr class="row-new"><td class="c-no">46 <span class="badge badge-new">新設</span></td><td class="c-ku">区分番号００</td><td class="c-komoku">門前薬局等立地依存減算に該当する場合</td><td class="c-ryaku">門減</td><td class="c-ran">「調剤基本料」欄</td></tr>
-<tr class=""><td class="c-no">47</td><td class="c-ku">区分番号００</td><td class="c-komoku">リフィル処方箋による調剤を行う場合：総使用回数２回のうち、１回目の調剤を行う場合</td><td class="c-ryaku">リ1/2</td><td class="c-ran">「時間外等加算」欄</td></tr>
-<tr class=""><td class="c-no">48</td><td class="c-ku">区分番号００</td><td class="c-komoku">リフィル処方箋による調剤を行う場合；総使用回数２回のうち、２回目の調剤を行う場合</td><td class="c-ryaku">リ2/2</td><td class="c-ran">「時間外等加算」欄</td></tr>
-<tr class=""><td class="c-no">49</td><td class="c-ku">区分番号００</td><td class="c-komoku">リフィル処方箋による調剤を行う場合；総使用回数３回のうち、１回目の調剤を行う場合</td><td class="c-ryaku">リ1/3</td><td class="c-ran">「時間外等加算」欄</td></tr>
-<tr class=""><td class="c-no">50</td><td class="c-ku">区分番号００</td><td class="c-komoku">リフィル処方箋による調剤を行う場合；総使用回数３回のうち、２回目の調剤を行う場合</td><td class="c-ryaku">リ2/3</td><td class="c-ran">「時間外等加算」欄</td></tr>
-<tr class=""><td class="c-no">51</td><td class="c-ku">区分番号００</td><td class="c-komoku">リフィル処方箋による調剤を行う場合；総使用回数３回のうち、３回目の調剤を行う場合</td><td class="c-ryaku">リ3/3</td><td class="c-ran">「時間外等加算」欄</td></tr>
-<tr class=""><td class="c-no">52</td><td class="c-ku">区分番号００</td><td class="c-komoku">調剤基本料に係る時間外加算を算定した場合</td><td class="c-ryaku">時</td><td class="c-ran">「時間外等加算」欄</td></tr>
-<tr class=""><td class="c-no">53</td><td class="c-ku">区分番号００</td><td class="c-komoku">調剤基本料に係る休日加算を算定した場合</td><td class="c-ryaku">休</td><td class="c-ran">「時間外等加算」欄</td></tr>
-<tr class=""><td class="c-no">54</td><td class="c-ku">区分番号００</td><td class="c-komoku">調剤基本料に係る深夜加算を算定した場合</td><td class="c-ryaku">深</td><td class="c-ran">「時間外等加算」欄</td></tr>
-<tr class=""><td class="c-no">55</td><td class="c-ku">区分番号００</td><td class="c-komoku">調剤基本料に係る時間外加算の特例を算定した場合</td><td class="c-ryaku">特</td><td class="c-ran">「時間外等加算」欄</td></tr>
-<tr class=""><td class="c-no">56</td><td class="c-ku">区分番号０１</td><td class="c-komoku">薬剤調製料に係る夜間・休日等加算を算定した場合</td><td class="c-ryaku">夜</td><td class="c-ran">「時間外等加算」欄</td></tr>
-<tr class=""><td class="c-no">57</td><td class="c-ku">区分番号０１</td><td class="c-komoku">調剤管理料に係る時間外加算を算定した場合：在宅協力薬局が当該分析等を行い、在宅基幹薬局が当該店数を算定する場合</td><td class="c-ryaku">調時</td><td class="c-ran">「時間外等加算」欄</td></tr>
-<tr class=""><td class="c-no">58</td><td class="c-ku">区分番号０１</td><td class="c-komoku">調剤管理料に係る休日加算を算定した場合：在宅協力薬局が当該分析等を行い、在宅基幹薬局が当該店数を算定する場合</td><td class="c-ryaku">調休</td><td class="c-ran">「時間外等加算」欄</td></tr>
-<tr class=""><td class="c-no">59</td><td class="c-ku">区分番号０１</td><td class="c-komoku">調剤管理料に係る深夜加算を算定した場合：在宅協力薬局が当該分析等を行い、在宅基幹薬局が当該店数を算定する場合</td><td class="c-ryaku">調深</td><td class="c-ran">「時間外等加算」欄</td></tr>
-<tr class=""><td class="c-no">60</td><td class="c-ku">区分番号０１</td><td class="c-komoku">調剤管理料に係る時間外加算の特例を算定した場合：在宅協力薬局が当該分析等を行い、在宅基幹薬局が当該店数を算定する場合</td><td class="c-ryaku">調特</td><td class="c-ran">「時間外等加算」欄</td></tr>
-<tr class="row-new"><td class="c-no">61 <span class="badge badge-new">新設</span></td><td class="c-ku">区分番号１０の２</td><td class="c-komoku">調剤管理料の調剤時残薬調整加算イを算定した場合</td><td class="c-ryaku">調残A</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class="row-new"><td class="c-no">62 <span class="badge badge-new">新設</span></td><td class="c-ku">区分番号１０の２</td><td class="c-komoku">調剤管理料の調剤時残薬調整加算ロを算定した場合</td><td class="c-ryaku">調残B</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class="row-new"><td class="c-no">63 <span class="badge badge-new">新設</span></td><td class="c-ku">区分番号１０の２</td><td class="c-komoku">調剤管理料の調剤時残薬調整加算ハを算定した場合</td><td class="c-ryaku">調残C</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class="row-new"><td class="c-no">64 <span class="badge badge-new">新設</span></td><td class="c-ku">区分番号１０の２</td><td class="c-komoku">調剤管理料の調剤時残薬調整加算ニを算定した場合</td><td class="c-ryaku">調残D</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class="row-new"><td class="c-no">65 <span class="badge badge-new">新設</span></td><td class="c-ku">区分番号１０の２</td><td class="c-komoku">調剤管理料の薬学的有害事象等防止加算イを算定した場合</td><td class="c-ryaku">調有A</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class="row-new"><td class="c-no">66 <span class="badge badge-new">新設</span></td><td class="c-ku">区分番号１０の２</td><td class="c-komoku">調剤管理料の薬学的有害事象等防止加算ロを算定した場合</td><td class="c-ryaku">調有B</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class="row-new"><td class="c-no">67 <span class="badge badge-new">新設</span></td><td class="c-ku">区分番号１０の２</td><td class="c-komoku">調剤管理料の薬学的有害事象等防止加算ハを算定した場合</td><td class="c-ryaku">調有C</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class="row-new"><td class="c-no">68 <span class="badge badge-new">新設</span></td><td class="c-ku">区分番号１０の２</td><td class="c-komoku">調剤管理料の薬学的有害事象等防止加算ニを算定した場合</td><td class="c-ryaku">調有D</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class=""><td class="c-no">69</td><td class="c-ku">区分番号１０の２</td><td class="c-komoku">調剤管理料を算定した場合：在宅協力薬局が当該分析等を行い、在宅基幹薬局が当該点数を算定する場合</td><td class="c-ryaku">調管</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class="row-new"><td class="c-no">70 <span class="badge badge-new">新設</span></td><td class="c-ku">区分番号１０の２</td><td class="c-komoku">調剤管理料１イを算定した場合：内服薬が長期処方（28日分以上）されている患者であって、減数調剤を行うことにより、実際に調剤する内服薬の投与日数が１日分以上かつ27日分以下となり、当該点数を算定する場合かつ在宅協力薬局が当該分析等を行い、在宅基幹薬局が当該点数を算定する場合</td><td class="c-ryaku">調管減</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class="row-new"><td class="c-no">64 <span class="badge badge-new">新設</span></td><td class="c-ku">区分番号１０の３</td><td class="c-komoku">服薬管理指導料１イを算定した場合：３月以内に再度処方箋と手帳を持参し、かかりつけ薬剤師が行った場合</td><td class="c-ryaku">薬Aイ</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class="row-new"><td class="c-no">65 <span class="badge badge-new">新設</span></td><td class="c-ku">区分番号１０の３</td><td class="c-komoku">服薬管理指導料１ロを算定した場合：３月以内に再度処方箋と手帳を持参し、１イ以外の場合</td><td class="c-ryaku">薬Aロ</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class="row-new"><td class="c-no">66 <span class="badge badge-new">新設</span></td><td class="c-ku">区分番号１０の３</td><td class="c-komoku">服薬管理指導料２イを算定した場合：３月を超えて再度処方箋を持参し、かかりつけ薬剤師が行った場合</td><td class="c-ryaku">薬Bイ</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class="row-new"><td class="c-no">67 <span class="badge badge-new">新設</span></td><td class="c-ku">区分番号１０の３</td><td class="c-komoku">服薬管理指導料２イを算定した場合：３月以内に再度処方箋を持参し、かかりつけ薬剤師が行った場合（手帳なし）</td><td class="c-ryaku">薬Bイ無</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class="row-new"><td class="c-no">68 <span class="badge badge-new">新設</span></td><td class="c-ku">区分番号１０の３</td><td class="c-komoku">服薬管理指導料２ロを算定した場合：初めて処方箋を持参した患者等、来局した患者において、２イ以外の場合</td><td class="c-ryaku">薬Bロ</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class="row-new"><td class="c-no">69 <span class="badge badge-new">新設</span></td><td class="c-ku">区分番号１０の３</td><td class="c-komoku">服薬管理指導料２ロを算定した場合：３月以内に再度処方箋を持参し、２イ以外の場合（手帳なし）</td><td class="c-ryaku">薬Bロ無</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class="row-new"><td class="c-no">70 <span class="badge badge-new">新設</span></td><td class="c-ku">区分番号１０の３</td><td class="c-komoku">服薬管理指導料３を算定した場合</td><td class="c-ryaku">薬C</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class="row-new"><td class="c-no">71 <span class="badge badge-new">新設</span></td><td class="c-ku">区分番号１０の３</td><td class="c-komoku">服薬管理指導料４イを算定した場合：３月以内に再度処方箋を提出した患者（手帳あり）</td><td class="c-ryaku">薬Dイ再</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class="row-new"><td class="c-no">72 <span class="badge badge-new">新設</span></td><td class="c-ku">区分番号１０の３</td><td class="c-komoku">服薬管理指導料４イを算定した場合：介護老人福祉施設等の患者</td><td class="c-ryaku">薬Dイ施</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class="row-new"><td class="c-no">73 <span class="badge badge-new">新設</span></td><td class="c-ku">区分番号１０の３</td><td class="c-komoku">服薬管理指導料４ロを算定した場合：在宅で療養を行っている患者であって通院が困難なもの</td><td class="c-ryaku">薬Dロ</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class="row-new"><td class="c-no">74 <span class="badge badge-new">新設</span></td><td class="c-ku">区分番号１０の３</td><td class="c-komoku">服薬管理指導料４ハを算定した場合：ロのうち、患者の急変等に伴い行った場合</td><td class="c-ryaku">薬Dハ</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class="row-new"><td class="c-no">75 <span class="badge badge-new">新設</span></td><td class="c-ku">区分番号１０の３</td><td class="c-komoku">服薬管理指導料４ニを算定した場合：イからハまで以外（３月以内に再度処方箋を提出した患者（手帳なし））</td><td class="c-ryaku">薬Dニ無</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class="row-new"><td class="c-no">76 <span class="badge badge-new">新設</span></td><td class="c-ku">区分番号１０の３</td><td class="c-komoku">服薬管理指導料４ニを算定した場合：イからハまで以外（３月を超えて又は初めて処方箋を提出した患者）</td><td class="c-ryaku">薬Dニ</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class=""><td class="c-no">76</td><td class="c-ku">区分番号１０の３</td><td class="c-komoku">服薬管理指導料の特例（13点）を算定した場合：３月以内に再度処方箋を持参した患者（手帳あり）</td><td class="c-ryaku">特１A</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class=""><td class="c-no">77</td><td class="c-ku">区分番号１０の３</td><td class="c-komoku">服薬管理指導料の特例（13点）を算定した場合：３月以内に再度処方箋を持参した患者（手帳なし）</td><td class="c-ryaku">特１B</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class=""><td class="c-no">78</td><td class="c-ku">区分番号１０の３</td><td class="c-komoku">服薬管理指導料の特例（13点）を算定した場合：３月以内に再度処方箋を持参した患者以外</td><td class="c-ryaku">特１C</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class=""><td class="c-no">79</td><td class="c-ku">区分番号１０の３</td><td class="c-komoku">服薬管理指導料の特例（13点）を算定した場合：情報通信機器を用いた服薬指導（３月以内に再度処方箋を持参した患者（手帳あり））</td><td class="c-ryaku">特１オA</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class=""><td class="c-no">80</td><td class="c-ku">区分番号１０の３</td><td class="c-komoku">服薬管理指導料の特例（13点）を算定した場合：情報通信機器を用いた服薬指導（３月以内に再度処方箋を持参した患者（手帳なし））</td><td class="c-ryaku">特１オB</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class=""><td class="c-no">81</td><td class="c-ku">区分番号１０の３</td><td class="c-komoku">服薬管理指導料の特例（13点）を算定した場合：情報通信機器を用いた服薬指導（３月以内に再度処方箋を持参した患者以外）</td><td class="c-ryaku">特１オC</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class=""><td class="c-no">82</td><td class="c-ku">区分番号１０の３</td><td class="c-komoku">服薬管理指導料の麻薬管理指導加算を算定した場合</td><td class="c-ryaku">麻</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class=""><td class="c-no">83</td><td class="c-ku">区分番号１０の３</td><td class="c-komoku">服薬管理指導料の特定薬剤管理指導加算１のイを算定した場合</td><td class="c-ryaku">特管Ａイ</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class=""><td class="c-no">84</td><td class="c-ku">区分番号１０の３</td><td class="c-komoku">服薬管理指導料の特定薬剤管理指導加算１のロを算定した場合</td><td class="c-ryaku">特管Aロ</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class=""><td class="c-no">85</td><td class="c-ku">区分番号１０の３</td><td class="c-komoku">服薬管理指導料の特定薬剤管理指導加算２を算定した場合</td><td class="c-ryaku">特管B</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class=""><td class="c-no">86</td><td class="c-ku">区分番号１０の３</td><td class="c-komoku">服薬管理指導料の特定薬剤管理指導加算３のイを算定した場合</td><td class="c-ryaku">特管Cイ</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class=""><td class="c-no">87</td><td class="c-ku">区分番号１０の３</td><td class="c-komoku">服薬管理指導料の特定薬剤管理指導加算３のロを算定した場合</td><td class="c-ryaku">特管Cロ</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class=""><td class="c-no">88</td><td class="c-ku">区分番号１０の３</td><td class="c-komoku">服薬管理指導料の乳幼児服薬指導加算を算定した場合</td><td class="c-ryaku">乳</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class=""><td class="c-no">89</td><td class="c-ku">区分番号１０の３</td><td class="c-komoku">服薬管理指導料の小児特定加算を算定した場合</td><td class="c-ryaku">小特</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class=""><td class="c-no">90</td><td class="c-ku">区分番号１０の３</td><td class="c-komoku">服薬管理指導料の吸入薬指導加算を算定した場合</td><td class="c-ryaku">吸</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class="row-new"><td class="c-no">91 <span class="badge badge-new">新設</span></td><td class="c-ku">区分番号１０の３</td><td class="c-komoku">服薬管理指導料のかかりつけ薬剤師フォローアップ加算を算定した場合</td><td class="c-ryaku">薬FU</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class="row-new"><td class="c-no">92 <span class="badge badge-new">新設</span></td><td class="c-ku">区分番号１０の３</td><td class="c-komoku">服薬管理指導料のかかりつけ薬剤師訪問加算を算定した場合</td><td class="c-ryaku">薬訪</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class=""><td class="c-no">93</td><td class="c-ku">区分番号１４の２</td><td class="c-komoku">外来服薬支援料１を算定した場合</td><td class="c-ryaku">支A</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class=""><td class="c-no">94</td><td class="c-ku">区分番号１４の２</td><td class="c-komoku">外来服薬支援料２を算定した場合</td><td class="c-ryaku">支B</td><td class="c-ran">「加算料」欄</td></tr>
-<tr class=""><td class="c-no">95</td><td class="c-ku">区分番号１４の２</td><td class="c-komoku">外来服薬支援料２を算定した場合：在宅協力薬局が当該指導等を行い、在宅基幹薬局が当該点数を算定する場合</td><td class="c-ryaku">支B</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class=""><td class="c-no">96</td><td class="c-ku">区分番号１４の２</td><td class="c-komoku">施設連携加算を算定した場合</td><td class="c-ryaku">施連</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class=""><td class="c-no">97</td><td class="c-ku">区分番号１４の３</td><td class="c-komoku">服用薬剤調整支援料１を算定した場合</td><td class="c-ryaku">剤調Ａ</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class="row-new"><td class="c-no">98 <span class="badge badge-new">新設</span></td><td class="c-ku">区分番号１４の３</td><td class="c-komoku">服用薬剤調整支援料２を算定した場合</td><td class="c-ryaku">剤調Ｂ</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class=""><td class="c-no">99</td><td class="c-ku">区分番号１４の４</td><td class="c-komoku">調剤後薬剤管理指導料１を算定した場合</td><td class="c-ryaku">調後A</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class=""><td class="c-no">100</td><td class="c-ku">区分番号１４の４</td><td class="c-komoku">調剤後薬剤管理指導料２を算定した場合</td><td class="c-ryaku">調後B</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class=""><td class="c-no">101</td><td class="c-ku">区分番号１５</td><td class="c-komoku">在宅患者訪問薬剤管理指導料１を算定した場合</td><td class="c-ryaku">訪A</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class=""><td class="c-no">102</td><td class="c-ku">区分番号１５</td><td class="c-komoku">在宅患者訪問薬剤管理指導料２を算定した場合</td><td class="c-ryaku">訪B</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class=""><td class="c-no">103</td><td class="c-ku">区分番号１５</td><td class="c-komoku">在宅患者訪問薬剤管理指導料３を算定した場合</td><td class="c-ryaku">訪C</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class=""><td class="c-no">104</td><td class="c-ku">区分番号１５</td><td class="c-komoku">在宅患者訪問薬剤管理指導料の麻薬管理指導加算を算定した場合</td><td class="c-ryaku">麻</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class=""><td class="c-no">105</td><td class="c-ku">区分番号１５</td><td class="c-komoku">在宅患者訪問薬剤管理指導料の医療用麻薬持続注射療法加算を算定した場合</td><td class="c-ryaku">医麻</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class=""><td class="c-no">106</td><td class="c-ku">区分番号１５</td><td class="c-komoku">在宅患者訪問薬剤管理指導料の乳幼児加算を算定した場合</td><td class="c-ryaku">乳</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class=""><td class="c-no">107</td><td class="c-ku">区分番号１５</td><td class="c-komoku">在宅患者訪問薬剤管理指導料の小児特定加算を算定した場合</td><td class="c-ryaku">小特</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class=""><td class="c-no">108</td><td class="c-ku">区分番号１５</td><td class="c-komoku">在宅患者訪問薬剤管理指導料の在宅中心静脈栄養法加算を算定した場合</td><td class="c-ryaku">中静</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class=""><td class="c-no">109</td><td class="c-ku">区分番号１５の２</td><td class="c-komoku">在宅患者緊急訪問薬剤管理指導料１を算定した場合</td><td class="c-ryaku">緊訪Ａ</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class=""><td class="c-no">110</td><td class="c-ku">区分番号１５の２</td><td class="c-komoku">在宅患者緊急訪問薬剤管理指導料２を算定した場合</td><td class="c-ryaku">緊訪Ｂ</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class=""><td class="c-no">111</td><td class="c-ku">区分番号１５の２</td><td class="c-komoku">在宅患者緊急訪問薬剤管理指導料の麻薬管理指導加算を算定した場合</td><td class="c-ryaku">麻</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class=""><td class="c-no">112</td><td class="c-ku">区分番号１５の２</td><td class="c-komoku">在宅患者緊急訪問薬剤管理指導料の医療用麻薬持続注射療法加算を算定した場合</td><td class="c-ryaku">医麻</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class=""><td class="c-no">113</td><td class="c-ku">区分番号１５の２</td><td class="c-komoku">在宅患者緊急訪問薬剤管理指導料の乳幼児加算を算定した場合</td><td class="c-ryaku">乳</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class=""><td class="c-no">114</td><td class="c-ku">区分番号１５の２</td><td class="c-komoku">在宅患者緊急訪問薬剤管理指導料の小児特定加算を算定した場合</td><td class="c-ryaku">小特</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class=""><td class="c-no">115</td><td class="c-ku">区分番号１５の２</td><td class="c-komoku">在宅患者緊急訪問薬剤管理指導料の在宅中心静脈栄養法加算を算定した場合</td><td class="c-ryaku">中静</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class=""><td class="c-no">116</td><td class="c-ku">区分番号１５の２</td><td class="c-komoku">在宅患者緊急訪問薬剤管理指導料の夜間訪問加算を算定した場合</td><td class="c-ryaku">夜訪</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class=""><td class="c-no">117</td><td class="c-ku">区分番号１５の２</td><td class="c-komoku">在宅患者緊急訪問薬剤管理指導料の休日訪問加算を算定した場合</td><td class="c-ryaku">休訪</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class=""><td class="c-no">118</td><td class="c-ku">区分番号１５の２</td><td class="c-komoku">在宅患者緊急訪問薬剤管理指導料の深夜訪問加算を算定した場合</td><td class="c-ryaku">深訪</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class=""><td class="c-no">119</td><td class="c-ku">区分番号１５の２</td><td class="c-komoku">在宅患者緊急訪問薬剤管理指導料を「注10」に基づき算定した場合</td><td class="c-ryaku">感訪</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class=""><td class="c-no">120</td><td class="c-ku">区分番号１５の３</td><td class="c-komoku">在宅患者緊急時等共同指導料を算定した場合</td><td class="c-ryaku">緊共</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class=""><td class="c-no">121</td><td class="c-ku">区分番号１５の３</td><td class="c-komoku">在宅患者緊急時等共同指導料の麻薬管理指導加算を算定した場合</td><td class="c-ryaku">麻</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class=""><td class="c-no">122</td><td class="c-ku">区分番号１５の３</td><td class="c-komoku">在宅患者緊急時等共同指導料の医療用麻薬持続注射療法加算を算定した場合</td><td class="c-ryaku">医麻</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class=""><td class="c-no">123</td><td class="c-ku">区分番号１５の３</td><td class="c-komoku">在宅患者緊急時等共同指導料の乳幼児加算を算定した場合</td><td class="c-ryaku">乳</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class=""><td class="c-no">124</td><td class="c-ku">区分番号１５の３</td><td class="c-komoku">在宅患者緊急時等共同指導料の小児特定加算を算定した場合</td><td class="c-ryaku">小特</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class=""><td class="c-no">125</td><td class="c-ku">区分番号１５の３</td><td class="c-komoku">在宅患者緊急時等共同指導料の在宅中心静脈栄養法加算を算定した場合</td><td class="c-ryaku">中静</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class=""><td class="c-no">126</td><td class="c-ku">区分番号１５の４</td><td class="c-komoku">退院時共同指導料を算定した場合</td><td class="c-ryaku">退共</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class=""><td class="c-no">127</td><td class="c-ku">区分番号１５の５</td><td class="c-komoku">服薬情報等提供料１を算定した場合</td><td class="c-ryaku">服A</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class=""><td class="c-no">128</td><td class="c-ku">区分番号１５の５</td><td class="c-komoku">服薬情報等提供料２のイを算定した場合</td><td class="c-ryaku">服Bイ</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class=""><td class="c-no">129</td><td class="c-ku">区分番号１５の５</td><td class="c-komoku">服薬情報等提供料２のロを算定した場合</td><td class="c-ryaku">服Bロ</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class=""><td class="c-no">130</td><td class="c-ku">区分番号１５の５</td><td class="c-komoku">服薬情報等提供料２のハを算定した場合</td><td class="c-ryaku">服Bハ</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class=""><td class="c-no">131</td><td class="c-ku">区分番号１５の５</td><td class="c-komoku">服薬情報等提供料３を算定した場合</td><td class="c-ryaku">服C</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class=""><td class="c-no">132</td><td class="c-ku">区分番号１５の７</td><td class="c-komoku">経管投薬支援料を算定した場合</td><td class="c-ryaku">経</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class=""><td class="c-no">133</td><td class="c-ku">区分番号１５の８</td><td class="c-komoku">在宅移行初期管理料を算定した場合</td><td class="c-ryaku">在初</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class="row-new"><td class="c-no">134 <span class="badge badge-new">新設</span></td><td class="c-ku">区分番号１５の９</td><td class="c-komoku">訪問薬剤管理医師同時指導料を算定した場合</td><td class="c-ryaku">医同</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class="row-new"><td class="c-no">135 <span class="badge badge-new">新設</span></td><td class="c-ku">区分番号１５の１０</td><td class="c-komoku">複数名薬剤管理指導訪問料を算定した場合</td><td class="c-ryaku">調複</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class="row-new"><td class="c-no">136 <span class="badge badge-new">新設</span></td><td class="c-ku">区分番号４０</td><td class="c-komoku">調剤ベースアップ評価料</td><td class="c-ryaku">調ベ</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class="row-new"><td class="c-no">137 <span class="badge badge-new">新設</span></td><td class="c-ku">区分番号４１</td><td class="c-komoku">調剤物価対応料</td><td class="c-ryaku">調物</td><td class="c-ran">「薬学管理料」欄</td></tr>
-
+<tr class="grp"><th colspan="3"><span class="grp-name">薬剤調製料</span><span class="grp-meta">区分番号０１</span></th></tr>
+<tr class="" data-ran="「加算料」欄" data-grp="薬剤調製料"><td class="c-no">1</td><td class="c-ryaku">麻</td><td class="c-komoku">麻薬加算を算定した場合</td></tr>
+<tr class="" data-ran="「加算料」欄" data-grp="薬剤調製料"><td class="c-no">2</td><td class="c-ryaku">向</td><td class="c-komoku">向精神薬加算を算定した場合</td></tr>
+<tr class="" data-ran="「加算料」欄" data-grp="薬剤調製料"><td class="c-no">3</td><td class="c-ryaku">覚原</td><td class="c-komoku">覚醒剤原料加算を算定した場合</td></tr>
+<tr class="" data-ran="「加算料」欄" data-grp="薬剤調製料"><td class="c-no">4</td><td class="c-ryaku">毒</td><td class="c-komoku">毒薬加算を算定した場合</td></tr>
+<tr class="" data-ran="「加算料」欄" data-grp="薬剤調製料"><td class="c-no">5</td><td class="c-ryaku">薬時</td><td class="c-komoku">薬剤調製料に係る時間外加算を算定した場合</td></tr>
+<tr class="" data-ran="「加算料」欄" data-grp="薬剤調製料"><td class="c-no">6</td><td class="c-ryaku">薬休</td><td class="c-komoku">薬剤調製料に係る休日加算を算定した場合</td></tr>
+<tr class="" data-ran="「加算料」欄" data-grp="薬剤調製料"><td class="c-no">7</td><td class="c-ryaku">薬深</td><td class="c-komoku">薬剤調製料に係る深夜加算を算定した場合</td></tr>
+<tr class="" data-ran="「加算料」欄" data-grp="薬剤調製料"><td class="c-no">8</td><td class="c-ryaku">薬特</td><td class="c-komoku">薬剤調製料に係る時間外加算の特例を算定した場合</td></tr>
+<tr class="" data-ran="「加算料」欄" data-grp="薬剤調製料"><td class="c-no">9</td><td class="c-ryaku">調時</td><td class="c-komoku">調剤管理料に係る時間外加算を算定した場合</td></tr>
+<tr class="" data-ran="「加算料」欄" data-grp="薬剤調製料"><td class="c-no">10</td><td class="c-ryaku">調休</td><td class="c-komoku">調剤管理料に係る休日加算を算定した場合</td></tr>
+<tr class="" data-ran="「加算料」欄" data-grp="薬剤調製料"><td class="c-no">11</td><td class="c-ryaku">調深</td><td class="c-komoku">調剤管理料に係る深夜加算を算定した場合</td></tr>
+<tr class="" data-ran="「加算料」欄" data-grp="薬剤調製料"><td class="c-no">12</td><td class="c-ryaku">調特</td><td class="c-komoku">調剤管理料に係る時間外加算の特例を算定した場合</td></tr>
+<tr class="" data-ran="「加算料」欄" data-grp="薬剤調製料"><td class="c-no">13</td><td class="c-ryaku">自</td><td class="c-komoku">自家製剤加算を算定した場合</td></tr>
+<tr class="" data-ran="「加算料」欄" data-grp="薬剤調製料"><td class="c-no">14</td><td class="c-ryaku">分自</td><td class="c-komoku">自家製剤加算を算定した場合：錠剤を分割する場合（100分の20に該当する場合）</td></tr>
+<tr class="" data-ran="「加算料」欄" data-grp="薬剤調製料"><td class="c-no">15</td><td class="c-ryaku">計</td><td class="c-komoku">計量混合調剤加算を算定した場合</td></tr>
+<tr class="" data-ran="「加算料」欄" data-grp="薬剤調製料"><td class="c-no">16</td><td class="c-ryaku">予</td><td class="c-komoku">予製剤加算を算定した場合</td></tr>
+<tr class="" data-ran="「加算料」欄" data-grp="薬剤調製料"><td class="c-no">17</td><td class="c-ryaku">菌</td><td class="c-komoku">無菌製剤処理加算を算定した場合</td></tr>
+<tr class="grp"><th colspan="3"><span class="grp-name">調剤基本料</span><span class="grp-meta">区分番号００</span></th></tr>
+<tr class="" data-ran="「調剤基本料」欄" data-grp="調剤基本料"><td class="c-no">18</td><td class="c-ryaku">基Ａ</td><td class="c-komoku">調剤基本料１の場合</td></tr>
+<tr class="" data-ran="「調剤基本料」欄" data-grp="調剤基本料"><td class="c-no">19</td><td class="c-ryaku">基Ｂ</td><td class="c-komoku">調剤基本料２の場合</td></tr>
+<tr class="" data-ran="「調剤基本料」欄" data-grp="調剤基本料"><td class="c-no">20</td><td class="c-ryaku">基Ｃ</td><td class="c-komoku">調剤基本料３のイの場合</td></tr>
+<tr class="" data-ran="「調剤基本料」欄" data-grp="調剤基本料"><td class="c-no">21</td><td class="c-ryaku">基Ｄ</td><td class="c-komoku">調剤基本料３のロの場合</td></tr>
+<tr class="" data-ran="「調剤基本料」欄" data-grp="調剤基本料"><td class="c-no">22</td><td class="c-ryaku">基Ｅ</td><td class="c-komoku">調剤基本料３のハの場合</td></tr>
+<tr class="" data-ran="「調剤基本料」欄" data-grp="調剤基本料"><td class="c-no">23</td><td class="c-ryaku">特基A</td><td class="c-komoku">特別調剤基本料Aの場合</td></tr>
+<tr class="" data-ran="「調剤基本料」欄" data-grp="調剤基本料"><td class="c-no">24</td><td class="c-ryaku">特基B</td><td class="c-komoku">特別調剤基本料Bの場合</td></tr>
+<tr class="" data-ran="「調剤基本料」欄" data-grp="調剤基本料"><td class="c-no">25</td><td class="c-ryaku">同</td><td class="c-komoku">調剤基本料注３（受付２回目以降）に該当する場合</td></tr>
+<tr class="" data-ran="「調剤基本料」欄" data-grp="調剤基本料"><td class="c-no">26</td><td class="c-ryaku">妥減</td><td class="c-komoku">調剤基本料注４（未妥結減算等）に該当する場合</td></tr>
+<tr class="row-new" data-ran="「調剤基本料」欄" data-grp="調剤基本料"><td class="c-no">27 <span class="badge badge-new">新設</span></td><td class="c-ryaku">地支Ａ</td><td class="c-komoku">地域支援・医薬品供給対応体制加算１を算定した場合</td></tr>
+<tr class="row-new" data-ran="「調剤基本料」欄" data-grp="調剤基本料"><td class="c-no">28 <span class="badge badge-new">新設</span></td><td class="c-ryaku">地支Ｂ</td><td class="c-komoku">地域支援・医薬品供給対応体制加算２を算定した場合</td></tr>
+<tr class="row-new" data-ran="「調剤基本料」欄" data-grp="調剤基本料"><td class="c-no">29 <span class="badge badge-new">新設</span></td><td class="c-ryaku">地支Ｃ</td><td class="c-komoku">地域支援・医薬品供給対応体制加算３を算定した場合</td></tr>
+<tr class="row-new" data-ran="「調剤基本料」欄" data-grp="調剤基本料"><td class="c-no">30 <span class="badge badge-new">新設</span></td><td class="c-ryaku">地支Ｄ</td><td class="c-komoku">地域支援・医薬品供給対応体制加算４を算定した場合</td></tr>
+<tr class="row-new" data-ran="「調剤基本料」欄" data-grp="調剤基本料"><td class="c-no">31 <span class="badge badge-new">新設</span></td><td class="c-ryaku">地支E</td><td class="c-komoku">地域支援・医薬品供給対応体制加算５を算定した場合</td></tr>
+<tr class="" data-ran="「調剤基本料」欄" data-grp="調剤基本料"><td class="c-no">32</td><td class="c-ryaku">連強</td><td class="c-komoku">連携強化加算を算定した場合</td></tr>
+<tr class="row-new" data-ran="「調剤基本料」欄" data-grp="調剤基本料"><td class="c-no">33 <span class="badge badge-new">新設</span></td><td class="c-ryaku">バ後体</td><td class="c-komoku">バイオ後続品調剤体制加算を算定した場合</td></tr>
+<tr class="row-new" data-ran="「調剤基本料」欄" data-grp="調剤基本料"><td class="c-no">34 <span class="badge badge-new">新設</span></td><td class="c-ryaku">地敷D</td><td class="c-komoku">地域支援・医薬品供給対応体制加算４を算定した場合：100分の10に該当する場合</td></tr>
+<tr class="row-new" data-ran="「調剤基本料」欄" data-grp="調剤基本料"><td class="c-no">35 <span class="badge badge-new">新設</span></td><td class="c-ryaku">地敷E</td><td class="c-komoku">地域支援・医薬品供給対応体制加算５を算定した場合：100分の10に該当する場合</td></tr>
+<tr class="row-new" data-ran="「調剤基本料」欄" data-grp="調剤基本料"><td class="c-no">36 <span class="badge badge-new">新設</span></td><td class="c-ryaku">バ後体敷</td><td class="c-komoku">バイオ後続品調剤体制加算を算定した場合：100分の10に該当する場合</td></tr>
+<tr class="" data-ran="「調剤基本料」欄" data-grp="調剤基本料"><td class="c-no">37</td><td class="c-ryaku">後減</td><td class="c-komoku">調剤基本料注８（後発医薬品減算）に該当する場合</td></tr>
+<tr class="" data-ran="「調剤基本料」欄" data-grp="調剤基本料"><td class="c-no">38</td><td class="c-ryaku">在総A</td><td class="c-komoku">在宅薬学総合体制加算１を算定した場合</td></tr>
+<tr class="row-new" data-ran="「調剤基本料」欄" data-grp="調剤基本料"><td class="c-no">39 <span class="badge badge-new">新設</span></td><td class="c-ryaku">在総Bイ</td><td class="c-komoku">在宅薬学総合体制加算２イを算定した場合</td></tr>
+<tr class="row-new" data-ran="「調剤基本料」欄" data-grp="調剤基本料"><td class="c-no">40 <span class="badge badge-new">新設</span></td><td class="c-ryaku">在総Bロ</td><td class="c-komoku">在宅薬学総合体制加算２ロを算定した場合</td></tr>
+<tr class="" data-ran="「調剤基本料」欄" data-grp="調剤基本料"><td class="c-no">41</td><td class="c-ryaku">在敷A</td><td class="c-komoku">在宅薬学総合体制加算１を算定した場合：100分の10に該当する場合</td></tr>
+<tr class="row-new" data-ran="「調剤基本料」欄" data-grp="調剤基本料"><td class="c-no">42 <span class="badge badge-new">新設</span></td><td class="c-ryaku">在敷Bイ</td><td class="c-komoku">在宅薬学総合体制加算２イを算定した場合：100分の10に該当する場合</td></tr>
+<tr class="row-new" data-ran="「調剤基本料」欄" data-grp="調剤基本料"><td class="c-no">43 <span class="badge badge-new">新設</span></td><td class="c-ryaku">在敷Bロ</td><td class="c-komoku">在宅薬学総合体制加算２ロを算定した場合：100分の10に該当する場合</td></tr>
+<tr class="row-new" data-ran="「調剤基本料」欄" data-grp="調剤基本料"><td class="c-no">44 <span class="badge badge-new">新設</span></td><td class="c-ryaku">薬DX</td><td class="c-komoku">電子的調剤情報連携体制整備加算を算定した場合</td></tr>
+<tr class="" data-ran="「調剤基本料」欄" data-grp="調剤基本料"><td class="c-no">45</td><td class="c-ryaku">基一定</td><td class="c-komoku">調剤基本料の加減算を行うと３点以下になり３点を算定した場合</td></tr>
+<tr class="row-new" data-ran="「調剤基本料」欄" data-grp="調剤基本料"><td class="c-no">46 <span class="badge badge-new">新設</span></td><td class="c-ryaku">門減</td><td class="c-komoku">門前薬局等立地依存減算に該当する場合</td></tr>
+<tr class="" data-ran="「時間外等加算」欄" data-grp="調剤基本料"><td class="c-no">47</td><td class="c-ryaku">リ1/2</td><td class="c-komoku">リフィル処方箋による調剤を行う場合：総使用回数２回のうち、１回目の調剤を行う場合</td></tr>
+<tr class="" data-ran="「時間外等加算」欄" data-grp="調剤基本料"><td class="c-no">48</td><td class="c-ryaku">リ2/2</td><td class="c-komoku">リフィル処方箋による調剤を行う場合；総使用回数２回のうち、２回目の調剤を行う場合</td></tr>
+<tr class="" data-ran="「時間外等加算」欄" data-grp="調剤基本料"><td class="c-no">49</td><td class="c-ryaku">リ1/3</td><td class="c-komoku">リフィル処方箋による調剤を行う場合；総使用回数３回のうち、１回目の調剤を行う場合</td></tr>
+<tr class="" data-ran="「時間外等加算」欄" data-grp="調剤基本料"><td class="c-no">50</td><td class="c-ryaku">リ2/3</td><td class="c-komoku">リフィル処方箋による調剤を行う場合；総使用回数３回のうち、２回目の調剤を行う場合</td></tr>
+<tr class="" data-ran="「時間外等加算」欄" data-grp="調剤基本料"><td class="c-no">51</td><td class="c-ryaku">リ3/3</td><td class="c-komoku">リフィル処方箋による調剤を行う場合；総使用回数３回のうち、３回目の調剤を行う場合</td></tr>
+<tr class="" data-ran="「時間外等加算」欄" data-grp="調剤基本料"><td class="c-no">52</td><td class="c-ryaku">時</td><td class="c-komoku">調剤基本料に係る時間外加算を算定した場合</td></tr>
+<tr class="" data-ran="「時間外等加算」欄" data-grp="調剤基本料"><td class="c-no">53</td><td class="c-ryaku">休</td><td class="c-komoku">調剤基本料に係る休日加算を算定した場合</td></tr>
+<tr class="" data-ran="「時間外等加算」欄" data-grp="調剤基本料"><td class="c-no">54</td><td class="c-ryaku">深</td><td class="c-komoku">調剤基本料に係る深夜加算を算定した場合</td></tr>
+<tr class="" data-ran="「時間外等加算」欄" data-grp="調剤基本料"><td class="c-no">55</td><td class="c-ryaku">特</td><td class="c-komoku">調剤基本料に係る時間外加算の特例を算定した場合</td></tr>
+<tr class="grp"><th colspan="3"><span class="grp-name">薬剤調製料</span><span class="grp-meta">区分番号０１</span></th></tr>
+<tr class="" data-ran="「時間外等加算」欄" data-grp="薬剤調製料"><td class="c-no">56</td><td class="c-ryaku">夜</td><td class="c-komoku">薬剤調製料に係る夜間・休日等加算を算定した場合</td></tr>
+<tr class="" data-ran="「時間外等加算」欄" data-grp="薬剤調製料"><td class="c-no">57</td><td class="c-ryaku">調時</td><td class="c-komoku">調剤管理料に係る時間外加算を算定した場合：在宅協力薬局が当該分析等を行い、在宅基幹薬局が当該店数を算定する場合</td></tr>
+<tr class="" data-ran="「時間外等加算」欄" data-grp="薬剤調製料"><td class="c-no">58</td><td class="c-ryaku">調休</td><td class="c-komoku">調剤管理料に係る休日加算を算定した場合：在宅協力薬局が当該分析等を行い、在宅基幹薬局が当該店数を算定する場合</td></tr>
+<tr class="" data-ran="「時間外等加算」欄" data-grp="薬剤調製料"><td class="c-no">59</td><td class="c-ryaku">調深</td><td class="c-komoku">調剤管理料に係る深夜加算を算定した場合：在宅協力薬局が当該分析等を行い、在宅基幹薬局が当該店数を算定する場合</td></tr>
+<tr class="" data-ran="「時間外等加算」欄" data-grp="薬剤調製料"><td class="c-no">60</td><td class="c-ryaku">調特</td><td class="c-komoku">調剤管理料に係る時間外加算の特例を算定した場合：在宅協力薬局が当該分析等を行い、在宅基幹薬局が当該店数を算定する場合</td></tr>
+<tr class="grp"><th colspan="3"><span class="grp-name">調剤管理料</span><span class="grp-meta">区分番号１０の２</span></th></tr>
+<tr class="row-new" data-ran="「薬学管理料」欄" data-grp="調剤管理料"><td class="c-no">61 <span class="badge badge-new">新設</span></td><td class="c-ryaku">調残A</td><td class="c-komoku">調剤管理料の調剤時残薬調整加算イを算定した場合</td></tr>
+<tr class="row-new" data-ran="「薬学管理料」欄" data-grp="調剤管理料"><td class="c-no">62 <span class="badge badge-new">新設</span></td><td class="c-ryaku">調残B</td><td class="c-komoku">調剤管理料の調剤時残薬調整加算ロを算定した場合</td></tr>
+<tr class="row-new" data-ran="「薬学管理料」欄" data-grp="調剤管理料"><td class="c-no">63 <span class="badge badge-new">新設</span></td><td class="c-ryaku">調残C</td><td class="c-komoku">調剤管理料の調剤時残薬調整加算ハを算定した場合</td></tr>
+<tr class="row-new" data-ran="「薬学管理料」欄" data-grp="調剤管理料"><td class="c-no">64 <span class="badge badge-new">新設</span></td><td class="c-ryaku">調残D</td><td class="c-komoku">調剤管理料の調剤時残薬調整加算ニを算定した場合</td></tr>
+<tr class="row-new" data-ran="「薬学管理料」欄" data-grp="調剤管理料"><td class="c-no">65 <span class="badge badge-new">新設</span></td><td class="c-ryaku">調有A</td><td class="c-komoku">調剤管理料の薬学的有害事象等防止加算イを算定した場合</td></tr>
+<tr class="row-new" data-ran="「薬学管理料」欄" data-grp="調剤管理料"><td class="c-no">66 <span class="badge badge-new">新設</span></td><td class="c-ryaku">調有B</td><td class="c-komoku">調剤管理料の薬学的有害事象等防止加算ロを算定した場合</td></tr>
+<tr class="row-new" data-ran="「薬学管理料」欄" data-grp="調剤管理料"><td class="c-no">67 <span class="badge badge-new">新設</span></td><td class="c-ryaku">調有C</td><td class="c-komoku">調剤管理料の薬学的有害事象等防止加算ハを算定した場合</td></tr>
+<tr class="row-new" data-ran="「薬学管理料」欄" data-grp="調剤管理料"><td class="c-no">68 <span class="badge badge-new">新設</span></td><td class="c-ryaku">調有D</td><td class="c-komoku">調剤管理料の薬学的有害事象等防止加算ニを算定した場合</td></tr>
+<tr class="" data-ran="「薬学管理料」欄" data-grp="調剤管理料"><td class="c-no">69</td><td class="c-ryaku">調管</td><td class="c-komoku">調剤管理料を算定した場合：在宅協力薬局が当該分析等を行い、在宅基幹薬局が当該点数を算定する場合</td></tr>
+<tr class="row-new" data-ran="「薬学管理料」欄" data-grp="調剤管理料"><td class="c-no">70 <span class="badge badge-new">新設</span></td><td class="c-ryaku">調管減</td><td class="c-komoku">調剤管理料１イを算定した場合：内服薬が長期処方（28日分以上）されている患者であって、減数調剤を行うことにより、実際に調剤する内服薬の投与日数が１日分以上かつ27日分以下となり、当該点数を算定する場合かつ在宅協力薬局が当該分析等を行い、在宅基幹薬局が当該点数を算定する場合</td></tr>
+<tr class="grp"><th colspan="3"><span class="grp-name">服薬管理指導料</span><span class="grp-meta">区分番号１０の３</span></th></tr>
+<tr class="row-new" data-ran="「薬学管理料」欄" data-grp="服薬管理指導料"><td class="c-no">71 <span class="badge badge-new">新設</span></td><td class="c-ryaku">薬Aイ</td><td class="c-komoku">服薬管理指導料１イを算定した場合：３月以内に再度処方箋と手帳を持参し、かかりつけ薬剤師が行った場合</td></tr>
+<tr class="row-new" data-ran="「薬学管理料」欄" data-grp="服薬管理指導料"><td class="c-no">72 <span class="badge badge-new">新設</span></td><td class="c-ryaku">薬Aロ</td><td class="c-komoku">服薬管理指導料１ロを算定した場合：３月以内に再度処方箋と手帳を持参し、１イ以外の場合</td></tr>
+<tr class="row-new" data-ran="「薬学管理料」欄" data-grp="服薬管理指導料"><td class="c-no">73 <span class="badge badge-new">新設</span></td><td class="c-ryaku">薬Bイ</td><td class="c-komoku">服薬管理指導料２イを算定した場合：３月を超えて再度処方箋を持参し、かかりつけ薬剤師が行った場合</td></tr>
+<tr class="row-new" data-ran="「薬学管理料」欄" data-grp="服薬管理指導料"><td class="c-no">74 <span class="badge badge-new">新設</span></td><td class="c-ryaku">薬Bイ無</td><td class="c-komoku">服薬管理指導料２イを算定した場合：３月以内に再度処方箋を持参し、かかりつけ薬剤師が行った場合（手帳なし）</td></tr>
+<tr class="row-new" data-ran="「薬学管理料」欄" data-grp="服薬管理指導料"><td class="c-no">75 <span class="badge badge-new">新設</span></td><td class="c-ryaku">薬Bロ</td><td class="c-komoku">服薬管理指導料２ロを算定した場合：初めて処方箋を持参した患者等、来局した患者において、２イ以外の場合</td></tr>
+<tr class="row-new" data-ran="「薬学管理料」欄" data-grp="服薬管理指導料"><td class="c-no">76 <span class="badge badge-new">新設</span></td><td class="c-ryaku">薬Bロ無</td><td class="c-komoku">服薬管理指導料２ロを算定した場合：３月以内に再度処方箋を持参し、２イ以外の場合（手帳なし）</td></tr>
+<tr class="row-new" data-ran="「薬学管理料」欄" data-grp="服薬管理指導料"><td class="c-no">77 <span class="badge badge-new">新設</span></td><td class="c-ryaku">薬C</td><td class="c-komoku">服薬管理指導料３を算定した場合</td></tr>
+<tr class="row-new" data-ran="「薬学管理料」欄" data-grp="服薬管理指導料"><td class="c-no">78 <span class="badge badge-new">新設</span></td><td class="c-ryaku">薬Dイ再</td><td class="c-komoku">服薬管理指導料４イを算定した場合：３月以内に再度処方箋を提出した患者（手帳あり）</td></tr>
+<tr class="row-new" data-ran="「薬学管理料」欄" data-grp="服薬管理指導料"><td class="c-no">79 <span class="badge badge-new">新設</span></td><td class="c-ryaku">薬Dイ施</td><td class="c-komoku">服薬管理指導料４イを算定した場合：介護老人福祉施設等の患者</td></tr>
+<tr class="row-new" data-ran="「薬学管理料」欄" data-grp="服薬管理指導料"><td class="c-no">80 <span class="badge badge-new">新設</span></td><td class="c-ryaku">薬Dロ</td><td class="c-komoku">服薬管理指導料４ロを算定した場合：在宅で療養を行っている患者であって通院が困難なもの</td></tr>
+<tr class="row-new" data-ran="「薬学管理料」欄" data-grp="服薬管理指導料"><td class="c-no">81 <span class="badge badge-new">新設</span></td><td class="c-ryaku">薬Dハ</td><td class="c-komoku">服薬管理指導料４ハを算定した場合：ロのうち、患者の急変等に伴い行った場合</td></tr>
+<tr class="row-new" data-ran="「薬学管理料」欄" data-grp="服薬管理指導料"><td class="c-no">82 <span class="badge badge-new">新設</span></td><td class="c-ryaku">薬Dニ無</td><td class="c-komoku">服薬管理指導料４ニを算定した場合：イからハまで以外（３月以内に再度処方箋を提出した患者（手帳なし））</td></tr>
+<tr class="row-new" data-ran="「薬学管理料」欄" data-grp="服薬管理指導料"><td class="c-no">83 <span class="badge badge-new">新設</span></td><td class="c-ryaku">薬Dニ</td><td class="c-komoku">服薬管理指導料４ニを算定した場合：イからハまで以外（３月を超えて又は初めて処方箋を提出した患者）</td></tr>
+<tr class="" data-ran="「薬学管理料」欄" data-grp="服薬管理指導料"><td class="c-no">84</td><td class="c-ryaku">特１A</td><td class="c-komoku">服薬管理指導料の特例（13点）を算定した場合：３月以内に再度処方箋を持参した患者（手帳あり）</td></tr>
+<tr class="" data-ran="「薬学管理料」欄" data-grp="服薬管理指導料"><td class="c-no">85</td><td class="c-ryaku">特１B</td><td class="c-komoku">服薬管理指導料の特例（13点）を算定した場合：３月以内に再度処方箋を持参した患者（手帳なし）</td></tr>
+<tr class="" data-ran="「薬学管理料」欄" data-grp="服薬管理指導料"><td class="c-no">86</td><td class="c-ryaku">特１C</td><td class="c-komoku">服薬管理指導料の特例（13点）を算定した場合：３月以内に再度処方箋を持参した患者以外</td></tr>
+<tr class="" data-ran="「薬学管理料」欄" data-grp="服薬管理指導料"><td class="c-no">87</td><td class="c-ryaku">特１オA</td><td class="c-komoku">服薬管理指導料の特例（13点）を算定した場合：情報通信機器を用いた服薬指導（３月以内に再度処方箋を持参した患者（手帳あり））</td></tr>
+<tr class="" data-ran="「薬学管理料」欄" data-grp="服薬管理指導料"><td class="c-no">88</td><td class="c-ryaku">特１オB</td><td class="c-komoku">服薬管理指導料の特例（13点）を算定した場合：情報通信機器を用いた服薬指導（３月以内に再度処方箋を持参した患者（手帳なし））</td></tr>
+<tr class="" data-ran="「薬学管理料」欄" data-grp="服薬管理指導料"><td class="c-no">89</td><td class="c-ryaku">特１オC</td><td class="c-komoku">服薬管理指導料の特例（13点）を算定した場合：情報通信機器を用いた服薬指導（３月以内に再度処方箋を持参した患者以外）</td></tr>
+<tr class="" data-ran="「薬学管理料」欄" data-grp="服薬管理指導料"><td class="c-no">90</td><td class="c-ryaku">麻</td><td class="c-komoku">服薬管理指導料の麻薬管理指導加算を算定した場合</td></tr>
+<tr class="" data-ran="「薬学管理料」欄" data-grp="服薬管理指導料"><td class="c-no">91</td><td class="c-ryaku">特管Ａイ</td><td class="c-komoku">服薬管理指導料の特定薬剤管理指導加算１のイを算定した場合</td></tr>
+<tr class="" data-ran="「薬学管理料」欄" data-grp="服薬管理指導料"><td class="c-no">92</td><td class="c-ryaku">特管Aロ</td><td class="c-komoku">服薬管理指導料の特定薬剤管理指導加算１のロを算定した場合</td></tr>
+<tr class="" data-ran="「薬学管理料」欄" data-grp="服薬管理指導料"><td class="c-no">93</td><td class="c-ryaku">特管B</td><td class="c-komoku">服薬管理指導料の特定薬剤管理指導加算２を算定した場合</td></tr>
+<tr class="" data-ran="「薬学管理料」欄" data-grp="服薬管理指導料"><td class="c-no">94</td><td class="c-ryaku">特管Cイ</td><td class="c-komoku">服薬管理指導料の特定薬剤管理指導加算３のイを算定した場合</td></tr>
+<tr class="" data-ran="「薬学管理料」欄" data-grp="服薬管理指導料"><td class="c-no">95</td><td class="c-ryaku">特管Cロ</td><td class="c-komoku">服薬管理指導料の特定薬剤管理指導加算３のロを算定した場合</td></tr>
+<tr class="" data-ran="「薬学管理料」欄" data-grp="服薬管理指導料"><td class="c-no">96</td><td class="c-ryaku">乳</td><td class="c-komoku">服薬管理指導料の乳幼児服薬指導加算を算定した場合</td></tr>
+<tr class="" data-ran="「薬学管理料」欄" data-grp="服薬管理指導料"><td class="c-no">97</td><td class="c-ryaku">小特</td><td class="c-komoku">服薬管理指導料の小児特定加算を算定した場合</td></tr>
+<tr class="" data-ran="「薬学管理料」欄" data-grp="服薬管理指導料"><td class="c-no">98</td><td class="c-ryaku">吸</td><td class="c-komoku">服薬管理指導料の吸入薬指導加算を算定した場合</td></tr>
+<tr class="row-new" data-ran="「薬学管理料」欄" data-grp="服薬管理指導料"><td class="c-no">99 <span class="badge badge-new">新設</span></td><td class="c-ryaku">薬FU</td><td class="c-komoku">服薬管理指導料のかかりつけ薬剤師フォローアップ加算を算定した場合</td></tr>
+<tr class="row-new" data-ran="「薬学管理料」欄" data-grp="服薬管理指導料"><td class="c-no">100 <span class="badge badge-new">新設</span></td><td class="c-ryaku">薬訪</td><td class="c-komoku">服薬管理指導料のかかりつけ薬剤師訪問加算を算定した場合</td></tr>
+<tr class="grp"><th colspan="3"><span class="grp-name">外来服薬支援料</span><span class="grp-meta">区分番号１４の２</span></th></tr>
+<tr class="" data-ran="「薬学管理料」欄" data-grp="外来服薬支援料"><td class="c-no">101</td><td class="c-ryaku">支A</td><td class="c-komoku">外来服薬支援料１を算定した場合</td></tr>
+<tr class="" data-ran="「加算料」欄" data-grp="外来服薬支援料"><td class="c-no">102</td><td class="c-ryaku">支B</td><td class="c-komoku">外来服薬支援料２を算定した場合</td></tr>
+<tr class="" data-ran="「薬学管理料」欄" data-grp="外来服薬支援料"><td class="c-no">103</td><td class="c-ryaku">支B</td><td class="c-komoku">外来服薬支援料２を算定した場合：在宅協力薬局が当該指導等を行い、在宅基幹薬局が当該点数を算定する場合</td></tr>
+<tr class="" data-ran="「薬学管理料」欄" data-grp="外来服薬支援料"><td class="c-no">104</td><td class="c-ryaku">施連</td><td class="c-komoku">施設連携加算を算定した場合</td></tr>
+<tr class="grp"><th colspan="3"><span class="grp-name">服用薬剤調整支援料</span><span class="grp-meta">区分番号１４の３</span></th></tr>
+<tr class="" data-ran="「薬学管理料」欄" data-grp="服用薬剤調整支援料"><td class="c-no">105</td><td class="c-ryaku">剤調Ａ</td><td class="c-komoku">服用薬剤調整支援料１を算定した場合</td></tr>
+<tr class="row-new" data-ran="「薬学管理料」欄" data-grp="服用薬剤調整支援料"><td class="c-no">106 <span class="badge badge-new">新設</span></td><td class="c-ryaku">剤調Ｂ</td><td class="c-komoku">服用薬剤調整支援料２を算定した場合</td></tr>
+<tr class="grp"><th colspan="3"><span class="grp-name">調剤後薬剤管理指導料</span><span class="grp-meta">区分番号１４の４</span></th></tr>
+<tr class="" data-ran="「薬学管理料」欄" data-grp="調剤後薬剤管理指導料"><td class="c-no">107</td><td class="c-ryaku">調後A</td><td class="c-komoku">調剤後薬剤管理指導料１を算定した場合</td></tr>
+<tr class="" data-ran="「薬学管理料」欄" data-grp="調剤後薬剤管理指導料"><td class="c-no">108</td><td class="c-ryaku">調後B</td><td class="c-komoku">調剤後薬剤管理指導料２を算定した場合</td></tr>
+<tr class="grp"><th colspan="3"><span class="grp-name">在宅患者訪問薬剤管理指導料</span><span class="grp-meta">区分番号１５</span></th></tr>
+<tr class="" data-ran="「薬学管理料」欄" data-grp="在宅患者訪問薬剤管理指導料"><td class="c-no">109</td><td class="c-ryaku">訪A</td><td class="c-komoku">在宅患者訪問薬剤管理指導料１を算定した場合</td></tr>
+<tr class="" data-ran="「薬学管理料」欄" data-grp="在宅患者訪問薬剤管理指導料"><td class="c-no">110</td><td class="c-ryaku">訪B</td><td class="c-komoku">在宅患者訪問薬剤管理指導料２を算定した場合</td></tr>
+<tr class="" data-ran="「薬学管理料」欄" data-grp="在宅患者訪問薬剤管理指導料"><td class="c-no">111</td><td class="c-ryaku">訪C</td><td class="c-komoku">在宅患者訪問薬剤管理指導料３を算定した場合</td></tr>
+<tr class="" data-ran="「薬学管理料」欄" data-grp="在宅患者訪問薬剤管理指導料"><td class="c-no">112</td><td class="c-ryaku">麻</td><td class="c-komoku">在宅患者訪問薬剤管理指導料の麻薬管理指導加算を算定した場合</td></tr>
+<tr class="" data-ran="「薬学管理料」欄" data-grp="在宅患者訪問薬剤管理指導料"><td class="c-no">113</td><td class="c-ryaku">医麻</td><td class="c-komoku">在宅患者訪問薬剤管理指導料の医療用麻薬持続注射療法加算を算定した場合</td></tr>
+<tr class="" data-ran="「薬学管理料」欄" data-grp="在宅患者訪問薬剤管理指導料"><td class="c-no">114</td><td class="c-ryaku">乳</td><td class="c-komoku">在宅患者訪問薬剤管理指導料の乳幼児加算を算定した場合</td></tr>
+<tr class="" data-ran="「薬学管理料」欄" data-grp="在宅患者訪問薬剤管理指導料"><td class="c-no">115</td><td class="c-ryaku">小特</td><td class="c-komoku">在宅患者訪問薬剤管理指導料の小児特定加算を算定した場合</td></tr>
+<tr class="" data-ran="「薬学管理料」欄" data-grp="在宅患者訪問薬剤管理指導料"><td class="c-no">116</td><td class="c-ryaku">中静</td><td class="c-komoku">在宅患者訪問薬剤管理指導料の在宅中心静脈栄養法加算を算定した場合</td></tr>
+<tr class="grp"><th colspan="3"><span class="grp-name">在宅患者緊急訪問薬剤管理指導料</span><span class="grp-meta">区分番号１５の２</span></th></tr>
+<tr class="" data-ran="「薬学管理料」欄" data-grp="在宅患者緊急訪問薬剤管理指導料"><td class="c-no">117</td><td class="c-ryaku">緊訪Ａ</td><td class="c-komoku">在宅患者緊急訪問薬剤管理指導料１を算定した場合</td></tr>
+<tr class="" data-ran="「薬学管理料」欄" data-grp="在宅患者緊急訪問薬剤管理指導料"><td class="c-no">118</td><td class="c-ryaku">緊訪Ｂ</td><td class="c-komoku">在宅患者緊急訪問薬剤管理指導料２を算定した場合</td></tr>
+<tr class="" data-ran="「薬学管理料」欄" data-grp="在宅患者緊急訪問薬剤管理指導料"><td class="c-no">119</td><td class="c-ryaku">麻</td><td class="c-komoku">在宅患者緊急訪問薬剤管理指導料の麻薬管理指導加算を算定した場合</td></tr>
+<tr class="" data-ran="「薬学管理料」欄" data-grp="在宅患者緊急訪問薬剤管理指導料"><td class="c-no">120</td><td class="c-ryaku">医麻</td><td class="c-komoku">在宅患者緊急訪問薬剤管理指導料の医療用麻薬持続注射療法加算を算定した場合</td></tr>
+<tr class="" data-ran="「薬学管理料」欄" data-grp="在宅患者緊急訪問薬剤管理指導料"><td class="c-no">121</td><td class="c-ryaku">乳</td><td class="c-komoku">在宅患者緊急訪問薬剤管理指導料の乳幼児加算を算定した場合</td></tr>
+<tr class="" data-ran="「薬学管理料」欄" data-grp="在宅患者緊急訪問薬剤管理指導料"><td class="c-no">122</td><td class="c-ryaku">小特</td><td class="c-komoku">在宅患者緊急訪問薬剤管理指導料の小児特定加算を算定した場合</td></tr>
+<tr class="" data-ran="「薬学管理料」欄" data-grp="在宅患者緊急訪問薬剤管理指導料"><td class="c-no">123</td><td class="c-ryaku">中静</td><td class="c-komoku">在宅患者緊急訪問薬剤管理指導料の在宅中心静脈栄養法加算を算定した場合</td></tr>
+<tr class="" data-ran="「薬学管理料」欄" data-grp="在宅患者緊急訪問薬剤管理指導料"><td class="c-no">124</td><td class="c-ryaku">夜訪</td><td class="c-komoku">在宅患者緊急訪問薬剤管理指導料の夜間訪問加算を算定した場合</td></tr>
+<tr class="" data-ran="「薬学管理料」欄" data-grp="在宅患者緊急訪問薬剤管理指導料"><td class="c-no">125</td><td class="c-ryaku">休訪</td><td class="c-komoku">在宅患者緊急訪問薬剤管理指導料の休日訪問加算を算定した場合</td></tr>
+<tr class="" data-ran="「薬学管理料」欄" data-grp="在宅患者緊急訪問薬剤管理指導料"><td class="c-no">126</td><td class="c-ryaku">深訪</td><td class="c-komoku">在宅患者緊急訪問薬剤管理指導料の深夜訪問加算を算定した場合</td></tr>
+<tr class="" data-ran="「薬学管理料」欄" data-grp="在宅患者緊急訪問薬剤管理指導料"><td class="c-no">127</td><td class="c-ryaku">感訪</td><td class="c-komoku">在宅患者緊急訪問薬剤管理指導料を「注10」に基づき算定した場合</td></tr>
+<tr class="grp"><th colspan="3"><span class="grp-name">在宅患者緊急時等共同指導料</span><span class="grp-meta">区分番号１５の３</span></th></tr>
+<tr class="" data-ran="「薬学管理料」欄" data-grp="在宅患者緊急時等共同指導料"><td class="c-no">128</td><td class="c-ryaku">緊共</td><td class="c-komoku">在宅患者緊急時等共同指導料を算定した場合</td></tr>
+<tr class="" data-ran="「薬学管理料」欄" data-grp="在宅患者緊急時等共同指導料"><td class="c-no">129</td><td class="c-ryaku">麻</td><td class="c-komoku">在宅患者緊急時等共同指導料の麻薬管理指導加算を算定した場合</td></tr>
+<tr class="" data-ran="「薬学管理料」欄" data-grp="在宅患者緊急時等共同指導料"><td class="c-no">130</td><td class="c-ryaku">医麻</td><td class="c-komoku">在宅患者緊急時等共同指導料の医療用麻薬持続注射療法加算を算定した場合</td></tr>
+<tr class="" data-ran="「薬学管理料」欄" data-grp="在宅患者緊急時等共同指導料"><td class="c-no">131</td><td class="c-ryaku">乳</td><td class="c-komoku">在宅患者緊急時等共同指導料の乳幼児加算を算定した場合</td></tr>
+<tr class="" data-ran="「薬学管理料」欄" data-grp="在宅患者緊急時等共同指導料"><td class="c-no">132</td><td class="c-ryaku">小特</td><td class="c-komoku">在宅患者緊急時等共同指導料の小児特定加算を算定した場合</td></tr>
+<tr class="" data-ran="「薬学管理料」欄" data-grp="在宅患者緊急時等共同指導料"><td class="c-no">133</td><td class="c-ryaku">中静</td><td class="c-komoku">在宅患者緊急時等共同指導料の在宅中心静脈栄養法加算を算定した場合</td></tr>
+<tr class="grp"><th colspan="3"><span class="grp-name">退院時共同指導料</span><span class="grp-meta">区分番号１５の４</span></th></tr>
+<tr class="" data-ran="「薬学管理料」欄" data-grp="退院時共同指導料"><td class="c-no">134</td><td class="c-ryaku">退共</td><td class="c-komoku">退院時共同指導料を算定した場合</td></tr>
+<tr class="grp"><th colspan="3"><span class="grp-name">服薬情報等提供料</span><span class="grp-meta">区分番号１５の５</span></th></tr>
+<tr class="" data-ran="「薬学管理料」欄" data-grp="服薬情報等提供料"><td class="c-no">135</td><td class="c-ryaku">服A</td><td class="c-komoku">服薬情報等提供料１を算定した場合</td></tr>
+<tr class="" data-ran="「薬学管理料」欄" data-grp="服薬情報等提供料"><td class="c-no">136</td><td class="c-ryaku">服Bイ</td><td class="c-komoku">服薬情報等提供料２のイを算定した場合</td></tr>
+<tr class="" data-ran="「薬学管理料」欄" data-grp="服薬情報等提供料"><td class="c-no">137</td><td class="c-ryaku">服Bロ</td><td class="c-komoku">服薬情報等提供料２のロを算定した場合</td></tr>
+<tr class="" data-ran="「薬学管理料」欄" data-grp="服薬情報等提供料"><td class="c-no">138</td><td class="c-ryaku">服Bハ</td><td class="c-komoku">服薬情報等提供料２のハを算定した場合</td></tr>
+<tr class="" data-ran="「薬学管理料」欄" data-grp="服薬情報等提供料"><td class="c-no">139</td><td class="c-ryaku">服C</td><td class="c-komoku">服薬情報等提供料３を算定した場合</td></tr>
+<tr class="grp"><th colspan="3"><span class="grp-name">経管投薬支援料</span><span class="grp-meta">区分番号１５の７</span></th></tr>
+<tr class="" data-ran="「薬学管理料」欄" data-grp="経管投薬支援料"><td class="c-no">140</td><td class="c-ryaku">経</td><td class="c-komoku">経管投薬支援料を算定した場合</td></tr>
+<tr class="grp"><th colspan="3"><span class="grp-name">在宅移行初期管理料</span><span class="grp-meta">区分番号１５の８</span></th></tr>
+<tr class="" data-ran="「薬学管理料」欄" data-grp="在宅移行初期管理料"><td class="c-no">141</td><td class="c-ryaku">在初</td><td class="c-komoku">在宅移行初期管理料を算定した場合</td></tr>
+<tr class="grp"><th colspan="3"><span class="grp-name">訪問薬剤管理医師同時指導料</span><span class="grp-meta">区分番号１５の９</span></th></tr>
+<tr class="row-new" data-ran="「薬学管理料」欄" data-grp="訪問薬剤管理医師同時指導料"><td class="c-no">142 <span class="badge badge-new">新設</span></td><td class="c-ryaku">医同</td><td class="c-komoku">訪問薬剤管理医師同時指導料を算定した場合</td></tr>
+<tr class="grp"><th colspan="3"><span class="grp-name">複数名薬剤管理指導訪問料</span><span class="grp-meta">区分番号１５の１０</span></th></tr>
+<tr class="row-new" data-ran="「薬学管理料」欄" data-grp="複数名薬剤管理指導訪問料"><td class="c-no">143 <span class="badge badge-new">新設</span></td><td class="c-ryaku">調複</td><td class="c-komoku">複数名薬剤管理指導訪問料を算定した場合</td></tr>
+<tr class="grp"><th colspan="3"><span class="grp-name">調剤ベースアップ評価料</span><span class="grp-meta">区分番号４０</span></th></tr>
+<tr class="row-new" data-ran="「薬学管理料」欄" data-grp="調剤ベースアップ評価料"><td class="c-no">144 <span class="badge badge-new">新設</span></td><td class="c-ryaku">調ベ</td><td class="c-komoku">調剤ベースアップ評価料</td></tr>
+<tr class="grp"><th colspan="3"><span class="grp-name">調剤物価対応料</span><span class="grp-meta">区分番号４１</span></th></tr>
+<tr class="row-new" data-ran="「薬学管理料」欄" data-grp="調剤物価対応料"><td class="c-no">145 <span class="badge badge-new">新設</span></td><td class="c-ryaku">調物</td><td class="c-komoku">調剤物価対応料</td></tr>
 </tbody>
 </table>
 </div>
@@ -337,78 +366,92 @@ tr.filter-hidden { display: none; }
 <details class="del-details fold-in" id="del-details">
 <summary class="section-del" id="section-del">廃止項目（改定前のみ）</summary>
 <div class="tbl-wrap" id="deleted-wrap">
-<table class="main-tbl"><thead><tr>
+<table class="main-tbl" id="tbl-del">
+<thead><tr>
   <th class="c-no">項番</th>
-  <th class="c-ku">区分</th>
+  <th class="c-ryaku">略号</th>
   <th class="c-komoku">項目</th>
-  <th class="c-ryaku">略称</th>
-  <th class="c-ran">記載欄</th>
-</tr></thead><tbody><tr class="row-deleted"><td class="c-no">27 <span class="badge badge-deleted">廃止</span></td><td class="c-ku">区分番号００</td><td class="c-komoku">地域支援体制加算１を算定した場合</td><td class="c-ryaku">地支Ａ</td><td class="c-ran">「調剤基本料」欄</td></tr>
-<tr class="row-deleted"><td class="c-no">28 <span class="badge badge-deleted">廃止</span></td><td class="c-ku">区分番号００</td><td class="c-komoku">地域支援体制加算２を算定した場合</td><td class="c-ryaku">地支Ｂ</td><td class="c-ran">「調剤基本料」欄</td></tr>
-<tr class="row-deleted"><td class="c-no">29 <span class="badge badge-deleted">廃止</span></td><td class="c-ku">区分番号００</td><td class="c-komoku">地域支援体制加算３を算定した場合</td><td class="c-ryaku">地支Ｃ</td><td class="c-ran">「調剤基本料」欄</td></tr>
-<tr class="row-deleted"><td class="c-no">30 <span class="badge badge-deleted">廃止</span></td><td class="c-ku">区分番号００</td><td class="c-komoku">地域支援体制加算４を算定した場合</td><td class="c-ryaku">地支Ｄ</td><td class="c-ran">「調剤基本料」欄</td></tr>
-<tr class="row-deleted"><td class="c-no">32 <span class="badge badge-deleted">廃止</span></td><td class="c-ku">区分番号００</td><td class="c-komoku">地域支援体制加算３を算定した場合：100分の10に該当する場合</td><td class="c-ryaku">地敷Ｃ</td><td class="c-ran">「調剤基本料」欄</td></tr>
-<tr class="row-deleted"><td class="c-no">33 <span class="badge badge-deleted">廃止</span></td><td class="c-ku">区分番号００</td><td class="c-komoku">地域支援体制加算４を算定した場合：100分の10に該当する場合</td><td class="c-ryaku">地敷Ｄ</td><td class="c-ran">「調剤基本料」欄</td></tr>
-<tr class="row-deleted"><td class="c-no">34 <span class="badge badge-deleted">廃止</span></td><td class="c-ku">区分番号００</td><td class="c-komoku">後発医薬品調剤体制加算１を算定した場合</td><td class="c-ryaku">後A</td><td class="c-ran">「調剤基本料」欄</td></tr>
-<tr class="row-deleted"><td class="c-no">35 <span class="badge badge-deleted">廃止</span></td><td class="c-ku">区分番号００</td><td class="c-komoku">後発医薬品調剤体制加算２を算定した場合</td><td class="c-ryaku">後B</td><td class="c-ran">「調剤基本料」欄</td></tr>
-<tr class="row-deleted"><td class="c-no">36 <span class="badge badge-deleted">廃止</span></td><td class="c-ku">区分番号００</td><td class="c-komoku">後発医薬品調剤体制加算３を算定した場合</td><td class="c-ryaku">後C</td><td class="c-ran">「調剤基本料」欄</td></tr>
-<tr class="row-deleted"><td class="c-no">37 <span class="badge badge-deleted">廃止</span></td><td class="c-ku">区分番号００</td><td class="c-komoku">後発医薬品調剤体制加算１を算定した場合：100分の10に該当する場合</td><td class="c-ryaku">後敷A</td><td class="c-ran">「調剤基本料」欄</td></tr>
-<tr class="row-deleted"><td class="c-no">38 <span class="badge badge-deleted">廃止</span></td><td class="c-ku">区分番号００</td><td class="c-komoku">後発医薬品調剤体制加算２を算定した場合：100分の10に該当する場合</td><td class="c-ryaku">後敷B</td><td class="c-ran">「調剤基本料」欄</td></tr>
-<tr class="row-deleted"><td class="c-no">39 <span class="badge badge-deleted">廃止</span></td><td class="c-ku">区分番号００</td><td class="c-komoku">後発医薬品調剤体制加算３を算定した場合：100分の10に該当する場合</td><td class="c-ryaku">後敷C</td><td class="c-ran">「調剤基本料」欄</td></tr>
-<tr class="row-deleted"><td class="c-no">42 <span class="badge badge-deleted">廃止</span></td><td class="c-ku">区分番号００</td><td class="c-komoku">在宅薬学総合体制加算２を算定した場合</td><td class="c-ryaku">在総B</td><td class="c-ran">「調剤基本料」欄</td></tr>
-<tr class="row-deleted"><td class="c-no">44 <span class="badge badge-deleted">廃止</span></td><td class="c-ku">区分番号００</td><td class="c-komoku">在宅薬学総合体制加算２を算定した場合：100分の10に該当する場合</td><td class="c-ryaku">在敷B</td><td class="c-ran">「調剤基本料」欄</td></tr>
-<tr class="row-deleted"><td class="c-no">45 <span class="badge badge-deleted">廃止</span></td><td class="c-ku">区分番号００</td><td class="c-komoku">医療DX推進体制整備加算を算定した場合</td><td class="c-ryaku">薬DX</td><td class="c-ran">「調剤基本料」欄</td></tr>
-<tr class="row-deleted"><td class="c-no">61 <span class="badge badge-deleted">廃止</span></td><td class="c-ku">区分番号１０の２</td><td class="c-komoku">調剤管理料の重複投薬・相互作用等防止加算のイを算定した場合</td><td class="c-ryaku">防A</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class="row-deleted"><td class="c-no">63 <span class="badge badge-deleted">廃止</span></td><td class="c-ku">区分番号１０の２</td><td class="c-komoku">調剤管理料の重複投薬・相互作用等防止加算のロを算定した場合</td><td class="c-ryaku">防B</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class="row-deleted"><td class="c-no">64 <span class="badge badge-deleted">廃止</span></td><td class="c-ku">区分番号１０の２</td><td class="c-komoku">調剤管理料の調剤管理加算のイを算定した場合</td><td class="c-ryaku">調管A</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class="row-deleted"><td class="c-no">65 <span class="badge badge-deleted">廃止</span></td><td class="c-ku">区分番号１０の２</td><td class="c-komoku">調剤管理料の調剤管理加算のロを算定した場合</td><td class="c-ryaku">調管B</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class="row-deleted"><td class="c-no">66 <span class="badge badge-deleted">廃止</span></td><td class="c-ku">区分番号１０の２</td><td class="c-komoku">調剤管理料の医療情報取得加算１を算定した場合</td><td class="c-ryaku">医情Ａ</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class="row-deleted"><td class="c-no">67 <span class="badge badge-deleted">廃止</span></td><td class="c-ku">区分番号１０の２</td><td class="c-komoku">調剤管理料の医療情報取得加算２を算定した場合：電子資格確認により患者に係る薬剤情報を取得等した場合</td><td class="c-ryaku">医情Ｂ</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class="row-deleted"><td class="c-no">68 <span class="badge badge-deleted">廃止</span></td><td class="c-ku">区分番号１０の２</td><td class="c-komoku">調剤管理料の医療情報取得加算１を算定した場合：在宅協力薬局が当該分析、評価等を行い、在宅基幹薬局が当該点数を算定する場合</td><td class="c-ryaku">医情Ａ</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class="row-deleted"><td class="c-no">69 <span class="badge badge-deleted">廃止</span></td><td class="c-ku">区分番号１０の２</td><td class="c-komoku">調剤管理料の医療情報取得加算２を算定した場合：電子資格確認により患者に係る薬剤情報を取得等した場合（：在宅協力薬局が当該分析等を行い、在宅基幹薬局が当該点数を算定する場合）</td><td class="c-ryaku">医情Ｂ</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class="row-deleted"><td class="c-no">70 <span class="badge badge-deleted">廃止</span></td><td class="c-ku">区分番号１０の３</td><td class="c-komoku">服薬管理指導料１を算定した場合：３月以内に再度処方箋を持参した患者（手帳あり）</td><td class="c-ryaku">薬A</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class="row-deleted"><td class="c-no">71 <span class="badge badge-deleted">廃止</span></td><td class="c-ku">区分番号１０の３</td><td class="c-komoku">服薬管理指導料２を算定した場合：３月以内に再度処方箋を持参した患者（手帳なし）</td><td class="c-ryaku">薬B</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class="row-deleted"><td class="c-no">72 <span class="badge badge-deleted">廃止</span></td><td class="c-ku">区分番号１０の３</td><td class="c-komoku">服薬管理指導料２を算定した場合：３月以内に再度処方箋を持参した患者以外</td><td class="c-ryaku">薬C</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class="row-deleted"><td class="c-no">73 <span class="badge badge-deleted">廃止</span></td><td class="c-ku">区分番号１０の３</td><td class="c-komoku">服薬管理指導料３を算定した場合：３月以内に再度処方箋を持参した患者（手帳あり）</td><td class="c-ryaku">薬３A</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class="row-deleted"><td class="c-no">74 <span class="badge badge-deleted">廃止</span></td><td class="c-ku">区分番号１０の３</td><td class="c-komoku">服薬管理指導料３を算定した場合：３月以内に再度処方箋を持参した患者（手帳なし）</td><td class="c-ryaku">薬３B</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class="row-deleted"><td class="c-no">75 <span class="badge badge-deleted">廃止</span></td><td class="c-ku">区分番号１０の３</td><td class="c-komoku">服薬管理指導料３を算定した場合：３月以内に再度処方箋を持参した患者以外</td><td class="c-ryaku">薬３C</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class="row-deleted"><td class="c-no">76 <span class="badge badge-deleted">廃止</span></td><td class="c-ku">区分番号１０の３</td><td class="c-komoku">服薬管理指導料４を算定した場合：３月以内に再度処方箋を持参した患者（手帳あり）</td><td class="c-ryaku">薬オA</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class="row-deleted"><td class="c-no">77 <span class="badge badge-deleted">廃止</span></td><td class="c-ku">区分番号１０の３</td><td class="c-komoku">服薬管理指導料４を算定した場合：３月以内に再度処方箋を持参した患者（手帳なし）</td><td class="c-ryaku">薬オB</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class="row-deleted"><td class="c-no">78 <span class="badge badge-deleted">廃止</span></td><td class="c-ku">区分番号１０の３</td><td class="c-komoku">服薬管理指導料４を算定した場合：３月以内に再度処方箋を持参した患者以外</td><td class="c-ryaku">薬オC</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class="row-deleted"><td class="c-no">85 <span class="badge badge-deleted">廃止</span></td><td class="c-ku">区分番号１０の３</td><td class="c-komoku">服薬管理指導料の特例（59点）を算定した場合：３月以内に再度処方箋を持参した患者（手帳あり）</td><td class="c-ryaku">特２A</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class="row-deleted"><td class="c-no">86 <span class="badge badge-deleted">廃止</span></td><td class="c-ku">区分番号１０の３</td><td class="c-komoku">服薬管理指導料の特例（59点）を算定した場合：３月以内に再度処方箋を持参した患者（手帳なし）</td><td class="c-ryaku">特２B</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class="row-deleted"><td class="c-no">87 <span class="badge badge-deleted">廃止</span></td><td class="c-ku">区分番号１０の３</td><td class="c-komoku">服薬管理指導料の特例（59点）を算定した場合：３月以内に再度処方箋を持参した患者以外</td><td class="c-ryaku">特２C</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class="row-deleted"><td class="c-no">88 <span class="badge badge-deleted">廃止</span></td><td class="c-ku">区分番号１０の３</td><td class="c-komoku">服薬管理指導料の特例（59点）を算定した場合：情報通信機器を用いた服薬指導（３月以内に再度処方箋を持参した患者（手帳あり））</td><td class="c-ryaku">特２オA</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class="row-deleted"><td class="c-no">89 <span class="badge badge-deleted">廃止</span></td><td class="c-ku">区分番号１０の３</td><td class="c-komoku">服薬管理指導料の特例（59点）を算定した場合：情報通信機器を用いた服薬指導（３月以内に再度処方箋を持参した患者（手帳なし））</td><td class="c-ryaku">特２オB</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class="row-deleted"><td class="c-no">90 <span class="badge badge-deleted">廃止</span></td><td class="c-ku">区分番号１０の３</td><td class="c-komoku">服薬管理指導料の特例（59点）を算定した場合：情報通信機器を用いた服薬指導（３月以内に再度処方箋を持参した患者以外）</td><td class="c-ryaku">特２オC</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class="row-deleted"><td class="c-no">100 <span class="badge badge-deleted">廃止</span></td><td class="c-ku">区分番号１３の２</td><td class="c-komoku">かかりつけ薬剤師指導料を算定した場合</td><td class="c-ryaku">薬指</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class="row-deleted"><td class="c-no">101 <span class="badge badge-deleted">廃止</span></td><td class="c-ku">区分番号１３の２</td><td class="c-komoku">かかりつけ薬剤師指導料を算定した場合：情報通信機器を用いた場合</td><td class="c-ryaku">薬指オ</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class="row-deleted"><td class="c-no">102 <span class="badge badge-deleted">廃止</span></td><td class="c-ku">区分番号１３の２</td><td class="c-komoku">かかりつけ薬剤師指導料の麻薬管理指導加算を算定した場合</td><td class="c-ryaku">麻</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class="row-deleted"><td class="c-no">103 <span class="badge badge-deleted">廃止</span></td><td class="c-ku">区分番号１０の３</td><td class="c-komoku">かかりつけ薬剤師指導料の特定薬剤管理指導加算１のイを算定した場合</td><td class="c-ryaku">特管Ａイ</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class="row-deleted"><td class="c-no">104 <span class="badge badge-deleted">廃止</span></td><td class="c-ku">区分番号１０の３</td><td class="c-komoku">かかりつけ薬剤師指導料の特定薬剤管理指導加算１のロを算定した場合</td><td class="c-ryaku">特管Aロ</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class="row-deleted"><td class="c-no">105 <span class="badge badge-deleted">廃止</span></td><td class="c-ku">区分番号１３の２</td><td class="c-komoku">かかりつけ薬剤師指導料の特定薬剤管理指導加算２を算定した場合</td><td class="c-ryaku">特管B</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class="row-deleted"><td class="c-no">106 <span class="badge badge-deleted">廃止</span></td><td class="c-ku">区分番号１０の３</td><td class="c-komoku">かかりつけ薬剤師指導料の特定薬剤管理指導加算３のイを算定した場合</td><td class="c-ryaku">特管Cイ</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class="row-deleted"><td class="c-no">107 <span class="badge badge-deleted">廃止</span></td><td class="c-ku">区分番号１０の３</td><td class="c-komoku">かかりつけ薬剤師指導料の特定薬剤管理指導加算３のロを算定した場合</td><td class="c-ryaku">特管Cロ</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class="row-deleted"><td class="c-no">108 <span class="badge badge-deleted">廃止</span></td><td class="c-ku">区分番号１３の２</td><td class="c-komoku">かかりつけ薬剤師指導料の乳幼児服薬指導加算を算定した場合</td><td class="c-ryaku">乳</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class="row-deleted"><td class="c-no">109 <span class="badge badge-deleted">廃止</span></td><td class="c-ku">区分番号１３の２</td><td class="c-komoku">かかりつけ薬剤師指導料の小児特定加算を算定した場合</td><td class="c-ryaku">小特</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class="row-deleted"><td class="c-no">110 <span class="badge badge-deleted">廃止</span></td><td class="c-ku">区分番号１３の２</td><td class="c-komoku">かかりつけ薬剤師指導料の吸入薬指導加算を算定した場合</td><td class="c-ryaku">吸</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class="row-deleted"><td class="c-no">111 <span class="badge badge-deleted">廃止</span></td><td class="c-ku">区分番号１３の３</td><td class="c-komoku">かかりつけ薬剤師包括管理料を算定した場合</td><td class="c-ryaku">薬包</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class="row-deleted"><td class="c-no">112 <span class="badge badge-deleted">廃止</span></td><td class="c-ku">区分番号１３の３</td><td class="c-komoku">かかりつけ薬剤師包括管理料を算定した場合：情報通信機器を用いた場合</td><td class="c-ryaku">薬包オ</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class="row-deleted"><td class="c-no">118 <span class="badge badge-deleted">廃止</span></td><td class="c-ku">区分番号１４の３</td><td class="c-komoku">服用薬剤調整支援料２のイを算定した場合</td><td class="c-ryaku">剤調Ｂ</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class="row-deleted"><td class="c-no">119 <span class="badge badge-deleted">廃止</span></td><td class="c-ku">区分番号１４の３</td><td class="c-komoku">服用薬剤調整支援料２のロを算定した場合</td><td class="c-ryaku">剤調C</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class="row-deleted"><td class="c-no">125 <span class="badge badge-deleted">廃止</span></td><td class="c-ku">区分番号１５</td><td class="c-komoku">在宅患者オンライン薬剤管理指導料を算定した場合</td><td class="c-ryaku">在オ</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class="row-deleted"><td class="c-no">131 <span class="badge badge-deleted">廃止</span></td><td class="c-ku">区分番号１５</td><td class="c-komoku">在宅患者オンライン薬剤管理指導料の麻薬管理指導加算を算定した場合</td><td class="c-ryaku">麻オ</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class="row-deleted"><td class="c-no">132 <span class="badge badge-deleted">廃止</span></td><td class="c-ku">区分番号１５</td><td class="c-komoku">在宅患者オンライン薬剤管理指導料の乳幼児加算を算定した場合</td><td class="c-ryaku">乳オ</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class="row-deleted"><td class="c-no">133 <span class="badge badge-deleted">廃止</span></td><td class="c-ku">区分番号１５</td><td class="c-komoku">在宅患者オンライン薬剤管理指導料の小児特定加算を算定した場合</td><td class="c-ryaku">小特オ</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class="row-deleted"><td class="c-no">136 <span class="badge badge-deleted">廃止</span></td><td class="c-ku">区分番号１５の２</td><td class="c-komoku">在宅患者緊急オンライン薬剤管理指導料を算定した場合</td><td class="c-ryaku">緊在オ</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class="row-deleted"><td class="c-no">146 <span class="badge badge-deleted">廃止</span></td><td class="c-ku">区分番号１５の２</td><td class="c-komoku">在宅患者緊急オンライン薬剤管理指導料の麻薬管理指導加算を算定した場合</td><td class="c-ryaku">麻オ</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class="row-deleted"><td class="c-no">147 <span class="badge badge-deleted">廃止</span></td><td class="c-ku">区分番号１５の２</td><td class="c-komoku">在宅患者緊急オンライン薬剤管理指導料の乳幼児加算を算定した場合</td><td class="c-ryaku">乳オ</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class="row-deleted"><td class="c-no">148 <span class="badge badge-deleted">廃止</span></td><td class="c-ku">区分番号１５の２</td><td class="c-komoku">在宅患者緊急オンライン薬剤管理指導料の小児特定加算を算定した場合</td><td class="c-ryaku">小特オ</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class="row-deleted"><td class="c-no">149 <span class="badge badge-deleted">廃止</span></td><td class="c-ku">区分番号１５の２</td><td class="c-komoku">在宅患者緊急オンライン薬剤管理指導料を「注10」に基づき算定した場合</td><td class="c-ryaku">感オ</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class="row-deleted"><td class="c-no">162 <span class="badge badge-deleted">廃止</span></td><td class="c-ku">区分番号１５の６</td><td class="c-komoku">在宅患者重複投薬・相互作用等防止管理料１のイを算定した場合</td><td class="c-ryaku">在防Aイ</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class="row-deleted"><td class="c-no">163 <span class="badge badge-deleted">廃止</span></td><td class="c-ku">区分番号１５の６</td><td class="c-komoku">在宅患者重複投薬・相互作用等防止管理料１のロを算定した場合</td><td class="c-ryaku">在防Aロ</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class="row-deleted"><td class="c-no">164 <span class="badge badge-deleted">廃止</span></td><td class="c-ku">区分番号１５の６</td><td class="c-komoku">在宅患者重複投薬・相互作用等防止管理料２のイを算定した場合</td><td class="c-ryaku">在防Bイ</td><td class="c-ran">「薬学管理料」欄</td></tr>
-<tr class="row-deleted"><td class="c-no">165 <span class="badge badge-deleted">廃止</span></td><td class="c-ku">区分番号１５の６</td><td class="c-komoku">在宅患者重複投薬・相互作用等防止管理料２のロを算定した場合</td><td class="c-ryaku">在防Bロ</td><td class="c-ran">「薬学管理料」欄</td></tr>
+</tr></thead>
+<tbody>
+<tr class="grp"><th colspan="3"><span class="grp-name">調剤基本料</span><span class="grp-meta">区分番号００</span></th></tr>
+<tr class="row-deleted" data-ran="「調剤基本料」欄" data-grp="調剤基本料"><td class="c-no">27 <span class="badge badge-deleted">廃止</span></td><td class="c-ryaku">地支Ａ</td><td class="c-komoku">地域支援体制加算１を算定した場合</td></tr>
+<tr class="row-deleted" data-ran="「調剤基本料」欄" data-grp="調剤基本料"><td class="c-no">28 <span class="badge badge-deleted">廃止</span></td><td class="c-ryaku">地支Ｂ</td><td class="c-komoku">地域支援体制加算２を算定した場合</td></tr>
+<tr class="row-deleted" data-ran="「調剤基本料」欄" data-grp="調剤基本料"><td class="c-no">29 <span class="badge badge-deleted">廃止</span></td><td class="c-ryaku">地支Ｃ</td><td class="c-komoku">地域支援体制加算３を算定した場合</td></tr>
+<tr class="row-deleted" data-ran="「調剤基本料」欄" data-grp="調剤基本料"><td class="c-no">30 <span class="badge badge-deleted">廃止</span></td><td class="c-ryaku">地支Ｄ</td><td class="c-komoku">地域支援体制加算４を算定した場合</td></tr>
+<tr class="row-deleted" data-ran="「調剤基本料」欄" data-grp="調剤基本料"><td class="c-no">32 <span class="badge badge-deleted">廃止</span></td><td class="c-ryaku">地敷Ｃ</td><td class="c-komoku">地域支援体制加算３を算定した場合：100分の10に該当する場合</td></tr>
+<tr class="row-deleted" data-ran="「調剤基本料」欄" data-grp="調剤基本料"><td class="c-no">33 <span class="badge badge-deleted">廃止</span></td><td class="c-ryaku">地敷Ｄ</td><td class="c-komoku">地域支援体制加算４を算定した場合：100分の10に該当する場合</td></tr>
+<tr class="row-deleted" data-ran="「調剤基本料」欄" data-grp="調剤基本料"><td class="c-no">34 <span class="badge badge-deleted">廃止</span></td><td class="c-ryaku">後A</td><td class="c-komoku">後発医薬品調剤体制加算１を算定した場合</td></tr>
+<tr class="row-deleted" data-ran="「調剤基本料」欄" data-grp="調剤基本料"><td class="c-no">35 <span class="badge badge-deleted">廃止</span></td><td class="c-ryaku">後B</td><td class="c-komoku">後発医薬品調剤体制加算２を算定した場合</td></tr>
+<tr class="row-deleted" data-ran="「調剤基本料」欄" data-grp="調剤基本料"><td class="c-no">36 <span class="badge badge-deleted">廃止</span></td><td class="c-ryaku">後C</td><td class="c-komoku">後発医薬品調剤体制加算３を算定した場合</td></tr>
+<tr class="row-deleted" data-ran="「調剤基本料」欄" data-grp="調剤基本料"><td class="c-no">37 <span class="badge badge-deleted">廃止</span></td><td class="c-ryaku">後敷A</td><td class="c-komoku">後発医薬品調剤体制加算１を算定した場合：100分の10に該当する場合</td></tr>
+<tr class="row-deleted" data-ran="「調剤基本料」欄" data-grp="調剤基本料"><td class="c-no">38 <span class="badge badge-deleted">廃止</span></td><td class="c-ryaku">後敷B</td><td class="c-komoku">後発医薬品調剤体制加算２を算定した場合：100分の10に該当する場合</td></tr>
+<tr class="row-deleted" data-ran="「調剤基本料」欄" data-grp="調剤基本料"><td class="c-no">39 <span class="badge badge-deleted">廃止</span></td><td class="c-ryaku">後敷C</td><td class="c-komoku">後発医薬品調剤体制加算３を算定した場合：100分の10に該当する場合</td></tr>
+<tr class="row-deleted" data-ran="「調剤基本料」欄" data-grp="調剤基本料"><td class="c-no">42 <span class="badge badge-deleted">廃止</span></td><td class="c-ryaku">在総B</td><td class="c-komoku">在宅薬学総合体制加算２を算定した場合</td></tr>
+<tr class="row-deleted" data-ran="「調剤基本料」欄" data-grp="調剤基本料"><td class="c-no">44 <span class="badge badge-deleted">廃止</span></td><td class="c-ryaku">在敷B</td><td class="c-komoku">在宅薬学総合体制加算２を算定した場合：100分の10に該当する場合</td></tr>
+<tr class="row-deleted" data-ran="「調剤基本料」欄" data-grp="調剤基本料"><td class="c-no">45 <span class="badge badge-deleted">廃止</span></td><td class="c-ryaku">薬DX</td><td class="c-komoku">医療DX推進体制整備加算を算定した場合</td></tr>
+<tr class="grp"><th colspan="3"><span class="grp-name">調剤管理料</span><span class="grp-meta">区分番号１０の２</span></th></tr>
+<tr class="row-deleted" data-ran="「薬学管理料」欄" data-grp="調剤管理料"><td class="c-no">61 <span class="badge badge-deleted">廃止</span></td><td class="c-ryaku">防A</td><td class="c-komoku">調剤管理料の重複投薬・相互作用等防止加算のイを算定した場合</td></tr>
+<tr class="row-deleted" data-ran="「薬学管理料」欄" data-grp="調剤管理料"><td class="c-no">63 <span class="badge badge-deleted">廃止</span></td><td class="c-ryaku">防B</td><td class="c-komoku">調剤管理料の重複投薬・相互作用等防止加算のロを算定した場合</td></tr>
+<tr class="row-deleted" data-ran="「薬学管理料」欄" data-grp="調剤管理料"><td class="c-no">64 <span class="badge badge-deleted">廃止</span></td><td class="c-ryaku">調管A</td><td class="c-komoku">調剤管理料の調剤管理加算のイを算定した場合</td></tr>
+<tr class="row-deleted" data-ran="「薬学管理料」欄" data-grp="調剤管理料"><td class="c-no">65 <span class="badge badge-deleted">廃止</span></td><td class="c-ryaku">調管B</td><td class="c-komoku">調剤管理料の調剤管理加算のロを算定した場合</td></tr>
+<tr class="row-deleted" data-ran="「薬学管理料」欄" data-grp="調剤管理料"><td class="c-no">66 <span class="badge badge-deleted">廃止</span></td><td class="c-ryaku">医情Ａ</td><td class="c-komoku">調剤管理料の医療情報取得加算１を算定した場合</td></tr>
+<tr class="row-deleted" data-ran="「薬学管理料」欄" data-grp="調剤管理料"><td class="c-no">67 <span class="badge badge-deleted">廃止</span></td><td class="c-ryaku">医情Ｂ</td><td class="c-komoku">調剤管理料の医療情報取得加算２を算定した場合：電子資格確認により患者に係る薬剤情報を取得等した場合</td></tr>
+<tr class="row-deleted" data-ran="「薬学管理料」欄" data-grp="調剤管理料"><td class="c-no">68 <span class="badge badge-deleted">廃止</span></td><td class="c-ryaku">医情Ａ</td><td class="c-komoku">調剤管理料の医療情報取得加算１を算定した場合：在宅協力薬局が当該分析、評価等を行い、在宅基幹薬局が当該点数を算定する場合</td></tr>
+<tr class="row-deleted" data-ran="「薬学管理料」欄" data-grp="調剤管理料"><td class="c-no">69 <span class="badge badge-deleted">廃止</span></td><td class="c-ryaku">医情Ｂ</td><td class="c-komoku">調剤管理料の医療情報取得加算２を算定した場合：電子資格確認により患者に係る薬剤情報を取得等した場合（：在宅協力薬局が当該分析等を行い、在宅基幹薬局が当該点数を算定する場合）</td></tr>
+<tr class="grp"><th colspan="3"><span class="grp-name">服薬管理指導料</span><span class="grp-meta">区分番号１０の３</span></th></tr>
+<tr class="row-deleted" data-ran="「薬学管理料」欄" data-grp="服薬管理指導料"><td class="c-no">70 <span class="badge badge-deleted">廃止</span></td><td class="c-ryaku">薬A</td><td class="c-komoku">服薬管理指導料１を算定した場合：３月以内に再度処方箋を持参した患者（手帳あり）</td></tr>
+<tr class="row-deleted" data-ran="「薬学管理料」欄" data-grp="服薬管理指導料"><td class="c-no">71 <span class="badge badge-deleted">廃止</span></td><td class="c-ryaku">薬B</td><td class="c-komoku">服薬管理指導料２を算定した場合：３月以内に再度処方箋を持参した患者（手帳なし）</td></tr>
+<tr class="row-deleted" data-ran="「薬学管理料」欄" data-grp="服薬管理指導料"><td class="c-no">72 <span class="badge badge-deleted">廃止</span></td><td class="c-ryaku">薬C</td><td class="c-komoku">服薬管理指導料２を算定した場合：３月以内に再度処方箋を持参した患者以外</td></tr>
+<tr class="row-deleted" data-ran="「薬学管理料」欄" data-grp="服薬管理指導料"><td class="c-no">73 <span class="badge badge-deleted">廃止</span></td><td class="c-ryaku">薬３A</td><td class="c-komoku">服薬管理指導料３を算定した場合：３月以内に再度処方箋を持参した患者（手帳あり）</td></tr>
+<tr class="row-deleted" data-ran="「薬学管理料」欄" data-grp="服薬管理指導料"><td class="c-no">74 <span class="badge badge-deleted">廃止</span></td><td class="c-ryaku">薬３B</td><td class="c-komoku">服薬管理指導料３を算定した場合：３月以内に再度処方箋を持参した患者（手帳なし）</td></tr>
+<tr class="row-deleted" data-ran="「薬学管理料」欄" data-grp="服薬管理指導料"><td class="c-no">75 <span class="badge badge-deleted">廃止</span></td><td class="c-ryaku">薬３C</td><td class="c-komoku">服薬管理指導料３を算定した場合：３月以内に再度処方箋を持参した患者以外</td></tr>
+<tr class="row-deleted" data-ran="「薬学管理料」欄" data-grp="服薬管理指導料"><td class="c-no">76 <span class="badge badge-deleted">廃止</span></td><td class="c-ryaku">薬オA</td><td class="c-komoku">服薬管理指導料４を算定した場合：３月以内に再度処方箋を持参した患者（手帳あり）</td></tr>
+<tr class="row-deleted" data-ran="「薬学管理料」欄" data-grp="服薬管理指導料"><td class="c-no">77 <span class="badge badge-deleted">廃止</span></td><td class="c-ryaku">薬オB</td><td class="c-komoku">服薬管理指導料４を算定した場合：３月以内に再度処方箋を持参した患者（手帳なし）</td></tr>
+<tr class="row-deleted" data-ran="「薬学管理料」欄" data-grp="服薬管理指導料"><td class="c-no">78 <span class="badge badge-deleted">廃止</span></td><td class="c-ryaku">薬オC</td><td class="c-komoku">服薬管理指導料４を算定した場合：３月以内に再度処方箋を持参した患者以外</td></tr>
+<tr class="row-deleted" data-ran="「薬学管理料」欄" data-grp="服薬管理指導料"><td class="c-no">85 <span class="badge badge-deleted">廃止</span></td><td class="c-ryaku">特２A</td><td class="c-komoku">服薬管理指導料の特例（59点）を算定した場合：３月以内に再度処方箋を持参した患者（手帳あり）</td></tr>
+<tr class="row-deleted" data-ran="「薬学管理料」欄" data-grp="服薬管理指導料"><td class="c-no">86 <span class="badge badge-deleted">廃止</span></td><td class="c-ryaku">特２B</td><td class="c-komoku">服薬管理指導料の特例（59点）を算定した場合：３月以内に再度処方箋を持参した患者（手帳なし）</td></tr>
+<tr class="row-deleted" data-ran="「薬学管理料」欄" data-grp="服薬管理指導料"><td class="c-no">87 <span class="badge badge-deleted">廃止</span></td><td class="c-ryaku">特２C</td><td class="c-komoku">服薬管理指導料の特例（59点）を算定した場合：３月以内に再度処方箋を持参した患者以外</td></tr>
+<tr class="row-deleted" data-ran="「薬学管理料」欄" data-grp="服薬管理指導料"><td class="c-no">88 <span class="badge badge-deleted">廃止</span></td><td class="c-ryaku">特２オA</td><td class="c-komoku">服薬管理指導料の特例（59点）を算定した場合：情報通信機器を用いた服薬指導（３月以内に再度処方箋を持参した患者（手帳あり））</td></tr>
+<tr class="row-deleted" data-ran="「薬学管理料」欄" data-grp="服薬管理指導料"><td class="c-no">89 <span class="badge badge-deleted">廃止</span></td><td class="c-ryaku">特２オB</td><td class="c-komoku">服薬管理指導料の特例（59点）を算定した場合：情報通信機器を用いた服薬指導（３月以内に再度処方箋を持参した患者（手帳なし））</td></tr>
+<tr class="row-deleted" data-ran="「薬学管理料」欄" data-grp="服薬管理指導料"><td class="c-no">90 <span class="badge badge-deleted">廃止</span></td><td class="c-ryaku">特２オC</td><td class="c-komoku">服薬管理指導料の特例（59点）を算定した場合：情報通信機器を用いた服薬指導（３月以内に再度処方箋を持参した患者以外）</td></tr>
+<tr class="grp"><th colspan="3"><span class="grp-name">かかりつけ薬剤師指導料</span><span class="grp-meta">区分番号１３の２</span></th></tr>
+<tr class="row-deleted" data-ran="「薬学管理料」欄" data-grp="かかりつけ薬剤師指導料"><td class="c-no">100 <span class="badge badge-deleted">廃止</span></td><td class="c-ryaku">薬指</td><td class="c-komoku">かかりつけ薬剤師指導料を算定した場合</td></tr>
+<tr class="row-deleted" data-ran="「薬学管理料」欄" data-grp="かかりつけ薬剤師指導料"><td class="c-no">101 <span class="badge badge-deleted">廃止</span></td><td class="c-ryaku">薬指オ</td><td class="c-komoku">かかりつけ薬剤師指導料を算定した場合：情報通信機器を用いた場合</td></tr>
+<tr class="row-deleted" data-ran="「薬学管理料」欄" data-grp="かかりつけ薬剤師指導料"><td class="c-no">102 <span class="badge badge-deleted">廃止</span></td><td class="c-ryaku">麻</td><td class="c-komoku">かかりつけ薬剤師指導料の麻薬管理指導加算を算定した場合</td></tr>
+<tr class="grp"><th colspan="3"><span class="grp-name">服薬管理指導料</span><span class="grp-meta">区分番号１０の３</span></th></tr>
+<tr class="row-deleted" data-ran="「薬学管理料」欄" data-grp="服薬管理指導料"><td class="c-no">103 <span class="badge badge-deleted">廃止</span></td><td class="c-ryaku">特管Ａイ</td><td class="c-komoku">かかりつけ薬剤師指導料の特定薬剤管理指導加算１のイを算定した場合</td></tr>
+<tr class="row-deleted" data-ran="「薬学管理料」欄" data-grp="服薬管理指導料"><td class="c-no">104 <span class="badge badge-deleted">廃止</span></td><td class="c-ryaku">特管Aロ</td><td class="c-komoku">かかりつけ薬剤師指導料の特定薬剤管理指導加算１のロを算定した場合</td></tr>
+<tr class="grp"><th colspan="3"><span class="grp-name">かかりつけ薬剤師指導料</span><span class="grp-meta">区分番号１３の２</span></th></tr>
+<tr class="row-deleted" data-ran="「薬学管理料」欄" data-grp="かかりつけ薬剤師指導料"><td class="c-no">105 <span class="badge badge-deleted">廃止</span></td><td class="c-ryaku">特管B</td><td class="c-komoku">かかりつけ薬剤師指導料の特定薬剤管理指導加算２を算定した場合</td></tr>
+<tr class="grp"><th colspan="3"><span class="grp-name">服薬管理指導料</span><span class="grp-meta">区分番号１０の３</span></th></tr>
+<tr class="row-deleted" data-ran="「薬学管理料」欄" data-grp="服薬管理指導料"><td class="c-no">106 <span class="badge badge-deleted">廃止</span></td><td class="c-ryaku">特管Cイ</td><td class="c-komoku">かかりつけ薬剤師指導料の特定薬剤管理指導加算３のイを算定した場合</td></tr>
+<tr class="row-deleted" data-ran="「薬学管理料」欄" data-grp="服薬管理指導料"><td class="c-no">107 <span class="badge badge-deleted">廃止</span></td><td class="c-ryaku">特管Cロ</td><td class="c-komoku">かかりつけ薬剤師指導料の特定薬剤管理指導加算３のロを算定した場合</td></tr>
+<tr class="grp"><th colspan="3"><span class="grp-name">かかりつけ薬剤師指導料</span><span class="grp-meta">区分番号１３の２</span></th></tr>
+<tr class="row-deleted" data-ran="「薬学管理料」欄" data-grp="かかりつけ薬剤師指導料"><td class="c-no">108 <span class="badge badge-deleted">廃止</span></td><td class="c-ryaku">乳</td><td class="c-komoku">かかりつけ薬剤師指導料の乳幼児服薬指導加算を算定した場合</td></tr>
+<tr class="row-deleted" data-ran="「薬学管理料」欄" data-grp="かかりつけ薬剤師指導料"><td class="c-no">109 <span class="badge badge-deleted">廃止</span></td><td class="c-ryaku">小特</td><td class="c-komoku">かかりつけ薬剤師指導料の小児特定加算を算定した場合</td></tr>
+<tr class="row-deleted" data-ran="「薬学管理料」欄" data-grp="かかりつけ薬剤師指導料"><td class="c-no">110 <span class="badge badge-deleted">廃止</span></td><td class="c-ryaku">吸</td><td class="c-komoku">かかりつけ薬剤師指導料の吸入薬指導加算を算定した場合</td></tr>
+<tr class="grp"><th colspan="3"><span class="grp-name">かかりつけ薬剤師包括管理料</span><span class="grp-meta">区分番号１３の３</span></th></tr>
+<tr class="row-deleted" data-ran="「薬学管理料」欄" data-grp="かかりつけ薬剤師包括管理料"><td class="c-no">111 <span class="badge badge-deleted">廃止</span></td><td class="c-ryaku">薬包</td><td class="c-komoku">かかりつけ薬剤師包括管理料を算定した場合</td></tr>
+<tr class="row-deleted" data-ran="「薬学管理料」欄" data-grp="かかりつけ薬剤師包括管理料"><td class="c-no">112 <span class="badge badge-deleted">廃止</span></td><td class="c-ryaku">薬包オ</td><td class="c-komoku">かかりつけ薬剤師包括管理料を算定した場合：情報通信機器を用いた場合</td></tr>
+<tr class="grp"><th colspan="3"><span class="grp-name">服用薬剤調整支援料</span><span class="grp-meta">区分番号１４の３</span></th></tr>
+<tr class="row-deleted" data-ran="「薬学管理料」欄" data-grp="服用薬剤調整支援料"><td class="c-no">118 <span class="badge badge-deleted">廃止</span></td><td class="c-ryaku">剤調Ｂ</td><td class="c-komoku">服用薬剤調整支援料２のイを算定した場合</td></tr>
+<tr class="row-deleted" data-ran="「薬学管理料」欄" data-grp="服用薬剤調整支援料"><td class="c-no">119 <span class="badge badge-deleted">廃止</span></td><td class="c-ryaku">剤調C</td><td class="c-komoku">服用薬剤調整支援料２のロを算定した場合</td></tr>
+<tr class="grp"><th colspan="3"><span class="grp-name">在宅患者訪問薬剤管理指導料</span><span class="grp-meta">区分番号１５</span></th></tr>
+<tr class="row-deleted" data-ran="「薬学管理料」欄" data-grp="在宅患者訪問薬剤管理指導料"><td class="c-no">125 <span class="badge badge-deleted">廃止</span></td><td class="c-ryaku">在オ</td><td class="c-komoku">在宅患者オンライン薬剤管理指導料を算定した場合</td></tr>
+<tr class="row-deleted" data-ran="「薬学管理料」欄" data-grp="在宅患者訪問薬剤管理指導料"><td class="c-no">131 <span class="badge badge-deleted">廃止</span></td><td class="c-ryaku">麻オ</td><td class="c-komoku">在宅患者オンライン薬剤管理指導料の麻薬管理指導加算を算定した場合</td></tr>
+<tr class="row-deleted" data-ran="「薬学管理料」欄" data-grp="在宅患者訪問薬剤管理指導料"><td class="c-no">132 <span class="badge badge-deleted">廃止</span></td><td class="c-ryaku">乳オ</td><td class="c-komoku">在宅患者オンライン薬剤管理指導料の乳幼児加算を算定した場合</td></tr>
+<tr class="row-deleted" data-ran="「薬学管理料」欄" data-grp="在宅患者訪問薬剤管理指導料"><td class="c-no">133 <span class="badge badge-deleted">廃止</span></td><td class="c-ryaku">小特オ</td><td class="c-komoku">在宅患者オンライン薬剤管理指導料の小児特定加算を算定した場合</td></tr>
+<tr class="grp"><th colspan="3"><span class="grp-name">在宅患者緊急訪問薬剤管理指導料</span><span class="grp-meta">区分番号１５の２</span></th></tr>
+<tr class="row-deleted" data-ran="「薬学管理料」欄" data-grp="在宅患者緊急訪問薬剤管理指導料"><td class="c-no">136 <span class="badge badge-deleted">廃止</span></td><td class="c-ryaku">緊在オ</td><td class="c-komoku">在宅患者緊急オンライン薬剤管理指導料を算定した場合</td></tr>
+<tr class="row-deleted" data-ran="「薬学管理料」欄" data-grp="在宅患者緊急訪問薬剤管理指導料"><td class="c-no">146 <span class="badge badge-deleted">廃止</span></td><td class="c-ryaku">麻オ</td><td class="c-komoku">在宅患者緊急オンライン薬剤管理指導料の麻薬管理指導加算を算定した場合</td></tr>
+<tr class="row-deleted" data-ran="「薬学管理料」欄" data-grp="在宅患者緊急訪問薬剤管理指導料"><td class="c-no">147 <span class="badge badge-deleted">廃止</span></td><td class="c-ryaku">乳オ</td><td class="c-komoku">在宅患者緊急オンライン薬剤管理指導料の乳幼児加算を算定した場合</td></tr>
+<tr class="row-deleted" data-ran="「薬学管理料」欄" data-grp="在宅患者緊急訪問薬剤管理指導料"><td class="c-no">148 <span class="badge badge-deleted">廃止</span></td><td class="c-ryaku">小特オ</td><td class="c-komoku">在宅患者緊急オンライン薬剤管理指導料の小児特定加算を算定した場合</td></tr>
+<tr class="row-deleted" data-ran="「薬学管理料」欄" data-grp="在宅患者緊急訪問薬剤管理指導料"><td class="c-no">149 <span class="badge badge-deleted">廃止</span></td><td class="c-ryaku">感オ</td><td class="c-komoku">在宅患者緊急オンライン薬剤管理指導料を「注10」に基づき算定した場合</td></tr>
+<tr class="grp"><th colspan="3"><span class="grp-name">在宅患者重複投薬・相互作用等防止管理料</span><span class="grp-meta">区分番号１５の６</span></th></tr>
+<tr class="row-deleted" data-ran="「薬学管理料」欄" data-grp="在宅患者重複投薬・相互作用等防止管理料"><td class="c-no">162 <span class="badge badge-deleted">廃止</span></td><td class="c-ryaku">在防Aイ</td><td class="c-komoku">在宅患者重複投薬・相互作用等防止管理料１のイを算定した場合</td></tr>
+<tr class="row-deleted" data-ran="「薬学管理料」欄" data-grp="在宅患者重複投薬・相互作用等防止管理料"><td class="c-no">163 <span class="badge badge-deleted">廃止</span></td><td class="c-ryaku">在防Aロ</td><td class="c-komoku">在宅患者重複投薬・相互作用等防止管理料１のロを算定した場合</td></tr>
+<tr class="row-deleted" data-ran="「薬学管理料」欄" data-grp="在宅患者重複投薬・相互作用等防止管理料"><td class="c-no">164 <span class="badge badge-deleted">廃止</span></td><td class="c-ryaku">在防Bイ</td><td class="c-komoku">在宅患者重複投薬・相互作用等防止管理料２のイを算定した場合</td></tr>
+<tr class="row-deleted" data-ran="「薬学管理料」欄" data-grp="在宅患者重複投薬・相互作用等防止管理料"><td class="c-no">165 <span class="badge badge-deleted">廃止</span></td><td class="c-ryaku">在防Bロ</td><td class="c-komoku">在宅患者重複投薬・相互作用等防止管理料２のロを算定した場合</td></tr>
 </tbody></table>
 </div>
 </details>
@@ -422,98 +465,165 @@ tr.filter-hidden { display: none; }
 <script data-goatcounter="https://kimura-chozai.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>
 (function() {
-  // 項番の自動採番：廃止行(row-deleted)以外をDOM順で連番。新設/廃止バッジは保持。
-  // → 項目を挿入/削除しても番号は自動で振り直される（手動の番号ずらし不要）
-  (function renumber() {
-    const tb = document.querySelector('table.main-tbl tbody');
-    if (!tb) return;
-    let n = 0;
-    tb.querySelectorAll('tr').forEach(tr => {
-      if (tr.classList.contains('row-deleted')) return; // 廃止行は旧番号のまま
-      const cell = tr.querySelector('td.c-no');
-      if (!cell) return;
-      n++;
-      const badge = cell.querySelector('.badge');
-      cell.textContent = String(n);
-      if (badge) { cell.append(' ', badge); }
-    });
-  })();
+  // 全角英数を半角に、画面の字形で取り違えやすい「口」（漢字）をカタカナの「ロ」にそろえる
+  const norm = s => (s || '').normalize('NFKC').replace(/口/g, 'ロ').replace(/\s+/g, '').toLowerCase();
+  // 項目の文の「を算定した場合」などを外して短くする（読み取り結果の表示用）
+  const shortItem = s => s.replace(/を算定した場合|に該当する場合|の場合/g, '').replace(/^：/, '');
 
-  function buildGroups(tbody) {
-    const rows = Array.from(tbody.querySelectorAll('tr'));
-    const groups = [];
-    let current = null;
-    rows.forEach(tr => {
-      const hasNo = tr.querySelector('td.c-no');
-      if (hasNo) {
-        current = { type: tr.className || 'unchanged', rows: [tr] };
-        groups.push(current);
-      } else if (current) {
-        current.rows.push(tr);
-      }
-    });
-    return groups;
+  // 検索結果から開く解説ページ（加算まとめ/）。項目名の語で先に当て、なければ区分で当てる
+  const K = '../加算まとめ/';
+  const PAGE_BY_ITEM = [
+    [/麻薬管理指導加算/, '麻薬管理指導加算'],
+    [/医療用麻薬持続注射療法加算/, '在宅患者医療用麻薬持続注射療法加算'],
+    [/在宅中心静脈栄養法加算/, '在宅中心静脈栄養法加算'],
+    [/乳幼児服薬指導加算/, '乳幼児服薬指導加算'],
+    [/小児特定加算/, '小児特定加算'],
+    [/吸入薬指導加算/, '吸入薬指導加算2026'],
+    [/(夜間|休日|深夜)訪問加算/, '夜間・休日・深夜訪問加算'],
+    [/特定薬剤管理指導加算１/, '特定薬剤管理指導加算1'],
+    [/特定薬剤管理指導加算２/, '特定薬剤管理指導加算2'],
+    [/特定薬剤管理指導加算３/, '特定薬剤管理指導加算3'],
+    [/かかりつけ薬剤師フォローアップ加算/, 'かかりつけ薬剤師フォローアップ加算'],
+    [/かかりつけ薬剤師訪問加算/, 'かかりつけ薬剤師訪問加算'],
+    [/調剤時残薬調整加算/, '調剤時残薬調整加算'],
+    [/薬学的有害事象等防止加算/, '薬学的有害事象等防止加算'],
+    [/自家製剤加算|計量混合調剤加算|予製剤加算/, '自家製剤加算・計量混合調剤加算'],
+    [/無菌製剤処理加算/, '無菌製剤処理加算'],
+    [/時間外加算|休日加算|深夜加算|夜間・休日等加算/, '時間外加算・休日加算・深夜加算'],
+    [/地域支援・医薬品供給対応体制加算/, '地域支援医薬品供給対応体制加算'],
+    [/連携強化加算/, '連携強化加算'],
+    [/バイオ後続品調剤体制加算/, 'バイオ後続品調剤体制加算'],
+    [/在宅薬学総合体制加算/, '在宅薬学総合体制加算2026'],
+    [/電子的調剤情報連携体制整備加算/, '電子的調剤情報連携体制整備加算_2026改定'],
+    [/施設連携加算/, '施設連携加算'],
+    [/外来服薬支援料１/, '外来服薬支援料1'],
+    [/外来服薬支援料２/, '外来服薬支援料2'],
+    [/服用薬剤調整支援料１/, '服用薬剤調整支援料１'],
+    [/服用薬剤調整支援料２/, '服用薬剤調整支援料２_2026改定'],
+    [/服薬管理指導料の特例/, '手帳の活用実績が少ない保険薬局'],
+    [/服薬管理指導料[３４]/, '服薬管理指導料3・4_施設訪問・オンライン'],
+  ];
+  const PAGE_BY_GRP = {
+    '調剤基本料': '調剤基本料_2026改定', '薬剤調製料': '薬剤調製料', '調剤管理料': '調剤管理料_2026改定',
+    '服薬管理指導料': '服薬管理指導料', '調剤後薬剤管理指導料': '調剤後薬剤管理指導料',
+    '在宅患者訪問薬剤管理指導料': '在宅患者訪問薬剤管理指導料', '在宅患者緊急訪問薬剤管理指導料': '在宅患者緊急訪問薬剤管理指導料',
+    '在宅患者緊急時等共同指導料': '在宅患者緊急時等共同指導料', '退院時共同指導料': '退院時共同指導料',
+    '服薬情報等提供料': '服薬情報等提供料', '経管投薬支援料': '経管投薬支援料', '在宅移行初期管理料': '在宅移行初期管理料',
+    '訪問薬剤管理医師同時指導料': '訪問薬剤管理医師同時指導料', '複数名薬剤管理指導訪問料': '複数名薬剤管理指導訪問料',
+  };
+  function pageFor(r) {
+    if (r.deleted) return null;
+    const hit = PAGE_BY_ITEM.find(([re]) => re.test(r.item));
+    const p = hit ? hit[1] : PAGE_BY_GRP[r.grp];
+    return p ? K + p + '.html' : null;
   }
 
-  function getType(group) {
-    const cls = group.type;
-    if (cls.includes('row-new'))     return 'new';
-    if (cls.includes('row-changed')) return 'changed';
-    if (cls.includes('row-deleted')) return 'deleted';
-    return 'unchanged';
+  const delDetails = document.getElementById('del-details');
+  const rows = Array.from(document.querySelectorAll('table.main-tbl tbody tr:not(.grp)')).map(tr => {
+    const code = tr.querySelector('.c-ryaku').textContent.trim();
+    const itemCell = tr.querySelector('.c-komoku');
+    const item = itemCell.firstChild.textContent.trim();
+    return {
+      tr, code, item,
+      ran: tr.dataset.ran, grp: tr.dataset.grp,
+      deleted: tr.classList.contains('row-deleted'),
+      type: tr.classList.contains('row-new') ? 'new' : tr.classList.contains('row-deleted') ? 'deleted' : 'unchanged',
+      nCode: norm(code),
+      nText: norm(code + item + tr.dataset.grp),
+    };
+  });
+  const totalCurrent = rows.filter(r => !r.deleted).length;
+
+  const q = document.getElementById('q');
+  const decode = document.getElementById('decode');
+  const countEl = document.getElementById('filter-count');
+  let filter = 'all';
+
+  function tokens(v) {
+    return v.split(/[()（）\s、，,]+/).map(t => t.trim()).filter(Boolean);
   }
 
-  const tables = Array.from(document.querySelectorAll('table.main-tbl tbody'));
-  const allGroups = tables.flatMap(buildGroups);
+  function esc(s) { return s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]); }
 
-  const sectionDel  = document.getElementById('section-del');
-  const deletedWrap = document.getElementById('deleted-wrap');
-  const delDetails  = document.getElementById('del-details');
-
-  function applyFilter(filter) {
-    let visible = 0;
-    allGroups.forEach(group => {
-      const type = getType(group);
-      const show = filter === 'all' || type === filter;
-      group.rows.forEach(tr => {
-        tr.classList.toggle('filter-hidden', !show);
+  function apply() {
+    const toks = tokens(q.value);
+    let hit = null;                 // 検索語がなければ null（すべて対象）
+    const lines = [];
+    if (toks.length) {
+      hit = new Set();
+      toks.forEach(t => {
+        const nt = norm(t);
+        const exact = rows.filter(r => r.nCode === nt);
+        if (exact.length) {
+          exact.forEach(r => hit.add(r));
+          lines.push({ t, list: exact });
+        } else {
+          rows.filter(r => r.nText.includes(nt)).forEach(r => hit.add(r));
+          lines.push({ t, list: null });
+        }
       });
-      if (show) visible++;
-    });
-
-    if (sectionDel) {
-      const hideDel = (filter !== 'all' && filter !== 'deleted');
-      sectionDel.classList.toggle('section-hidden', hideDel);
-      if (deletedWrap) deletedWrap.classList.toggle('section-hidden', hideDel);
-      if (delDetails) {
-        delDetails.classList.toggle('section-hidden', hideDel);
-        // 「廃止のみ」表示時は折りたたみを自動展開
-        if (filter === 'deleted') delDetails.open = true;
-      }
     }
 
-    const total = allGroups.length;
-    const countEl = document.getElementById('filter-count');
-    if (filter === 'all') {
-      countEl.textContent = `全 ${total} 項目`;
+    // 読み取り結果：略号として一致したものがあるときだけ出す
+    const decoded = lines.filter(l => l.list);
+    if (decoded.length) {
+      decode.innerHTML = lines.map(l => {
+        if (!l.list) return `<div class="dc-row"><span class="dc-code">${esc(l.t)}</span><span class="dc-none">項目名で検索した結果を下の表に表示しています。</span></div>`;
+        const cands = l.list.map(r =>
+          `<div class="dc-cand">${r.deleted ? '<span class="badge badge-deleted">廃止</span> ' : ''}${pageFor(r) ? `<a href="${pageFor(r)}">${esc(shortItem(r.item))}</a>` : esc(shortItem(r.item))}${r.item.includes(r.grp) ? "" : `<span class="dc-meta">（${esc(r.grp)}）</span>`}</div>`
+        ).join('');
+        const live = l.list.filter(r => !r.deleted).length;
+        const many = live > 1 ? `<span class="dc-many">同じ略号が${live}件あります</span>`
+          : (live === 1 && l.list.length > 1) ? '<span class="dc-many">改定前（廃止）にも同じ略号があります</span>' : '';
+        return `<div class="dc-row"><span class="dc-code">${esc(l.list[0].code)}</span><div class="dc-body">${many}${cands}</div></div>`;
+      }).join('');
+      decode.hidden = false;
     } else {
-      countEl.textContent = `${visible} / ${total} 項目を表示中`;
+      decode.hidden = true;
+      decode.innerHTML = '';
     }
+
+    let shown = 0, shownDel = 0;
+    rows.forEach(r => {
+      const byFilter = filter === 'all' || r.type === filter;
+      const byQuery = !hit || hit.has(r);
+      const show = byFilter && byQuery;
+      r.tr.classList.toggle('filter-hidden', !show);
+      if (show) { if (r.deleted) shownDel++; else shown++; }
+    });
+    // 中身がすべて隠れた見出し行は隠す
+    document.querySelectorAll('table.main-tbl tbody tr.grp').forEach(g => {
+      let n = g.nextElementSibling, any = false;
+      while (n && !n.classList.contains('grp')) { if (!n.classList.contains('filter-hidden')) { any = true; break; } n = n.nextElementSibling; }
+      g.classList.toggle('filter-hidden', !any);
+    });
+    // 本体の表：該当がなければ表ごと隠す
+    document.getElementById('main-wrap').classList.toggle('section-hidden', shown === 0);
+    document.getElementById('no-hit').hidden = !(shown === 0 && shownDel === 0);
+    // 廃止の一覧：該当がなければ隠し、検索や「廃止のみ」で当たったら開く
+    delDetails.classList.toggle('section-hidden', shownDel === 0);
+    if (shownDel && (hit || filter === 'deleted')) delDetails.open = true;
+
+    if (!hit && filter === 'all') countEl.textContent = `全 ${totalCurrent} 項目`;
+    else countEl.textContent = `${shown} 項目${shownDel ? `（ほかに廃止 ${shownDel} 項目）` : ''}`;
   }
 
   document.querySelectorAll('.filter-btn').forEach(btn => {
     btn.addEventListener('click', function() {
       document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
       this.classList.add('active');
-      applyFilter(this.dataset.filter);
+      filter = this.dataset.filter;
+      apply();
     });
   });
+  q.addEventListener('input', apply);
 
-  applyFilter('all');
+  // ?q=調物 で開いたときはその語で引く
+  const pq = new URLSearchParams(location.search).get('q');
+  if (pq) q.value = pq;
+  apply();
 })();
 </script>
-
-<!-- TOPに戻るリンク -->
 
 </body>
 </html>
