@@ -244,9 +244,6 @@
       max-width: 1000px; margin: 0 auto;
       display: flex; align-items: center; justify-content: space-between; gap: 16px;
     }
-    .sn-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-    .sn-logo img { height: 24px; opacity: 0.85; }
-    .sn-logo-text { font-size: 14px; font-weight: 700; color: #222; letter-spacing: .02em; }
     .sn-nav { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
     .sn-nav a {
       font-size: 14px; font-weight: 500; color: #444;
@@ -264,7 +261,8 @@
     /* お気に入りの一覧は☰メニューの中だけに出す（PCの横並びは幅が足りず折り返すので足さない。2026-12-06） */
     .sn-nav a.sn-nav-fav { display: none; }
     .sn-nav-fav svg { width: 14px; height: 14px; margin-right: 6px; fill: #c99a2e; stroke: #c99a2e; vertical-align: -1px; }
-    .sn-actions { display: flex; align-items: center; gap: 8px; }
+    /* 左端のロゴは 2026-12-16 に外した（社外にも見える公開サイトで、会社のロゴを出す利点がない）。メニューが畳まれるスマホでも検索とメニューを右に寄せる */
+    .sn-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
     .sn-toggle {
       display: none; background: none; border: none; cursor: pointer;
       width: 36px; height: 36px; padding: 0;
@@ -552,9 +550,6 @@
     <div class="sn-wrap">
       <header class="sn-header">
         <div class="sn-header-inner">
-          <a href="${u('index.html')}" class="sn-logo">
-            <img src="${getLogoPath()}" alt="Hello Group">
-          </a>
           <nav class="sn-nav" id="sn-nav">${navHtml}</nav>
           <div class="sn-actions">
             <button class="sn-search-btn" id="sn-search-btn" aria-label="サイト内検索">
@@ -596,11 +591,6 @@
             .join('')}</div>
         </div>
       </nav>`;
-  }
-
-  // ロゴ画像のパス（サブディレクトリでもサイトルート起点で解決）
-  function getLogoPath() {
-    return u('assets/icons/会社ロゴ.png');
   }
 
   // ── favicon・ホーム画面用アイコン・マニフェストの自動注入 ──
