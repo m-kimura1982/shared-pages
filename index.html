@@ -160,6 +160,9 @@
       .s-icon svg { width:21px; height:21px; stroke:var(--main); fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
       .s-name { font-size:18px; font-weight:900; line-height:1.4; }
       .s-desc { font-size:14.5px; color:var(--ink-2); line-height:1.8; flex:1; }
+      /* スマホのタイル用の短い1行（PCは .s-desc があるので出さない）。
+         説明文を消したタイルでは名前だけになり、「実務ナレッジ集」「実務ツール集」の中身が読めなかった（2026-12-16 読者係） */
+      .s-sub { display:none; }
       .s-foot { display:flex; align-items:center; justify-content:space-between; margin-top:4px; padding-top:10px; border-top:1px solid var(--line); }
       .s-count { font-size:13px; font-weight:700; color:var(--ink-2); }
 
@@ -232,6 +235,7 @@
         .s-card:hover { transform:none; }
         .s-head { flex-direction:column; align-items:flex-start; gap:8px; }
         .s-desc { display:none; }
+        .s-sub { display:block; font-size:13px; color:var(--ink-2); line-height:1.55; }
         .s-foot { margin-top:auto; padding-top:0; border-top:0; }
         .s-foot .cta { display:none; }
         .s-name { font-size:15px; line-height:1.45; }
@@ -335,31 +339,37 @@
         <div class="shelf">
           <a class="s-card" href="加算まとめ.html" data-count-from="加算まとめ.html" data-count-selector=".tool-card" data-count-suffix="資料収録">
             <div class="s-head"><div class="s-icon"><svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2" /><polyline points="2 17 12 22 22 17" /><polyline points="2 12 12 17 22 12" /></svg></div><div class="s-name">算定項目まとめ</div></div>
+            <p class="s-sub">加算ごとの要件・点数</p>
             <p class="s-desc">算定要件・点数・薬歴記載・摘要欄の注意点を、加算・管理料などの項目ごとに確認できます。</p>
             <div class="s-foot"><span class="s-count"></span><span class="cta">一覧を見る<span class="arrow"></span></span></div>
           </a>
           <a class="s-card" href="checklists.html" data-count-from="checklists.html" data-count-selector=".tool-card" data-count-suffix="リスト収録">
             <div class="s-head"><div class="s-icon"><svg viewBox="0 0 24 24"><path d="M9 2h6a1 1 0 0 1 1 1v1h1a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h1V3a1 1 0 0 1 1-1z" /><path d="M9 13l2 2 4-4" /></svg></div><div class="s-name">チェックリスト</div></div>
+            <p class="s-sub">印刷して使う確認リスト</p>
             <p class="s-desc">印刷して現場で使える確認リストと、店舗の状態を点検する自己点検リストをまとめています。</p>
             <div class="s-foot"><span class="s-count"></span><span class="cta">一覧を見る<span class="arrow"></span></span></div>
           </a>
           <a class="s-card" href="tools.html" data-count-from="tools.html" data-count-selector=".tool-card" data-count-suffix="ツール収録">
             <div class="s-head"><div class="s-icon"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" /></svg></div><div class="s-name">実務ツール集</div></div>
+            <p class="s-sub">疑義解釈検索・届出判定・計算</p>
             <p class="s-desc">疑義解釈検索・届出判定・併算定可否チェックなど、現場ですぐ使えるツールをまとめています。</p>
             <div class="s-foot"><span class="s-count"></span><span class="cta">ツール一覧を見る<span class="arrow"></span></span></div>
           </a>
           <a class="s-card" href="knowledge.html" data-count-from="knowledge.html" data-count-selector=".tool-card" data-count-suffix="資料収録">
             <div class="s-head"><div class="s-icon"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" /></svg></div><div class="s-name">実務ナレッジ集</div></div>
+            <p class="s-sub">社内Q&amp;A・麻薬・OTC販売</p>
             <p class="s-desc">社内Q&amp;A・リフィル処方箋・OTC類似薬・高額療養費・OTC医薬品の販売ルールなど、改定に関係なく使う実務の知識をまとめています。</p>
             <div class="s-foot"><span class="s-count"></span><span class="cta">ナレッジ一覧を見る<span class="arrow"></span></span></div>
           </a>
           <a class="s-card" href="事務スタッフ向け.html" data-count-from="事務スタッフ向け.html" data-count-selector=".tool-card" data-count-suffix="資料収録">
             <div class="s-head"><div class="s-icon"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div class="s-name">事務スタッフ向け</div></div>
+            <p class="s-sub">レセコン入力・摘要欄・窓口対応</p>
             <p class="s-desc">改定ポイント・レセコンの入力方法（Pharnes）・摘要欄の記載事項・選定療養・高額療養費の窓口対応など、事務スタッフ向け資料をまとめています。</p>
             <div class="s-foot"><span class="s-count"></span><span class="cta">資料一覧を見る<span class="arrow"></span></span></div>
           </a>
           <a class="s-card" href="kaitei2026.html" data-count-from="kaitei2026.html" data-count-selector=".card,.card-digest" data-count-suffix="資料収録">
             <div class="s-head"><div class="s-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="16" y1="13" x2="8" y2="13" /><line x1="16" y1="17" x2="8" y2="17" /></svg></div><div class="s-name">原文・改定資料</div></div>
+            <p class="s-sub">疑義解釈まとめ・点数表・改定</p>
             <p class="s-desc">疑義解釈まとめ、点数表・通知の原文、点数早見表と、2026年改定のダイジェストなどをまとめています。</p>
             <div class="s-foot"><span class="s-count"></span><span class="cta">資料一覧を見る<span class="arrow"></span></span></div>
           </a>
@@ -376,11 +386,13 @@
         <div class="shelf two">
           <a class="s-card" href="yakureki/index.html">
             <div class="s-head"><div class="s-icon"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" /></svg></div><div class="s-name">薬歴マニュアル</div></div>
+            <p class="s-sub">記載ルール・文例集</p>
             <p class="s-desc">基本記載ルール・個別指導で問われやすい項目・加算別の記載事項・ハイリスク薬の記載例・文例集。薬歴の書き方はここから。</p>
             <div class="s-foot"><span class="s-count"></span><span class="cta">マニュアルを開く<span class="arrow"></span></span></div>
           </a>
           <a class="s-card" href="yakureki/薬歴の書き方_実例解説集.html">
             <div class="s-head"><div class="s-icon"><svg viewBox="0 0 24 24"><path d="M12 20h9" /><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z" /></svg></div><div class="s-name">薬歴の実例解説集</div></div>
+            <p class="s-sub">加算ごとに何を残すか</p>
             <p class="s-desc">現場でよく見かける薬歴を取り上げ、加算ごとに「薬歴に何を残すか」を添削形式で解説しています。</p>
             <div class="s-foot"><span class="s-count"></span><span class="cta">実例解説を見る<span class="arrow"></span></span></div>
           </a>
