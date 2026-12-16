@@ -70,6 +70,12 @@ const CHECKS = [
     test: (c) => /site-header\.js/.test(c.html) ? [] : ['<body> 直後に site-header.js がない'],
   },
   {
+    // サイト全体が社内向け（検索エンジンに載せない）。2026-12-16、134枚のうち91枚で抜けていて、
+    // 記載要領・別表Ⅴの閲覧の7〜8割が bing の検索から来ていた
+    level: 'ng', name: '検索エンジンに載せない指定（robots noindex）がない',
+    test: (c) => /<meta\s+name=["']robots["'][^>]*noindex/i.test(c.html) ? [] : ['<head> に <meta name="robots" content="noindex,nofollow,noarchive"> がない'],
+  },
+  {
     level: 'ng', name: '手動の「戻る」ボタンがある（共通ヘッダーと二重になる）',
     test: (c) => (body(c.html).match(/[←＜<]\s*(トップ|一覧|ホーム)に戻る|back-link/g) || []),
   },
