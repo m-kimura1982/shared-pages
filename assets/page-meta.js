@@ -7,13 +7,13 @@ window.__pageMeta = {
     "lastUpdated": "2026-10-29"
   },
   "index.html": {
-    "lastUpdated": "2026-12-18"
+    "lastUpdated": "2026-12-20"
   },
   "tools.html": {
     "lastUpdated": "2026-12-07"
   },
   "updates.html": {
-    "lastUpdated": "2026-12-18"
+    "lastUpdated": "2026-12-20"
   },
   "加算まとめ.html": {
     "lastUpdated": "2026-12-10"
@@ -425,8 +425,8 @@ window.__pageMeta = {
     "lastUpdated": "2026-12-03",
     "newUntil": "2026-08-13"
   },
-  "ナレッジ/OTC類似薬_これまでの動き.html": {
-    "lastUpdated": "2026-12-18"
+  "ナレッジ/OTC類似薬_特別の料金の計算.html": {
+    "lastUpdated": "2026-12-20"
   },
   "ナレッジ/基礎的医薬品追加リストR8_4.html": {
     "lastUpdated": "2026-04-19"
@@ -438,8 +438,8 @@ window.__pageMeta = {
     "lastUpdated": "2026-12-06",
     "newUntil": "2026-11-30"
   },
-  "ナレッジ/OTC類似薬_特別の料金の計算.html": {
-    "lastUpdated": "2026-12-18"
+  "ナレッジ/OTC類似薬_これまでの動き.html": {
+    "lastUpdated": "2026-12-20"
   },
   "ナレッジ/OTC類似薬の一部保険外療養.html": {
     "lastUpdated": "2026-12-18",
@@ -460,6 +460,10 @@ window.__pageMeta = {
     "lastUpdated": "2026-12-03",
     "newUntil": "2026-11-30"
   },
+  "ナレッジ/高額療養費と薬局窓口対応.html": {
+    "lastUpdated": "2026-12-20",
+    "newUntil": "2026-08-06"
+  },
   "ナレッジ/OTC類似薬_対象の薬と料金がかからない場合.html": {
     "lastUpdated": "2026-12-03"
   },
@@ -470,10 +474,6 @@ window.__pageMeta = {
   "ナレッジ/麻薬の年間届の書き方.html": {
     "lastUpdated": "2026-12-03",
     "newUntil": "2026-11-30"
-  },
-  "ナレッジ/高額療養費と薬局窓口対応.html": {
-    "lastUpdated": "2026-12-03",
-    "newUntil": "2026-08-06"
   },
   "事務/事務スタッフ向け_2026調剤報酬改定ポイント整理.html": {
     "lastUpdated": "2026-10-22"
