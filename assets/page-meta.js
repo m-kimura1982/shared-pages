@@ -107,7 +107,7 @@ window.__pageMeta = {
     "newUntil": "2026-09-10"
   },
   "加算まとめ/調剤基本料_2026改定.html": {
-    "lastUpdated": "2026-11-22",
+    "lastUpdated": "2026-12-20",
     "newUntil": "2026-11-29"
   },
   "加算まとめ/服薬情報等提供料.html": {
