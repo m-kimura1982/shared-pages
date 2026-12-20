@@ -431,6 +431,7 @@
 </head>
   <body>
     <script src="../assets/site-header.js" defer></script>
+    <script src="../assets/page-toc.js" defer></script>
     <div class="page">
       <!-- TOPへ戻る（上部） -->
       
@@ -452,6 +453,7 @@
       </div>
       <script src="../assets/correction.js" defer></script>
 
+      <div class="page-toc-wrap"><div id="page-toc"></div></div>
       <!-- 区分の早見 -->
       <div class="card avoid-break">
         <div class="card-title">区分の早見</div>
@@ -470,6 +472,127 @@
           </table>
         </div>
         <p style="font-size:var(--text-sm); line-height:1.8; margin-top:10px;">上から順に当てはめる。ただし、医療資源の少ない地域の条件を満たして届け出た薬局は、ほかの条件にかかわらず調剤基本料１。判定の流れは <a href="../改定資料/調剤基本料フローチャート.html">調剤基本料 判定フローチャート</a> を参照。</p>
+      </div>
+
+      <!-- 都市部の保険薬局の基準 -->
+      <div class="card avoid-break">
+        <div class="card-title">
+          都市部の保険薬局の基準
+          <span class="badge badge-blue">新設</span>
+        </div>
+        <div style="margin-bottom:16px;">
+          都市部（下表の地域）に所在する保険薬局のうち、以下の<span class="em-change">３つの条件すべて</span>を満たすものは、<span class="em-blue">調剤基本料２</span>を算定する。新規開設の薬局に限らない。
+        </div>
+        <div class="grid-3" style="margin-bottom:16px;">
+          <div class="box-gray" style="text-align:center;">
+            <div style="font-size:var(--text-xs); font-weight:900; background:var(--ink); color:var(--white); border-radius:3px; padding:2px 8px; display:inline-block; margin-bottom:10px;">条件１</div>
+            <div style="font-size:var(--text-sm); margin-bottom:6px;">処方箋集中率</div>
+            <div style="font-size:var(--text-pts); font-weight:900; color:var(--blue); line-height:1.1;">85%<span style="font-size:var(--text-lg);">超</span></div>
+          </div>
+          <div class="box-gray" style="text-align:center;">
+            <div style="font-size:var(--text-xs); font-weight:900; background:var(--ink); color:var(--white); border-radius:3px; padding:2px 8px; display:inline-block; margin-bottom:10px;">条件２</div>
+            <div style="font-size:var(--text-sm); margin-bottom:6px;">１月の受付回数</div>
+            <div style="font-size:var(--text-pts); font-weight:900; color:var(--blue); line-height:1.1;">600回<span style="font-size:var(--text-lg);">超</span></div>
+          </div>
+          <div class="box-gray" style="text-align:center;">
+            <div style="font-size:var(--text-xs); font-weight:900; background:var(--ink); color:var(--white); border-radius:3px; padding:2px 8px; display:inline-block; margin-bottom:10px;">条件３</div>
+            <div style="font-size:var(--text-sm); margin-bottom:6px;">他の保険薬局との距離</div>
+            <div style="font-size:var(--text-pts); font-weight:900; color:var(--blue); line-height:1.1;">500m<span style="font-size:var(--text-lg);">以内</span></div>
+            <div style="font-size:var(--text-xs); margin-top:4px;">敷地境界線からの水平距離</div>
+          </div>
+        </div>
+        <div class="box-gray" style="font-size:var(--text-sm);">
+          <span style="font-weight:900;">経過措置：</span>令和８年５月31日までに、受付回数が<strong>月1,800枚以下</strong>として届け出ている薬局は、<span class="marker">その後も継続して1,800枚以下であれば対象外</span>。5月31日までに様式84で届け出ていれば、受理されていたかは問わない（疑義解釈その12 問１）。<br>・継続して1,800枚以下かは、前年5月1日〜当年4月末日の1年間の実績で判断する<br>・開設者の変更や改築等で開設許可を取得し直しても、指定の遡及が認められる場合は、継続して1,800枚以下であれば引き続き対象外
+        </div>
+      </div>
+
+      <!-- 都市部の定義 -->
+      <div class="card avoid-break">
+        <div class="card-title">「都市部」の定義</div>
+        <div style="margin-bottom:12px; font-size:var(--text-sm);">
+          「都市部」とは、<span class="em-blue">東京都の特別区の地域</span>および<span class="em-blue">政令指定都市の地域</span>をいう（施設基準より）。
+        </div>
+        <div class="tbl-wrap tbl-city">
+<table style="font-size:var(--text-sm); font-weight:500;">
+            <thead>
+              <tr>
+                <th colspan="4">政令指定都市（20市）＋東京特別区</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-general">
+                <td style="text-align:left; font-weight:900; color:var(--blue);">★ 東京都特別区（23区）</td>
+                <td style="text-align:left;">宮城県　仙台市</td>
+                <td style="text-align:left; font-weight:900; color:var(--blue);">★ 埼玉県　さいたま市</td>
+                <td style="text-align:left;">千葉県　千葉市</td>
+              </tr>
+              <tr class="row-general">
+                <td style="text-align:left;">神奈川県　横浜市・川崎市・相模原市</td>
+                <td style="text-align:left;">新潟県　新潟市</td>
+                <td style="text-align:left;">静岡県　静岡市・浜松市</td>
+                <td style="text-align:left;">愛知県　名古屋市</td>
+              </tr>
+              <tr class="row-general">
+                <td style="text-align:left;">京都府　京都市</td>
+                <td style="text-align:left;">大阪府　大阪市・堺市</td>
+                <td style="text-align:left;">兵庫県　神戸市</td>
+                <td style="text-align:left;">岡山県　岡山市</td>
+              </tr>
+              <tr class="row-general">
+                <td style="text-align:left;">広島県　広島市</td>
+                <td style="text-align:left;">福岡県　北九州市・福岡市</td>
+                <td style="text-align:left;">熊本県　熊本市</td>
+                <td style="text-align:left;">北海道　札幌市</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 処方箋集中率の計算 -->
+      <div class="card avoid-break" data-toc-label="集中率の計算">
+        <div class="card-title">
+          処方箋集中率の計算について
+          <span class="badge badge-blue">2026改定で変更</span>
+        </div>
+        <div class="grid-2">
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div>
+              <div style="font-size:var(--text-sm); font-weight:900; margin-bottom:6px;">計算式</div>
+              <div class="box-blue" style="font-size:var(--text-md); font-weight:700;">
+                処方箋集中率　＝　特定の保険医療機関に係る受付回数　÷　全受付回数
+              </div>
+            </div>
+            <div>
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+                <span style="font-size:var(--text-sm); font-weight:900;">同一敷地・建物に複数の医療機関がある場合</span>
+                <span class="badge badge-blue" style="font-size:var(--text-xs);">新設</span>
+              </div>
+              <div class="box-gray" style="font-size:var(--text-sm);">
+                同一の敷地又は建物にある複数の保険医療機関は、全保険医療機関の受付回数を<span class="em-change">合算して「一の保険医療機関」</span>とみなして集中率を算出する。上位３機関の集中率合計（条件①）の計算でも同様。<br>
+                <span style="display:block; margin-top:8px; font-size:var(--text-xs); font-weight:700;">※一つの建物内・一つの敷地内にある医療機関は、まとめて１つの医療機関として数える。</span>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div>
+              <div style="font-size:var(--text-sm); font-weight:900; margin-bottom:6px;">除外される処方箋</div>
+              <div class="box-gray" style="font-size:var(--text-sm);">
+                集中率を計算するとき、次の処方箋は、特定医療機関の受付回数・全体の受付回数の<span style="font-weight:900;">いずれからも除外</span>する。この除外は集中率の計算だけの決まり。
+                <ul class="bullet-list" style="margin-top:8px; font-size:var(--text-sm);">
+                  <li><div>情報通信機器を用いた服薬指導を受けた患者の処方箋</div></li>
+                  <li><div>同一グループ薬局の勤務者（常勤・非常勤含む全職員）およびその家族の処方箋</div></li>
+                  <li>
+                    <div>
+                      <span class="em-change">介護老人福祉施設・介護老人保健施設・介護医療院・サービス付き高齢者向け住宅・有料老人ホーム等の入居者の処方箋</span>（単一建物診療患者・単一建物居住者が１人の場合を除く）
+                      <span class="badge badge-blue" style="font-size:var(--text-xs); margin-left:6px;">新設</span>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
 
       <!-- いつの実績で判定するか（新規開局を含む） -->
@@ -566,103 +689,25 @@
         </div>
       </div>
 
-      <!-- ② 調剤基本料２の算定基準見直し -->
-      <div class="card avoid-break">
-        <div class="card-title">
-          調剤基本料２の算定基準見直し
-          <span class="badge badge-blue">基準変更</span>
-        </div>
-        <div style="margin-bottom:16px;">
-          特定の保険医療機関からの処方箋集中率が<span class="em-change">85%を超え</span>、処方箋受付回数が月に一定数を超える場合に調剤基本料２を適用。受付回数の基準が以下のとおり引き下げられた。
-        </div>
-        <div style="margin-bottom:8px; font-size:var(--text-sm); font-weight:900;">【集中率85%超・月の受付回数】の変更</div>
-        <div class="change-row" style="margin-bottom:12px;">
-          <div class="change-before">月 2,000回 超</div>
-          <div class="change-arrow">→</div>
-          <div class="change-after">月 1,800回 超</div>
-        </div>
-      </div>
-
-      <!-- ③ 都市部の保険薬局の基準 -->
-      <div class="card avoid-break">
-        <div class="card-title">
-          都市部の保険薬局の基準
-          <span class="badge badge-blue">新設</span>
-        </div>
-        <div style="margin-bottom:16px;">
-          都市部（下表の地域）に所在する保険薬局のうち、以下の<span class="em-change">３つの条件すべて</span>を満たすものは、<span class="em-blue">調剤基本料２</span>を算定する。新規開設の薬局に限らない。
-        </div>
-        <div class="grid-3" style="margin-bottom:16px;">
-          <div class="box-gray" style="text-align:center;">
-            <div style="font-size:var(--text-xs); font-weight:900; background:var(--ink); color:var(--white); border-radius:3px; padding:2px 8px; display:inline-block; margin-bottom:10px;">条件１</div>
-            <div style="font-size:var(--text-sm); margin-bottom:6px;">処方箋集中率</div>
-            <div style="font-size:var(--text-pts); font-weight:900; color:var(--blue); line-height:1.1;">85%<span style="font-size:var(--text-lg);">超</span></div>
-          </div>
-          <div class="box-gray" style="text-align:center;">
-            <div style="font-size:var(--text-xs); font-weight:900; background:var(--ink); color:var(--white); border-radius:3px; padding:2px 8px; display:inline-block; margin-bottom:10px;">条件２</div>
-            <div style="font-size:var(--text-sm); margin-bottom:6px;">１月の受付回数</div>
-            <div style="font-size:var(--text-pts); font-weight:900; color:var(--blue); line-height:1.1;">600回<span style="font-size:var(--text-lg);">超</span></div>
-          </div>
-          <div class="box-gray" style="text-align:center;">
-            <div style="font-size:var(--text-xs); font-weight:900; background:var(--ink); color:var(--white); border-radius:3px; padding:2px 8px; display:inline-block; margin-bottom:10px;">条件３</div>
-            <div style="font-size:var(--text-sm); margin-bottom:6px;">他の保険薬局との距離</div>
-            <div style="font-size:var(--text-pts); font-weight:900; color:var(--blue); line-height:1.1;">500m<span style="font-size:var(--text-lg);">以内</span></div>
-            <div style="font-size:var(--text-xs); margin-top:4px;">敷地境界線からの水平距離</div>
-          </div>
-        </div>
-        <div class="box-gray" style="font-size:var(--text-sm);">
-          <span style="font-weight:900;">経過措置：</span>令和８年５月31日までに、受付回数が<strong>月1,800枚以下</strong>として届け出ている薬局は、<span class="marker">その後も継続して1,800枚以下であれば対象外</span>。5月31日までに様式84で届け出ていれば、受理されていたかは問わない（疑義解釈その12 問１）。<br>・継続して1,800枚以下かは、前年5月1日〜当年4月末日の1年間の実績で判断する<br>・開設者の変更や改築等で開設許可を取得し直しても、指定の遡及が認められる場合は、継続して1,800枚以下であれば引き続き対象外
-        </div>
-      </div>
-
-      <!-- ④ 都市部の定義 -->
-      <div class="card avoid-break">
-        <div class="card-title">「都市部」の定義</div>
-        <div style="margin-bottom:12px; font-size:var(--text-sm);">
-          「都市部」とは、<span class="em-blue">東京都の特別区の地域</span>および<span class="em-blue">政令指定都市の地域</span>をいう（施設基準より）。
-        </div>
-        <div class="tbl-wrap tbl-city">
-<table style="font-size:var(--text-sm); font-weight:500;">
-            <thead>
-              <tr>
-                <th colspan="4">政令指定都市（20市）＋東京特別区</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr class="row-general">
-                <td style="text-align:left; font-weight:900; color:var(--blue);">★ 東京都特別区（23区）</td>
-                <td style="text-align:left;">宮城県　仙台市</td>
-                <td style="text-align:left; font-weight:900; color:var(--blue);">★ 埼玉県　さいたま市</td>
-                <td style="text-align:left;">千葉県　千葉市</td>
-              </tr>
-              <tr class="row-general">
-                <td style="text-align:left;">神奈川県　横浜市・川崎市・相模原市</td>
-                <td style="text-align:left;">新潟県　新潟市</td>
-                <td style="text-align:left;">静岡県　静岡市・浜松市</td>
-                <td style="text-align:left;">愛知県　名古屋市</td>
-              </tr>
-              <tr class="row-general">
-                <td style="text-align:left;">京都府　京都市</td>
-                <td style="text-align:left;">大阪府　大阪市・堺市</td>
-                <td style="text-align:left;">兵庫県　神戸市</td>
-                <td style="text-align:left;">岡山県　岡山市</td>
-              </tr>
-              <tr class="row-general">
-                <td style="text-align:left;">広島県　広島市</td>
-                <td style="text-align:left;">福岡県　北九州市・福岡市</td>
-                <td style="text-align:left;">熊本県　熊本市</td>
-                <td style="text-align:left;">北海道　札幌市</td>
-              </tr>
-            </tbody>
-          </table>
+      <!-- 主な減算 -->
+      <div class="card avoid-break" data-toc-label="減算">
+        <div class="card-title">主な減算　一覧</div>
+        <ul class="bullet-list" style="font-size:var(--text-sm);">
+          <li><div><span style="font-weight:900;">後発医薬品減算</span>　－５点（後発医薬品の調剤数量割合が５割以下、またはその割合を直近１年間に報告していない。受付月600回以下の薬局は除く）</div></li>
+          <li><div><span style="font-weight:900;">門前薬局等立地依存減算</span>　－15点</div></li>
+          <li><div><span style="font-weight:900;">妥結率50%以下・未報告</span>　所定点数の50%に減算</div></li>
+          <li><div><span style="font-weight:900;">かかりつけ機能の基本業務未実施</span>　所定点数の50%に減算（年10回未満。受付月600回以下の薬局は除く。特別調剤基本料Ａ・Ｂを算定する薬局は年100回未満）</div></li>
+        </ul>
+        <div class="box-gray" style="margin-top:12px; font-size:var(--text-sm);">
+          <span style="font-weight:900;">最低点数保障：</span>注３・注４と加算・減算を合算した点数が<span class="em-blue">３点を下回る場合は３点を算定</span>
         </div>
       </div>
 
       <!-- ページ区切り -->
       <div class="page-break"></div>
 
-      <!-- ④ 調剤基本料３ イの施設基準の変更 -->
-      <div class="card avoid-break">
+      <!-- 調剤基本料３ イの施設基準の変更（早見で読み取れないので畳まない） -->
+      <div class="card avoid-break" data-toc-label="３イの変更">
         <div class="card-title">
           調剤基本料３ イの施設基準の変更
           <span class="badge badge-blue">チェーン薬局</span>
@@ -695,8 +740,8 @@
         </div>
       </div>
 
-      <!-- ⑤ 調剤基本料３ロ・ハの施設基準変更 -->
-      <div class="card avoid-break">
+      <!-- 調剤基本料３ロ・ハの施設基準の変更 -->
+      <div class="card avoid-break" data-toc-label="３ロ・ハの変更">
         <div class="card-title">
           調剤基本料３ ロ・ハの施設基準の変更
           <span class="badge badge-blue">チェーン薬局</span>
@@ -709,7 +754,7 @@
         </div>
         <div class="grid-2">
           <div class="box-gray">
-            <div style="font-weight:900; margin-bottom:8px;">改定前（現行）</div>
+            <div style="font-weight:900; margin-bottom:8px;">改定前</div>
             <ul class="bullet-list" style="font-size:var(--text-sm);">
               <li><div>同一グループの受付回数が月40万回超、<span style="font-weight:900;">または同一グループの店舗数が300以上</span></div></li>
               <li><div>処方箋集中率が85%超（ロ）、または85%以下（ハ）</div></li>
@@ -726,71 +771,11 @@
         </div>
       </div>
 
-      <!-- ⑥ 処方箋集中率の計算について -->
-      <div class="card avoid-break">
-        <div class="card-title">
-          処方箋集中率の計算について
-          <span class="badge badge-blue">2026改定で変更</span>
-        </div>
-        <div class="grid-2">
-          <div style="display:flex; flex-direction:column; gap:12px;">
-            <div>
-              <div style="font-size:var(--text-sm); font-weight:900; margin-bottom:6px;">計算式</div>
-              <div class="box-blue" style="font-size:var(--text-md); font-weight:700;">
-                処方箋集中率　＝　特定の保険医療機関に係る受付回数　÷　全受付回数
-              </div>
-            </div>
-            <div>
-              <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
-                <span style="font-size:var(--text-sm); font-weight:900;">同一敷地・建物に複数の医療機関がある場合</span>
-                <span class="badge badge-blue" style="font-size:var(--text-xs);">新設</span>
-              </div>
-              <div class="box-gray" style="font-size:var(--text-sm);">
-                同一の敷地又は建物にある複数の保険医療機関は、全保険医療機関の受付回数を<span class="em-change">合算して「一の保険医療機関」</span>とみなして集中率を算出する。上位３機関の集中率合計（条件①）の計算でも同様。<br>
-                <span style="display:block; margin-top:8px; font-size:var(--text-xs); font-weight:700;">※一つの建物内・一つの敷地内にある医療機関は、まとめて１つの医療機関として数える。</span>
-              </div>
-            </div>
-          </div>
-          <div style="display:flex; flex-direction:column; gap:12px;">
-            <div>
-              <div style="font-size:var(--text-sm); font-weight:900; margin-bottom:6px;">除外される処方箋</div>
-              <div class="box-gray" style="font-size:var(--text-sm);">
-                集中率を計算するとき、次の処方箋は、特定医療機関の受付回数・全体の受付回数の<span style="font-weight:900;">いずれからも除外</span>する。調剤基本料２などの受付回数の基準（月1,800回など）には数える。
-                <ul class="bullet-list" style="margin-top:8px; font-size:var(--text-sm);">
-                  <li><div>情報通信機器を用いた服薬指導を受けた患者の処方箋</div></li>
-                  <li><div>同一グループ薬局の勤務者（常勤・非常勤含む全職員）およびその家族の処方箋</div></li>
-                  <li>
-                    <div>
-                      <span class="em-change">介護老人福祉施設・介護老人保健施設・介護医療院・サービス付き高齢者向け住宅・有料老人ホーム等の入居者の処方箋</span>（単一建物診療患者・単一建物居住者が１人の場合を除く）
-                      <span class="badge badge-blue" style="font-size:var(--text-xs); margin-left:6px;">新設</span>
-                    </div>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- ⑦ 主な減算 -->
-      <div class="card avoid-break">
-        <div class="card-title">主な減算　一覧</div>
-        <ul class="bullet-list" style="font-size:var(--text-sm);">
-          <li><div><span style="font-weight:900;">後発医薬品減算</span>　－５点（後発医薬品の調剤数量割合が５割以下、またはその割合を直近１年間に報告していない。受付月600回以下の薬局は除く）</div></li>
-          <li><div><span style="font-weight:900;">門前薬局等立地依存減算</span>　－15点</div></li>
-          <li><div><span style="font-weight:900;">妥結率50%以下・未報告</span>　所定点数の50%に減算</div></li>
-          <li><div><span style="font-weight:900;">かかりつけ機能の基本業務未実施</span>　所定点数の50%に減算（年10回未満。受付月600回以下の薬局は除く。特別調剤基本料Ａ・Ｂを算定する薬局は年100回未満）</div></li>
-        </ul>
-        <div class="box-gray" style="margin-top:12px; font-size:var(--text-sm);">
-          <span style="font-weight:900;">最低点数保障：</span>注３・注４と加算・減算を合算した点数が<span class="em-blue">３点を下回る場合は３点を算定</span>
-        </div>
-      </div>
-
 
 
   <!-- 2026年改定で変わったこと -->
   <details class="fold">
-    <summary>2026年改定で変わったこと（点数）</summary>
+    <summary>2026年改定で変わったこと</summary>
     <div class="fold-body">
       <!-- ① 点数の変更 -->
       <div class="card-in">
@@ -850,6 +835,23 @@
           今回の引き上げは２つの要因による合算。①令和６年度以降の経営環境の悪化を踏まえた<span class="em-blue">緊急対応として特別調剤基本料を除く全区分を＋１点</span>。②<span class="em-blue">面分業を推進する観点</span>から調剤基本料１・３ハをさらに＋１点。結果として基本料１・３ハは計＋２点、基本料２・３イ・３ロは＋１点。
         </div>
       </div>
+
+        <!-- 調剤基本料２の受付回数の基準 -->
+        <div class="card-in" style="margin-top:22px;">
+          <div class="card-title">
+            調剤基本料２の算定基準見直し
+            <span class="badge badge-blue">基準変更</span>
+          </div>
+          <div style="margin-bottom:16px;">
+            特定の保険医療機関からの処方箋集中率が<span class="em-change">85%を超え</span>、処方箋受付回数が月に一定数を超える場合に調剤基本料２を適用。受付回数の基準が以下のとおり引き下げられた。
+          </div>
+          <div style="margin-bottom:8px; font-size:var(--text-sm); font-weight:900;">【集中率85%超・月の受付回数】の変更</div>
+          <div class="change-row" style="margin-bottom:12px;">
+            <div class="change-before">月 2,000回 超</div>
+            <div class="change-arrow">→</div>
+            <div class="change-after">月 1,800回 超</div>
+          </div>
+        </div>
     </div>
   </details>
 
