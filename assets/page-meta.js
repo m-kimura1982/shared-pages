@@ -86,10 +86,6 @@ window.__pageMeta = {
     "lastUpdated": "2026-12-03",
     "newUntil": "2026-10-28"
   },
-  "yakureki/ハイリスク_血液凝固阻止剤.html": {
-    "lastUpdated": "2026-11-30",
-    "newUntil": "2026-10-11"
-  },
   "yakureki/ハイリスク_抗精神病薬.html": {
     "lastUpdated": "2026-11-30",
     "newUntil": "2026-10-22"
@@ -101,6 +97,10 @@ window.__pageMeta = {
   "yakureki/個別指導で問われる記載.html": {
     "lastUpdated": "2026-12-03",
     "newUntil": "2026-10-28"
+  },
+  "yakureki/ハイリスク_血液凝固阻止剤.html": {
+    "lastUpdated": "2026-12-22",
+    "newUntil": "2026-10-11"
   },
   "加算まとめ/分割調剤.html": {
     "lastUpdated": "2026-10-29",
