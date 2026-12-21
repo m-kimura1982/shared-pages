@@ -12,6 +12,9 @@
  *      - 鍵・トークン（sk-ant- / ghp_ / github_pat_ / AKIA… / 秘密鍵）
  *      - 電話番号・メールアドレス（例示の 03-1234-5678、noreply、go.jp は通す）
  *      - private/公開NG語.txt に書いた語（個人名・店舗の内部情報など。このファイル自体は公開しない）
+ *   3. 公開ページのHTMLの検品：check-page / check-contrast / check-wording の「要修正」（2026-12-22）
+ *      保存時の自動検品（hook-check-html.js）は Edit / Write にしか掛からず、シェルで書き換えると通らないので、
+ *      コミットの直前にもう一度当てる。draft/ は対象外
  *
  * 誤検出で止まったとき：本人が確かめたうえで `git commit --no-verify` で通す（Claude は使わない）。
  * 誤検出が続く語は下の ALLOW に足す。
@@ -147,7 +150,28 @@ for (const raw of diff.split('\n')) {
   });
 }
 
-if (!problems.length) process.exit(0);
+// ── 3. 公開ページのHTMLに「要修正」が残っていないか
+const quality = [];
+const pages = staged.filter(f => f.endsWith('.html') && !/^(draft|private|tools-internal|\.claude)\//.test(f));
+if (pages.length) {
+  for (const script of ['check-page.js', 'check-contrast.js', 'check-wording.js']) {
+    let out = '';
+    try {
+      out = execFileSync(process.execPath, [path.join(ROOT, 'assets', script), ...pages, '--ng'],
+        { cwd: ROOT, encoding: 'utf8', timeout: 60000, maxBuffer: 1024 * 1024 * 50 });
+    } catch (e) { out = e.stdout || ''; }
+    const m = out.match(/要修正\s*(\d+)件/);
+    if (!m) quality.push(`── ${script}\n結果を読めなかった（スクリプトが動いていない）。`);
+    else if (+m[1] > 0) quality.push(`── ${script}\n${out.trim()}`);
+  }
+}
+if (quality.length) {
+  process.stderr.write(
+    '\n【公開前の検品】公開ページに「要修正」が残っているため、コミットを止めた。\n\n' + quality.join('\n\n') +
+    '\n\n直してから git add し直す。意図どおりの記載なら、チェックの側（assets/wording-rules.json など）で除外する。\n\n');
+}
+
+if (!problems.length) process.exit(quality.length ? 1 : 0);
 
 // 同じものを何十件も出さない
 const shown = [...new Set(problems)];

@@ -27,6 +27,11 @@ process.stdin.on('data', c => input += c).on('end', () => {
   if (/^(draft\/|\.claude\/(commands|agents)\/|private\/作業中メモ\.json|private\/タスク\.md)/.test(rel)) {
     try { execFileSync(process.execPath, [path.join(ROOT, 'tools-internal/build-busho.js')], { cwd: ROOT, timeout: 20000 }); } catch {}
   }
+  // タスク帳・厚労省チェックを触ったら、スマホ用ボードの HTML も作り直す（公開し直すのは /タスク・/厚労省チェック の手順）
+  const board = path.join(ROOT, 'private/スマホ用ボード/build.js');
+  if (/^private\/(タスク\.md|厚労省チェック\/)/.test(rel) && fs.existsSync(board)) {
+    try { execFileSync(process.execPath, [board], { cwd: ROOT, timeout: 20000 }); } catch {}
+  }
   if (!file.endsWith('.html')) process.exit(0);
   if (rel.startsWith('..') || rel.startsWith('private/') || rel.startsWith('tools-internal/')) process.exit(0);
 

@@ -35,6 +35,10 @@ const RULES = [
     when: (rel, text) => rel === 'ナレッジ/調剤報酬QA.html' || /摘要欄|レセプト表示文言/.test(text) },
   { file: 'サイトの仕組み（検索・トップ）.md', why: 'トップページ・検索の索引を触る',
     when: (rel) => rel === 'index.html' || rel === 'ページ一覧.html' },
+  { file: 'ページの追加とgit.md', why: '新しいページを作る',
+    when: (rel, text, isWrite) => isWrite && !fs.existsSync(path.join(ROOT, rel)) },
+  { file: '文章のルール.md', why: '新しいページを作る',
+    when: (rel, text, isWrite) => isWrite && !fs.existsSync(path.join(ROOT, rel)) },
 ];
 
 function readInSession(transcript, sessionId) {
