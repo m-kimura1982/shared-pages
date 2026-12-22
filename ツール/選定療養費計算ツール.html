@@ -301,10 +301,10 @@
         <div class="method-row no-print">
           <span class="ml">計算方法</span>
           <div class="seg seg-sm" id="segMethod">
-            <button data-m="now" class="on">今（2027年2月まで）</button><button data-m="r9">2027年3月から</button>
+            <button data-m="now" class="on">2027年2月まで</button><button data-m="r9">2027年3月から</button>
           </div>
         </div>
-        <div class="method-note hidden" id="methodNote"><b>2027年3月からの計算方法</b>で計算しています。特別の料金は処方箋全体で合算して10円単位に丸め、消費税を加えます（保険分は今と同じ）。対象薬と単価は令和8年6月のリストのままです。</div>
+        <div class="method-note hidden" id="methodNote"><b>2027年3月からの計算方法</b>で計算しています。特別の料金は処方箋全体で合算して10円単位に丸め、消費税を加えます（保険分は変わりません）。対象薬と単価は令和8年6月のリストのままです。</div>
         <div id="out"><div class="empty-msg">薬を追加すると、ここに金額が出ます。</div></div>
       </div>
     </div>
@@ -685,8 +685,8 @@
     var totalOld = gFeeOld+gIchibuOld;
     function dif(n){ n=Math.round(n); return (n>0?'＋':n<0?'−':'±')+yen(Math.abs(n))+'円'; }
     var totalNow = feeNow+gIchibu;
-    var cmpR9 = '<details class="fold-in no-print"><summary>今の計算方法と比べる</summary><div class="bd"><table>'+
-      '<tr><th></th><th class="r">今</th><th class="r">2027年3月から</th><th class="r">差額</th></tr>'+
+    var cmpR9 = '<details class="fold-in no-print"><summary>2027年2月までの計算方法と比べる</summary><div class="bd"><table>'+
+      '<tr><th></th><th class="r">2027年2月まで</th><th class="r">2027年3月から</th><th class="r">差額</th></tr>'+
       '<tr><td>特別の料金</td><td class="r">'+yen(feeNow)+'円</td><td class="r">'+yen(r9Fee)+'円</td><td class="r"><b>'+dif(r9Fee-feeNow)+'</b></td></tr>'+
       '<tr><td>窓口負担の合計（'+(rate*10)+'割）</td><td class="r">'+yen(totalNow)+'円</td><td class="r">'+yen(r9Fee+gIchibu)+'円</td><td class="r"><b>'+dif(r9Fee-feeNow)+'</b></td></tr>'+
       '</table></div></details>';
@@ -698,7 +698,7 @@
 
     outEl.innerHTML =
       '<div class="res-big"><div class="k">特別の料金（選定療養費・税込）</div><div class="v">'+yen(gFee)+'<small>円</small></div>'+
-        (method==='r9' ? '<div class="vs-now">今の計算方法（'+yen(feeNow)+'円）より <b>'+(r9Fee===feeNow?'変わらない':yen(Math.abs(r9Fee-feeNow))+'円'+(r9Fee<feeNow?'安い':'高い'))+'</b></div>' : '')+'</div>'+
+        (method==='r9' ? '<div class="vs-now">2027年2月までの計算方法（'+yen(feeNow)+'円）より <b>'+(r9Fee===feeNow?'変わらない':yen(Math.abs(r9Fee-feeNow))+'円'+(r9Fee<feeNow?'安い':'高い'))+'</b></div>' : '')+'</div>'+
       '<table class="res-table">'+
         '<tr><td>保険分の一部負担（'+(rate*10)+'割）</td><td>'+yen(gIchibu)+'円</td></tr>'+
         '<tr class="total"><td>窓口負担の合計</td><td>'+yen(total)+'円</td></tr>'+
@@ -710,7 +710,7 @@
             '<tr><td><b>合計</b></td><td></td><td class="r"><b>'+r2(r9Raw)+'円</b></td></tr></table></div></details>'+cmpR9+
           '<details class="fold-in no-print"><summary>計算の内訳</summary><div class="bd"><div class="grp-ttl">特別の料金（処方箋全体）</div>'+r9Lines+
             '<div class="line">合計 '+r2(r9Raw)+'円 → 10円単位 '+yen(r9Round)+'円 → ×1.1 ＝ <b>'+yen(r9Fee)+'円</b></div>'+
-            '<div class="grp-ttl">保険分（剤ごと・今と同じ）</div>'+hokenLines+'</div></details>'
+            '<div class="grp-ttl">保険分（剤ごと・変わらない）</div>'+hokenLines+'</div></details>'
         : '<details class="fold-in"'+(calcs.length>1?' open':'')+'><summary>剤ごとの特別の料金</summary><div class="bd"><table><tr><th>剤・品目</th><th class="r">点数</th><th class="r">特別の料金</th></tr>'+rows+'</table></div></details>'+mayFold+
           '<details class="fold-in no-print"><summary>計算の内訳</summary><div class="bd">'+lines+'</div></details>')+
       '<div class="print-btn no-print"><button class="btn btn-sm" type="button" onclick="window.print()">印刷</button></div>';
