@@ -142,7 +142,7 @@
       </div>
 
       <div id="tensu" class="card">
-        <div class="card-title">点数・区分<span class="qual">開局時間内か、閉局後かで分かれる</span></div>
+        <div class="card-title">点数・区分<span class="qual">開局時間内か、開局時間外かで分かれる</span></div>
         <div class="table-wrap">
           <table>
             <thead><tr><th></th><th>加算</th><th>算定する点数</th><th class="tm">時間帯</th></tr></thead>
@@ -174,7 +174,7 @@
         </div>
         <div class="list" style="margin:4px 0 16px;">
           <div class="li"><span class="marker">輪番の休日当番・深夜当番</span>などで開局した時間は、開局時間内でも休日加算・深夜加算（夜間・休日等加算ではない）。</div>
-          <div class="li">表示した閉局の時刻を過ぎても、受け付けを続けている間に来た患者は開局時間内と同じ扱い。夜間・休日等加算の時間帯（平日は午後７時から）に入っていれば同加算を算定する。</div>
+          
         </div>
         <div class="tb">
           <div class="tb-cap">開局時間外<span class="sm">閉局して受け付けをやめた後・開局前・定休日に、急病などで受け付けた場合。平日・土曜は開局する日の閉局中。定休日は水曜休みのように休日以外で終日閉める日（土曜を終日閉める日も含む）。日曜・祝日に閉めている日は「休日」の行</span></div>
@@ -185,8 +185,8 @@
           <div class="tb-row"><div class="tb-lab">休日</div><div class="tb-track"><div class="tb-bar"><span class="seg c-fuji" style="--s:0;--e:6">深夜</span><span class="seg c-ao" style="--s:6;--e:22">休日</span><span class="seg c-fuji sm" style="--s:22;--e:24">深夜</span></div></div></div>
         </div>
         <div class="list" style="margin:4px 0 16px;">
-          <div class="li">「開局時間外」は時計の時刻ではなく、<span class="marker">閉局して受け付けをやめた後</span>のこと。</div>
-          <div class="li">閉局して受け付けをやめた後でも、平日の昼休みなど、上の図で「対象外」とした時間は加算の対象にならない（例１の１）。</div>
+          <div class="li">「開局時間外」は時計の時刻ではなく、<span class="marker">薬局を閉めて受け付けをしていない時間</span>のこと。開局前や定休日も含む。</div>
+          <div class="li">開局時間外でも、平日の昼休みなど、上の図で「対象外」とした時間は加算の対象にならない（例１の１）。</div>
         </div>
         <div class="list" style="margin-top:4px;">
           <div class="li">休日は、日曜日・祝日（振替休日などを含む）と、１月２日・３日、12月29日〜31日。</div>
@@ -229,7 +229,7 @@
         </div>
 
         <div class="tb">
-          <div class="tb-cap">例３　祝日に、午前９時〜午後５時に開局<span class="sm">当番ではない日。輪番の休日当番の日は、開局時間内も休日加算</span></div>
+          <div class="tb-cap">例３　祝日、午前９時〜午後５時に開局<span class="sm">当番ではない日。輪番の休日当番の日は、開局時間内も休日加算</span></div>
           <div class="tb-scale"><span style="--t:0">0</span><span style="--t:6">6</span><span style="--t:9">9</span><span style="--t:17">17</span><span style="--t:22">22</span><span style="--t:24">24</span></div>
           <div class="tb-row"><div class="tb-lab">祝日</div><div class="tb-track"><div class="tb-opens"><div class="tb-open" style="--s:9;--e:17">開局時間</div></div><div class="tb-bar"><span class="seg c-fuji" style="--s:0;--e:6">深夜</span><span class="seg c-ao" style="--s:6;--e:9">休日</span><span class="seg c-green" style="--s:9;--e:17">夜間・休日等</span><span class="seg c-ao" style="--s:17;--e:22">休日</span><span class="seg c-fuji sm" style="--s:22;--e:24">深夜</span></div><div class="tb-pins"><span class="tb-pin" style="--t:11">1</span><span class="tb-pin" style="--t:19">2</span></div></div></div>
           <div class="tb-cases">
@@ -344,7 +344,7 @@
       <div class="card">
         <div class="card-title">関連ページ</div>
         <div style="font-size:var(--text-sm); display:flex; flex-direction:column; gap:8px;">
-          <div><a href="薬剤調製料.html">薬剤調製料</a>　この加算が定められている区分</div>
+          <div><a href="薬剤調製料.html">薬剤調製料</a>　これらの加算が定められている区分</div>
           <div><a href="夜間・休日・深夜訪問加算.html">夜間・休日・深夜訪問加算</a>　在宅で開局時間外に計画外の訪問をした場合</div>
           <div><a href="../ナレッジ/調剤報酬QA.html#q-sentei-1">調剤報酬QA（時間外の選定療養費）</a>　時間外の特別の料金を徴収するときの事前の報告とレセコンの設定</div>
         </div>

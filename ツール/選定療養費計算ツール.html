@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex,nofollow,noarchive">
   <meta name="sn-no-print-qr" content="1"><!-- 印刷した「費用の目安」は患者に見せることがあるので、サイトのQRは入れない（2026-10-13） -->
   <title>選定療養 計算ツール</title>
-  <meta name="search-keywords" content="長期収載品,特別の料金,計算,差額,先発品,特管3ロ,再算定" />
+  <meta name="search-keywords" content="長期収載品,特別の料金,計算,差額,先発品,特管3ロ,特定薬剤管理指導加算,再算定,後発品,窓口負担" />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../assets/fold.css" />
   <style>
@@ -304,7 +304,7 @@
             <button data-m="now" class="on">2027年2月まで</button><button data-m="r9">2027年3月から</button>
           </div>
         </div>
-        <div class="method-note hidden" id="methodNote"><b>2027年3月からの計算方法</b>で計算しています。特別の料金は処方箋全体で合算して10円単位に丸め、消費税を加えます（保険分は変わりません）。対象薬と単価は令和8年6月のリストのままです。</div>
+        <div class="method-note hidden" id="methodNote"><b>2027年3月からの計算方法</b>で計算しています。特別の料金は処方箋全体で合算して10円単位に丸め、消費税を加えます（保険分は変わりません）。対象薬と単価は令和8年6月のリストのままです。この方法では、特管3ロの再算定可否は表示しません。</div>
         <div id="out"><div class="empty-msg">薬を追加すると、ここに金額が出ます。</div></div>
       </div>
     </div>
@@ -320,7 +320,7 @@
         <label class="chk"><input id="lstOk" type="checkbox"> 特管3ロ 再算定可のみ</label>
         <button id="lstReset" class="btn btn-sm" type="button" style="margin-bottom:6px;">↺ 元に戻す</button>
       </div>
-      <div class="list-note">点数と再算定可否は、入力した数量（内服は1日量、外用・注射は総量）での値です。同じ薬で算定済みなら、「可」でも算定できません。列見出しを押すと並び替えます。1錠で再算定可になる薬を探すときは、数量1・「再算定可のみ」にして「価格差1/2」で並べ替えます。「追加」で計算の処方に入ります。</div>
+      <div class="list-note">点数と再算定可否は、入力した数量（内服は1日量、外用・注射は総量）での値です。同じ薬で算定済みなら、「可」でも算定できません。<br>列見出しを押すと並び替えます。1錠で再算定可になる薬を探すときは、数量1・「再算定可のみ」にして「価格差1/2」で並べ替えます。「追加」で計算の処方に入ります。</div>
       <div class="list-count" id="lstCount"></div>
       <div class="list-table-wrap" id="listBody"></div>
     </div>
@@ -330,12 +330,12 @@
   <div class="card no-print">
     <div class="card-title">計算のしかたと注意</div>
     <div class="notes">
-      <div class="bullet"><span>・</span><span>金額は<b>選定療養の対象薬だけの概算</b>です。同じ剤の後発品や対象外の薬、処方全体での10円単位の端数整理、公費は含みません。</span></div>
+      <div class="bullet"><span>・</span><span>金額は<b>選定療養の対象薬だけの概算</b>です。同じ剤の後発品や対象外の薬、窓口負担の10円単位の端数整理、公費は含みません。</span></div>
       <div class="bullet"><span>・</span><span>内服は、同じ飲み方（同一用法）の対象薬を1つの剤にまとめ、薬価を合算してから点数にします。外用・注射・頓服は1品目＝1調剤として総量で計算します。外用薬の混合など、複数の薬を1調剤として扱う場合は個別に確認してください。</span></div>
       <div class="bullet"><span>・</span><span>特管3ロ（特定薬剤管理指導加算３ロ）の再算定は<b>薬剤ごとの判断</b>です。特別の料金が変わった医薬品について、最初に処方された1回に限り算定できます。判断するのは患者負担の総額ではなく特別の料金の変化で、同じ薬で算定済みなら算定できません。各薬の「特管3ロ」の表示は、その薬1品目・入力した数量で、5月まで（価格差の1/4）と6月から（1/2）の点数を比べた結果です。</span></div>
       <div class="bullet"><span>・</span><span><b>2027年3月から</b>は特別の料金の計算方法が変わります。点数に換算せず、価格差の1/2に投薬全量を掛け、処方箋全体で合算して10円単位に丸め（5円未満は切り捨て、5円以上は切り上げ、10円未満は10円）、そのあと消費税を加えます。保険分の計算は変わりません。結果欄の「計算方法」で切り替えられます（2027年3月1日からは自動で新しい方法になります）。</span></div>
       <div class="bullet"><span>・</span><span>医療上の必要性がある場合や、後発品の在庫がなく保険給付とする場合は、選定療養の対象外です。</span></div>
-      <div class="src">点数への換算：所定単位の薬価を「10円＝1点」として点数にします。端数は0.5以下を切り捨て、0.5超を切り上げます（五捨五超入）。15円以下は1点です。特別の料金は点数×10円に消費税を加えた額です。データ：厚労省「長期収載品の選定療養 対象医薬品リスト」（令和8年6月1日から適用分）。</div>
+      <div class="src">点数への換算（2027年2月までの計算方法）：所定単位の薬価を「10円＝1点」として点数にします。端数は0.5以下を切り捨て、0.5超を切り上げます（五捨五超入）。15円以下は1点です。特別の料金は点数×10円に消費税を加えた額です。データ：厚労省「長期収載品の選定療養 対象医薬品リスト」（令和8年6月1日から適用分）。</div>
     </div>
   </div>
 
@@ -397,7 +397,7 @@
   // short：薬の行に出す短い形。錠・カプセル等で1日量が10を超えるなら、現実にない数字は出さない
   function tokkanGuide(d, perDay, short){
     var m = tokkanMinQty(d);
-    if(m==null) return '5月と点数が変わらないため対象外';
+    if(m==null) return '数量を増やしても5月と点数が変わらない';
     if(short && perDay && m>10 && /錠|カプセル|包|個/.test(d.unit)) return '通常の1日量では再算定にならない';
     return (perDay?'1日量 ':'')+m+(d.unit||'')+'以上なら再算定可';
   }
@@ -455,7 +455,7 @@
     var hits = search(needle, 99999);
     hits = hits.filter(function(d){ return d._nn.indexOf(needle)>=0; }).concat(hits.filter(function(d){ return d._nn.indexOf(needle)<0; }));
     cur = hits.slice(0,40);
-    if(!hits.length){ resEl.innerHTML='<div class="res-head none">「'+esc(q.value.trim())+'」に当たる対象薬はありません。一覧にない薬は選定療養の対象外です。</div>'; return; }
+    if(!hits.length){ resEl.innerHTML='<div class="res-head none">「'+esc(q.value.trim())+'」に当たる対象薬はありません。対象薬リストにない薬は選定療養の対象外です。</div>'; return; }
     var nameHits = hits.filter(function(d){ return d._nn.indexOf(needle)>=0; }).length;
     var inRx = {}; items.forEach(function(it){ inRx[it.d._i]=1; });
     var h = '<div class="res-head">選定療養の対象薬：'+hits.length+'件'+(nameHits===0?'（品名では一致せず、成分名で一致した先発品です）':'')+'</div>';
@@ -534,7 +534,7 @@
     document.getElementById('tabCnt').textContent = items.length ? items.length : '';
     document.getElementById('rxFoot').classList.toggle('hidden', !items.length);
     if(!items.length){
-      rxEl.innerHTML = '<div class="empty-msg">上の検索欄から薬を追加してください。1品目だけでも、複数でも同じ手順です。</div>';
+      rxEl.innerHTML = '<div class="empty-msg">上の検索欄から薬を追加してください。</div>';
       return;
     }
     var h = '';
@@ -704,7 +704,7 @@
         '<tr class="total"><td>窓口負担の合計</td><td>'+yen(total)+'円</td></tr>'+
       '</table>'+
       '<div class="ge-box"><div class="t">後発品を選んだ場合</div>窓口負担 <b>'+yen(gGe)+'円</b>（<span class="marker">'+yen(diff)+'円 安くなります</span>）<div class="ge-sub">後発品の中でいちばん高い薬価で計算。実際に使う後発品が安ければ、さらに安くなります。</div></div>'+
-      '<div class="res-note">※選定療養の対象薬だけの概算です。端数整理・公費・同じ剤の他の薬は含みません。</div>'+
+      '<div class="res-note">※選定療養の対象薬だけの概算です。窓口負担の端数整理・公費・同じ剤の他の薬は含みません。</div>'+
       (method==='r9'
         ? '<details class="fold-in"'+(calcs.length>1?' open':'')+'><summary>品目ごとの金額（丸める前・税抜）</summary><div class="bd"><table><tr><th>品目</th><th class="r">投薬全量</th><th class="r">価格差1/2×全量</th></tr>'+r9Rows+
             '<tr><td><b>合計</b></td><td></td><td class="r"><b>'+r2(r9Raw)+'円</b></td></tr></table></div></details>'+cmpR9+
@@ -778,7 +778,7 @@
         '<td>'+(r.t.ok?'<span class="tk-badge ok">✓ 可</span>':'<span class="tk-badge ng">× 不可</span>')+'</td>'+
         '<td><button class="btn btn-sm" type="button" data-add="'+d._i+'">追加</button></td></tr>';
     });
-    if(!rows.length) h += '<tr><td colspan="8" style="color:var(--txt-3);">該当なし。'+(lst.okOnly?'「特管3ロ 再算定可のみ」を外すと、すべての対象薬から探せます。':'一覧にない薬は選定療養の対象外です。')+'</td></tr>';
+    if(!rows.length) h += '<tr><td colspan="8" style="color:var(--txt-3);">該当なし。'+(lst.okOnly?'「特管3ロ 再算定可のみ」を外すと、すべての対象薬から探せます。':'対象薬リストにない薬は選定療養の対象外です。')+'</td></tr>';
     h += '</tbody></table>';
     document.getElementById('listBody').innerHTML = h;
   }
