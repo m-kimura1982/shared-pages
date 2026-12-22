@@ -173,7 +173,7 @@ window.__pageMeta = {
     "lastUpdated": "2026-10-22"
   },
   "加算まとめ/時間外加算・休日加算・深夜加算.html": {
-    "lastUpdated": "2026-12-17",
+    "lastUpdated": "2026-12-22",
     "newUntil": "2026-12-17"
   },
   "加算まとめ/バイオ後続品調剤体制加算.html": {
