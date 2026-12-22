@@ -398,7 +398,7 @@ window.__pageMeta = {
     "lastUpdated": "2026-07-12"
   },
   "ツール/選定療養費計算ツール.html": {
-    "lastUpdated": "2026-10-14",
+    "lastUpdated": "2026-12-22",
     "newUntil": "2026-10-10"
   },
   "ツール/漢方薬_投薬前の早見表.html": {
