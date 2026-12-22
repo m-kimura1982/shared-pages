@@ -55,7 +55,7 @@ window.__pageMeta = {
     "newUntil": "2026-10-11"
   },
   "yakureki/ハイリスク_糖尿病用剤.html": {
-    "lastUpdated": "2026-10-15",
+    "lastUpdated": "2026-12-22",
     "newUntil": "2026-10-11"
   },
   "yakureki/ハイリスク_抗てんかん薬.html": {
@@ -445,10 +445,6 @@ window.__pageMeta = {
     "lastUpdated": "2026-12-18",
     "newUntil": "2026-10-08"
   },
-  "ナレッジ/高額療養費制度の見直し2026.html": {
-    "lastUpdated": "2026-11-17",
-    "newUntil": "2026-08-06"
-  },
   "ナレッジ/OTC類似薬_処方箋と窓口対応.html": {
     "lastUpdated": "2026-11-22"
   },
@@ -470,6 +466,10 @@ window.__pageMeta = {
   "ナレッジ/OTC医薬品の区分と販売ルール.html": {
     "lastUpdated": "2026-12-03",
     "newUntil": "2026-09-30"
+  },
+  "ナレッジ/高額療養費制度の見直し2026.html": {
+    "lastUpdated": "2026-12-22",
+    "newUntil": "2026-08-06"
   },
   "ナレッジ/麻薬の年間届の書き方.html": {
     "lastUpdated": "2026-12-03",
