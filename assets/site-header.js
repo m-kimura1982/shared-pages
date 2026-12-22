@@ -653,6 +653,14 @@
     document.head.appendChild(foldCss);
   }
 
+  // ── スマホ幅で横に切れる表を読みやすくする（assets/table-fit.js）──
+  // PCと印刷では何もしない。表ごとの指定（data-tf）はファイルの先頭に書いてある。
+  if (document.querySelector('table') && !document.querySelector('script[src$="assets/table-fit.js"]')) {
+    const tf = document.createElement('script');
+    tf.src = u('assets/table-fit.js');
+    document.head.appendChild(tf);
+  }
+
   // ── 検索エンジン非掲載（社内専用サイト）：全ページに noindex を注入 ──
   // 既に <meta name="robots"> があるページはスキップ（個別指定を尊重）
   if (!document.querySelector('meta[name="robots"]')) {

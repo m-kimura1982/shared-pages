@@ -486,10 +486,24 @@
   .table-wrap { overflow-x:auto; -webkit-overflow-scrolling:touch; }
   table { font-size:11.5px; min-width:480px; }
   th,td { padding:6px 8px; }
+  /* 点数早見表：7列を1画面に収める。「服薬管理指導料」は表の題と同じなので、スマホでは省く */
+  #tensu .ku-pre { display:none; }
+  #tensu table { min-width:0; table-layout:fixed; }
+  #tensu th, #tensu td { padding:6px 3px; word-break:keep-all; }
+  #tensu td:not(.pts-cell) { font-size:11.5px !important; white-space:normal !important; }
+  #tensu .pts-cell { font-size:18px; }
+  #tensu th:nth-child(1), #tensu th:nth-child(2), #tensu th:nth-child(7) { width:13%; }
+  #tensu th:nth-child(3), #tensu th:nth-child(6) { width:15%; }
+  #tensu th:nth-child(4) { width:20.5%; }
 }
 
       /* このページの要点：1行ずつ本文の該当箇所へ飛べる。本文を縮めた要約なので、細かい数字は入れない
          （手本は ナレッジ/OTC医薬品の区分と販売ルール.html の #yoten） */
+      /* 点数早見表：タブレットくらいの幅では、列の余白を詰めて7列を収める */
+      @media screen and (min-width:641px) and (max-width:900px) {
+        #tensu .ku-pre { display:none; }
+        #tensu th, #tensu td { padding:9px 8px; white-space:nowrap; }
+      }
       [id] { scroll-margin-top:calc(var(--sn-header-h, 0px) + 16px); }
       .sum .card-title { margin-bottom:6px; }
       .sum .rows { display:flex; flex-direction:column; }
@@ -550,8 +564,8 @@
             <thead>
               <tr>
                 <th>点数</th>
-                <th>区分名称</th>
-                <th>来局間隔</th>
+                <th>区分<wbr>名称</th>
+                <th>来局<wbr>間隔</th>
                 <th>担当</th>
                 <th>手帳</th>
                 <th style="white-space:nowrap;">新略称</th>
@@ -564,18 +578,18 @@
                 <td rowspan="2" class="pts-cell" style="text-align:center;white-space:nowrap;">
                   45<span class="pts-unit">点</span>
                 </td>
-                <td class="ku-nowrap">服薬管理指導料 １のイ</td>
+                <td class="ku-nowrap"><span class="ku-pre">服薬管理指導料 </span>１のイ</td>
                 <td>3月以内</td>
-                <td class="blue-text">かかりつけ薬剤師</td>
-                <td>手帳あり</td>
+                <td class="blue-text">かかりつけ<wbr>薬剤師</td>
+                <td>手帳<wbr>あり</td>
                 <td class="blue-text">薬Aイ</td>
                 <td style="color:var(--txt-3);font-size:var(--text-sm);">薬指</td>
               </tr>
               <tr class="row-general">
-                <td class="ku-nowrap">服薬管理指導料 １のロ</td>
+                <td class="ku-nowrap"><span class="ku-pre">服薬管理指導料 </span>１のロ</td>
                 <td>3月以内</td>
-                <td>かかりつけ以外</td>
-                <td>手帳あり</td>
+                <td>かかりつけ<wbr>以外</td>
+                <td>手帳<wbr>あり</td>
                 <td>薬Aロ</td>
                 <td style="color:var(--txt-3);font-size:var(--text-sm);">薬A</td>
               </tr>
@@ -584,18 +598,18 @@
                 <td rowspan="2" class="pts-cell" style="text-align:center;white-space:nowrap;">
                   59<span class="pts-unit">点</span>
                 </td>
-                <td class="ku-nowrap">服薬管理指導料 ２のイ</td>
+                <td class="ku-nowrap"><span class="ku-pre">服薬管理指導料 </span>２のイ</td>
                 <td>3月超</td>
-                <td class="blue-text">かかりつけ薬剤師</td>
+                <td class="blue-text">かかりつけ<wbr>薬剤師</td>
                 <td>－</td>
                 <td class="blue-text">薬Bイ</td>
                 <td style="color:var(--txt-3);font-size:var(--text-sm);">薬指</td>
               </tr>
               <tr class="row-kakari">
-                <td class="ku-nowrap">服薬管理指導料 ２のイ</td>
+                <td class="ku-nowrap"><span class="ku-pre">服薬管理指導料 </span>２のイ</td>
                 <td>3月以内</td>
-                <td class="blue-text">かかりつけ薬剤師</td>
-                <td>手帳なし</td>
+                <td class="blue-text">かかりつけ<wbr>薬剤師</td>
+                <td>手帳<wbr>なし</td>
                 <td class="blue-text" style="white-space:nowrap;">薬Bイ無</td>
                 <td style="color:var(--txt-3);font-size:var(--text-sm);">薬指</td>
               </tr>
@@ -604,18 +618,18 @@
                 <td rowspan="2" class="pts-cell" style="text-align:center;white-space:nowrap;">
                   59<span class="pts-unit">点</span>
                 </td>
-                <td class="ku-nowrap">服薬管理指導料 ２のロ</td>
-                <td style="white-space:nowrap;">3月超／初来局</td>
-                <td>かかりつけ以外</td>
+                <td class="ku-nowrap"><span class="ku-pre">服薬管理指導料 </span>２のロ</td>
+                <td style="white-space:nowrap;">3月超／<wbr>初来局</td>
+                <td>かかりつけ<wbr>以外</td>
                 <td>－</td>
                 <td>薬Bロ</td>
                 <td style="color:var(--txt-3);font-size:var(--text-sm);">薬C</td>
               </tr>
               <tr class="row-general">
-                <td class="ku-nowrap">服薬管理指導料 ２のロ</td>
+                <td class="ku-nowrap"><span class="ku-pre">服薬管理指導料 </span>２のロ</td>
                 <td>3月以内</td>
-                <td>かかりつけ以外</td>
-                <td>手帳なし</td>
+                <td>かかりつけ<wbr>以外</td>
+                <td>手帳<wbr>なし</td>
                 <td style="white-space:nowrap;">薬Bロ無</td>
                 <td style="color:var(--txt-3);font-size:var(--text-sm);">薬B</td>
               </tr>
