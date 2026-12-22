@@ -7,13 +7,13 @@ window.__pageMeta = {
     "lastUpdated": "2026-10-29"
   },
   "index.html": {
-    "lastUpdated": "2026-12-21"
+    "lastUpdated": "2026-12-22"
   },
   "tools.html": {
     "lastUpdated": "2026-12-07"
   },
   "updates.html": {
-    "lastUpdated": "2026-12-21"
+    "lastUpdated": "2026-12-22"
   },
   "加算まとめ.html": {
     "lastUpdated": "2026-12-10"
