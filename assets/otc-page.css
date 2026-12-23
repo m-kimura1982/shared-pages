@@ -1,0 +1,93 @@
+/* OTC類似薬の5ページで共通の見た目。otc-ruiji.css のあとに読み込む。1ページだけで使うものは、そのページの <style> に書く */
+/* 地は白。白い面（質問・表・冒頭の4マス）は、枠線を引かず、まわりの淡い影で浮かせる。印刷では影の代わりに細い輪郭線を出す。答えは色の面。
+   表の中は、行と列をたどれるように細い罫線を入れる。実線＝大きな項目の区切り、点線＝1件ごとの区切り。青＝操作する所（タブ・折りたたみ・リンク）。
+   答えの色は3つ：淡いオレンジ＝料金がかかる／黄＝確認する所・疑義照会する／グレー＝料金がかからない */
+:root { --bg:#ffffff; --edge:#d9dde3; --grid:#cdd2d9; --lift:0 0 2px rgba(25,35,50,.16), 0 2px 7px rgba(25,35,50,.15); --ink:#1d1d1d; --rule:#8b9099; --box-gray:#eceef1; --fig-gray-bg:#eef0f3; --border:#c9c9c6; --border-dk:#8c8c88; --txt-3:#5c5f63; --mark:#fff59d; --mark-bg:#fff6bd; --text-lg:19px; --text-xl:28px; --radius:10px; --radius-sm:8px; }
+.page { gap:0; }
+.otc-nav { margin-top:14px; }
+.otc-nav.bottom { margin-top:46px; border-color:var(--edge); }
+details.fold-in { border-color:var(--edge); }
+.marker { background:linear-gradient(transparent 58%, var(--mark) 58%); }
+.page-title-left h1 { line-height:1.4; }
+.top { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:16px; }
+.top > div { background:var(--white); box-shadow:var(--lift); border-radius:14px; padding:12px 14px 14px; }
+.top .k { font-size:var(--text-sm); font-weight:700; }
+.top .v { font-size:19px; font-weight:900; line-height:1.45; }
+.top .s { font-size:var(--text-xs); color:var(--txt-2); line-height:1.6; margin-top:3px; }
+.sec { border-top:1px solid var(--rule); margin-top:42px; padding-top:18px; scroll-margin-top:calc(var(--sn-header-h, 66px) + 8px); }
+.sec h2 { font-size:var(--text-lg); font-weight:700; line-height:1.5; margin-bottom:4px; }
+.sec h3 { font-size:var(--text-md); font-weight:700; margin:28px 0 8px; }
+.sec.side { display:grid; grid-template-columns:184px minmax(0,1fr); column-gap:28px; }
+.rows > div { padding:10px 0; border-top:1px dashed var(--border-dk); display:grid; grid-template-columns:7.5em minmax(0,1fr); gap:14px; }
+.rows > div:first-child { border-top:none; padding-top:0; }
+.rows .t { font-weight:700; }
+.sec .tbl-wrap { border:1px solid var(--grid); border-radius:var(--radius); background:var(--white); }
+.sec .tbl-wrap table { background:var(--white); }
+.sec th { background:var(--fig-gray-bg); border-bottom:1px solid var(--grid); }
+.sec .tbl-wrap th + th, .sec .tbl-wrap td + td { border-left:1px solid var(--grid); }
+.sec .tbl-wrap td { border-bottom:1px solid var(--grid); }
+.sec .tbl-wrap tbody tr:last-child td { border-bottom:none; }
+.sec .tbl-marks tr.grp td { background:#f6f7f9; }
+.sec td.new, .sec td.new .note-xs { color:var(--ink); font-weight:500; }
+details.fold-in .tbl-wrap { border-width:1px; }
+/* 処方箋の図解 */
+.rx { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:26px; margin-top:16px; align-items:start; }
+.rx-sheet { position:relative; margin-left:26px; background:var(--white); }
+.rx-sheet img { display:block; width:100%; height:auto; }
+.rx-tag { border-radius:5px; display:inline-flex; width:24px; height:24px; align-items:center; justify-content:center; background:var(--ink); color:#fff; font-weight:900; font-size:15px; line-height:1; flex-shrink:0; }
+.rx-sheet .rx-tag { position:absolute; left:-26px; width:22px; height:22px; font-size:14px; transform:translateY(-50%); pointer-events:none; }
+.rx-pt { padding:9px 0; border-top:1px dashed var(--border-dk); font-size:var(--text-sm); }
+.rx-pt:first-child { border-top:none; padding-top:0; }
+.rx-pt .hd { display:flex; gap:9px; align-items:center; }
+.fee { border-radius:5px; padding:1px 10px; font-weight:900; font-size:var(--text-md); background:var(--fig-gray-bg); }
+.fee.on { background:var(--fig-tokubetsu-bg); }
+.fee.ask { background:var(--mark-bg); }
+.top .v { margin:3px 0 2px; }
+.top .fee { display:inline-block; font-size:18px; padding:0 9px; margin-left:-3px; }
+.rx-pt p { line-height:1.7; margin-top:4px; }
+.rx-hint { display:none; font-size:var(--text-xs); color:var(--txt-3); margin-top:5px; }
+.rx-src figcaption { margin:0 0 5px; font-size:var(--text-sm); font-weight:700; color:var(--ink); }
+.rx-src .frame { padding:8px; }
+.rx-src img { width:100%; max-width:760px; }
+/* 空欄のときの分かれ道：上から順に見て、はいなら右へ、いいえなら下へ */
+.flow { list-style:none; margin-top:14px; }
+.flow li { display:grid; grid-template-columns:minmax(0,1.2fr) 92px minmax(0,1fr); align-items:center; }
+.flow b { display:block; line-height:1.6; }
+.flow span { display:block; font-size:var(--text-xs); color:var(--txt-2); line-height:1.65; margin-top:3px; }
+.flow .q { background:var(--white); box-shadow:var(--lift); border-radius:14px; padding:12px 16px; }
+.flow .a { background:var(--fig-gray-bg); border-radius:14px; padding:12px 16px; }
+.flow .yes, .flow .no { font-size:var(--text-sm); font-weight:700; line-height:1.3; }
+.flow .yes { display:flex; flex-direction:column; align-items:center; gap:2px; }
+.flow .ar { width:52px; height:16px; }
+.flow .no { grid-column:1; display:flex; align-items:center; gap:8px; padding:9px 0 9px 22px; }
+.flow .no .ar { width:16px; height:30px; }
+.flow li.end .a { grid-column:1 / -1; background:var(--mark-bg); }
+.flow .a .todo { color:var(--ink); font-weight:700; font-size:var(--text-sm); }
+.denshi { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.05fr); gap:28px; margin-top:14px; align-items:start; }
+.denshi .form-fig { margin-top:0; }
+.form-fig .frame { border:1px solid var(--edge); border-radius:var(--radius); padding:10px; }
+@media (min-width:761px) and (min-height:690px) { .rx-l.pin { position:sticky; top:calc(var(--sn-header-h, 66px) + 12px); } }
+@media (max-width:760px) {
+  .rx, .denshi { grid-template-columns:minmax(0,1fr); gap:18px; }
+  .rx-hint { display:block; }
+  .rx-src img { width:620px; max-width:none; }
+  .sec.side { display:block; }
+  .sec.side h2 { margin-bottom:8px; }
+}
+@media (max-width:640px) {
+  :root { --text-lg:17px; --text-xl:21px; }
+  .top { grid-template-columns:1fr 1fr; }
+  .top { gap:8px; }
+  .sec .tbl-wrap .tbl-marks td, .sec .tbl-wrap.tbl-marks td { border-bottom:none; border-left:none; }
+  .sec .tbl-marks tr.grp td { background:none; }
+  .top > div { padding:10px 11px 11px; }
+  .top .fee { font-size:15.5px; padding:0 7px; }
+  .sec { margin-top:32px; }
+  .sec .tbl-wrap.marks { padding:0 10px; }
+  .rows > div { grid-template-columns:6em minmax(0,1fr); }
+  .flow li { grid-template-columns:minmax(0,1.25fr) 40px minmax(0,1fr); }
+  .flow .q, .flow .a { padding:9px 10px; }
+  .flow .ar { width:28px; height:12px; }
+  .flow .no { padding:7px 0 7px 14px; }
+  .flow .no .ar { width:14px; height:24px; }
+}

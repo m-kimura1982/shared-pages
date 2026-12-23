@@ -9,10 +9,43 @@
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="../assets/fold.css" />
     <link rel="stylesheet" href="../assets/otc-ruiji.css" />
+    <link rel="stylesheet" href="../assets/otc-page.css" />
+    <style>
+      @media print { body { background:#fff; } .rx-l.pin { position:static; } .rx-pt, .rows > div, .flow li, .top { break-inside:avoid; } .flow .a, .flow .q, .top > div, .fee, .marker { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+        .flow .q, .top > div, .flow .a { border:1px solid #9aa0a8; box-shadow:none; } .sec .tbl-wrap, .sec .tbl-wrap th, .sec .tbl-wrap td { border-color:#9aa0a8; }
+        /* 白黒でも「疑義照会する」が見分けられるように太い枠にする */
+        .flow li.end .a { border:2px solid #1d1d1d; } .fee.ask { outline:1.5px solid #1d1d1d; }
+        .top { grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; padding-right:2px; } .top > div { padding:8px 9px; } .top .k { font-size:9pt; } .top .fee { font-size:11.5pt; }
+        .sec h2, .sec h3, .sec > p { break-after:avoid; } .denshi, .flow { break-inside:avoid; } .sec { margin-top:22px; padding-top:12px; } #c-kaikei { margin-top:16px; } .rows > div { padding:6px 0; } }
+      /* 印刷でも図と解説を横に並べる。A4の紙幅は760px未満なので、上のスマホ用の1列が印刷にも当たる。ここで2列に戻し、途中でページを分けない */
+      @media print {
+        .rx, .denshi { grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:16px; margin-top:10px; break-inside:avoid; }
+        .rx-hint { display:none; } .rx-src img { width:100%; }
+        .rx-pt { padding:5px 0; font-size:9pt; } .rx-pt p { line-height:1.5; margin-top:2px; } .rx-pt .fee { font-size:10pt; }
+        .sec h2 + div { break-after:avoid; } #c-kinyu-nashi, #c-kyuyoshiki, #c-denshi { break-inside:avoid; } .sec .tbl-wrap { break-inside:avoid; } .sec .tbl-marks td { padding:4px 9px; } .sec h3 { margin-top:16px; }
+      }
+      @media print { #c-sentei td { padding:6px 11px; } }
+      /* 1枚の処方箋を会計までたどる */
+      .stp { display:inline-flex; width:24px; height:24px; align-items:center; justify-content:center; border:1.5px solid var(--ink); border-radius:50%; font-size:14px; line-height:1; margin-right:8px; }
+      .trace > div { display:grid; grid-template-columns:24px minmax(0,1.25fr) minmax(0,1fr) 9.5em; gap:12px; align-items:center; padding:9px 0; border-top:1px dashed var(--border-dk); }
+      .trace > div:first-child { border-top:none; padding-top:0; }
+      .trace .d b { display:block; line-height:1.5; } .trace .d span { font-size:var(--text-xs); color:var(--txt-2); } .trace .k { font-size:var(--text-sm); }
+      .trace .fee { display:inline-block; white-space:nowrap; font-size:var(--text-sm); }
+      .tcalc { display:grid; grid-template-columns:1fr 1fr; gap:14px; align-items:start; }
+      .tcalc > div { background:var(--fig-tokubetsu-bg); border-radius:14px; padding:12px 16px 13px; }
+      .tcalc .h { font-weight:900; margin-bottom:5px; } .tcalc .h small { font-weight:500; font-size:var(--text-xs); color:var(--txt-2); margin-left:9px; }
+      .tcalc .l { display:flex; justify-content:space-between; gap:12px; align-items:baseline; padding:4px 0; font-size:var(--text-sm); } .tcalc .l b { white-space:nowrap; }
+      .tcalc .sum { border-top:1px solid var(--rule); margin-top:4px; padding-top:6px; font-weight:700; } .tcalc .sum b { font-size:21px; font-weight:900; }
+      @media screen and (max-width:640px) { .trace > div { grid-template-columns:24px minmax(0,1fr) auto; gap:2px 10px; } .trace .rx-tag { grid-row:1 / 3; align-self:start; } .trace .d { grid-column:2 / 4; } .trace .k { grid-column:2; } .tcalc { grid-template-columns:1fr; gap:10px; } }
+      @media print { #c-toosu { break-before:page; margin-top:0; border-top:none; padding-top:0; } .trace > div { padding:2px 0; } #c-toosu h3 { margin-top:10px; } #c-sentei { break-before:page; margin-top:0; border-top:none; padding-top:0; } #c-kaikei { margin-top:16px; padding-top:12px; } #c-sentei td { padding-top:4px; padding-bottom:4px; } #c-kaikei .rows > div { padding:3px 0; } #c-toosu .rows > div { padding:4px 0; } .tcalc .l { padding:1px 0; } .tcalc > div { padding:8px 14px; } .trace, .tcalc { break-inside:avoid; } .tcalc > div { border:1px solid #9aa0a8; -webkit-print-color-adjust:exact; print-color-adjust:exact; } }
+      /* 空欄のとき：処方欄の切り抜きと、2つの扱い */
+      .kuuran { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:26px; margin-top:14px; align-items:start; }
+      @media screen and (max-width:760px) { .kuuran { grid-template-columns:minmax(0,1fr); gap:14px; } }
+      @media print { .kuuran { grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:16px; break-inside:avoid; } }
+    </style>
   </head>
   <body>
     <script src="../assets/site-header.js" defer></script>
-    <script src="../assets/page-toc.js" defer></script>
 
     <div class="page">
 
@@ -29,26 +62,51 @@
         <a class="otc-nav-i sub" href="OTC類似薬_これまでの動き.html">これまでの動き</a>
       </nav>
 
-      <div class="page-toc-wrap"><div id="page-toc"></div></div>
+      <div class="top">
+        <div><div class="k">欄に「○」</div><div class="v"><span class="fee on">薬剤費の4分の1</span></div><div class="s">一部保険外療養の特別の料金</div></div>
+        <div><div class="k">欄に「―」</div><div class="v"><span class="fee">料金なし</span></div><div class="s">長期収載品なら、選定療養の料金がかかることはある</div></div>
+        <div><div class="k">対象の薬なのに空欄</div><div class="v"><span class="fee ask">疑義照会する</span></div><div class="s">18歳の年度末までの患者などは例外</div></div>
+        <div><div class="k">2027年2月までに発行</div><div class="v"><span class="fee">料金なし</span></div><div class="s">3月以降に受け付けても同じ。選定療養の料金は別</div></div>
+      </div>
 
-
-      <div class="card" id="c-shohosen" data-rev="2026-09-09" data-toc-label="「一部保険外療養」欄">
-        <div class="card-title">処方箋の「一部保険外療養」欄<span class="rev-chip">9/9</span></div>
+      <section class="sec" id="c-shohosen" data-rev="2026-09-30">
+        <h2>処方箋の「一部保険外療養」欄の見方<span class="rev-chip">9/30</span></h2>
         <div>対象の77成分の薬には、一部保険外療養の料金が<b>かかるなら「○」</b>、<b>かからないなら「―」</b>が記載される。</div>
-      
-        <figure class="form-fig">
-          <div class="frame">
-            <picture>
-              <!-- スマホは欄だけの切り出し。全体版は縮むと記載要領の字が読めないため -->
-              <source media="(max-width:640px)" srcset="../images（レセコン画像など）/処方箋様式の改定2.png" />
-              <img src="../images（レセコン画像など）/処方箋様式の改定.png"
-                   alt="処方箋の処方欄。左から「変更不可（医療上必要）」「患者希望」に続けて「一部保険外療養」の欄が並び、右側に記載要領が載っている" />
-            </picture>
+
+        <div class="rx">
+          <div class="rx-l pin">
+            <div class="rx-sheet">
+              <a href="img_OTC/shohosen.webp" title="大きく表示"><img src="img_OTC/shohosen.webp" width="1100" height="701" alt="新しい処方箋様式の処方欄の記入例。薬が5つ並び、変更不可・患者希望・一部保険外療養の欄の見る所に黄色の印と、AからEの記号を付けたもの"></a>
+              <span class="rx-tag" style="top:19.8%">A</span><span class="rx-tag" style="top:37.0%">B</span><span class="rx-tag" style="top:54.2%">C</span><span class="rx-tag" style="top:71.4%">D</span><span class="rx-tag" style="top:88.6%">E</span>
+            </div>
+            <div class="note-xs" style="margin-top:6px">2027年3月からの処方箋様式の処方欄。処方の内容は架空のもの。黄色は、確認する欄。<a href="#c-toosu">この処方箋を会計までたどる</a></div>
           </div>
-          <figcaption>赤字が追加される部分（処方欄の左の<b>「一部保険外療養」欄</b>と、記載要領の一文）。「変更不可」欄・「患者希望」欄は今までどおり「✓」又は「×」。</figcaption>
-        </figure>
-      
-        <div class="tbl-wrap mid marks" style="margin-top:14px">
+          <div class="rx-r">
+            <div class="rx-pt">
+              <div class="hd"><span class="rx-tag">A</span><span class="fee on">薬剤費の4分の1</span></div>
+              <p><b>「○」</b>。一部保険外療養の特別の料金。長期収載品でもある薬でも、選定療養の料金はかからない</p>
+            </div>
+            <div class="rx-pt">
+              <div class="hd"><span class="rx-tag">B</span><span class="fee on">差額の2分の1</span></div>
+              <p><b>「―」で、患者希望が「×」</b>。先発品と後発品の差額にかかる、選定療養の料金。<span class="marker">「―」でも、選定療養の料金がかかることはある</span></p>
+            </div>
+            <div class="rx-pt">
+              <div class="hd"><span class="rx-tag">C</span><span class="fee">料金なし</span></div>
+              <p><b>「―」で、変更不可が「×」</b>。医療上の必要があって長期収載品を使うので、どちらの料金もかからない</p>
+            </div>
+            <div class="rx-pt">
+              <div class="hd"><span class="rx-tag">D</span><span class="fee ask">処方医に疑義照会する</span></div>
+              <p><b>対象の薬なのに空欄</b>。18歳の年度末までの患者などの例外は、<a href="#c-kuuran">空欄のとき</a>を参照</p>
+            </div>
+            <div class="rx-pt">
+              <div class="hd"><span class="rx-tag">E</span><span class="fee">空欄のままでよい</span></div>
+              <p><b>対象ではない薬で空欄</b>。一部保険外療養の料金はかからない</p>
+            </div>
+          </div>
+        </div>
+
+        <h3>記載の組み合わせと、患者が別に払う料金</h3>
+        <div class="tbl-wrap mid marks" style="margin-top:0">
           <table class="tbl-marks">
             <thead>
               <tr>
@@ -64,86 +122,92 @@
               <tr><td class="mark" data-lab="変更不可"></td><td class="mark" data-lab="患者希望"></td><td class="mark" data-lab="一部保険外療養">―</td><td class="c-off">なし</td></tr>
               <tr class="grp"><td colspan="4">長期収載品でもある薬</td></tr>
               <tr><td class="mark" data-lab="変更不可"></td><td class="mark" data-lab="患者希望"></td><td class="mark" data-lab="一部保険外療養">○</td><td class="c-on">薬剤費の4分の1<span class="note-xs"> ／ 一部保険外療養が優先され、選定療養の料金はかからない</span></td></tr>
-              <tr><td class="mark" data-lab="変更不可"></td><td class="mark" data-lab="患者希望">×</td><td class="mark" data-lab="一部保険外療養">―</td><td class="c-on">先発品と後発品の差額の2分の1<span class="kome">※</span></td></tr>
+              <tr><td class="mark" data-lab="変更不可"></td><td class="mark" data-lab="患者希望">×</td><td class="mark" data-lab="一部保険外療養">―</td><td class="c-on">先発品と後発品の差額の2分の1</td></tr>
               <tr><td class="mark" data-lab="変更不可">×</td><td class="mark" data-lab="患者希望"></td><td class="mark" data-lab="一部保険外療養">―</td><td class="c-off">なし</td></tr>
+              <tr><td class="mark" data-lab="変更不可"></td><td class="mark" data-lab="患者希望"></td><td class="mark" data-lab="一部保険外療養">―</td><td class="c-on">先発品と後発品の差額の2分の1<span class="note-xs"> ／ 患者が後発医薬品に変更したときは、なし</span></td></tr>
             </tbody>
           </table>
         </div>
         <div class="note-xs marks-note" style="margin-top:8px">空欄は、その欄に記載がないという意味。</div>
-      
-        <div class="box-gray" style="margin-top:14px"><span class="marker">「―」は一部保険外療養の対象外という印。選定療養の料金がかかることはある。</span><br />※ 長期収載品でもある薬で患者希望欄が「×」なら、選定療養の特別の料金がかかる。<span data-rev="2026-09-30">変更不可欄・患者希望欄のどちらにも記載がなく、薬局で患者が先発品を希望したときも同じ。<span class="rev-chip">9/30</span></span></div>
-      
-      
-      </div>
-
-      <div class="card" id="c-kinyu-nashi" data-toc-label="記載がないとき・旧様式">
-        <div class="card-title">○も―もないとき・旧様式・施行前の処方箋</div>
-        <div class="stack">
-          <div id="c-kuuran" data-rev="2026-09-30">
-            <div class="sub-title">対象の薬に○も―もないとき<span class="rev-chip">9/30</span></div>
-            <div>「一部保険外療養」欄には、処方医が対象の薬ごとに○か―を記載することになっている。記載がなければ、<span class="marker">処方医に疑義照会する</span>。</div>
-            <div style="margin-top:8px">対象の薬かどうかは、厚生労働省の<a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iryouhoken/juuyou/otc.html" target="_blank" rel="noopener">対象医薬品リスト（Excel・1,042品目）</a>で確認できる。請求に使う医薬品マスターにも掲載されている。</div>
-            <div class="box-blue" style="margin-top:10px">ただし次の2つは、記載がなくても、年齢や妊娠・授乳を確かめれば料金がかからないことが明らかなので、<b>疑義照会せずに、料金なしで会計してよい</b>。その場合も<b>事後に処方医へ報告する</b>（報告の方法は示されていない）。
-              <div class="blist" style="margin-top:6px">
-                <div class="bullet"><span>・</span><span>18歳の年度末までの患者</span></div>
-                <div class="bullet"><span>・</span><span>妊婦・授乳婦で、その薬が<a href="OTC類似薬_対象の薬と料金がかからない場合.html#c-ninpu">料金がかからない薬の一覧</a>に記載されている場合</span></div>
-              </div>
-            </div>
-          </div>
-          <div id="c-kyuyoshiki" data-rev="2026-09-30">
-            <div class="sub-title">旧様式・施行前の処方箋が来たとき<span class="rev-chip">9/30</span></div>
-            <div class="blist">
-              <div class="bullet"><span>・</span><span><b>旧様式</b>…当分の間、手書き等で修正して使用できる。対象の薬には、<span class="marker">薬品名の近くに○か―が書き添えられる</span>。何も記載されていなければ、処方医に疑義照会する。上の2つの例外も同じ扱い。</span></div>
-              <div class="bullet"><span>・</span><span><b>2027年3月1日より前に発行された処方箋</b>…施行後に受け付けても<span class="marker">料金はかからない</span>。リフィル処方箋や分割調剤の2回目以降も同じ。</span></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="card" id="c-denshi" data-rev="2026-09-29" data-toc-label="電子処方箋">
-        <div class="card-title">電子処方箋の控えの表示<span class="rev-chip">9/29</span></div>
-          <div>電子処方箋では、処方内容（控え）に「類似薬」「類似薬 外」と表示される。</div>
-        <figure class="form-fig">
-          <div class="frame">
-            <img src="../images（レセコン画像など）/電子処方箋_処方内容控え_OTC類似薬.png"
-                 alt="電子処方箋の処方内容（控え）の出力例。処方内容の薬品名の左に「類似薬」「類似薬 外」と表示され、その部分が拡大されている" />
-          </div>
-          <figcaption>処方内容（控え）の出力例（枠内は拡大）。左の欄の「患者希望」「医療上必要」は今までどおりの表示。</figcaption>
+        <details class="fold-in" style="margin-top:14px">
+          <summary>厚生労働省の通知の記入例</summary>
+          <div class="fold-body">
+        <figure class="form-fig rx-src" style="margin-top:0">
+          <figcaption>長期収載品ではない薬</figcaption>
+          <div class="frame"><img src="img_OTC/kinyurei_1.webp" width="1400" height="232" alt="通知の処方箋記入例。一部保険外療養の欄が○なら特別の料金の対象、―なら対象外"></div>
         </figure>
-      
-        <div class="tbl-wrap mid marks" style="margin-top:14px">
-          <table class="tbl-marks">
-            <thead>
-              <tr>
-                <th class="mark">変更不可<small>医療上必要</small></th>
-                <th class="mark">患者希望</th>
-                <th class="mark">一部保険外療養</th>
-                <th class="wrap">控えの表示</th>
-              </tr>
-            </thead>
-            <tbody>
-            <tr class="grp"><td colspan="4">長期収載品ではない薬</td></tr>
-            <tr><td class="mark" data-lab="変更不可"></td><td class="mark" data-lab="患者希望"></td><td class="mark" data-lab="一部保険外療養">○</td><td class="disp"><b>類似薬</b></td></tr>
-            <tr><td class="mark" data-lab="変更不可"></td><td class="mark" data-lab="患者希望"></td><td class="mark" data-lab="一部保険外療養">―</td><td class="disp"><b>類似薬 外</b></td></tr>
-            <tr class="grp"><td colspan="4">長期収載品でもある薬</td></tr>
-            <tr><td class="mark" data-lab="変更不可"></td><td class="mark" data-lab="患者希望"></td><td class="mark" data-lab="一部保険外療養">○</td><td class="disp"><b>類似薬</b></td></tr>
-            <tr><td class="mark" data-lab="変更不可"></td><td class="mark" data-lab="患者希望">×</td><td class="mark" data-lab="一部保険外療養">―</td><td class="disp"><b>患者希望</b></td></tr>
-            <tr><td class="mark" data-lab="変更不可">×</td><td class="mark" data-lab="患者希望"></td><td class="mark" data-lab="一部保険外療養">―</td><td class="disp"><b>医療上必要</b></td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="card" id="c-sentei" data-toc-label="選定療養との関係">
-        <div class="card-title">長期収載品の選定療養との関係</div>
-      
-        <div class="stack">
-          <div>
-            <div class="sub-title">両方に該当するとき</div>
-            <span class="marker">一部保険外療養が優先され</span>、選定療養の特別の料金はかからない。制度を複雑にしないための整理とされている。
+        <figure class="form-fig rx-src">
+          <figcaption>長期収載品でもある薬</figcaption>
+          <div class="frame"><img src="img_OTC/kinyurei_2.webp" width="1400" height="579" alt="通知の処方箋記入例。○なら一部保険外療養の料金の対象で、選定療養は対象外。―なら一部保険外療養は対象外で、患者希望が×か、どちらの欄にも記載がないときは選定療養の対象、変更不可が×なら選定療養も対象外"></div>
+          <div class="rx-hint">表は横に動かせる</div>
+        </figure>
           </div>
-      
-          <div class="tbl-wrap">
+        </details>
+        <div class="note-xs" style="margin-top:8px">変更不可・患者希望の欄の記載は「✓」のこともある。<br>出典：<a href="https://www.mhlw.go.jp/content/001754355.pdf" target="_blank" rel="noopener">一部保険外療養についての通知（厚生労働省、2026年9月30日 保医発0930第6号）</a>。処方欄の図は、処方箋様式（様式第二号）を加工して作成。</div>
+      </section>
+
+      <section class="sec" id="c-kinyu-nashi" data-rev="2026-09-30">
+        <span id="c-kuuran" style="scroll-margin-top:calc(var(--sn-header-h, 66px) + 24px)"></span>
+        <h2>「一部保険外療養」欄が空欄のとき<span class="rev-chip">9/30</span></h2>
+        <div>○も―もない薬は、対象の薬かどうかと患者の年齢などで扱いが変わる。</div>
+        <div class="kuuran">
+          <div class="rx-sheet"><a href="img_OTC/kuuran.webp" title="大きく表示"><img src="img_OTC/kuuran.webp" width="1040" height="338" alt="処方欄の一部。マグミット錠330mgとアムロジピン錠5mgは、どちらも一部保険外療養の欄が空欄"></a><span class="rx-tag" style="top:40.9%">D</span><span class="rx-tag" style="top:76.4%">E</span></div>
+          <div class="rx-r">
+            <div class="rx-pt"><div class="hd"><span class="rx-tag">D</span><span class="fee ask">処方医に疑義照会する</span></div><p>対象の薬なのに空欄。年齢などによる例外は下の図</p></div>
+            <div class="rx-pt"><div class="hd"><span class="rx-tag">E</span><span class="fee">空欄のままでよい</span></div><p>対象ではない薬</p></div>
+          </div>
+        </div>
+        <h3>空欄の薬の確認の順</h3>
+        <ol class="flow">
+            <li><div class="q"><b>2027年3月1日より前に発行された処方箋か</b><span>リフィル処方箋・分割調剤の2回目以降も同じ</span></div><div class="yes">はい<svg class="ar" viewBox="0 0 40 16" aria-hidden="true"><path d="M1 8H37M30 2l7 6-7 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></div><div class="a "><b>一部保険外療養の料金はかからない</b></div><div class="no"><svg class="ar" viewBox="0 0 16 30" aria-hidden="true"><path d="M8 1V27M2 20l6 7 6-7" fill="none" stroke="currentColor" stroke-width="2"/></svg>いいえ</div></li>
+            <li><div class="q"><b>対象外の薬か</b><span>同じ成分でも、投与経路が違えば対象外。<a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iryouhoken/juuyou/otc.html" target="_blank" rel="noopener">対象医薬品リスト（Excel）</a>か、請求に使う医薬品マスターで確認できる</span></div><div class="yes">はい<svg class="ar" viewBox="0 0 40 16" aria-hidden="true"><path d="M1 8H37M30 2l7 6-7 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></div><div class="a "><b>空欄のままでよい</b><span>一部保険外療養の料金はかからない</span></div><div class="no"><svg class="ar" viewBox="0 0 16 30" aria-hidden="true"><path d="M8 1V27M2 20l6 7 6-7" fill="none" stroke="currentColor" stroke-width="2"/></svg>いいえ</div></li>
+            <li><div class="q"><b>18歳の年度末までの患者か</b><span>18歳になった年度の3月31日まで。処方した日で判断する</span></div><div class="yes">はい<svg class="ar" viewBox="0 0 40 16" aria-hidden="true"><path d="M1 8H37M30 2l7 6-7 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></div><div class="a "><b>疑義照会せずに、一部保険外療養の料金なしで会計してよい</b><span class="todo">事後に処方医へ報告する</span></div><div class="no"><svg class="ar" viewBox="0 0 16 30" aria-hidden="true"><path d="M8 1V27M2 20l6 7 6-7" fill="none" stroke="currentColor" stroke-width="2"/></svg>いいえ</div></li>
+            <li><div class="q"><b>妊婦・授乳婦で、その薬が一覧に記載されているか</b><span><a href="OTC類似薬_対象の薬と料金がかからない場合.html#c-ninpu">料金がかからない薬の一覧</a>。妊娠している可能性がある人も含む。妊婦と授乳婦で対象の薬が異なる</span></div><div class="yes">はい<svg class="ar" viewBox="0 0 40 16" aria-hidden="true"><path d="M1 8H37M30 2l7 6-7 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></div><div class="a "><b>疑義照会せずに、一部保険外療養の料金なしで会計してよい</b><span class="todo">事後に処方医へ報告する</span></div><div class="no"><svg class="ar" viewBox="0 0 16 30" aria-hidden="true"><path d="M8 1V27M2 20l6 7 6-7" fill="none" stroke="currentColor" stroke-width="2"/></svg>いいえ</div></li>
+            <li class="end"><div class="a"><b>処方医に疑義照会する</b><span>「一部保険外療養」欄は、処方医が対象の薬ごとに○か―を記載することになっている</span></div></li>
+        </ol>
+        <div class="note-xs" style="margin-top:8px">料金なしで会計したあと、処方医にどのように報告するかは示されていない。</div>
+      </section>
+
+      <section class="sec" id="c-kyuyoshiki" data-rev="2026-09-30">
+        <h2>旧様式の処方箋が来たとき<span class="rev-chip">9/30</span></h2>
+        <div>旧様式の処方箋も、当分の間、手書き等で修正して使用できる。「一部保険外療養」の欄がないので、<span class="marker">薬品名の近くに○か―が書き添えられる</span>。</div>
+        <div class="rx">
+          <div class="rx-l">
+            <div class="rx-sheet">
+              <a href="img_OTC/kyuyoshiki.webp" title="大きく表示"><img src="img_OTC/kyuyoshiki.webp" width="1100" height="443" alt="「一部保険外療養」の欄がない旧様式の処方欄の例。薬品名の右に「一部保険外療養 ○」「一部保険外療養 ―」と書き添えられたものと、何も書かれていないもの"></a>
+              <span class="rx-tag" style="top:31.4%">A</span><span class="rx-tag" style="top:58.6%">B</span><span class="rx-tag" style="top:85.8%">C</span>
+            </div>
+            <div class="note-xs" style="margin-top:6px">書き方の例。決まった形は示されておらず、医療機関によって異なることがある。処方の内容は架空のもの。</div>
+          </div>
+          <div class="rx-r">
+            <div class="rx-pt"><div class="hd"><span class="rx-tag">A</span><span class="fee on">薬剤費の4分の1</span></div><p>薬品名の近くに<b>「○」</b></p></div>
+            <div class="rx-pt"><div class="hd"><span class="rx-tag">B</span><span class="fee">一部保険外療養の料金なし</span></div><p>薬品名の近くに<b>「―」</b>。長期収載品なら、選定療養の料金がかかることはある</p></div>
+            <div class="rx-pt"><div class="hd"><span class="rx-tag">C</span><span class="fee ask">処方医に疑義照会する</span></div><p><b>対象の薬なのに、何も記載がない</b>。例外は<a href="#c-kuuran">空欄のとき</a>と同じ</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" id="c-denshi" data-rev="2026-09-29">
+        <h2>電子処方箋の控えの表示<span class="rev-chip">9/29</span></h2>
+        <div>電子処方箋の処方内容（控え）では、薬品名の左に、料金の扱いが次のように表示される。</div>
+        <div class="denshi">
+          <figure class="form-fig">
+            <div class="frame"><img src="../images（レセコン画像など）/電子処方箋_処方内容控え_OTC類似薬.png" alt="電子処方箋の処方内容（控え）の出力例。薬品名の左に「類似薬」「類似薬 外」「患者希望」「医療上必要」と表示され、「類似薬」「類似薬 外」の部分が拡大されている"></div>
+            <figcaption>処方内容（控え）の出力例。赤い枠の中は拡大したもの。</figcaption>
+          </figure>
+          <div>
+            <div class="rx-pt"><div class="hd"><b>類似薬</b><span class="fee on">薬剤費の4分の1</span></div><p>「一部保険外療養」が「○」の薬。長期収載品でもある薬も同じ</p></div>
+            <div class="rx-pt"><div class="hd"><b>類似薬 外</b><span class="fee">料金なし</span></div><p>「一部保険外療養」が「―」で、長期収載品ではない薬</p></div>
+            <div class="rx-pt"><div class="hd"><b>患者希望</b><span class="fee on">差額の2分の1</span></div><p>「―」で、「患者希望」に「×」がある長期収載品</p></div>
+            <div class="rx-pt"><div class="hd"><b>医療上必要</b><span class="fee">料金なし</span></div><p>「―」で、「変更不可」に「×」がある長期収載品</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" id="c-sentei">
+        <h2>長期収載品の選定療養との関係</h2>
+        <div>1つの薬が一部保険外療養と選定療養の両方に該当するときは<span class="marker">一部保険外療養が優先され</span>、選定療養の特別の料金はかからない。</div>
+        <div class="tbl-wrap" style="margin-top:14px">
             <table>
               <thead><tr><th></th><th>長期収載品の選定療養</th><th>OTC類似薬の一部保険外療養</th></tr></thead>
               <tbody>
@@ -160,7 +224,7 @@
                 <tr>
                   <td class="k">何で決まるか</td>
                   <td>銘柄<br /><span class="note-xs">先発品を選んだかどうか</span></td>
-                  <td class="new"><span class="marker">成分</span><br /><span class="note-xs">77成分に該当するかどうか</span></td>
+                  <td class="new"><span class="marker">成分と投与経路</span><br /><span class="note-xs">一日最大用量も含めて国が決めた薬</span></td>
                 </tr>
                 <tr>
                   <td class="k">金額</td>
@@ -170,14 +234,13 @@
                 <tr>
                   <td class="k">料金がかからない人</td>
                   <td>生活保護の患者は対象外。医療上の必要がなければ後発医薬品を調剤する。子どもや公費負担医療の患者にはかかる</td>
-                  <td class="new">年齢・がん・難病・公費・入院・処置後・長期使用・妊婦・生活保護</td>
+                  <td class="new">18歳の年度末までの患者、生活保護、国の公費、入院、がん・難病の治療、検査・処置・手術と同じ日の処方（14日分以内）、長期使用、妊婦・授乳婦の決められた薬</td>
                 </tr>
               </tbody>
             </table>
-          </div>
-      
-          <div>選定療養は銘柄で決まるので、後発医薬品に変更すれば料金はかからなくなる。一部保険外療養は成分で決まるので、<span class="marker">後発医薬品に変更しても料金はかかる</span>。</div>
-      
+        </div>
+        <div style="margin-top:14px">選定療養は銘柄で決まるので、後発医薬品に変更すれば料金はかからなくなる。一部保険外療養は成分と投与経路で決まるので、<span class="marker">後発医薬品に変更しても料金はかかる</span>。</div>
+        <div style="margin-top:14px">
           <details class="fold-in" data-rev="2026-09-30">
             <summary>OTC類似薬でもある長期収載品（48品目）</summary>
             <div class="body">
@@ -217,22 +280,58 @@
               </div>
             </div>
           </details>
-      
         </div>
-      </div>
+      </section>
 
-      <div class="card" id="c-kaikei" data-rev="2026-09-30" data-toc-label="会計・レセプト">
-        <div class="card-title">会計・レセプト<span class="rev-chip">9/30</span></div>
-        <div class="blist">
-          <div class="bullet"><span>・</span><span><b>領収書・明細書</b>…特別の料金は、保険の一部負担金とは分けて表示される。明細書では、料金がかかる薬の名前に「（類）」が付き、最後に「一部保険外療養　〇〇円」の行が記載される。選定療養の料金もあるときは、それぞれ分けて表示される。</span></div>
-          <div class="bullet"><span>・</span><span><b>レセプト</b>…料金がかかる薬は、薬品名の後に「（類）」が付き、点数は「保険外併用療養費の算出に用いる価格」で計算される。料金がかからない理由は処方した医療機関のレセプトに記載され、薬局のレセプトには記載されない。</span></div>
+      <section class="sec side" id="c-kaikei" data-rev="2026-09-30">
+        <h2>会計・レセプト<span class="rev-chip">9/30</span></h2>
+        <div class="rows">
+          <div><span class="t">領収書</span><span>一部保険外療養の特別の料金は、保険の一部負担金とは分けて表示される。選定療養の料金もあるときは、領収書か明細書で別々に記載される</span></div>
+          <div><span class="t">明細書</span><span>一部保険外療養の料金がかかる薬の名前に<b>「（類）」</b>が付き、最後に「一部保険外療養　〇〇円」の行が記載される</span></div>
+          <div><span class="t">レセプト</span><span>一部保険外療養の料金がかかる薬は、薬品名の後に<b>「（類）」</b>が付き、点数は「保険外併用療養費の算出に用いる価格」で計算される。料金がかからない理由は処方した医療機関のレセプトに記載され、薬局のレセプトには記載されない</span></div>
+          <div><span class="t">掲示</span><span>一部保険外療養について、薬局内・ウェブサイトへの掲示は不要。どの薬局でも内容も金額も同じため、選定療養のような内容と費用の掲示の義務はない</span></div>
         </div>
-        <div class="box-blue" style="margin-top:14px">
-          <div class="sub-title">薬局内・ウェブサイトへの掲示は不要</div>
-          <div>どの薬局でも内容も金額も同じため、選定療養のような内容と費用の掲示の義務はない。</div>
-        </div>
-      </div>
+      </section>
 
+      <section class="sec" id="c-toosu">
+        <h2>1枚の処方箋を会計までたどる</h2>
+        <div><a href="#c-shohosen">はじめの図の処方箋</a>を、欄の確認から会計まで通した例。Dは、処方医に疑義照会して「○」と回答があったものとする。</div>
+
+        <h3><span class="stp">1</span>欄を確認する</h3>
+        <div class="trace">
+          <div><span class="rx-tag">A</span><div class="d"><b>【般】ロキソプロフェンNa錠60mg</b><span>1回1錠　疼痛時　10回分</span></div><div class="k">「○」</div><div class="f"><span class="fee on">薬剤費の4分の1</span></div></div>
+          <div><span class="rx-tag">B</span><div class="d"><b>ヒルドイドソフト軟膏0.3%</b><span>50g</span></div><div class="k">「―」で、患者希望が「×」</div><div class="f"><span class="fee on">差額の2分の1</span></div></div>
+          <div><span class="rx-tag">C</span><div class="d"><b>タリオン錠10mg</b><span>1日2錠　30日分</span></div><div class="k">「―」で、変更不可が「×」</div><div class="f"><span class="fee">料金なし</span></div></div>
+          <div><span class="rx-tag">D</span><div class="d"><b>マグミット錠330mg</b><span>1日3錠　14日分</span></div><div class="k">空欄 → 疑義照会で「○」</div><div class="f"><span class="fee on">薬剤費の4分の1</span></div></div>
+          <div><span class="rx-tag">E</span><div class="d"><b>【般】アムロジピン錠5mg</b><span>1日1錠　30日分</span></div><div class="k">空欄（対象ではない薬）</div><div class="f"><span class="fee">料金なし</span></div></div>
+        </div>
+
+        <h3><span class="stp">2</span>特別の料金を計算する</h3>
+        <div class="tcalc">
+          <div>
+            <div class="h">一部保険外療養<small>AとDは合算してから丸める</small></div>
+            <div class="l"><span>A　2.63円 × 10錠</span><b>26.3円</b></div>
+            <div class="l"><span>D　1.58円 × 42錠</span><b>66.36円</b></div>
+            <div class="l"><span>合算</span><b>92.66円</b></div>
+            <div class="l sum"><span>10円単位に丸める</span><b>90円</b></div>
+          </div>
+          <div>
+            <div class="h">選定療養<small>丸めてから消費税を加える</small></div>
+            <div class="l"><span>B　5.70円 × 50g</span><b>285円</b></div>
+            <div class="l"><span>10円単位に丸める</span><b>290円</b></div>
+            <div class="l sum"><span>消費税を加える（× 1.1）</span><b>319円</b></div>
+          </div>
+        </div>
+        <div class="note-xs" style="margin-top:8px">AとDの単価は、対象医薬品リスト（2027年3月の施行時点）の「対象医薬品の価格の4分の1」で、Aは後発医薬品を調剤した場合。Bの単価は、2026年6月からの薬価による先発品と後発品の差額の2分の1。一部保険外療養の料金は、与党の税制改正大綱で非課税とされたため、消費税を加えていない。計算の決まりは<a href="OTC類似薬_特別の料金の計算.html#c-kingaku">金額の出し方</a>と<a href="OTC類似薬_特別の料金の計算.html#c-sentei-keisan">選定療養の計算</a>。</div>
+
+        <h3><span class="stp">3</span>会計する</h3>
+        <div class="rows">
+          <div><span class="t">窓口で払う額</span><span>保険の一部負担金 ＋ 一部保険外療養 <b>90円</b> ＋ 選定療養 <b>319円</b></span></div>
+          <div><span class="t">領収書</span><span>特別の料金は、保険の一部負担金とは分けて表示される。一部保険外療養の90円と選定療養の319円は、領収書か明細書で別々に記載される</span></div>
+          <div><span class="t">明細書</span><span>AとDの薬の名前に<b>「（類）」</b>が付き、最後に「一部保険外療養　90円」の行が記載される</span></div>
+          <div><span class="t">レセプト</span><span>AとDの薬品名の後に<b>「（類）」</b>、Bの薬品名の後に<b>「（選）」</b>が付く</span></div>
+        </div>
+      </section>
 
       <nav class="otc-nav bottom" aria-label="OTC類似薬のページ">
         <a class="otc-nav-i" href="OTC類似薬の一部保険外療養.html">全体の流れ</a>

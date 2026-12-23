@@ -9,10 +9,143 @@
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="../assets/fold.css" />
     <link rel="stylesheet" href="../assets/otc-ruiji.css" />
+    <link rel="stylesheet" href="../assets/otc-page.css" />
+    <style>
+      @media print { body { background:#fff; } .rx-l.pin { position:static; } .rx-pt, .rows > div, .flow li, .top { break-inside:avoid; } .flow .a, .flow .q, .top > div, .fee, .marker { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+        .flow .q, .top > div, .flow .a { border:1px solid #9aa0a8; box-shadow:none; } .sec .tbl-wrap, .sec .tbl-wrap th, .sec .tbl-wrap td { border-color:#9aa0a8; }
+        /* 白黒でも「疑義照会する」が見分けられるように太い枠にする */
+        .flow li.end .a { border:2px solid #1d1d1d; } .fee.ask { outline:1.5px solid #1d1d1d; }
+        .top { grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; padding-right:2px; } .top > div { padding:8px 9px; } .top .k { font-size:9pt; } .top .fee { font-size:11.5pt; }
+        .sec h2, .sec h3, .sec > p { break-after:avoid; } .denshi, .flow { break-inside:avoid; } .sec { margin-top:22px; padding-top:12px; } .rows > div { padding:6px 0; } }
+      /* ページ内の行き先 */
+      .jump { display:flex; flex-wrap:wrap; gap:7px; margin-top:16px; }
+      .jump a { font-size:13px; font-weight:700; color:var(--blue); text-decoration:none; border:1px solid #bcd3ee; background:var(--white); border-radius:100px; padding:5px 12px; }
+      .jump a:hover { background:#f2f7fc; }
+      .flow li.end .a { background:var(--fig-tokubetsu-bg); }
+      /* よく出る成分：薬効群ごとに1行、成分は横に並べる */
+      .drugs { display:flex; flex-wrap:wrap; gap:4px 22px; }
+      .drugs span { white-space:nowrap; }
+      .drugs small { font-size:var(--text-xs); color:var(--txt-3); margin-left:7px; }
+      .rows.w > div { grid-template-columns:9.5em minmax(0,1fr); }
+      .rows .no-fee { background:var(--fig-gray-bg); }
+      /* 1つの成分が、効能・効果で2つに分かれる図 */
+      .sec h2 .qual, .sec h3 .qual { font-weight:500; font-size:var(--text-xs); color:var(--txt-2); margin-left:10px; }
+      .split { display:grid; grid-template-columns:196px 34px minmax(0,1fr); align-items:stretch; margin-top:16px; }
+      .split .drug { background:var(--white); box-shadow:var(--lift); border-radius:14px; padding:12px 16px; align-self:center; font-weight:900; line-height:1.5; }
+      .split .drug small { display:block; font-weight:500; font-size:var(--text-xs); color:var(--txt-2); }
+      .split .br { width:34px; height:100%; color:var(--rule); }
+      .split .to { display:grid; grid-template-rows:1fr 1fr; gap:8px; }
+      .face { border-radius:14px; padding:11px 16px 12px; font-size:var(--text-sm); line-height:1.75; }
+      .face.off { background:var(--fig-gray-bg); }
+      .face.on { background:var(--fig-tokubetsu-bg); }
+      .face .h { display:block; font-weight:900; font-size:var(--text-md); }
+      .face .h small { font-weight:500; font-size:var(--text-xs); color:var(--txt-2); margin-left:8px; }
+      .face ul { list-style:none; margin-top:3px; }
+      .face li { padding-left:1em; text-indent:-1em; margin-top:3px; }
+      .face li::before { content:"・"; }
+      /* 分類の早見：押すと下の説明へ */
+      .idx { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; margin-top:14px; }
+      .idx a { background:var(--white); box-shadow:var(--lift); border-radius:14px; padding:10px 13px 11px; text-decoration:none; color:var(--ink); }
+      .idx a:hover { background:#f2f7fc; }
+      .idx b { display:block; color:var(--blue); font-size:var(--text-sm); }
+      .idx span { display:block; font-size:var(--text-xs); line-height:1.6; color:var(--ink); }
+      .sec h3.grp { margin:36px 0 0; padding-bottom:6px; border-bottom:1px solid var(--rule); }
+      .cat { padding:18px 0 20px; border-top:1px dashed var(--border-dk); }
+      h3.grp + .cat { border-top:none; padding-top:14px; }
+      .cat h4 { font-size:var(--text-md); font-weight:900; margin-bottom:8px; }
+      .cat h4 small { font-weight:500; font-size:var(--text-xs); color:var(--txt-2); margin-left:8px; }
+      .cat > p { font-size:var(--text-sm); margin-bottom:8px; }
+      .two { display:grid; grid-template-columns:1fr 1fr; gap:10px; align-items:stretch; }
+      .two.one { grid-template-columns:1fr; }
+      /* 時期の帯：左から右へ時間が進む */
+      .tl { display:grid; gap:3px; margin:2px 0 14px; }
+      .tl.c2 { grid-template-columns:1fr 1fr; } .tl.c3 { grid-template-columns:1fr 1.25fr 1fr; }
+      .tl { grid-template-rows:auto auto; } .tl > div { grid-row:span 2; display:grid; grid-template-rows:subgrid; row-gap:0; }
+      .tl .w { font-size:var(--text-sm); font-weight:700; line-height:1.5; padding:0 4px 5px; display:flex; align-items:flex-end; }
+      .tl .f { background:var(--fig-gray-bg); padding:8px 14px; font-weight:900; font-size:var(--text-sm); line-height:1.5; min-height:58px; display:flex; flex-direction:column; justify-content:center; }
+      .tl .f small { display:block; font-weight:500; font-size:var(--text-xs); line-height:1.5; }
+      .tl .f.on { background:var(--fig-tokubetsu-bg); }
+      .tl > div:first-child .f { border-radius:14px 0 0 14px; }
+      .tl > div:last-child .f { border-radius:0 14px 14px 0; }
+      .tl .fork { display:grid; gap:3px; }
+     
+      .tl .fork .f { min-height:0; }
+      .tl > div:last-child .fork .f:first-child { border-radius:0 14px 0 0; }
+      .tl > div:last-child .fork .f:last-child { border-radius:0 0 14px 0; }
+      .sec .tbl-wrap td.off { background:var(--fig-gray-bg); font-weight:700; }
+      .sec .tbl-wrap td.on { background:var(--fig-tokubetsu-bg); font-weight:700; }
+      .sec .tbl-wrap tr.grp td { background:#f6f7f9; font-weight:700; font-size:var(--text-xs); padding:5px 11px; }
+      .cat .tbl-wrap, .cat details.fold-in { margin-top:12px; }
+      @media (max-width:640px) {
+        .idx { grid-template-columns:1fr 1fr; gap:8px; }
+        .two { grid-template-columns:1fr; }
+        .split { grid-template-columns:1fr; }
+        .split .br { display:none; } .split .to { grid-template-rows:auto auto; }
+        .drugs span { white-space:normal; }
+        .split .drug { margin-bottom:8px; padding:9px 14px; } .split .drug small { display:inline; margin-left:8px; }
+        .rows.w > div { grid-template-columns:1fr; gap:2px; }
+        .tl .w { font-size:12px; padding:0 2px 4px; line-height:1.45; }
+        .tl .f { padding:7px 8px; }
+        .face { padding:10px 13px 11px; }
+        /* 外用薬の表は、1つの薬ごとに縦に積む */
+        .gaiyo table, .gaiyo tbody, .gaiyo tr, .gaiyo td { display:block; } .gaiyo thead { display:none; }
+        .sec .gaiyo td { border:none; padding:0 12px; } .sec .gaiyo td + td { border-left:none; }
+        .sec .gaiyo tr { padding:9px 0; border-bottom:1px solid var(--grid); } .sec .gaiyo tr:last-child { border-bottom:none; }
+        .sec .gaiyo tr.grp { padding:0; } .sec .gaiyo tr.grp td { padding:5px 12px; }
+        .sec .gaiyo td.k { white-space:normal; }
+      }
+      @media print {
+        .face, .tl .f, .idx a, .split .drug { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+        .face, .tl .f, .idx a, .split .drug { border:1px solid #9aa0a8; box-shadow:none; }
+        .tl, .split, .face, .idx, .cat h4, .sec .tbl-wrap tr { break-inside:avoid; } .cat h4, h3.grp, .cat > p, .tl { break-after:avoid; }
+        .gaiyo { break-inside:avoid; } .page { padding-right:2px; } .gaiyo td.k { white-space:normal; }
+        .face.on, .tl .f.on { border:1.8px solid #1d1d1d; } td.on { outline:1.5px solid #1d1d1d; outline-offset:-2px; }
+        .rows > div { padding:5px 0; } .jump { display:none; } #c-choki-gaiyo { break-before:page; border-top:none; } .cat { padding:10px 0 12px; } .sec h3.grp { margin-top:20px; }
+        .idx { gap:6px; } .idx a { padding:6px 8px; }
+        .flow li { margin:0; } .flow .no { padding-top:4px; padding-bottom:4px; }
+      }
+    .sec > p, .sec .lead { margin-top:0; }
+      .sec h2 .src, .rev-chip { margin-left:10px; }
+      .shikumi-bar { border:none; box-shadow:var(--lift); border-radius:14px; }
+      .goto { display:flex; flex-wrap:wrap; gap:4px 16px; margin-top:6px; font-size:var(--text-sm); }
+      :root { --bar:#c9ced6; --k:1.7; }
+      .lane { border-radius:14px; } .res-bar { border:none; box-shadow:var(--lift); border-radius:8px; }
+      .res-lab { text-align:left; } .res-row { grid-template-columns:4.6em minmax(0,1fr) 8.5em; }
+      .sec table td.old { color:var(--txt-3); }
+      .folds { margin-top:26px; display:grid; gap:10px; } .folds > details { min-width:0; }
+      .folds .box-gray { background:none; border:none; padding:0; } .folds .box-gray + .box-gray { border-top:1px dashed var(--border-dk); padding-top:16px; }
+      .folds .sub-title::before { display:none; }
+      .num { font-weight:900; font-size:22px; white-space:nowrap; } .num small { font-size:var(--text-xs); font-weight:700; margin-left:2px; }
+      td.num, th.num { font-size:inherit; } td.num { font-weight:500; } td.new.num { font-weight:900; }
+      .kaikei { margin-top:14px; display:grid; gap:8px; }
+      .kr { display:grid; grid-template-columns:minmax(0,1fr) 74px 96px; align-items:center; }
+      .kr .to2 { text-align:center; font-size:var(--text-xs); font-weight:700; } .kr .to2::after { content:"→"; display:block; font-size:18px; line-height:1; }
+      .kr .num { text-align:right; } .kr.sum { grid-template-columns:minmax(0,1fr) auto; border-top:1px solid var(--rule); padding-top:8px; font-weight:900; } .num.big { font-size:28px; }
+      .face.gz { background:var(--white); box-shadow:var(--lift); display:grid; } .face.gz .num.x { color:var(--txt-3); text-decoration:line-through; font-weight:700; }
+      .face.gz .c { font-size:var(--text-xs); color:var(--txt-2); }
+      .wari { margin-top:4px; }
+      .wr { display:grid; grid-template-columns:5.2em minmax(0,1fr) 5em; gap:12px; align-items:center; padding:10px 0; border-top:1px dashed var(--border-dk); } .wr:first-child { border-top:none; }
+      .wl, .wx { font-weight:700; } .wx { text-align:right; }
+      .ln { display:flex; align-items:center; font-size:var(--text-sm); } .ln + .ln { margin-top:4px; }
+      .ln .b { height:22px; background:var(--bar); flex:none; } .ln .b.tk { background:var(--fig-tokubetsu-bg); box-shadow:inset 0 0 0 1px #e9b9ab; }
+      .ln b { white-space:nowrap; margin:0 6px 0 9px; } .ln small { font-size:var(--text-xs); color:var(--txt-2); white-space:nowrap; }
+      .legend { justify-content:flex-start; } .legend i { border:none; }
+      .calc4 { list-style:none; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:26px; }
+      .calc4 li { position:relative; background:var(--white); box-shadow:var(--lift); border-radius:14px; padding:11px 15px 12px; }
+      .calc4 li + li::before { content:"→"; position:absolute; left:-22px; top:50%; transform:translateY(-50%); font-weight:700; }
+      .calc4 span { display:block; font-weight:700; font-size:var(--text-sm); } .calc4 b { font-size:20px; font-weight:900; } .calc4 small { display:block; font-size:var(--text-xs); color:var(--txt-2); }
+      @media (max-width:640px) {
+        :root { --k:1.3; } .kr { grid-template-columns:minmax(0,1fr) 44px 64px; } .num { font-size:19px; } .num.big { font-size:24px; }
+        .res-row { grid-template-columns:minmax(0,1fr) auto; }
+        .wr { grid-template-columns:1fr auto; gap:4px 10px; } .wb { grid-column:1 / -1; grid-row:2; }
+        .calc4 { grid-template-columns:1fr; gap:22px; } .calc4 li + li::before { content:"↓"; left:22px; top:-12px; }
+      }
+      @media print { .res-bar, .lane, .kaikei .face, .calc4 li, .face.gz { border:1px solid #9aa0a8; box-shadow:none; } .ln .b { -webkit-print-color-adjust:exact; print-color-adjust:exact; } .ln .b.tk { box-shadow:inset 0 0 0 1.5px #1d1d1d; }
+        .lanes-fig, .kaikei, .wr, #c-futan .tbl-wrap, #c-kougaku,  .calc4, .res { break-inside:avoid; } .lanes { gap:8px; } .lane { padding:8px 10px; } .ls li { min-height:0; padding:5px 0; } }
+    </style>
   </head>
   <body class="fee-page">
     <script src="../assets/site-header.js" defer></script>
-    <script src="../assets/page-toc.js" defer></script>
 
     <div class="page">
 
@@ -29,16 +162,12 @@
         <a class="otc-nav-i sub" href="OTC類似薬_これまでの動き.html">これまでの動き</a>
       </nav>
 
-      <div class="page-toc-wrap"><div id="page-toc"></div></div>
+      <nav class="jump" aria-label="このページの項目"><a href="#c-kingaku">金額の出し方</a><a href="#c-futan">患者の負担はどう変わるか</a><a href="#c-sentei-keisan">選定療養の計算</a></nav>
 
-
-      <div class="card" id="c-kingaku" data-rev="2026-09-30" data-toc-label="金額の出し方">
-        <div class="card-title">金額の出し方<span class="rev-chip">9/30</span></div>
-        <div class="stack">
-          <div>薬剤費を<b>「特別の料金」と「保険対象分」の2つに分けて</b>計算する。<span class="marker">特別の料金だけは点数にしない</span>。保険対象分は、今までの薬剤料と同じく点数にする。どちらの単価も、<a href="OTC類似薬_対象の薬と料金がかからない場合.html#c-seibun">対象医薬品リスト</a>に品目ごとに記載されている。</div>
-
-          <!-- 計算の道筋：左右の列を同じ段の高さで揃え、各段の右に例の数字を置く。細則は下の折りたたみ「計算の細かい決まり」へ -->
-          <figure class="lanes-fig">
+      <section class="sec" id="c-kingaku" style="margin-top:22px">
+        <h2>金額の出し方</h2>
+        <div>対象の薬の薬剤費を<b>「特別の料金」と「保険対象分」の2つに分けて</b>計算する。<span class="marker">特別の料金だけは点数にしない</span>。どちらの単価も、<a href="OTC類似薬_対象の薬と料金がかからない場合.html#c-seibun">対象医薬品リスト</a>に品目ごとに記載されている。</div>
+        <div style="margin-top:14px"><figure class="lanes-fig">
             <figcaption class="lanes-cap">例）<b>ロキソニン錠60mg</b>　1回1錠・1日3回・7日分　3割負担<span class="lanes-yk">薬価 10.80円</span></figcaption>
             <div class="lanes">
               <div class="lane tk">
@@ -80,31 +209,26 @@
                 <div class="res-pay now"><span>薬剤費分</span><b>102</b><small>円</small></div>
               </div>
             </div>
-          </figure>
+          </figure></div>
+        <div class="note-xs" style="margin-top:6px">合計は、見直し前が210円、見直し後が200円。差の10円は、点数と10円単位に丸めるときの端数による。</div>
 
-          <div class="box-gray">
-            <div class="sub-title">窓口で払う額</div>
-            <div class="blist">
-              <div class="bullet"><span>・</span><span><b class="key-tk">特別の料金</b>…単独で10円単位に丸める（上の例の60円）。</span></div>
-              <div class="bullet"><span>・</span><span><b>保険分の自己負担</b>…今までどおり、技術料の自己負担と合わせてから10円単位にする。<br />例）技術料の自己負担が54円なら、42円＋54円＝96円 → 100円。窓口では 100円＋特別の料金60円＝<b>160円</b>。</span></div>
-            </div>
-                </div>
+        <h3>窓口で払う額</h3>
+        <div>特別の料金は、保険の自己負担とは別に、単独で10円単位に丸める。保険の自己負担は今までどおり、技術料の自己負担と合わせてから10円単位にする。</div>
+        <div class="kaikei" role="img" aria-label="保険の自己負担は、薬剤費の自己負担42円と技術料の自己負担54円を足して96円、丸めて100円。特別の料金は56.7円を丸めて60円。窓口で払う額は合計160円">
+          <div class="kr"><div class="face off"><span class="h">保険の自己負担</span>薬剤費の自己負担 42円 ＋ 技術料の自己負担 54円 ＝ 96円</div><span class="to2">丸める</span><div class="num">100<small>円</small></div></div>
+          <div class="kr"><div class="face on"><span class="h">特別の料金</span>2.70円 × 21錠 ＝ 56.7円</div><span class="to2">丸める</span><div class="num">60<small>円</small></div></div>
+          <div class="kr sum"><div>窓口で払う額</div><div class="num big">160<small>円</small></div></div>
+        </div>
+        <div class="note-xs" style="margin-top:6px">上のロキソニン錠の例で、技術料の自己負担が54円の場合。</div>
 
-          <div id="c-gassan" class="box-gray">
-            <div class="sub-title">対象の薬が2つ以上あるときは、合算してから丸める</div>
-            <div>例）ロキソニン錠60mg（1日3錠・7日分）とアレグラ錠60mg（1日2錠・14日分）が同じ処方箋にあるとき</div>
-            <div class="tbl-wrap mid keisan" style="margin-top:10px">
-              <table>
-                <thead><tr><th></th><th>計算</th><th class="num">特別の料金</th></tr></thead>
-                <tbody>
-                  <tr><td class="k">正しい出し方</td><td>56.7円 ＋ 146.44円 ＝ 203.14円 → 丸める</td><td class="new num">200円</td></tr>
-                  <tr><td class="k">1品目ずつ丸めると</td><td>60円 ＋ 150円</td><td class="old num">210円</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
+        <h3 id="c-gassan">対象の薬が2つ以上あるときは、合算してから丸める</h3>
+        <div>例）ロキソニン錠60mg（1日3錠・7日分）とアレグラ錠60mg（1日2錠・14日分）が同じ処方箋にあるとき</div>
+        <div class="two" style="margin-top:12px">
+          <div class="face gz ok"><span class="h">正しい出し方</span>56.7円 ＋ 146.44円 ＝ 203.14円<span class="num">200<small>円</small></span><span class="c">合算してから丸める</span></div>
+          <div class="face gz"><span class="h">誤った出し方</span>60円 ＋ 150円<span class="num x">210<small>円</small></span><span class="c">1品目ずつ丸めると、10円多くなる</span></div>
+        </div>
 
-          <details id="c-kimari" class="fold-in">
+        <div class="folds"><details id="c-kimari" class="fold-in">
             <summary>計算の細かい決まり</summary>
             <div class="body">
               <div class="stack">
@@ -129,7 +253,6 @@
               </div>
             </div>
           </details>
-
           <details id="c-kigou" class="fold-in">
             <summary>事務連絡の記号A〜Eの見方（事務連絡を読むとき）</summary>
             <div class="body">
@@ -151,7 +274,6 @@
               <div class="note-xs" style="margin-top:6px">長期収載品の選定療養の事務連絡も同じ記号を使うが、そちらのAは消費税込み。</div>
             </div>
           </details>
-
           <details class="fold-in">
             <summary>厚生労働省の事務連絡の計算例</summary>
             <div class="body">
@@ -181,7 +303,7 @@
                   </div>
                 </div>
                 <div class="box-gray" data-rev="2026-09-30">
-                  <div class="sub-title">例2）外用薬のクリーム25gを2本<span class="qual">厚生労働省の事務連絡の例</span><span class="rev-chip">9/30</span></div>
+                  <div class="sub-title">例2）外用薬のクリーム25gを2本<span class="qual">厚生労働省の事務連絡の例</span></div>
                   <div class="tbl-wrap mid">
                     <table>
                       <thead>
@@ -207,38 +329,15 @@
                 </div>
               </div>
             </div>
-          </details>
-        </div>
-      </div>
+          </details></div>
+      </section>
 
-      <div class="card" id="c-futan">
-        <div class="card-title">患者の負担はどう変わるか</div>
+      <section class="sec" id="c-futan">
+        <h2>患者の負担はどう変わるか</h2>
+        <div>一部保険外療養の特別の料金がかかるのは<span class="marker">薬剤費だけ</span>で、技術料（調剤基本料・薬学管理料など）は今までどおり保険給付。下の表と図は、どれも技術料を含まない薬剤費だけの額で、「見直し後」は2027年3月1日の施行後の額。</div>
 
-        <div class="stack">
-          <div>特別の料金がかかるのは<span class="marker">薬剤費だけ</span>で、技術料（調剤基本料・薬学管理料など）は今までどおり保険給付。</div>
-
-          <div>
-            <div class="sub-title">厚生労働省の試算<span class="qual">OTC医薬品を買った場合との比較・3割負担・薬剤料のみ</span></div>
-            <div class="tbl-wrap">
-              <table>
-                <thead>
-                  <tr><th>例</th><th class="num">見直し前</th><th class="num">見直し後</th><th class="num">参考：OTCで買った場合</th></tr>
-                </thead>
-                <tbody>
-                  <tr data-rev="2026-09-16"><td class="k">解熱鎮痛薬<small>5日分</small></td><td class="old num">50円</td><td class="new num">70円</td><td class="num">約500円</td></tr>
-                  <tr data-rev="2026-09-16"><td class="k">去痰薬<small>5日分</small></td><td class="old num">50円</td><td class="new num">70円</td><td class="num">約1,500円</td></tr>
-                  <tr data-rev="2026-09-16"><td class="k">便秘薬<small>30日分</small></td><td class="old num">360円</td><td class="new num">550円</td><td class="num">約2,000円</td></tr>
-                  <tr data-rev="2026-09-16"><td class="k">抗アレルギー薬<small>30日分</small></td><td class="old num">540円</td><td class="new num">790円</td><td class="num">約1,000円</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <div class="note-xs" style="margin-top:8px">医療用医薬品は例示した医薬品のうち最もシェアの高いものの額。OTC医薬品は代替可能なもののうち確認できた範囲でのネット上の最安値で、日数をそろえた比較ではない。</div>
-          </div>
-
-          <div>
-            <div class="sub-title">よくある処方の金額比較<span class="qual">当サイトで計算・上のロキソニン錠の例と同じ計算・3割負担・薬剤費のみ</span></div>
-            <div class="tbl-wrap mid">
-              <table>
+        <h3>よくある処方の金額<span class="qual">3割負担</span></h3>
+        <div class="tbl-wrap mid"><table>
                 <thead><tr><th>処方</th><th class="num">見直し前</th><th class="num">見直し後</th><th class="num">増える額</th></tr></thead>
                 <tbody>
                   <tr><td class="k">ロキソニン錠60mg<small>1日3錠・7日分</small></td><td class="old num">63円</td><td class="new num">102円</td><td class="num">+39円</td></tr>
@@ -247,59 +346,69 @@
                   <tr><td class="k">ロキソニンテープ100mg<small>28枚</small></td><td class="old num">153円</td><td class="new num">244円</td><td class="num">+91円</td></tr>
                   <tr><td class="k">ヒルドイドソフト軟膏0.3%<small>100g</small></td><td class="old num">531円</td><td class="new num">839円</td><td class="num">+308円</td></tr>
                 </tbody>
-              </table>
-            </div>
-            <div class="note-xs" style="margin-top:6px">厚生労働省の対象医薬品リストの単価（2027年3月施行時点）で、特別の料金がかかる場合を当サイトが計算した目安。上の厚生労働省の試算とは薬も日数も異なる。</div>
+              </table></div>
+        <div class="note-xs" style="margin-top:6px">厚生労働省の対象医薬品リストの単価（2027年3月施行時点）で、特別の料金がかかる場合を当サイトが計算した目安。下の厚生労働省の試算とは薬も日数も異なる。</div>
+
+        <div id="c-wariai">
+          <h3>負担割合による違い<span class="qual">薬剤費に対する患者の負担</span></h3>
+          <div class="wari">
+            <div class="wr"><div class="wl">3割負担</div><div class="wb"><div class="ln"><span class="b" style="width:calc(var(--k) * 30%)"></span><b>30%</b><small>見直し前</small></div><div class="ln"><span class="b" style="width:calc(var(--k) * 22.5%)"></span><span class="b tk" style="width:calc(var(--k) * 25%)"></span><b>47.5%</b><small>見直し後</small></div></div><div class="wx">約1.6倍</div></div>
+            <div class="wr"><div class="wl">2割負担</div><div class="wb"><div class="ln"><span class="b" style="width:calc(var(--k) * 20%)"></span><b>20%</b><small>見直し前</small></div><div class="ln"><span class="b" style="width:calc(var(--k) * 15%)"></span><span class="b tk" style="width:calc(var(--k) * 25%)"></span><b>40%</b><small>見直し後</small></div></div><div class="wx">2倍</div></div>
+            <div class="wr"><div class="wl">1割負担</div><div class="wb"><div class="ln"><span class="b" style="width:calc(var(--k) * 10%)"></span><b>10%</b><small>見直し前</small></div><div class="ln"><span class="b" style="width:calc(var(--k) * 7.5%)"></span><span class="b tk" style="width:calc(var(--k) * 25%)"></span><b>32.5%</b><small>見直し後</small></div></div><div class="wx"><span class="marker">3.25倍</span></div></div>
           </div>
+          <div class="legend"><div><i style="background:var(--bar)"></i>保険の自己負担</div><div><i style="background:var(--fig-tokubetsu-bg)"></i>特別の料金</div></div>
+          <div style="margin-top:10px">特別の料金は負担割合に関係なく同じ額なので、<b>負担割合の小さい人ほど、増え方が大きい</b>。割合と倍率は概算で、実際の金額は端数の扱いで前後する。</div>
+          <div class="note-xs" style="margin-top:4px">見直し後の負担は、薬剤費 ×（負担割合 × 0.75 ＋ 0.25）で計算している。</div>
+        </div>
 
-          <div id="c-wariai">
-            <div class="sub-title">負担割合による違い</div>
-            <div>保険給付の対象として残る4分の3に1〜3割の自己負担がかかり、残りの4分の1は全額が自己負担になるので、見直し後の薬剤費の自己負担はおおよそ次の割合になる。</div>
-
-            <div class="box-blue" style="text-align:center;font-weight:700;margin-top:14px">
-              薬剤費 ×（ 負担割合 × 0.75 ＋ 0.25 ）
-            </div>
-
-            <div class="tbl-wrap mid" style="margin-top:14px">
-              <table>
+        <h3>OTC医薬品を買った場合との比較<span class="qual">厚生労働省の試算・3割負担</span></h3>
+        <div class="tbl-wrap"><table>
                 <thead>
-                  <tr><th>負担割合</th><th class="num">見直し前</th><th class="num">見直し後</th><th class="num">倍率</th></tr>
+                  <tr><th>例</th><th class="num">見直し前</th><th class="num">見直し後</th><th class="num">参考：OTCで買った場合</th></tr>
                 </thead>
                 <tbody>
-                  <tr><td class="k">3割</td><td class="old num">薬剤費の30%</td><td class="new num">47.5%</td><td class="num">約1.6倍</td></tr>
-                  <tr><td class="k">2割</td><td class="old num">薬剤費の20%</td><td class="new num">40%</td><td class="num">2倍</td></tr>
-                  <tr><td class="k">1割</td><td class="old num">薬剤費の10%</td><td class="new num">32.5%</td><td class="num"><span class="marker">3.25倍</span></td></tr>
+                  <tr><td class="k">解熱鎮痛薬<small>5日分</small></td><td class="old num">50円</td><td class="new num">70円</td><td class="num">約500円</td></tr>
+                  <tr><td class="k">去痰薬<small>5日分</small></td><td class="old num">50円</td><td class="new num">70円</td><td class="num">約1,500円</td></tr>
+                  <tr><td class="k">便秘薬<small>30日分</small></td><td class="old num">360円</td><td class="new num">550円</td><td class="num">約2,000円</td></tr>
+                  <tr><td class="k">抗アレルギー薬<small>30日分</small></td><td class="old num">540円</td><td class="new num">790円</td><td class="num">約1,000円</td></tr>
                 </tbody>
-              </table>
-            </div>
+              </table></div>
+        <div class="note-xs" style="margin-top:8px">医療用医薬品は例示した医薬品のうち最もシェアの高いものの額。OTC医薬品は代替可能なもののうち確認できた範囲でのネット上の最安値で、日数をそろえた比較ではない。</div>
 
-            <div style="margin-top:14px">特別の料金は負担割合に関係なく同じ額なので、<span class="em-change">負担割合の小さい人ほど、増え方が大きい</span>。</div>
-          </div>
+        <div id="c-kougaku">
+          <h3>高額療養費との関係</h3>
+          <div><span class="marker">一部保険外療養の特別の料金は、高額療養費の計算に入らない</span>。上限額と比べるのは保険の自己負担だけで、上限額に達している月でも、特別の料金は別にかかる。</div>
+          
+        </div>
 
-          <div class="box-gray" id="rev-zei">
-            <div>2つの試算と負担割合の表は、どれも技術料を含まない薬剤費だけの額。倍率は概算で、実際の金額は端数の扱いで前後する。</div>
-            <div data-rev="2026-12-18" style="margin-top:9px">OTC類似薬の特別の料金は、2026年12月18日の与党の税制改正大綱で<b>消費税を非課税</b>とされた<span class="rev-chip">12/18</span>。正式には、政府の閣議決定と税法の改正を経て決まる。長期収載品の選定療養の特別の料金には、これまでどおり消費税がかかる。</div>
-          </div>
-
-          <div id="c-kougaku" data-rev="2026-12-18">
-            <div class="sub-title">高額療養費との関係<span class="rev-chip">12/18</span></div>
-            <div><span class="marker">特別の料金は、高額療養費の計算に入らない</span>。上限額と比べるのは保険の自己負担の分だけなので、上限額に達している月でも、特別の料金は別にかかる。</div>
+        <div id="rev-zei">
+          <h3>消費税</h3>
+          <div class="rows w">
+            <div><span class="t">OTC類似薬の特別の料金</span><span>2026年12月18日の与党の税制改正大綱で<b>非課税</b>とされた。正式には、政府の閣議決定と税法の改正を経て決まる</span></div>
+            <div><span class="t">長期収載品の選定療養の特別の料金</span><span>これまでどおり<b>消費税がかかる</b></span></div>
           </div>
         </div>
-      </div>
+      </section>
 
-      <div class="card" id="c-sentei-keisan" data-toc-label="選定療養の計算">
-        <div class="card-title">長期収載品の選定療養の計算<span class="qual">2027年3月から</span><span class="rev-chip">9/9</span></div>
-        <div class="stack">
-          <div data-rev="2026-09-09">
-            <div class="sub-title">選定療養の計算方法の変更</div>
-            <div>一部保険外療養の施行に合わせて、長期収載品の特別の料金も<span class="marker">点数に換算せず、差額の2分の1に投薬全量を掛けて計算する</span>。<span class="em-change">料金の割合（2分の1）はそのままで、計算方法だけが変わる</span>。</div>
-            <div data-rev="2026-09-30" style="margin-top:10px">丸め方は<a href="#c-kingaku">一部保険外療養</a>と同じで、そのあとに<span class="marker">消費税を加える</span><span class="rev-chip">9/30</span>。そのため、同じ処方でも金額が変わることがある。<br /><span class="note-xs">例）差額の2分の1が25.35円の錠剤を1日2錠・30日分：25.35円×60錠＝1,521円→1,520円、×1.1＝1,672円。</span></div>
-          </div>
-          <div data-rev="2026-09-30"><div class="sub-title">同じ処方箋に両方あるとき<span class="rev-chip">9/30</span></div>一部保険外療養の薬と選定療養の長期収載品が両方あるときは、<b>2つの特別の料金をそれぞれ計算して丸める</b>。選定療養の料金には消費税がかかるため。</div>
-          <div class="note">2026年改定の変更点と、2027年3月からの新旧の計算方法は<a href="../改定資料/選定療養_概要2026.html">選定療養の改定ポイント</a>、窓口での手順は<a href="../チェックリスト/選定療養_実務チェックリスト.html">選定療養 算定チェックリスト</a>、金額の計算は<a href="../ツール/選定療養費計算ツール.html">選定療養 計算ツール</a>（2027年3月からの計算方法にも対応）を参照。</div>
+      <section class="sec" id="c-sentei-keisan">
+        <h2>長期収載品の選定療養の計算<span class="qual">2027年3月から</span></h2>
+        <div>一部保険外療養の施行に合わせて、長期収載品の選定療養の特別の料金も<span class="marker">点数に換算せず、先発品と後発品の差額の2分の1に投薬全量を掛けて計算する</span>。料金の割合（2分の1）はそのままで、計算方法だけが変わる。そのため、同じ処方でも金額が変わることがある。</div>
+        <h3>計算の順<span class="qual">例）差額の2分の1が25.35円の錠剤を1日2錠・30日分</span></h3>
+        <ol class="calc4">
+          <li><span>投薬全量を掛ける</span><b>1,521円</b><small>25.35円 × 60錠</small></li>
+          <li><span>10円単位に丸める</span><b>1,520円</b><small>1の位を四捨五入</small></li>
+          <li><span>消費税を加える</span><b>1,672円</b><small>1,520円 × 1.1</small></li>
+        </ol>
+        <div class="note-xs" style="margin-top:8px">選定療養の薬が2つ以上あるときは、合算してから丸める。10円未満は10円に切り上げる。</div>
+        <h3>一部保険外療養と選定療養が同じ処方箋にあるとき</h3>
+        <div>一部保険外療養の薬と選定療養の長期収載品が両方あるときは、<b>2つの特別の料金をそれぞれ計算して丸める</b>。選定療養の料金には消費税がかかるため。</div>
+        <h3>選定療養のページ</h3>
+        <div class="rows w">
+          <div><span class="t">制度と計算方法の変更</span><span><a href="../改定資料/選定療養_概要2026.html">選定療養の改定ポイント</a></span></div>
+          <div><span class="t">窓口での手順</span><span><a href="../チェックリスト/選定療養_実務チェックリスト.html">選定療養 算定チェックリスト</a></span></div>
+          <div><span class="t">金額の計算</span><span><a href="../ツール/選定療養費計算ツール.html">選定療養 計算ツール</a>（2027年3月からの計算方法にも対応）</span></div>
         </div>
-      </div>
+      </section>
 
 
       <nav class="otc-nav bottom" aria-label="OTC類似薬のページ">
