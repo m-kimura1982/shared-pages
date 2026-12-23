@@ -1,323 +1,268 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="sn-no-print-css" content="1">
   <title>選定療養の改定ポイント｜2026年調剤報酬改定</title>
-  <meta name="search-keywords" content="長期収載品,先発品,特別の料金,4分の1,差額,後発品,患者希望,医療上の必要性,投薬全量,点数換算,OTC類似薬,一部保険外療養,2027年3月" />
+  <meta name="search-keywords" content="長期収載品,先発品,特別の料金,4分の1,2分の1,差額,薬価差,公費,こども医療,子ども医療,生活保護,生保,後発品,患者希望,医療上の必要性,投薬全量,点数換算,消費税,10円単位,OTC類似薬,一部保険外療養,2027年3月,ヒルドイド,オキサロール,ジプレキサ,アリセプト,ハルシオン,特管3,開局時間外,時間外加算,別紙様式4,別紙様式23,定例報告,リジュセア,薬選" />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../assets/gigi-list.css" />
+  <link rel="stylesheet" href="../assets/time-band.css" />
+  <link rel="stylesheet" href="../assets/otc-ruiji.css" />
+  <link rel="stylesheet" href="../assets/otc-page.css" />
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-    :root {
-      --text-xs: 13px; --text-sm: 15px; --text-md: 16px;
-      --text-lg: 18px; --text-xl: 22px;
-      --pad-card: 22px; --gap-card: 16px;
-      --blue: #1e5fa8; --red: #cc0000; --ink: #222222;
-      --bg: #f3f4f6; --white: #ffffff;
-      --box-blue: #e4f0f8; --box-gray: #f2f2f2;
-      --border: #d1d5db; --border-dk: #9ca3af;
-      --radius: 10px; --radius-sm: 6px;
-      --bw: 0.5px; --bw-h: 1px; --bw-a: 3px; --bw-t: 4px;
-    }
-    body { font-family:"Noto Sans JP",sans-serif; background:var(--bg); color:var(--ink); font-size:var(--text-md); line-height:1.8; padding:32px 16px 60px; }
-    .page { max-width:900px; margin:0 auto; display:flex; flex-direction:column; gap:var(--gap-card); }
-
-    /* ── 見出し階層（新デザイン）── */
-    /* H1：装飾なし・大きめ太字 */
-    .page-title-wrap { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; flex-wrap:wrap; padding:6px 0; }
-    .page-title-left { flex:1; }
-    .page-title-left h1 { font-size:var(--text-xl); font-weight:900; letter-spacing:-0.01em; }
-    .page-title-left p { font-size:var(--text-sm); font-weight:500; color:#555; margin-top:4px; }
-
-    .card { background:var(--white); border:var(--bw) solid var(--border); border-radius:var(--radius); padding:var(--pad-card); }
-
-    /* H2：カード見出し＝短い縦棒（文字1行分）＋下線 */
-    .card-title { font-size:var(--text-lg); font-weight:900; border-bottom:var(--bw-h) solid var(--border-dk); padding-bottom:8px; margin-bottom:16px; display:flex; align-items:center; gap:11px; flex-wrap:wrap; }
-    /* カード見出しの補足（改定番号＋主題を先に、補足語は弱く） */
-    .card-title .qual { font-size:var(--text-sm); font-weight:700; color:#5e6470; }
-
-    /* H3：小見出し＝小さな青い四角 */
-    .sub-title { font-weight:900; font-size:var(--text-md); display:flex; align-items:center; gap:9px; margin-bottom:10px; }
-    .sub-title::before { content:""; width:9px; height:9px; border-radius:2px; background:var(--blue); flex-shrink:0; }
-
-    .badge { font-size:var(--text-sm); font-weight:700; padding:3px 12px; border-radius:4px; }
-    .badge-blue { background:var(--box-blue); color:var(--blue); }
-    .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:var(--gap-card); }
-    .box-blue { background:var(--box-blue); border-radius:var(--radius-sm); padding:14px 18px; }
-    .box-gray { background:var(--box-gray); border-radius:var(--radius-sm); padding:14px 18px; border:var(--bw) solid var(--border); }
-
-    /* 強調：変化・新規＝青太字／読ませたい＝黄マーカー（赤は使わない） */
-    .em-change { color:var(--blue); font-weight:900; }
-    .marker { background:linear-gradient(transparent 62%, #fff59d 62%); font-weight:700; }
-
-    .section-title { font-weight:900; font-size:var(--text-md); margin-bottom:8px; }
-    table { width:100%; border-collapse:collapse; font-size:var(--text-sm); }
-    th { background:var(--box-gray); color:var(--ink); font-weight:900; padding:8px 12px; text-align:left; border-bottom:2px solid var(--border-dk); }
-    td { padding:8px 12px; border-bottom:var(--bw-h) solid var(--border); vertical-align:middle; }
-    tr:last-child td { border-bottom:none; }
-    .divider { border:none; border-top:var(--bw-h) solid var(--border); margin:12px 0; }
-
-    /* 箇条書き：「・」はグレーにしてH3の青四角と分離 */
-    .bullet { display:flex; gap:6px; }
-    .bullet > span:first-child { flex-shrink:0; color:#999; }
-    .box-warn { background:#fff8e1; border:1px solid #e5c200; border-radius:var(--radius-sm); padding:14px 18px; }
-
+    /* 色の意味：淡いオレンジ＝患者が払う特別の料金／グレー＝保険の分・かからない・算定できない／薄緑＝算定できる */
+    :root { --ok:#e3efe0; }
+    .sec h2 .qual, .sec h3 .qual { font-weight:500; font-size:var(--text-xs); color:var(--txt-2); margin-left:10px; }
+    .sec h3 { scroll-margin-top:calc(var(--sn-header-h, 66px) + 8px); }
+    /* 項目の中の小見出し：細い線と少し大きい文字で、上の話との境目を示す（表の点線・大きな項目の濃い線とは変える） */
+    .sec h3 { font-size:17px; line-height:1.55; margin:30px 0 10px; padding-top:18px; border-top:1px solid #d3d8de; }
+    .note-xs { line-height:1.7; }
+    a { color:var(--blue); }
+    /* 冒頭：3つの話題。押すとその項目へ */
+    .top.t3 { grid-template-columns:1.25fr 1fr 1fr; }
+    .top a { background:var(--white); box-shadow:var(--lift); border-radius:14px; padding:12px 14px 14px; text-decoration:none; color:var(--ink); }
+    .top a:hover { background:#f2f7fc; }
+    .top a .k { color:var(--blue); }
+    /* 薬価の帯 */
+    .bars { margin-top:16px; display:grid; gap:14px; }
+    .br-row { display:grid; grid-template-columns:7.2em minmax(0,1fr); gap:12px; align-items:center; }
+    .br-row .w { font-weight:700; font-size:var(--text-sm); line-height:1.45; }
+    .pbar { display:grid; box-shadow:var(--lift); border-radius:8px; overflow:hidden; }
+    .pbar > div { padding:9px 6px; text-align:center; font-size:var(--text-sm); font-weight:700; line-height:1.45; background:var(--fig-gray-bg); }
+    .pbar > .tk { background:var(--fig-tokubetsu-bg); font-weight:900; }
+    .pbar.q { grid-template-columns:50fr 37.5fr 12.5fr; } .pbar.h { grid-template-columns:50fr 25fr 25fr; }
+    .pbar > div + div { border-left:1px solid var(--white); }
+    .brk { display:grid; grid-template-columns:50fr 50fr; font-size:var(--text-xs); font-weight:700; text-align:center; line-height:1.5; }
+    .brk span { border-bottom:1.5px solid var(--rule); margin:0 2px; padding-bottom:3px; }
+    /* 2つの計算 */
+    .calc2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:12px; }
+    .calc2 .lane { background:var(--white); box-shadow:var(--lift); display:flex; flex-direction:column; }
+    .calc2 .ls { flex:1; }
+    .calc2 .goal { background:var(--fig-tokubetsu-bg); border-radius:10px; padding:8px 14px; display:flex; justify-content:space-between; align-items:baseline; font-weight:700; margin-top:8px; }
+    .calc2 .goal b { font-size:24px; font-weight:900; }
+    .kin th { word-break:keep-all; }
+    .sec td.num b { font-weight:900; }
+    .flow li.end .a { background:var(--ok); }
+    .face { border-radius:14px; padding:11px 16px 12px; font-size:var(--text-sm); line-height:1.75; background:var(--fig-gray-bg); }
+    .face.on { background:var(--fig-tokubetsu-bg); } .face.ok { background:var(--ok); }
+    .face .h { display:block; font-weight:900; font-size:var(--text-md); }
+    .two { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px; }
+    .blist { margin-top:10px; }
+    .tb { margin-top:12px; --lab-w:0px; } .tb-lab { display:none; } .tb-scale { margin-left:0; }
+    .tb-bar { background:none; box-shadow:var(--lift); } .tb-bar .on { background:var(--fig-tokubetsu-bg); } .tb-bar .off { background:var(--fig-gray-bg); }
+    .btn-pdf { display:inline-block; margin-top:12px; font-size:13px; font-weight:700; text-decoration:none; border:1px solid #bcd3ee; border-radius:100px; padding:5px 14px; }
+    /* 疑義解釈・社内Q&Aの一覧（自動生成）の見出しを、ほかの項目とそろえる */
+    .sec .card-title { font-size:var(--text-lg); font-weight:700; border-bottom:none; padding-bottom:0; margin-bottom:4px; }
+    .sec .lead-note { font-size:var(--text-sm); margin-bottom:12px; }
     @media (max-width:640px) {
-      .grid-2 { grid-template-columns:1fr; }
-      body { font-size:14px; padding:14px 12px 40px; line-height:1.75; }
-      :root {
-        --text-xs:11.5px; --text-sm:13.5px; --text-md:14px;
-        --text-lg:16px; --text-xl:18px;
-        --pad-card:14px; --gap-card:11px;
-      }
-      .card { padding:14px; border-radius:8px; }
-      .card-title { font-size:15px; padding-bottom:6px; margin-bottom:10px; }
-      .box-blue, .box-gray, .box-warn { padding:10px 12px; }
-      .badge { font-size:12px; padding:3px 10px; }
-      .change-flow { display:block; }
-      .change-flow > div { margin-bottom:8px; }
-      .change-flow .change-arrow { display:none; }
+      .sec h3 { font-size:15.5px; margin:26px 0 8px; padding-top:15px; }
+      .top.t3 { grid-template-columns:1fr; } .top a { padding:9px 13px 10px; }
+      .br-row { grid-template-columns:1fr; gap:5px; } .pbar > div { font-size:12.5px; padding:8px 3px; }
+      .calc2, .two { grid-template-columns:1fr; }
+      .kin td, .kin th { padding:7px 7px; } .kin td.k { white-space:normal; }
     }
-
     @media print {
-      body { background:white; padding:8mm; font-size:13px; line-height:1.7; }
-      .page { gap:8px; max-width:100%; }
-      .card { border:0.5px solid #ccc; border-radius:6px; padding:12px; break-inside:avoid; }
-      .card-title { font-size:14px; padding-bottom:6px; margin-bottom:10px; }
-      a { color:inherit; text-decoration:none; }
+      body { background:#fff; padding:0; }
+      .page { padding:0 2px; }
+      .top.t3 { grid-template-columns:1.25fr 1fr 1fr; gap:8px; }
+      .top a, .calc2 .lane, .flow .q, .flow .a, .face, .pbar, .tb-bar { border:1px solid #9aa0a8; box-shadow:none; }
+      .top a, .calc2 .goal, .flow .a, .face, .fee, .pbar > div, .marker, .tb-bar .seg { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+      .face.on, .calc2 .goal, .flow li.end .a { border:1.8px solid #1d1d1d; } .pbar > .tk { outline:1.8px solid #1d1d1d; outline-offset:-2px; }
+      .calc2, .two { grid-template-columns:1fr 1fr; gap:10px; }
+      .rx { grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:16px; }
+      .keep, .bars, .calc2, .flow, .two, .rx, .rx-pt, .rows > div, .tbl-wrap, .tb, .gi-row { break-inside:avoid; }
+      .sec h2, .sec h3, .sec h2 + div, .sec h3 + div { break-after:avoid; }
+      .sec { margin-top:20px; padding-top:12px; } .sec h3 { margin-top:16px; padding-top:12px; border-top-color:#9aa0a8; }
+      .ls li { min-height:0; padding:5px 0; } .rx-hint, .btn-pdf { display:none; }
+      .sec .tbl-wrap, .sec .tbl-wrap th, .sec .tbl-wrap td { border-color:#9aa0a8; }
     }
   </style>
 </head>
 <body>
-    <script src="../assets/site-header.js" defer></script>
-<div class="page">
+  <script src="../assets/site-header.js" defer></script>
+  <div class="page">
 
-  <!-- タイトル（H1：装飾なし） -->
-  <div class="page-title-wrap">
     <div class="page-title-left">
       <h1>選定療養の改定ポイント</h1>
-      <p>算出割合引上げ・薬局への時間外拡大・近視進行抑制薬｜2026年調剤報酬改定</p>
+      <p>2026年6月からの取扱いと、2027年3月からの計算方法の変更</p>
     </div>
-  </div>
 
-  <!-- 改定① -->
-  <div id="chouki" class="card">
-    <div class="card-title">改定① 長期収載品の特別の料金<span class="qual">算出割合引上げ</span></div>
-
-    <div style="display:flex; flex-direction:column; gap:16px;">
-
-      <div class="box-gray">
-        <div style="font-weight:900; font-size:var(--text-sm); margin-bottom:10px;">患者負担（特別の料金）算出に用いる薬価差の割合</div>
-        <div>
-          <div style="font-size:var(--text-xs); font-weight:700; color:#555; margin-bottom:4px;">2024年：薬価差×1/4　→　2026年6月より1/2に変更</div>
-          <div style="font-size:18px; font-weight:900;">
-            （先発品薬価 − 後発品最高薬価）× <span class="em-change">1/2</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="box-gray" style="font-size:var(--text-sm);">
-        薬価差が大きい薬や外用剤では増額になる場合がある。薬価差が小さい内服薬（標準量）は変化しないケースが多い。店舗でよく出る先発品については事前に金額の見込みを確認しておくと患者説明がしやすい。その他は、処方入力時等に確認する。
-      </div>
-
-      <div>
-        <div id="saisantei" class="sub-title">特定薬剤管理指導加算３（ロ）の再算定について</div>
-        <div style="display:flex; flex-direction:column; gap:8px; font-size:var(--text-sm);">
-          <div class="bullet"><span>・</span><span><strong class="marker">過去に説明済み（算定済）でも、選定療養費（自己負担額）が変わる薬は</strong>、今回の改定により薬剤師が重点的な服薬指導が必要と判断し説明した場合に<strong>改めて算定可</strong></span></div>
-          <div class="bullet"><span>・</span><span>対象は<strong>選定療養費（自己負担額）が変更となる医薬品</strong>に限る。選定療養費に変化がない場合は算定不可</span></div>
-          <div class="bullet"><span>・</span><span>再算定できるのは令和8年6月以降、<strong class="marker">最初に処方された1回のみ</strong></span></div>
-        </div>
-        <div style="margin-top:10px;">
-          <a href="疑義解釈まとめ2026.html#s2q20" style="display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:700;color:#1e5fa8;text-decoration:none;padding:4px 12px;border:1px solid #1e5fa8;border-radius:4px;">→ 疑義解釈その２ 問20を見る</a>
-        </div>
-      </div>
-
-      <div>
-        <div id="keisan-2027" class="sub-title">2027年3月から、特別の料金の計算方法が変更となる</div>
-        <div style="font-size:var(--text-sm);">
-          OTC類似薬の一部保険外療養が始まるのに合わせて、長期収載品の特別の料金も<strong class="marker">点数に換算せず、差額の2分の1に投薬全量を掛けて計算する</strong>形に改められる。<strong class="em-change">割合（2分の1）や対象品目は変わらない</strong>。
-        </div>
-        <table style="margin-top:12px;">
-          <thead>
-            <tr><th>時期</th><th>特別の料金の出し方</th></tr>
-          </thead>
-          <tbody>
-            <tr><td><span style="white-space:nowrap;">2027年2月まで</span></td><td>差額の2分の1を1日分ずつ点数に換算し、日数を掛ける</td></tr>
-            <tr><td><strong style="color:var(--blue);">2027年3月から</strong></td><td><strong class="em-change">差額の2分の1に投薬全量を掛ける</strong></td></tr>
-          </tbody>
-        </table>
-        <div style="font-size:var(--text-xs); color:#666; margin-top:8px; line-height:1.7;">
-          ※ <strong>点数に直すときの丸めがなくなる分だけ、同じ処方でも金額が変わる。</strong>端数は、処方箋ごとに合算してから10円単位に丸め（5円未満は切り捨て・5円以上は切り上げ。10円未満なら10円）、そのあとに消費税を加える。
-        </div>
-        <div style="font-size:var(--text-sm); margin-top:10px; line-height:1.8;">
-          制度の中身は<a href="../ナレッジ/OTC類似薬の一部保険外療養.html" style="color:var(--blue); text-decoration:underline;">OTC類似薬の一部保険外療養</a>を参照。
-        </div>
-        <div style="font-size:var(--text-xs); color:#666; margin-top:8px; line-height:1.7;">
-          ※ 令和8年9月9日 中医協総会「一部保険外療養の創設に伴う療養担当規則等の所要の見直しについて」、令和8年9月30日 事務連絡「「長期収載品の処方等又は調剤に係る選定療養における費用の計算方法について」の一部改正について」による。
-        </div>
-      </div>
-
+    <div class="top t3">
+      <a href="#chouki"><div class="k">長期収載品</div><div class="v"><span class="fee on">差額の2分の1</span></div><div class="s">2026年6月に4分の1から引き上げ。2027年3月からは計算方法が変わる</div></a>
+      <a href="#jikangai"><div class="k">開局時間外の調剤</div><div class="v"><span class="fee">薬局も対象</span></div><div class="s">徴収するには報告と掲示が必要</div></a>
+      <a href="#kinshi"><div class="k">近視進行抑制薬</div><div class="v"><span class="fee">新しく対象</span></div><div class="s">徴収するには報告と掲示が必要</div></a>
     </div>
-  </div>
 
-  <!-- 改定② -->
-  <div id="jikangai" class="card">
-    <div class="card-title">改定② 時間外の選定療養<span class="qual">薬局への拡大</span></div>
-
-    <div style="display:flex; flex-direction:column; gap:16px;">
-
-      <div>
-        <div class="section-title" style="font-size:var(--text-sm); margin-bottom:12px;">変更内容</div>
-        <div class="change-flow" style="display:flex; align-items:center; gap:16px; flex-wrap:wrap;">
-          <div style="background:var(--box-gray); border:var(--bw) solid var(--border); border-radius:var(--radius-sm); padding:10px 16px; flex:1; min-width:160px;">
-            <div style="font-size:var(--text-xs); font-weight:700; color:#5e6470; margin-bottom:4px;">変更前</div>
-            <div style="font-size:15px; font-weight:700; color:#5e6470;">保険医療機関のみ</div>
-          </div>
-          <div class="change-arrow" style="font-size:20px; color:var(--blue); flex-shrink:0;">→</div>
-          <div style="background:var(--box-gray); border:var(--bw) solid var(--border); border-radius:var(--radius-sm); padding:10px 16px; flex:1; min-width:160px;">
-            <div style="font-size:var(--text-xs); font-weight:700; margin-bottom:4px;">変更後</div>
-            <div style="font-size:15px; font-weight:900;">保険医療機関＋<span class="em-change">保険薬局</span></div>
-          </div>
-        </div>
-        <div style="font-size:var(--text-xs); color:#555; margin-top:10px;">開局時間・閉局時間以外の時間に調剤等を行った場合、特別の料金を徴収できる</div>
+    <section class="sec" id="chouki">
+      <h2>長期収載品の特別の料金<span class="qual">2026年6月から</span></h2>
+      <div>後発医薬品のある先発医薬品を患者が希望したときにかかる料金。先発品と後発品の<span class="marker">薬価の差額の2分の1</span>をもとに計算し、消費税を加える。</div>
+      <div class="rows" style="margin-top:12px">
+        <div><span class="t">対象の薬</span><span><a href="https://www.mhlw.go.jp/stf/newpage_39830.html" target="_blank" rel="noopener">厚生労働省の対象医薬品リスト</a>にある先発品</span></div>
+        <div><span class="t">かからない場合</span><span>医療上の必要がある、後発品の在庫がないなど、<a href="#tekiyo">保険給付になる場合</a></span></div>
+        <div><span class="t">公費の患者</span><span>国の公費やこども医療費助成の患者にも、<b>特別の料金がかかる</b></span></div>
+        <div><span class="t">生活保護</span><span>特別の料金はかからない。医療上の必要がなく、後発品を提供できるときは、患者が先発品を希望しても<b>後発品を調剤する</b></span></div>
       </div>
+      <figure class="bars" aria-label="先発品の薬価に占める特別の料金の割合。2026年5月までは差額の4分の1、2026年6月からは差額の2分の1">
+        <div class="br-row"><div class="w"></div><div class="brk"><span>後発品の最高薬価</span><span>先発品との差額</span></div></div>
+        <div class="br-row"><div class="w">2026年5月まで</div><div class="pbar q"><div>保険の分</div><div>保険の分</div><div class="tk">1/4</div></div></div>
+        <div class="br-row"><div class="w">2026年6月から</div><div class="pbar h"><div>保険の分</div><div>保険の分</div><div class="tk">特別の料金 1/2</div></div></div>
+      </figure>
+      <div class="note-xs" style="margin-top:8px">後発品の薬価が先発品の約半分の場合。オレンジが特別の料金になる部分。後発品の薬価は、最も高いものを使う。</div>
 
-      <div style="display:flex; flex-direction:column; gap:16px;">
-        <div>
-          <div class="sub-title">対象となる条件</div>
-          <div style="display:flex; flex-direction:column; gap:8px; font-size:var(--text-sm);">
-            <div class="bullet"><span>・</span><span>薬局が表示している<strong>開局時間または閉局時間以外</strong>の時間に調剤等を行う</span></div>
-            <div class="bullet"><span>・</span><span>患者が<strong class="marker">自己都合で時間外の調剤を希望した場合</strong>に限る（緊急やむを得ない場合は徴収不可・通常の時間外加算で算定）</span></div>
-            <div class="bullet"><span>・</span><span><strong class="marker">対面</strong>での調剤等であること</span></div>
-          </div>
+      <div class="keep">
+      <h3 id="keisan-2027">長期収載品の計算方法は、2027年3月から変わる</h3>
+      <div><a href="../ナレッジ/OTC類似薬の一部保険外療養.html">OTC類似薬の一部保険外療養</a>が始まるのに合わせた変更。<b>割合（2分の1）と、保険の分の計算は変わらない</b>。</div>
+      <div class="note-xs" style="margin-top:8px">例）差額の2分の1が25.35円の錠剤を、1日2錠・30日分</div>
+      <div class="calc2">
+        <div class="lane">
+          <div class="lane-h">2027年2月まで<span class="lane-tag">点数にする</span></div>
+          <ol class="ls">
+            <li><span class="ls-t">1日量を掛ける</span><span class="ls-v">25.35円 × 2錠</span><span class="ls-n">50.7<small>円</small></span></li>
+            <li><span class="ls-t">点数にする</span><span class="ls-v">薬剤料と同じ計算</span><span class="ls-n">5<small>点</small></span></li>
+            <li><span class="ls-t">日数を掛ける</span><span class="ls-v">5点 × 30日</span><span class="ls-n">150<small>点</small></span></li>
+            <li><span class="ls-t">円に戻し、消費税を加える</span><span class="ls-v">150点 × 10円 × 1.1</span></li>
+          </ol>
+          <div class="goal"><span>特別の料金</span><span><b>1,650</b>円</span></div>
         </div>
-        <div>
-          <div class="sub-title">料金徴収の要件</div>
-          <div style="display:flex; flex-direction:column; gap:8px; font-size:var(--text-sm);">
-            <div class="bullet"><span>・</span><span>料金等を<strong>薬局内の見やすい場所に掲示</strong>し、<strong>原則としてウェブサイトにも掲載</strong>すること（自ら管理するウェブサイト等がない薬局は対象外）</span></div>
-            <div class="bullet"><span>・</span><span>徴収を開始する時・金額等を変更する時は<strong>地方厚生（支）局長にその都度報告</strong>（別紙様式４）。「届出」ではなく<strong class="marker">報告</strong>だが、報告は義務</span></div>
-            <div class="bullet"><span>・</span><span>料金は<strong>消費税込みで患者に提示</strong></span></div>
-            <div class="bullet"><span>・</span><span>金額は<strong>薬局が任意に設定</strong>（上限・下限の規定なし）。ただし<strong class="marker">徴収額は「時間外加算の所定点数相当額」が標準</strong>とされている</span></div>
-          </div>
-          <table style="margin-top:12px;">
-            <thead>
-              <tr><th>区分</th><th>加算割合<br>（基礎額に対して）</th><th>目安</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>時間外</td><td>100％</td><td>基礎額と同額を上乗せ</td></tr>
-              <tr><td>休日</td><td>140％</td><td>基礎額の1.4倍を上乗せ</td></tr>
-              <tr><td>深夜</td><td>200％</td><td>基礎額の2倍を上乗せ（最大）</td></tr>
-            </tbody>
-          </table>
-          <div style="font-size:var(--text-xs); color:#666; margin-top:8px; line-height:1.7;">
-            ※ 基礎額＝調剤基本料・調剤管理料・薬剤調製料等。割合は時間外加算等の点数構造に基づく補足で、通知本文が定めるのは「徴収額は時間外加算の所定点数相当額を標準とする」という点。
-          </div>
-          <div style="font-size:var(--text-sm); margin-top:10px; line-height:1.8;">
-            <strong class="marker">報告は「徴収額　〇〇円」の1欄のみ。</strong>別紙様式４の金額欄には時間帯（時間外／休日／深夜）の区別がない。時間帯ごとに別額を報告するのではなく、<strong>薬局として徴収額を1つ定めて報告する</strong>。上記の割合表は、金額を決めるときの目安として使う。
-          </div>
-          <div style="margin-top:10px;">
-            <a href="../files/別紙様式４.pdf" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:700;color:#1e5fa8;text-decoration:none;padding:4px 12px;border:1px solid #1e5fa8;border-radius:4px;">→ 別紙様式４（報告様式）を見る／印刷</a>
-          </div>
+        <div class="lane">
+          <div class="lane-h">2027年3月から<span class="lane-tag">点数にしない</span></div>
+          <ol class="ls">
+            <li><span class="ls-t">投薬全量を掛ける</span><span class="ls-v">25.35円 × 60錠</span><span class="ls-n">1,521<small>円</small></span></li>
+            <li><span class="ls-t">処方箋ごとに合算する</span><span class="ls-v">長期収載品が2つ以上あるとき</span><span class="ls-n dim-n">この例は1品目</span></li>
+            <li><span class="ls-t">10円単位に丸める</span><span class="ls-v">1の位を四捨五入</span><span class="ls-n">1,520<small>円</small></span></li>
+            <li><span class="ls-t">消費税を加える</span><span class="ls-v">1,520円 × 1.1</span></li>
+          </ol>
+          <div class="goal"><span>特別の料金</span><span><b>1,672</b>円</span></div>
         </div>
       </div>
+      </div>
+      <div class="note-xs" style="margin-top:10px">2027年2月までの計算では、外用薬は1日量でなく1調剤の全量で点数にする。2027年3月からの計算で、合算した額が10円未満のときは10円にする。</div>
 
-      <div class="box-gray" style="font-size:var(--text-sm);">
-        <strong class="marker">時間外加算との併算定：<span class="em-change">不可</span>。</strong>時間外調剤に係る特別の料金（選定療養）を徴収する場合は、時間外加算等を算定できない。
+      <h3>薬による金額の違い<span class="qual">特別の料金・消費税込み</span></h3>
+      <div class="tbl-wrap mid kin"><table>
+        <thead><tr><th>薬</th><th class="num wrap">2026年<wbr>5月まで</th><th class="num wrap">2026年<wbr>6月から</th><th class="num wrap">2027年<wbr>3月から</th></tr></thead>
+        <tbody>
+          <tr><td class="k">オキサロール軟膏25μg/g<small>100g</small></td><td class="num">253円</td><td class="num"><b>495円</b></td><td class="num">506円</td></tr>
+          <tr><td class="k">ジプレキサ錠5mg<small>1日1錠・30日分</small></td><td class="num">330円</td><td class="num"><b>660円</b></td><td class="num">594円</td></tr>
+          <tr><td class="k">アリセプト錠10mg<small>1日1錠・30日分</small></td><td class="num">330円</td><td class="num">330円</td><td class="num"><b>429円</b></td></tr>
+          <tr><td class="k">ハルシオン0.25mg錠<small>1日1錠・14日分</small></td><td class="num">154円</td><td class="num">154円</td><td class="num"><b>11円</b></td></tr>
+        </tbody>
+      </table></div>
+      <div class="blist">
+        <div class="bullet"><span>・</span><span><b>2026年6月の引き上げ</b>…差額の大きい薬や外用薬は、料金が上がるものが多い。差額の小さい内服薬は、引き上げの前も後も1日分が1点（11円）で、変わらないことが多い。</span></div>
+        <div class="bullet"><span>・</span><span><b>2027年3月の計算方法の変更</b>…1日分を1点とする下限がなくなるので、差額の小さい内服薬は下がることが多い。アリセプト錠10mgのように上がる薬もある。</span></div>
+        <div class="bullet"><span>・</span><span><b>OTC類似薬でもある長期収載品</b>（ヒルドイドソフト軟膏など）…2027年3月から、OTC類似薬の特別の料金がかかるときは、長期収載品の料金はかからない。見分け方は<a href="../ナレッジ/OTC類似薬_処方箋と窓口対応.html">処方箋と窓口対応</a>で確認できる。</span></div>
+      </div>
+      <div style="margin-top:10px">店舗でよく出る先発品は、<a href="../ツール/選定療養費計算ツール.html">選定療養 計算ツール</a>で前もって金額を確認しておくと、患者に説明しやすい。</div>
+      <div class="note-xs" style="margin-top:6px">2026年6月の対象医薬品リストの単価で、当サイトが計算した額。2027年3月の額は、薬価やリストが改定されると変わる。</div>
+
+      <h3 id="saisantei">長期収載品の料金の引き上げを説明したとき、特定薬剤管理指導加算３（ロ）を改めて算定できるか</h3>
+      <div>長期収載品の選定療養について、以前に説明したことがある患者に、<b>2026年6月の引き上げ</b>を改めて説明したときの判定。</div>
+      <ol class="flow">
+        <li><div class="q"><b>その薬の特別の料金は、引き上げの前と同じか</b><span>患者が払う合計額でなく、薬ごとに比べる</span></div><div class="yes">はい<svg class="ar" viewBox="0 0 40 16" aria-hidden="true"><path d="M1 8H37M30 2l7 6-7 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></div><div class="a"><b>× 算定できない</b></div><div class="no"><svg class="ar" viewBox="0 0 16 30" aria-hidden="true"><path d="M8 1V27M2 20l6 7 6-7" fill="none" stroke="currentColor" stroke-width="2"/></svg>いいえ</div></li>
+        <li><div class="q"><b>2026年6月以降、その薬が処方されたのは2回目以降か</b></div><div class="yes">はい<svg class="ar" viewBox="0 0 40 16" aria-hidden="true"><path d="M1 8H37M30 2l7 6-7 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></div><div class="a"><b>× 算定できない</b></div><div class="no"><svg class="ar" viewBox="0 0 16 30" aria-hidden="true"><path d="M8 1V27M2 20l6 7 6-7" fill="none" stroke="currentColor" stroke-width="2"/></svg>いいえ</div></li>
+        <li class="end"><div class="a"><b>✓ 1回に限り、改めて算定できる</b><span>薬剤師が重点的な服薬指導が必要と判断し、説明した場合</span></div></li>
+      </ol>
+      <div class="rows" style="margin-top:14px">
+        <div><span class="t">根拠</span><span><a href="疑義解釈まとめ2026.html#s2q20">疑義解釈（2026年3月31日 その２）</a></span></div>
+        <div><span class="t">窓口の手順</span><span><a href="../チェックリスト/選定療養_実務チェックリスト.html">選定療養 算定チェックリスト</a></span></div>
+        <div><span class="t">薬ごとの判定</span><span><a href="../ツール/選定療養費計算ツール.html">選定療養 計算ツール</a></span></div>
+      </div>
+    </section>
+
+    <section class="sec" id="tekiyo">
+      <h2>長期収載品が保険給付になる場合と、摘要欄の記載</h2>
+      <div>次の場合は選定療養の対象とせず、特別の料金はかからない。<b>保険給付したときだけ</b>、レセプトの摘要欄に該当する理由を選んで記載する。</div>
+      <div class="rows" style="margin-top:14px">
+        <div><span class="t">医療上の必要</span><span>医療上の必要性があると医師又は歯科医師が判断したため<br><span class="note-xs">処方箋の「変更不可（医療上必要）」欄に「レ」又は「×」の記載があった場合等</span></span></div>
+        <div><span class="t">剤形の違い</span><span>剤形上の違いにより、長期収載品を調剤する必要があると薬剤師が判断したため</span></div>
+        <div><span class="t">在庫の状況</span><span>後発医薬品の在庫状況等を踏まえ後発医薬品を提供することが困難なため</span></div>
+      </div>
+      <div class="note-xs" style="margin-top:10px">ほかの記載事項は<a href="別表Ⅰ_調剤報酬明細書摘要欄記載事項2026.html">別表Ⅰ</a>で確認できる。処方箋の欄の見方は<a href="../ナレッジ/OTC類似薬_処方箋と窓口対応.html">OTC類似薬：処方箋と窓口対応</a>に図がある。</div>
+    </section>
+
+    <section class="sec" id="jikangai">
+      <h2>時間外の選定療養<span class="qual">2026年6月から薬局も対象</span></h2>
+      <div>薬局が表示する<span class="marker">開局時間以外の時間に対面で調剤したとき</span>、特別の料金を徴収できる。以前は保険医療機関だけが対象だった。</div>
+      <div class="two">
+        <div class="face on"><span class="h">患者が自己の都合で希望した</span>特別の料金を徴収できる。時間外加算・休日加算・深夜加算は算定できない</div>
+        <div class="face"><span class="h">緊急やむを得ない事情がある</span>特別の料金は徴収できない。時間外加算等の要件を満たせば、加算を算定する</div>
+      </div>
+      <h3>特別の料金を徴収できる時間帯<span class="qual">例）平日の9時〜13時に開局する薬局に、患者が自己の都合で希望したとき</span></h3>
+      <div class="tb"><div class="tb-scale"><span style="--t:0;transform:none">0時</span><span style="--t:9">9</span><span style="--t:13">13</span><span style="--t:24;transform:translateX(-100%)">24</span></div>
+        <div class="tb-row"><div class="tb-track"><div class="tb-bar"><span class="seg on" style="--s:0;--e:9">徴収できる</span><span class="seg off" style="--s:9;--e:13">開局時間</span><span class="seg on" style="--s:13;--e:24">徴収できる</span></div></div></div></div>
+      <div style="margin-top:10px">平日の午後4時のように、一般には時間外といわない時間帯でも、開局時間以外なら徴収できる。</div>
+
+      <h3>徴収する前に必要な報告と掲示</h3>
+      <div class="rx">
+        <div class="rx-l"><div class="rx-sheet">
+          <a href="img_選定療養/youshiki4.webp" title="大きく表示"><img src="img_選定療養/youshiki4.webp" width="1100" height="801" alt="別紙様式４の記入例。実施日・変更日、曜日ごとの開局時間帯、徴収額の3か所に黄色の印を付けたもの"></a>
+          <span class="rx-tag" style="top:26.5%">A</span><span class="rx-tag" style="top:51%">B</span><span class="rx-tag" style="top:96%">C</span></div>
+          <div class="note-xs" style="margin-top:6px">別紙様式４の一部。記入した内容は架空のもの。</div></div>
+        <div class="rx-r">
+          <div class="rx-pt"><div class="hd"><span class="rx-tag">A</span><b>始めるとき・変えるときに、その都度報告する</b></div><p>提出先は地方厚生（支）局長。届出ではなく報告だが、報告は義務</p></div>
+          <div class="rx-pt"><div class="hd"><span class="rx-tag">B</span><b>開局時間を変えたときも報告する</b></div><p>徴収額を変えたときだけではない</p></div>
+          <div class="rx-pt"><div class="hd"><span class="rx-tag">C</span><b>徴収額は薬局が定める</b></div><p>標準は時間外加算の所定点数相当額。様式の欄は1つで、休日・深夜を分けて記載する欄はない</p></div>
+        </div>
+      </div>
+      <a class="btn-pdf" href="../files/別紙様式４.pdf" target="_blank" rel="noopener">別紙様式４を開く（PDF）</a>
+      <div class="rows" style="margin-top:16px">
+        <div><span class="t">掲示</span><span>料金等を薬局内の見やすい場所に掲示し、原則としてウェブサイトにも掲載する。自ら管理するウェブサイト等がない薬局は、薬局内の掲示だけでよい</span></div>
+        <div><span class="t">毎年の報告</span><span>厚生局の定例報告の様式に、8月1日現在の徴収額を記載する。金額は消費税込み。様式は厚生局によって異なる</span></div>
       </div>
 
-    </div>
-  </div>
+      <h3>徴収額を決めるときの目安<span class="qual">時間外加算・休日加算・深夜加算の割合</span></h3>
+      <div class="tbl-wrap narrow"><table>
+        <thead><tr><th>区分</th><th class="num">基礎額に対する割合</th><th>目安</th></tr></thead>
+        <tbody>
+          <tr><td class="k">時間外</td><td class="num">100％</td><td>基礎額と同額</td></tr>
+          <tr><td class="k">休日</td><td class="num">140％</td><td>基礎額の1.4倍</td></tr>
+          <tr><td class="k">深夜</td><td class="num">200％</td><td>基礎額の2倍</td></tr>
+        </tbody>
+      </table></div>
+      <div class="note-xs" style="margin-top:8px">基礎額は、調剤基本料・薬剤調製料・無菌製剤処理加算・調剤管理料の合計。選定療養の標準とされているのは時間外の100％で、休日と深夜は加算の割合を参考に示した。</div>
+    </section>
 
-  <!-- 改定③ -->
-  <div id="kinshi" class="card">
-    <div class="card-title">改定③ 近視進行抑制薬の選定療養<span class="qual">2026年6月新設</span></div>
-
-    <div style="display:flex; flex-direction:column; gap:16px;">
-
-      <div style="font-size:var(--text-sm); line-height:1.9;">
-        近視の進行抑制を効能又は効果とする医薬品を、<strong class="em-change">選定療養として取り扱える</strong>ようになった。院外処方により薬局で支給する場合の取扱いも定められている。例）リジュセア<sup>®</sup>ミニ点眼液0.025％
+    <section class="sec" id="kinshi">
+      <h2>近視進行抑制薬の選定療養<span class="qual">2026年6月新設</span></h2>
+      <div>近視の進行抑制を効能又は効果とする医薬品（リジュセア<sup>®</sup>ミニ点眼液0.025％など）を、<b>選定療養として支給できる</b>ようになった。院外処方により薬局で支給する場合も対象になる。薬の費用は、<b>薬局が定めた特別の料金</b>として患者から徴収する。</div>
+      <div class="two">
+        <div class="face"><span class="h">× 算定できない</span>調剤基本料、薬剤調製料</div>
+        <div class="face ok"><span class="h">✓ 要件を満たせば算定できる</span>調剤基本料と薬剤調製料以外の点数（調剤管理料、服薬管理指導料など）</div>
       </div>
 
-      <div>
-        <div class="sub-title">取扱いを始める前に必要な対応</div>
-        <div style="display:flex; flex-direction:column; gap:8px; font-size:var(--text-sm);">
-          <div class="bullet"><span>・</span><span><strong>徴収額を定める</strong>。長期収載品と違って算出方法は定められておらず、<strong class="marker">薬局が任意に設定する</strong></span></div>
-          <div class="bullet"><span>・</span><span>定めた時・変えた時は<strong>別紙様式23</strong>で地方厚生（支）局長に報告する。届出ではなく<strong class="marker">報告</strong>だが、報告は義務</span></div>
-          <div class="bullet"><span>・</span><span>料金を<strong>薬局内の見やすい場所に掲示</strong>し、原則としてウェブサイトにも掲載する</span></div>
-          <div class="bullet"><span>・</span><span>領収書は、<strong class="marker">保険外併用療養費の一部負担の額と、特別の料金の自費の額を明確に区分</strong>して交付する</span></div>
-        </div>
-        <div style="font-size:var(--text-xs); color:#666; margin-top:10px; line-height:1.7;">
-          ※ 報告と領収書の区分は、令和８年７月30日付の訂正で掲示事項等通知に加わった項目。
+      <div style="margin-top:10px">調剤基本料を算定できないのは、近視進行抑制薬だけを調剤したとき。保険のほかの薬を一緒に調剤したときは、ほかの薬の調剤として算定できる。</div>
+
+      <h3>近視進行抑制薬の料金を徴収するときに必要なこと</h3>
+      <div class="rx">
+        <div class="rx-l"><div class="rx-sheet">
+          <a href="img_選定療養/youshiki23.webp" title="大きく表示"><img src="img_選定療養/youshiki23.webp" width="1100" height="635" alt="別紙様式23の記入例。対象患者数、患者からの徴収額、購入価格を示す資料の添付についての注に黄色の印を付けたもの"></a>
+          <span class="rx-tag" style="top:59.5%">A</span><span class="rx-tag" style="top:85%">B</span></div>
+          <div class="note-xs" style="margin-top:6px">別紙様式23の一部。記入した内容は架空のもの。公表された様式は、直近2か月（2026年6月1日〜7月31日）の実施状況を記載する形式。</div></div>
+        <div class="rx-r">
+          <div class="rx-pt"><div class="hd"><span class="rx-tag">A</span><b>患者数と、掲示した徴収額を記載する</b></div><p>徴収額は、妥当な範囲で薬局が定める。長期収載品のような計算方法の定めはない</p></div>
+          <div class="rx-pt"><div class="hd"><span class="rx-tag">B</span><b>購入価格が分かる資料を添付する</b></div><p>徴収額が妥当な範囲であることを示すため</p></div>
         </div>
       </div>
-
-      <div>
-        <div class="sub-title">報告様式の記載事項</div>
-        <div style="font-size:var(--text-sm); line-height:1.9;">
-          実施日または変更日のほか、<strong>販売名</strong>・<strong>対象患者数</strong>（実人数と延べ人数）・<strong>患者からの徴収額</strong>を記入する。徴収額は掲示した金額を書く。あわせて、徴収額が妥当な範囲であることを示す資料として<strong class="marker">医薬品の購入価格が分かる資料を添付</strong>する。
-        </div>
-        <div style="font-size:var(--text-xs); color:#666; margin-top:8px; line-height:1.7;">
-          ※ 公表された様式は、直近２か月（令和８年６月１日〜７月31日）の実施状況を記載する形式となっている。
-        </div>
-        <div style="margin-top:10px;">
-          <a href="../files/（別紙様式 23）近視の進行抑制を効能又は効果とする医薬品の支給の実施（変更）報告書.pdf" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:700;color:#1e5fa8;text-decoration:none;padding:4px 12px;border:1px solid #1e5fa8;border-radius:4px;">→ 別紙様式23（報告様式）を見る／印刷</a>
-        </div>
+      <a class="btn-pdf" href="../files/（別紙様式 23）近視の進行抑制を効能又は効果とする医薬品の支給の実施（変更）報告書.pdf" target="_blank" rel="noopener">別紙様式23を開く（PDF）</a>
+      <div class="rows" style="margin-top:16px">
+        <div><span class="t">報告</span><span>料金を定めたとき・変えたときに、その都度、別紙様式23で地方厚生（支）局長に報告する。届出ではなく報告だが、報告は義務。徴収した薬局は、毎年の定例報告でも実施状況を報告する</span></div>
+        <div><span class="t">掲示</span><span>料金を薬局内の見やすい場所に掲示し、原則としてウェブサイトにも掲載する</span></div>
+        <div><span class="t">説明と同意</span><span>十分に情報を提供し、患者の自由な選択と同意を得る</span></div>
+        <div><span class="t">領収書</span><span><span class="marker">保険外併用療養費の一部負担の額と、特別の料金の自費の額を明確に区分</span>して交付する</span></div>
       </div>
 
-      <div>
-        <div class="sub-title">算定できない点数</div>
-        <div class="box-gray" style="font-size:var(--text-sm); line-height:1.9;">
-          特別の料金を徴収する場合、<strong class="em-change">調剤基本料と薬剤調製料は算定できない</strong>。それ以外は、点数表の算定要件を満たせば算定できる。
-          <div style="font-size:var(--text-xs); color:#666; margin-top:6px;">出典：疑義解釈資料（近視の進行抑制を効能又は効果とする医薬品の支給が選定療養の対象とされた場合の取扱い）</div>
-        </div>
+      <h3>近視進行抑制薬のレセプトの記載</h3>
+      <div class="rows">
+        <div><span class="t">摘要欄</span><span>コメント「薬剤名（近視の進行抑制を効能又は効果とする医薬品）」に、支給した<b>薬の名前</b>を続けて記載する</span></div>
+        <div><span class="t">処方欄</span><span><b>薬選（近視）</b>と記載する。長期収載品を選定療養として調剤したときは、薬剤名の後ろに<b>（選）</b>と記載する</span></div>
       </div>
+    </section>
 
-      <div>
-        <div class="sub-title">レセプト摘要欄コメント</div>
-        <div class="box-gray" style="font-size:var(--text-sm);">
-          <span style="color:#555;">薬剤名（近視の進行抑制を効能又は効果とする医薬品）；</span><strong>薬剤名</strong>
-        </div>
-        <div style="font-size:var(--text-xs); color:#666; margin-top:8px; line-height:1.7;">
-          ※ <a href="別表Ⅰ_調剤報酬明細書摘要欄記載事項2026.html" style="color:var(--blue); text-decoration:underline;">別表Ⅰ</a>項番47。令和８年６月19日付の訂正で追加された。
-        </div>
-      </div>
-
-      <div>
-        <div class="sub-title">レセプト「処方」欄の表示</div>
-        <div style="font-size:var(--text-sm); line-height:1.9;">
-          選定療養として支給した薬剤には、調剤報酬明細書の「処方」欄に<strong>薬選（近視）</strong>が付く。長期収載品を選定療養として調剤したときに薬剤名の後ろへ<strong>（選）</strong>が付くのと同じ。
-        </div>
-        <div style="font-size:var(--text-xs); color:#666; margin-top:8px; line-height:1.7;">
-          ※ 記載要領Ⅳ第２の２(21)シ。同じ(21)に長期収載品の「（選）」も定められている。
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- レセプト摘要欄記載事項 -->
-  <div id="tekiyo" class="card">
-    <div class="card-title">レセプト摘要欄記載事項</div>
-    <div style="font-size:var(--text-sm); margin-bottom:12px;">
-      <strong>長期収載品について、選定療養の対象とせずに保険給付する場合</strong>、以下の理由から該当するものを選択して記載する。
-    </div>
-    <div class="box-gray" style="font-size:var(--text-sm);">
-      <div style="font-weight:900; color:var(--blue); margin-bottom:6px;">保険給付した理由（該当するものを選択）</div>
-      <div style="padding-left:14px; color:#444; line-height:1.9;">
-        <div>医療上の必要性があると医師又は歯科医師が判断したため<span style="color:#666; font-size:var(--text-xs);">（処方箋の「変更不可（医療上必要）」欄に「レ」又は「×」の記載があった場合等）</span></div>
-        <div>剤形上の違いにより、長期収載品を調剤する必要があると薬剤師が判断したため</div>
-        <div>後発医薬品の在庫状況等を踏まえ後発医薬品を提供することが困難なため</div>
-      </div>
-    </div>
-    <div style="font-size:var(--text-xs); color:#666; margin-top:10px;">
-      ※ <a href="別表Ⅰ_調剤報酬明細書摘要欄記載事項2026.html" style="color:var(--blue); text-decoration:underline;">別表Ⅰ</a>準拠（項目38）。長期収載品を選定療養の対象とせず保険給付した場合のみ記載が必要。
-    </div>
-  </div>
-
-  <!-- 疑義解釈（改定資料/疑義解釈まとめ2026.html の当該カードと対応） -->
-  <div class="card avoid-break">
+    <section class="sec">
     <!-- gigi-list:sec-sentei -->
     <div class="card-title">関連する疑義解釈<span class="qual">全1件</span></div>
     <div class="lead-note">要旨と結論のみ記載。原文は疑義解釈まとめページで確認する。</div>
@@ -328,10 +273,9 @@
       <div class="gi-more">疑義解釈まとめで原文を見る<span class="chev">›</span></div>
     </a>
     <!-- /gigi-list -->
-  </div>
+    </section>
 
-  <!-- 社内Q&A（ナレッジ/調剤報酬QA.html の当該カテゴリと対応） -->
-  <div class="card avoid-break">
+    <section class="sec">
     <!-- qa-list:c-sentei -->
     <div class="card-title">関連する社内Q&amp;A<span class="qual">全2件</span></div>
     <div class="lead-note">結論のみ記載。解説は調剤報酬Q&amp;Aで確認する。</div>
@@ -348,10 +292,22 @@
       <div class="gi-more">調剤報酬Q&amp;Aで解説を見る<span class="chev">›</span></div>
     </a>
     <!-- /qa-list -->
+    </section>
+
+    <section class="sec">
+      <h2>出典</h2>
+      <div class="blist">
+        <div class="bullet"><span>・</span><span>長期収載品の計算方法：<a href="../files/長期収載品の選定療養における費用の計算方法_一部改正_20260930.pdf" target="_blank" rel="noopener">2027年3月からの計算方法（厚生労働省、2026年9月30日 事務連絡）</a>。2027年2月までの計算例は、2026年3月27日の事務連絡による</span></div>
+        <div class="bullet"><span>・</span><span>2027年3月からのOTC類似薬との関係：<a href="https://www.mhlw.go.jp/content/001754356.pdf" target="_blank" rel="noopener">留意事項の一部改正（厚生労働省、2026年9月30日 保医発0930第７号）</a></span></div>
+        <div class="bullet"><span>・</span><span>公費・こども医療・生活保護の患者の扱い：長期収載品の疑義解釈（厚生労働省、2024年7月12日 その１ 問11・12、2024年8月21日 その２ 問7・8）</span></div>
+        <div class="bullet"><span>・</span><span>レセプトの記載：診療報酬請求書等の記載要領（厚生労働省）</span></div>
+        <div class="bullet"><span>・</span><span>時間外・近視進行抑制薬の取扱い：<a href="https://www.mhlw.go.jp/content/12400000/001732116.pdf" target="_blank" rel="noopener">選定療養などの実施上の留意事項（厚生労働省、2026年3月27日 保医発0327第６号、7月30日訂正後）</a></span></div>
+        <div class="bullet"><span>・</span><span>時間外の定例報告：<a href="https://kouseikyoku.mhlw.go.jp/kantoshinetsu/r08teirei_yoyaku_jikangai.pdf" target="_blank" rel="noopener">2026年の報告様式（関東信越厚生局）</a></span></div>
+        <div class="bullet"><span>・</span><span>別紙様式の図は、様式を加工して作成</span></div>
+      </div>
+    </section>
+
   </div>
-
-</div>
-
-<script data-goatcounter="https://kimura-chozai.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <script data-goatcounter="https://kimura-chozai.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
