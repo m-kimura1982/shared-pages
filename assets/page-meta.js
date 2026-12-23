@@ -222,7 +222,7 @@ window.__pageMeta = {
     "newUntil": "2026-09-10"
   },
   "加算まとめ/服薬管理指導料.html": {
-    "lastUpdated": "2026-11-08"
+    "lastUpdated": "2026-12-23"
   },
   "加算まとめ/服用薬剤調整支援料１.html": {
     "lastUpdated": "2026-12-11",
