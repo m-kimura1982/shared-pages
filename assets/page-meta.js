@@ -245,7 +245,7 @@ window.__pageMeta = {
     "newUntil": "2026-09-10"
   },
   "加算まとめ/調剤管理料_2026改定.html": {
-    "lastUpdated": "2026-10-29"
+    "lastUpdated": "2026-12-23"
   },
   "加算まとめ/自家製剤加算・計量混合調剤加算.html": {
     "lastUpdated": "2026-12-04",
@@ -357,7 +357,7 @@ window.__pageMeta = {
     "newUntil": "2026-06-16"
   },
   "チェックリスト/調剤時残薬調整加算_実務チェックリスト.html": {
-    "lastUpdated": "2026-12-03"
+    "lastUpdated": "2026-12-23"
   },
   "チェックリスト/OTC医薬品_区分ごとの販売チェックリスト.html": {
     "lastUpdated": "2026-12-03",
@@ -476,12 +476,12 @@ window.__pageMeta = {
     "newUntil": "2026-11-30"
   },
   "事務/事務スタッフ向け_2026調剤報酬改定ポイント整理.html": {
-    "lastUpdated": "2026-10-22"
+    "lastUpdated": "2026-12-23"
   },
   "事務/事務スタッフ向け_2026改定サマリ.html": {
     "lastUpdated": "2026-09-23"
   },
   "事務/入力画面で解説_2026改定後の入力方法.html": {
-    "lastUpdated": "2026-12-08"
+    "lastUpdated": "2026-12-23"
   }
 };
