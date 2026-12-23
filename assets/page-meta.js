@@ -146,7 +146,7 @@ window.__pageMeta = {
     "lastUpdated": "2026-11-08"
   },
   "加算まとめ/電子的調剤情報連携体制整備加算_2026改定.html": {
-    "lastUpdated": "2026-10-29"
+    "lastUpdated": "2026-12-23"
   },
   "加算まとめ/かかりつけ薬剤師フォローアップ加算.html": {
     "lastUpdated": "2026-12-22"
