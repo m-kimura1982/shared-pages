@@ -133,7 +133,21 @@
         body { font-size:14px; padding:14px 12px 40px; line-height:1.75; }
         :root { --text-xs:11.5px; --text-sm:13.5px; --text-md:14px; --text-lg:16px; --text-xl:18px; --pad-card:14px; --gap-card:11px; }
         .card { border-radius:8px; }
-        .cmp { min-width:600px; }
+        /* 区分の比較表は横に切れないよう、1行を1つのまとまりにして2×2で並べる */
+        .cmp, .cmp tbody { display:block; }
+        .cmp thead { display:none; }
+        .cmp tr { display:grid; grid-template-columns:1fr 1fr; border:var(--bw) solid var(--border); border-radius:var(--radius-sm); overflow:hidden; }
+        .cmp tr + tr { margin-top:10px; }
+        .cmp td.rh { grid-column:1 / -1; white-space:normal; background:var(--box-gray); padding:7px 10px; }
+        .cmp td.rh br { display:none; }
+        .cmp td:not(.rh) { width:auto; padding:7px 10px 9px; border-bottom:none; }
+        .cmp td:nth-child(3), .cmp td:nth-child(5) { border-left:var(--bw-h) solid var(--border); }
+        .cmp td:nth-child(4), .cmp td:nth-child(5) { border-top:var(--bw-h) solid var(--border); }
+        .cmp td:not(.rh)::before { display:block; font-size:var(--text-xs); color:var(--txt-3); font-weight:700; }
+        .cmp td:nth-child(2)::before { content:"要指導"; }
+        .cmp td:nth-child(3)::before { content:"第１類"; }
+        .cmp td:nth-child(4)::before { content:"第２類"; }
+        .cmp td:nth-child(5)::before { content:"第３類"; }
         .kmap { grid-template-columns:1fr; }
         .kmap .cols { grid-template-columns:1fr; }
         .age { grid-template-columns:1fr; }

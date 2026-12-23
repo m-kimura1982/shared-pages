@@ -102,6 +102,8 @@ tr:last-child td { border-bottom:none; }
 [id] { scroll-margin-top: calc(var(--sn-header-h, 66px) + 6px); }
 
 /* ===== PC 2カラム＋スティッキー目次（880px以上） ===== */
+/* 左に目次が並ぶ幅では本文が狭くなり、2列の説明が1文字ずつに折れるため1列にする */
+@media (min-width:880px) and (max-width:1139px) { .grid-2 { grid-template-columns:minmax(0,1fr); } }
 @media (min-width:880px) {
   body { padding:28px 24px 60px; }
 
