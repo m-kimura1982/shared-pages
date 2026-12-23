@@ -1,1068 +1,333 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="ja">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="robots" content="noindex,nofollow,noarchive">
-    <title>服薬管理指導料・かかりつけ要件のまとめ</title>
-    <meta name="search-keywords" content="服管,薬剤服用歴,お薬手帳,かかりつけ薬剤師,同意書,3月以内,重複投薬" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="../assets/gigi-list.css" />
-    <link rel="stylesheet" href="../assets/source-refs.css" />
-    <link rel="stylesheet" href="../assets/fold.css" />
-    <style>
-      *,
-      *::before,
-      *::after {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-        -webkit-tap-highlight-color: transparent;
-      }
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="sn-no-print-css" content="1">
+  <title>服薬管理指導料・かかりつけ要件のまとめ</title>
+  <meta name="search-keywords" content="服管,薬剤服用歴,お薬手帳,かかりつけ薬剤師,かかりつけ薬剤師指導料,薬指,同意書,3月以内,重複投薬" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/gigi-list.css" />
+  <link rel="stylesheet" href="../assets/source-refs.css" />
+  <link rel="stylesheet" href="../assets/fold.css" />
+  <link rel="stylesheet" href="../assets/otc-ruiji.css" />
+  <link rel="stylesheet" href="../assets/otc-page.css" />
+  <style>
+    /* 色の意味：薄緑＝かかりつけ薬剤師が対応（イ）。手帳の図の黄色は、同意を得たときに記入する所 */
+    :root { --kakari:#e3efe0; }
+    a { color:var(--blue); }
+    .note-xs { line-height:1.7; }
+    /* 大見出しは太い線と大きな文字、小見出しは細い線、行の区切りは薄い点線。3つの差をはっきりさせる */
+    .sec { border-top:2.5px solid #3f454d; margin-top:56px; padding-top:16px; }
+    .sec h2, .sec .card-title { font-size:22px; font-weight:900; line-height:1.45; margin-bottom:8px; }
+    .rows > div { border-top-color:#bfc4cb; }
+    .sec h3 { font-size:17px; line-height:1.55; margin:30px 0 10px; padding-top:18px; border-top:1px solid #d3d8de; scroll-margin-top:calc(var(--sn-header-h, 66px) + 8px); }
+    .jump { margin-top:16px; font-size:var(--text-sm); display:flex; flex-wrap:wrap; gap:2px 18px; }
+    /* 区分の早見表（1行に1つの区分。印刷して使う店舗があるので、表だけで読めるようにする） */
+    .kubun-box { background:var(--white); box-shadow:var(--lift); border-radius:14px; overflow:hidden; margin-top:14px; }
+    table.kubun { table-layout:fixed; min-width:0; width:100%; border-collapse:collapse; font-size:var(--text-md); }
+    .kubun th, .kubun td { border:none; border-top:1px solid var(--grid); border-left:1px solid var(--grid); background:none; padding:11px 16px; vertical-align:middle; text-align:left; white-space:normal; line-height:1.5; font-weight:500; word-break:keep-all; }
+    .kubun thead th:first-child, .kubun .pt { border-left:none; } /* 点数の列だけ。rowspan の次の行は先頭のマスが途中の列になるので、tr の先頭では指定しない */
+    .kubun thead th { border-top:none; background:var(--fig-gray-bg); font-size:var(--text-sm); font-weight:700; padding:8px 16px; }
+    .kubun .c1 { width:15%; } .kubun .c2 { width:25%; } .kubun .c4, .kubun .c5 { width:16%; }
+    .kubun tbody .g > * { border-top:1.5px solid #8d95a0; }
+    .kubun .pt, .kubun thead th:first-child { text-align:center; }
+    .kubun .pt { font-size:34px; font-weight:900; line-height:1.2; }
+    .kubun .pt small { font-size:var(--text-sm); margin-left:1px; }
+    .kubun .jo { border-left:1px solid var(--grid) !important; font-weight:900; }
+    .kubun .jo small { display:block; font-size:var(--text-sm); font-weight:500; }
+    .kubun .i { background:var(--kakari); }
+    .kubun .i, .kubun .ku, .kubun .rk { font-weight:700; }
+    .kubun .ku, .kubun .rk { white-space:nowrap; }
+    /* 同意を得たあとの3つの手順 */
+    .steps { list-style:none; margin-top:20px; }
+    .steps > li { padding:18px 0; border-top:1px dashed var(--border-dk); }
+    .steps > li:first-child { border-top:none; padding-top:0; }
+    .steps .h { display:flex; gap:11px; align-items:center; font-weight:900; font-size:17px; line-height:1.5; margin-bottom:6px; }
+    .steps .n { width:26px; height:26px; border-radius:7px; background:var(--blue); color:#fff; font-size:14px; font-weight:900; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+    /* 手帳の図（架空の記入例） */
+    .tc { background:var(--white); box-shadow:var(--lift); border-radius:12px; padding:13px 16px 15px; font-size:var(--text-sm); line-height:1.6; }
+    .tc .ttl { font-weight:900; text-align:center; border-bottom:1px solid var(--rule); padding-bottom:7px; }
+    .tc .g { display:grid; grid-template-columns:24px minmax(0,1fr); gap:11px; align-items:center; padding-top:11px; }
+    .tc dl { border:1px solid var(--grid); border-radius:6px; overflow:hidden; }
+    .tc dl > div { display:grid; grid-template-columns:7.4em minmax(0,1fr); border-top:1px solid var(--grid); }
+    .tc dl > div:first-child { border-top:none; }
+    .tc dt { background:var(--fig-gray-bg); padding:5px 9px; font-size:var(--text-xs); font-weight:700; }
+    .tc dd { padding:5px 10px; }
+    .tc .put dd { background:var(--mark-bg); font-weight:900; }
+    .rx.techo { margin-top:12px; }
+    .rx.techo .rx-pt { font-size:var(--text-md); }
+    .rx.techo .rx-pt .hd { font-weight:900; }
+    .rei { border-radius:14px; padding:11px 16px 12px; background:var(--fig-gray-bg); margin-top:10px; font-size:var(--text-sm); }
+    .rei b { display:block; }
+    .two { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:16px; align-items:start; }
+    .way { background:var(--white); box-shadow:var(--lift); border-radius:14px; padding:14px 16px 15px; }
+    .way .hd { font-weight:900; font-size:17px; line-height:1.45; margin-bottom:10px; }
+    .way .rows { font-size:var(--text-sm); }
+    .way .rows > div { grid-template-columns:5em minmax(0,1fr); gap:10px; }
+    .rows.wide > div { grid-template-columns:11.5em minmax(0,1fr); }
+    .sec .card-title { border-bottom:none; padding-bottom:0; }
+    .sec .lead-note { font-size:var(--text-sm); margin-bottom:12px; }
+    details.fold { margin-top:42px; }
+    @media (max-width:640px) {
+      .sec { margin-top:44px; padding-top:13px; } .sec h2, .sec .card-title { font-size:19px; margin-bottom:6px; }
+      .sec h3 { font-size:15.5px; margin:26px 0 8px; padding-top:15px; }
+      table.kubun { font-size:13.5px; }
+      .kubun th, .kubun td { padding:9px 6px; } .kubun thead th { padding:6px; font-size:12.5px; }
+      .kubun .c1 { width:15%; } .kubun .c2 { width:25%; } .kubun .c4 { width:16%; } .kubun .c5 { width:19%; }
+      .kubun .pt { font-size:25px; padding:9px 2px; } .kubun .pt small { font-size:12.5px; } .kubun .jo small { font-size:12.5px; }
+      .steps .h { font-size:15.5px; }
+      .two { grid-template-columns:1fr; gap:24px; } .way .hd { font-size:15.5px; }
+      .rows.wide > div { grid-template-columns:minmax(0,1fr); gap:2px; }
+      .tc { padding:11px 11px 13px; } .tc dl > div { grid-template-columns:6.6em minmax(0,1fr); }
+    }
+    @media print {
+      @page { size:A4; margin:10mm 9mm; }
+      body { background:#fff; padding:0; font-size:12.5px; line-height:1.6; }
+      :root { --text-xs:10.5px; --text-sm:12px; --text-md:12.5px; --text-lg:15px; --text-xl:20px; }
+      .page { padding:0 2px; }
+      .jump { display:none; }
+      .kubun-box { box-shadow:none; border:1px solid #9aa0a8; border-radius:8px; margin-top:8px; }
+      table.kubun { font-size:13.5px; } .kubun th, .kubun td { padding:7px 12px; border-color:#9aa0a8; } .kubun thead th { padding:5px 12px; } .kubun .pt { font-size:26px; } .kubun .jo { border-left-color:#9aa0a8 !important; }
+      .kubun thead th, .kubun .i { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+      .rx { grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:18px; } .rx.techo .rx-pt { font-size:12px; }
+      .two { grid-template-columns:1fr 1fr; gap:10px; } .rows.wide > div { grid-template-columns:11.5em minmax(0,1fr); }
+      .tc, .way, .rei { border:1px solid #9aa0a8; box-shadow:none; }
+      .tc dt, .tc dd, .rei, .marker, .steps .n, .rx-tag, .sec th { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+      .keep, #tekiyo, .kubun-box, .rx, .two, .way, .tbl-wrap, .rows > div, .rei, .gi-row { break-inside:avoid; }
+      .sec h2, .sec h3, .steps .h, .sec h2 + div:not(:last-child), .sec h3 + div:not(:last-child) { break-after:avoid; }
+      #doui, #gigi { break-before:page; margin-top:0; border-top:none; padding-top:0; }
+      .sec { margin-top:20px; padding-top:10px; border-top-width:1.5px; } .sec h2, .sec .card-title { font-size:17px; margin-bottom:4px; } .sec h3 { margin-top:14px; padding-top:10px; border-top-color:#9aa0a8; font-size:14px; }
+      .steps { margin-top:12px; } .steps > li { padding:10px 0; } .steps .h, .way .hd { font-size:14px; }
+      .rows > div { padding:6px 0; } .rx-pt { padding:6px 0; }
+      .sec .tbl-wrap, .sec .tbl-wrap th, .sec .tbl-wrap td { border-color:#9aa0a8; } .sec td, .sec th { padding:5px 9px; }
+      details.fold { margin-top:20px; }
+    }
+  </style>
+</head>
+<body>
+  <script src="../assets/site-header.js" defer></script>
+  <div class="page">
+    <div class="page-title-left" id="yoten">
+      <h1>服薬管理指導料</h1>
+      <p>服薬管理指導料1・2の区分と、かかりつけ薬剤師の要件</p>
+    </div>
 
-      /* =====================================================
-   ★ 調整したい値はここだけ変えればOK
-   ===================================================== */
-      :root {
-        /* --- フォントサイズ --- */
-        --text-xs: 13px; /* 注釈・補足 */
-        --text-sm: 15px; /* 小見出し・ラベル */
-        --text-md: 16px; /* 本文 */
-        --text-lg: 18px; /* 見出し */
-        --text-xl: 22px; /* 大見出し */
-        --text-pts: 28px; /* 点数など大きい数字 */
+    <div id="tensu">
+      <div class="kubun-box"><table class="kubun">
+        <colgroup><col class="c1"><col class="c2"><col><col class="c4"><col class="c5"></colgroup>
+        <thead><tr><th scope="col">点数</th><th scope="col">来局の<wbr>間隔</th><th scope="col">対応した<wbr>薬剤師</th><th scope="col">区分</th><th scope="col">略称</th></tr></thead>
+        <tbody>
+          <tr class="g"><td rowspan="2" class="pt">45<small>点</small></td><th scope="rowgroup" rowspan="2" class="jo">3月以内<small>手帳あり</small></th><td class="i">かかりつけ<wbr>薬剤師</td><td class="ku i">1のイ</td><td class="rk i">薬Aイ</td></tr>
+          <tr><td>かかりつけ<wbr>以外</td><td class="ku">1のロ</td><td class="rk">薬Aロ</td></tr>
+          <tr class="g"><td rowspan="4" class="pt">59<small>点</small></td><th scope="rowgroup" rowspan="2" class="jo">3月以内<small>手帳なし</small></th><td class="i">かかりつけ<wbr>薬剤師</td><td class="ku i">2のイ</td><td class="rk i">薬Bイ無</td></tr>
+          <tr><td>かかりつけ<wbr>以外</td><td class="ku">2のロ</td><td class="rk">薬Bロ無</td></tr>
+          <tr class="g"><th scope="rowgroup" rowspan="2" class="jo">3月を超える<small>手帳は<wbr>問わない</small></th><td class="i">かかりつけ<wbr>薬剤師</td><td class="ku i">2のイ</td><td class="rk i">薬Bイ</td></tr>
+          <tr><td>かかりつけ<wbr>以外</td><td class="ku">2のロ</td><td class="rk">薬Bロ</td></tr>
+        </tbody>
+      </table></div>
+      <div style="margin-top:10px"><span class="marker">患者1人につき、「1のイ」「2のイ」を算定できるのは、同じ月に1か所の薬局の1人の薬剤師だけ。</span></div>
+      <div class="note-xs">「3月以内」は、前回の処方箋受付からの期間。「薬Aイ」などは明細書に記載する略称。</div>
+    </div>
+    <nav class="jump" aria-label="このページの項目"><a href="#doui">同意を得たら</a><a href="#henko">かかりつけの変更</a><a href="#gyomu">かかりつけの業務</a><a href="#todokede">届出の要件</a><a href="#tekiyo">摘要欄</a><a href="#kaitei">改定前との違い</a><a href="#kakaritsuke-santei">服薬情報等提供料</a><a href="#gigi">疑義解釈</a><a href="../チェックリスト/かかりつけ薬剤師_同意取得後_確認チェックリスト.html">印刷用チェックリスト</a></nav>
 
-        /* --- 余白 --- */
-        --pad-card: 24px; /* カード内余白 */
-        --gap-card: 20px; /* カード間のすき間 */
+    <section class="sec" id="erabikata">
+      <h2>服薬管理指導料1・2の算定で確認すること</h2>
+      <div class="rows wide" style="margin-top:10px">
+        <div><span class="t">初めて来局した患者</span><span><b>2のロ</b></span></div>
+        <div><span class="t">かかりつけ薬剤師が不在</span><span>やむを得ずほかの薬剤師が対応した回は、<b>1のロか2のロ</b></span></div>
+        <div><span class="t">回数</span><span>処方箋受付1回につき1回</span></div>
+        <div><span class="t">算定できない薬局</span><span>特別調剤基本料Ｂを算定している薬局</span></div>
+        <div><span class="t">13点になる薬局</span><span><a href="手帳の活用実績が少ない保険薬局.html">手帳の活用実績が少ない保険薬局</a>。3月以内に来局した患者のうち、<b>手帳の提示が50%以下</b>の薬局。1・2のどの区分でも13点で、加算は算定できない</span></div>
+        <div><span class="t">施設訪問・オンライン</span><span><a href="服薬管理指導料3・4_施設訪問・オンライン.html">服薬管理指導料3・4</a>で算定する</span></div>
+      </div>
+    </section>
 
-        /* --- 色 --- */
-        --blue: #1e5fa8; /* 強調・メインカラー */
-        --ink: #222222; /* 全テキスト */
-        --txt-2: #444444; /* 補助テキスト */
-        --txt-3: #5e6470; /* 補助テキスト（弱） */
+    <section class="sec" id="doui">
+      <h2>かかりつけ薬剤師の同意を得たら行うこと</h2>
+      <div>同意は、<b>複数回来局している患者</b>から、算定する薬剤師本人が得る。かかりつけ薬剤師の業務内容や、持つことの意義・役割を説明した上で、患者か家族の同意を得る。<b>同意を得た日の処方箋受付時から算定できる。</b></div>
+      <ol class="steps">
+        <li>
+          <div class="h"><span class="n">1</span>手帳に「かかりつけ」と薬剤師名を記入する</div>
+          <div class="rx techo">
+            <div>
+              <div class="tc">
+                <div class="ttl">お薬手帳の基本情報ページ（例）</div>
+                <div class="g"><span class="rx-tag">A</span><dl>
+                  <div><dt>氏名</dt><dd>見本 花子</dd></div>
+                  <div><dt>生年月日</dt><dd>1958年4月12日</dd></div>
+                  <div><dt>連絡先</dt><dd>〇〇〇-〇〇〇〇-〇〇〇〇</dd></div>
+                  <div><dt>アレルギー歴</dt><dd>なし</dd></div>
+                  <div><dt>副作用歴</dt><dd>〇〇錠で発疹</dd></div>
+                  <div><dt>主な既往歴</dt><dd>高血圧</dd></div>
+                </dl></div>
+                <div class="g"><span class="rx-tag">B</span><dl>
+                  <div><dt>利用する薬局</dt><dd>〇〇薬局</dd></div>
+                  <div><dt>薬局の連絡先</dt><dd>〇〇〇-〇〇〇-〇〇〇〇</dd></div>
+                </dl></div>
+                <div class="g"><span class="rx-tag">C</span><dl>
+                  <div class="put"><dt>薬剤師</dt><dd>かかりつけ　見本 太郎</dd></div>
+                </dl></div>
+              </div>
+              <div class="note-xs" style="margin-top:7px">患者名・薬剤師名などは架空のもの。</div>
+            </div>
+            <div>
+              <div class="rx-pt"><div class="hd"><span class="rx-tag">A</span>患者の基本情報</div><p>未記入の項目は、患者に聴き取って薬局が記入するか、患者に記入を促す。</p></div>
+              <div class="rx-pt"><div class="hd"><span class="rx-tag">B</span>日常的に利用する薬局</div><p>薬局の名称と連絡先を記入する。</p></div>
+              <div class="rx-pt"><div class="hd"><span class="rx-tag">C</span>かかりつけ薬剤師</div><p>薬剤師名の近くに<span class="marker">「かかりつけ」の文字</span>を記入する。同意書の有無にかかわらず、手帳に記入する。電子版の手帳は、かかりつけ薬剤師の氏名等をすぐに確認できればよい。</p></div>
+            </div>
+          </div>
+        </li>
+        <li>
+          <div class="h"><span class="n">2</span>記入したページの写しを薬局に保管する</div>
+          <div>コピーのほか、スキャンや写真のデータでもよい。データで保管するときは、サイバー攻撃への対策などの安全管理が必要。</div>
+          <div class="rows wide" style="margin-top:14px">
+            <div><span class="t">「かかりつけ」の欄がない手帳</span><span>「かかりつけ」と薬剤師名を別のページに記入したときは、<span class="marker">そのページと基本情報ページの両方</span>を保管する</span></div>
+            <div><span class="t">電子版の手帳</span><span>次のような方法で保管する。<div class="bullet"><span>・</span><span>薬局の端末に表示した手帳の画面を、画像で保管する</span></div><div class="bullet"><span>・</span><span>患者のスマートフォンの画面を撮影するか、スクリーンショットを薬局に送ってもらう</span></div><div class="bullet"><span>・</span><span>手帳の内容を紙や文書ファイルに転記する。患者にも写しを渡すことが望ましい</span></div></span></div>
+            <div><span class="t">在宅・要介護の患者</span><span>手帳を活用していれば、手帳に記入して写しを保管する</span></div>
+          </div>
+        </li>
+        <li>
+          <div class="h"><span class="n">3</span>同意を得たことを薬歴に記載する</div>
+          <div class="rei"><b>〔社内運用〕薬歴表紙に記載する</b>例）かかりつけ同意取得（担当：〇〇）令和8年8月14日</div>
+        </li>
+      </ol>
 
-        /* --- 背景・ボーダー --- */
-        --bg: #f3f4f6;
-        --white: #ffffff;
-        --box-blue: #e4f0f8; /* 情報まとめボックス（薄青） */
-        --box-gray: #f2f2f2; /* 補足・旧来情報ボックス（薄グレー） */
-        --border: #d1d5db;
-        --border-dk: #9ca3af;
+      <h3 id="kako-doui">2026年5月までに得たかかりつけの同意</h3>
+      <div>令和8年5月31日以前に得た同意も有効。ただし、<span class="marker">手帳への記入、写しの保管、薬歴への記載が済んでいない患者は対応が必要。</span></div>
+      <div class="note-xs" style="margin-top:4px">〔社内運用〕手帳への記入と写しの保管への切り替えは、早めに進める。</div>
 
-        /* --- 角丸 --- */
-        --radius: 10px;
-        --radius-sm: 6px;
+      <h3 id="techo">かかりつけの患者が手帳を新しくするとき</h3>
+      <div>手帳が終わりに近づいたら早めに新しい手帳を用意し、<b>「かかりつけ」と薬剤師名を記入してから渡す</b>。記載が引き継がれないと、ほかの薬局がかかりつけ薬剤師の有無を確認しにくくなる。</div>
+      <div class="rei"><b>表紙や裏表紙にも記載しておくと、ほかの薬局が確認しやすい</b>算定要件ではないので、必要に応じて記載する。<br>例）かかりつけ薬剤師　〇〇／〇〇薬局　2026.8.14〜</div>
+    </section>
 
-        /* --- ボーダー太さ --- */
-        --bw: 0.5px; /* 通常のボーダー */
-        --bw-h: 1px; /* 見出し下線・強調ボーダー */
-        --bw-a: 3px; /* 左アクセントボーダー */
-        --bw-t: 4px; /* タイトル左ボーダー */
-      }
-      /* ===================================================== */
+    <section class="sec" id="henko">
+      <h2>かかりつけ薬剤師を変更するとき</h2>
+      <div>手帳に別の薬局のかかりつけ薬剤師の名前があるときは、<b>原則として上書きしない</b>。次のどちらかで変更するときは、上書きする。</div>
+      <div style="margin-top:6px"><div class="bullet"><span>・</span><span>患者が変更を希望した</span></div><div class="bullet"><span>・</span><span>かかりつけ薬剤師が離職した</span></div></div>
+      <div class="rows" style="margin-top:14px">
+        <div><span class="t">同意</span><span>新しくかかりつけになる薬剤師が、<a href="#doui">患者か家族の同意を得る</a></span></div>
+        <div><span class="t">手帳</span><span>かかりつけ薬剤師の記載を上書きし、そのページの写しを保管する</span></div>
+        <div><span class="t">薬歴</span><span><span class="marker">変更したことと日付</span>を記載する</span></div>
+        <div><span class="t">変更した月</span><span>ほかの薬局のかかりつけ薬剤師から変更した場合、その薬局が同じ月に「1のイ」か「2のイ」を算定していると、当薬局では<b>「1のイ」「2のイ」を算定できない</b>。同じ薬局の中で変更したときも、同じ月に算定できるのは1人の薬剤師だけ。<br><span class="note-xs">〔社内運用〕かかりつけ薬剤師がいた薬局の同じ月の調剤記録が手帳にあるときは、その月は「1のイ」「2のイ」を算定しない。</span></span></div>
+      </div>
+    </section>
 
-      body {
-        font-family: "Noto Sans JP", sans-serif;
-        background: var(--bg);
-        color: var(--ink);
-        font-size: var(--text-md);
-        line-height: 1.75;
-        padding: 32px 16px 80px;
-      }
-
-      .page {
-        max-width: 900px;
-        margin: 0 auto;
-        display: flex;
-        flex-direction: column;
-        gap: var(--gap-card);
-      }
-
-      /* ─── タイトル ─── */
-      .page-title {
-        margin-bottom: 4px;
-      }
-      .page-title h1 {
-        font-size: var(--text-xl);
-        font-weight: 900;
-        letter-spacing: -0.01em;
-        line-height: 1.35;
-      }
-      .page-title p {
-        font-size: var(--text-sm);
-        font-weight: 500;
-        color: var(--txt-2);
-        margin-top: 4px;
-      }
-
-      /* ─── カード ─── */
-      .card {
-        background: var(--white);
-        border: var(--bw) solid var(--border);
-        border-radius: var(--radius);
-        padding: var(--pad-card);
-      }
-      .card-title {
-        font-size: var(--text-lg);
-        font-weight: 900;
-        border-bottom: var(--bw-h) solid var(--border-dk);
-        padding-bottom: 8px;
-        margin-bottom: 18px;
-        display: flex;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 11px;
-      }
-      .card-title .qual {
-        font-size: var(--text-sm);
-        font-weight: 700;
-        color: var(--txt-3);
-      }
-      .card-title .badge {
-        margin-left: auto;
-      }
-
-      /* ─── H3 ─── */
-      .sub-title {
-        font-weight: 900;
-        font-size: var(--text-md);
-        display: flex;
-        align-items: center;
-        gap: 9px;
-        margin-bottom: 10px;
-      }
-      .sub-title::before {
-        content: "";
-        width: 9px;
-        height: 9px;
-        border-radius: 2px;
-        background: var(--blue);
-        flex-shrink: 0;
-      }
-
-      /* ─── バッジ ─── */
-      .badge {
-        font-size: var(--text-sm);
-        font-weight: 700;
-        padding: 3px 12px;
-        border-radius: 4px;
-      }
-      .badge-gray {
-        background: var(--box-gray);
-        color: var(--txt-2);
-      }
-      .badge-blue {
-        background: var(--box-blue);
-        color: var(--blue);
-      }
-
-      /* ─── テーブル ─── */
-      .tbl-wrap {
-        overflow-x: auto;
-      }
-      table {
-        width: 100%;
-        border-collapse: collapse;
-        font-size: var(--text-md);
-        font-weight: 700;
-        text-align: left;
-      }
-      .ku-nowrap { white-space: nowrap; }
-      .ryaku-nowrap { white-space: nowrap; }
-      th,
-      td {
-        border-top: var(--bw) solid var(--border);
-        border-bottom: var(--bw) solid var(--border);
-        border-left: none;
-        border-right: var(--bw) solid var(--border);
-        padding: 10px 14px;
-        vertical-align: middle;
-      }
-      th:last-child,
-      td:last-child {
-        border-right: none;
-      }
-      thead th {
-        background: var(--box-gray);
-        color: var(--ink);
-        font-weight: 900;
-        border-top: none;
-        border-bottom: 1.5px solid var(--border-dk);
-        text-align: center;
-      }
-      .pts-cell {
-        font-size: var(--text-pts);
-        font-weight: 900;
-        background: var(--white) !important;
-        text-align: center !important;
-      }
-      .pts-unit {
-        font-size: var(--text-sm);
-        font-weight: 700;
-      }
-      tr.row-kakari {
-        background: #eef5fb;
-      } /* かかりつけ行：薄青 */
-      tr.row-general {
-        background: var(--white);
-      } /* 一般行：白 */
-      tr.row-white {
-        background: var(--white);
-      }
-      .blue-text {
-        color: var(--blue);
-        font-weight: 900;
-      }
-
-      /* ─── ボックス ─── */
-      .box-blue {
-        background: var(--box-blue);
-        border-radius: var(--radius-sm);
-        padding: 16px 18px;
-      }
-      .box-gray {
-        background: var(--box-gray);
-        border-radius: var(--radius-sm);
-        padding: 16px 18px;
-        border: var(--bw) solid var(--border);
-      }
-
-      /* ─── リスト ─── */
-      .bullet-list {
-        display: flex;
-        flex-direction: column;
-        gap: 14px;
-        list-style: none;
-      }
-      .bullet-list li {
-        display: flex;
-        align-items: flex-start;
-        gap: 8px;
-      }
-      .bullet-list li::before {
-        content: "■";
-        color: var(--ink);
-        flex-shrink: 0;
-        margin-top: 1px;
-      }
-
-      .num-list {
-        display: flex;
-        flex-direction: column;
-        gap: 16px;
-        list-style: none;
-      }
-      .num-list li {
-        display: flex;
-        align-items: flex-start;
-        gap: 10px;
-      }
-      .num-badge {
-        flex-shrink: 0;
-        width: 24px;
-        height: 24px;
-        border-radius: 50%;
-        background: var(--ink);
-        color: var(--white);
-        font-size: var(--text-xs);
-        font-weight: 900;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        margin-top: 2px;
-      }
-
-      /* ─── グリッド ─── */
-      .grid-2 {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: var(--gap-card);
-      }
-      .col-span-2 {
-        grid-column: 1 / -1;
-      }
-
-      /* ─── 強調テキスト ─── */
-      .em-blue,
-      .em-change {
-        color: var(--blue);
-        font-weight: 900;
-      }
-      .marker {
-        background: linear-gradient(transparent 62%, #fff59d 62%);
-        font-weight: 700;
-      }
-
-      /* ─── 折りたたみ原文 ─── */
-      /* ─── 関連リンク ─── */
-      .rel { display:flex; flex-direction:column; gap:8px; }
-      .rel a { display:flex; align-items:center; gap:9px; border:var(--bw-h) solid var(--border); border-radius:var(--radius-sm); padding:11px 14px; text-decoration:none; color:var(--ink); font-size:var(--text-sm); font-weight:700; }
-      .rel a::before { content:"›"; color:var(--blue); font-weight:900; }
-      .rel a:hover { background:#fafbfc; border-color:#bcd3ee; }
-      .rel a .sub { font-weight:400; color:var(--txt-3); font-size:var(--text-xs); margin-left:auto; }
-
-      /* ─── 原文参照リンク（最下部・.page の外） ─── */
-      /* ─── 補足・注釈 ─── */
-      .note {
-        font-size: var(--text-sm);
-        font-weight: 500;
-        margin-top: 4px;
-        display: block;
-      }
-      .indent {
-        padding-left: 14px;
-        border-left: var(--bw-h) solid var(--border-dk);
-        margin-top: 6px;
-      }
-
-      /* ─── ページ区切り ─── */
-      .page-break {
-        border-top: var(--bw-h) dashed var(--border-dk);
-        margin: 12px 0 4px;
-        padding-top: 4px;
-      }
-      .page-break-label {
-        text-align: center;
-        font-size: var(--text-sm);
-        font-weight: 700;
-        color: #5e6470;
-        margin-bottom: 8px;
-      }
-
-      /* ─── 左ボーダーアクセント ─── */
-      .left-accent-blue { background:var(--box-gray); border-radius:var(--radius-sm); padding:10px 14px; }
-
-      /* ─── 印刷 ─── */
-      @media print {
-        @page {
-          margin: 9mm 9mm;
-          size: A4;
-        }
-        body {
-          background: white;
-          padding: 0;
-          font-size: 12px;
-          line-height: 1.6;
-          -webkit-print-color-adjust: exact;
-          print-color-adjust: exact;
-        }
-        .page {
-          gap: 9px;
-        }
-        .page-break-label {
-          display: none;
-        }
-        .page-break {
-          display: none;
-        }
-
-        :root {
-          --text-xs: 10px;
-          --text-sm: 11px;
-          --text-md: 12px;
-          --text-lg: 13.5px;
-          --text-xl: 16px;
-          --text-pts: 20px;
-          --pad-card: 11px;
-          --gap-card: 9px;
-          --radius: 6px;
-          --radius-sm: 4px;
-        }
-
-        .card {
-          padding: 11px 13px;
-        }
-        .card-title { flex-direction:row; align-items:center; }
-        .grid-2 { grid-template-columns:1fr 1fr; }
-        .grid-3 { grid-template-columns:1fr 1fr 1fr; }
-        .page-title-wrap { flex-direction:row; align-items:flex-start; }
-        .card-title {
-          padding-bottom: 5px;
-          margin-bottom: 9px;
-        }
-        th,
-        td {
-          padding: 5px 7px;
-        }
-        .box-blue {
-          padding: 9px 11px;
-        }
-        .box-gray {
-          padding: 9px 11px;
-        }
-        .bullet-list {
-          gap: 7px;
-        }
-        .num-list {
-          gap: 10px;
-        }
-        .page-title {
-          margin-bottom: 0;
-        }
-        .page-title h1 {
-          font-size: 16px;
-        }
-        .page-title p {
-          font-size: 11px;
-          margin-top: 2px;
-        }
-        .num-badge {
-          width: 18px;
-          height: 18px;
-          font-size: 9px;
-        }
-        .print-break-before {
-          break-before: page;
-        }
-        .avoid-break {
-          break-inside: avoid;
-        }
-        .grid-2 {
-          gap: 9px;
-        }
-
-        /* 2ページ目 */
-        .grid-2.print-break-before {
-          gap: 11px;
-        }
-        .grid-2.print-break-before .card {
-          padding: 14px 16px;
-        }
-        .grid-2.print-break-before .card-title {
-          padding-bottom: 6px;
-          margin-bottom: 11px;
-          font-size: 13.5px;
-        }
-        .grid-2.print-break-before .col-span-2 {
-          padding: 14px 16px;
-        }
-        .grid-2.print-break-before p,
-        .grid-2.print-break-before div {
-          line-height: 1.75;
-        }
-        .grid-2.print-break-before .note {
-          margin-top: 6px;
-        }
-        .grid-2.print-break-before .box-blue,
-        .grid-2.print-break-before .box-gray {
-          padding: 11px 13px;
-        }
-        .grid-2.print-break-before .left-accent-blue {
-          padding-top: 4px;
-          padding-bottom: 4px;
-        }
-      }
-
-      /* ─── レスポンシブ ─── */
-          @media (max-width:640px) {
-  .grid-2,.grid-3 { grid-template-columns:1fr; }
-  .col-span-2 { grid-column:1; }
-  body { font-size:14px; padding:14px 12px 40px; line-height:1.75; }
-  :root {
-    --text-xs:11.5px; --text-sm:13.5px; --text-md:14px;
-    --text-lg:16px; --text-xl:18px;
-    --pad-card:14px; --gap-card:11px;
-  }
-  .card { padding:14px; border-radius:8px; }
-  .card-title { font-size:15px; padding-bottom:6px; margin-bottom:10px; gap:8px; }
-  .card-title .badge { margin-left:0; }
-  .box-blue,.box-gray { padding:10px 12px; }
-  .badge { font-size:12px; padding:3px 10px; }
-  .sub-title { font-size:13px; }
-  .page-title h1 { font-size:17px; line-height:1.45; }
-  .page-title p { font-size:12.5px; }
-  /* ページタイトルに点数バッジがある場合 */
-  .page-title-wrap { flex-direction:column; gap:10px; }
-  .page-title-left { padding:4px 0 4px 14px; }
-  .page-title-left h1 { font-size:17px; line-height:1.45; }
-  .score-block { align-self:flex-start; }
-  .score-block .score-label { font-size:11px; padding:5px 10px; }
-  .score-block .score-num { font-size:22px; padding:5px 14px; }
-  /* テーブルがある場合は横スクロール対応 */
-  .table-wrap { overflow-x:auto; -webkit-overflow-scrolling:touch; }
-  table { font-size:11.5px; min-width:480px; }
-  th,td { padding:6px 8px; }
-  /* 点数早見表：7列を1画面に収める。「服薬管理指導料」は表の題と同じなので、スマホでは省く */
-  #tensu .ku-pre { display:none; }
-  #tensu table { min-width:0; table-layout:fixed; }
-  #tensu th, #tensu td { padding:6px 3px; word-break:keep-all; }
-  #tensu td:not(.pts-cell) { font-size:11.5px !important; white-space:normal !important; }
-  #tensu .pts-cell { font-size:18px; }
-  #tensu th:nth-child(1), #tensu th:nth-child(2), #tensu th:nth-child(7) { width:13%; }
-  #tensu th:nth-child(3), #tensu th:nth-child(6) { width:15%; }
-  #tensu th:nth-child(4) { width:20.5%; }
-}
-
-      /* このページの要点：1行ずつ本文の該当箇所へ飛べる。本文を縮めた要約なので、細かい数字は入れない
-         （手本は ナレッジ/OTC医薬品の区分と販売ルール.html の #yoten） */
-      /* 点数早見表：タブレットくらいの幅では、列の余白を詰めて7列を収める */
-      @media screen and (min-width:641px) and (max-width:900px) {
-        #tensu .ku-pre { display:none; }
-        #tensu th, #tensu td { padding:9px 8px; white-space:nowrap; }
-      }
-      [id] { scroll-margin-top:calc(var(--sn-header-h, 0px) + 16px); }
-      .sum .card-title { margin-bottom:6px; }
-      .sum .rows { display:flex; flex-direction:column; }
-      .sum a.pt { display:grid; grid-template-columns:8em minmax(0,1fr) auto; gap:4px 14px; align-items:baseline; padding:11px 6px; border-top:var(--bw) solid var(--border); text-decoration:none; color:var(--ink); font-size:var(--text-sm); line-height:1.75; border-radius:4px; }
-      .sum a.pt:first-child { border-top:none; }
-      .sum a.pt:hover { background:#f5f8fc; }
-      .sum .pt .k { font-weight:900; color:var(--blue); }
-      .sum .pt .go { color:var(--blue); font-size:var(--text-xs); font-weight:700; align-self:center; white-space:nowrap; }
-      .sum .pt .go::after { content:"›"; font-weight:900; margin-left:4px; }
-      .sum a.pt:hover .go { text-decoration:underline; }
-      @media (max-width:640px) {
-        .sum a.pt { grid-template-columns:minmax(0,1fr) auto; padding:10px 2px; }
-        .sum .pt .k { grid-column:1; grid-row:1; }
-        .sum .pt .go { grid-column:2; grid-row:1; }
-        .sum .pt .v { grid-column:1 / span 2; grid-row:2; }
-      }
-      /* 印刷は2枚に収めた改ページの位置を保つため、要点を出さない（中身は本文と同じ） */
-      @media print { .sum { display:none; } }
-    </style>
-  </head>
-  <body>
-    <script src="../assets/site-header.js" defer></script>
-    <script src="../assets/page-toc.js" defer></script>
-    <div class="page">
-      <!-- タイトル -->
-      <div class="page-title">
-        <h1>服薬管理指導料</h1>
-        <p>
-          かかりつけ薬剤師指導料の廃止と、服薬管理指導料への統合・要件見直し
-        </p>
+    <section class="sec" id="gyomu">
+      <h2>かかりつけ薬剤師が行う業務</h2>
+      <div>「1のイ」「2のイ」を算定する患者に対して、かかりつけ薬剤師が行う。</div>
+      <div class="rows wide" style="margin-top:12px">
+        <div><span class="t">服用薬の把握</span><span>受診しているすべての医療機関と、服用している<b>すべての薬を把握し、薬歴に記載</b>する。要指導医薬品、一般用医薬品、健康食品も含む</span></div>
+        <div><span class="t">服薬指導</span><span>患者の理解に応じて指導し、<b>患者の意向を確認した上で</b>、内容を手帳等にも記載する</span></div>
+        <div><span class="t">かかりつけの明示</span><span>ほかの医療機関を受診するときや、ほかの薬局で調剤を受けるときに、かかりつけ薬剤師がいることを伝えるよう患者に説明する</span></div>
+        <div><span class="t">時間外の相談</span><span><b>休日・夜間も相談に応じる体制</b>をとり、勤務日と開局時間外の連絡先を患者に伝える。原則としてかかりつけ薬剤師が応じる。ほかの薬剤師が応じたときは、相談の内容などをかかりつけ薬剤師と共有する。電話に出られなかったときは、速やかに折り返す</span></div>
+        <div><span class="t">ほかの薬局での調剤</span><span>服用薬などの情報を入手し、薬歴に記載する</span></div>
+        <div><span class="t">薬の持参</span><span>服用中の薬を持参するための袋を必要に応じて渡し、取組の意義を説明する（ブラウンバッグ運動）</span></div>
+        <div><span class="t">検査結果</span><span>必要に応じて、<b>患者の同意を得た上で</b>血液検査などの結果を確認し、指導の参考にする</span></div>
       </div>
 
+      <h3 id="fuzai">かかりつけ薬剤師が対応できないとき</h3>
+      <div>やむを得ない事情があれば、同じ薬局のほかの薬剤師が指導してもよい。その回は<b>「1のロ」か「2のロ」</b>を算定し、得た情報をかかりつけ薬剤師と共有する。</div>
+    </section>
 
-      <!-- ページ内目次（assets/page-toc.js がカード見出しから自動生成。手入力しない） -->
-      <div class="page-toc-wrap"><div id="page-toc"></div></div>
-
-      <!-- このページの要点（細かい数字は入れない。黄マーカーは1か所だけ） -->
-      <div class="card sum" id="yoten" data-toc="skip">
-        <div class="card-title">このページの要点</div>
-        <div class="rows">
-          <a class="pt" href="#tensu"><span class="k">点数</span><span class="v">かかりつけ薬剤師指導料は廃止され、服薬管理指導料の「イ」に統合された。かかりつけ薬剤師もかかりつけ以外も同じ点数。「イ」を算定できるのは、同じ月に1か所の薬局の1人の薬剤師だけ。</span><span class="go">詳しく</span></a>
-          <a class="pt" href="#doui"><span class="k">同意の取り方</span><span class="v">書面の同意書はなくなった。手帳の基本情報ページに「かかりつけ」と薬剤師名を記入し、そのページをコピー等で保管して、薬歴に記載する。</span><span class="go">詳しく</span></a>
-          <a class="pt" href="#gyomu"><span class="k">かかりつけ業務</span><span class="v">服用薬の一元的な把握、開局時間外の相談体制などを担う。やむを得ずほかの薬剤師が対応したときは「ロ」を算定する。</span><span class="go">詳しく</span></a>
-          <a class="pt" href="#todokede"><span class="k">要件と届出</span><span class="v">薬剤師の勤務時間・在籍期間の要件は緩和され、薬局全体の体制要件が新設された。体制要件の経過措置は令和8年11月30日までで、<span class="marker">12月1日からはすべての届出薬局が満たす必要がある</span>。薬剤師個人の要件に経過措置はない。</span><span class="go">詳しく</span></a>
-          <a class="pt" href="#kako-doui"><span class="k">改定前の同意</span><span class="v">引き続き有効。ただし、手帳への記入とコピー保管がまだの患者は対応が必要。</span><span class="go">詳しく</span></a>
+    <section class="sec" id="todokede">
+      <h2>「1のイ」「2のイ」を算定するための届出の要件</h2>
+      <div>薬剤師と薬局の両方の要件を満たし、様式90で届け出る。</div>
+      <div class="two">
+        <div class="way">
+          <div class="hd">かかりつけ薬剤師になる人</div>
+          <div class="rows">
+            <div><span class="t">勤務経験</span><span>保険薬局で<b>3年以上</b>。医療機関での勤務が1年以上あれば、1年まで含めてよい</span></div>
+            <div><span class="t">勤務時間</span><span>届け出る薬局で<b>週31時間以上</b>（<a href="#jitan">時短勤務のとき</a>）</span></div>
+            <div><span class="t">在籍期間</span><span>届け出る薬局で<b>継続6か月以上</b>。産休・育休・介護休業から同じ薬局に復職したときは、休業前の期間も合算できる</span></div>
+            <div><span class="t">研修認定</span><span>薬剤師認定制度認証機構が認証する研修認定制度等の認定を取得している</span></div>
+            <div><span class="t">地域活動</span><span>医療に関する地域活動に参画している</span></div>
+          </div>
         </div>
-      </div>
-
-      <!-- 点数早見表 -->
-      <div class="card avoid-break" id="tensu">
-        <div class="card-title">服薬管理指導料　2026改定</div>
-        <div style="margin-bottom: 14px; font-weight: 700; background:var(--box-gray); border-radius:var(--radius-sm); padding:8px 12px;">
-          従来の<span style="text-decoration: line-through; color: var(--txt-3);">かかりつけ薬剤師指導料 76点</span>が廃止され、<span class="em-blue">かかりつけ薬剤師もかかりつけ以外も同額</span>に統一。<br>
-          <span style="font-size: var(--text-sm); font-weight: 500;">点数差がなくなったことで、かかりつけを患者に推奨しやすくなった。</span>
-        </div>
-        <div class="tbl-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>点数</th>
-                <th>区分<wbr>名称</th>
-                <th>来局<wbr>間隔</th>
-                <th>担当</th>
-                <th>手帳</th>
-                <th style="white-space:nowrap;">新略称</th>
-                <th style="white-space:nowrap;">旧略称</th>
-              </tr>
-            </thead>
-            <tbody>
-              <!-- 45点 -->
-              <tr class="row-kakari">
-                <td rowspan="2" class="pts-cell" style="text-align:center;white-space:nowrap;">
-                  45<span class="pts-unit">点</span>
-                </td>
-                <td class="ku-nowrap"><span class="ku-pre">服薬管理指導料 </span>１のイ</td>
-                <td>3月以内</td>
-                <td class="blue-text">かかりつけ<wbr>薬剤師</td>
-                <td>手帳<wbr>あり</td>
-                <td class="blue-text">薬Aイ</td>
-                <td style="color:var(--txt-3);font-size:var(--text-sm);">薬指</td>
-              </tr>
-              <tr class="row-general">
-                <td class="ku-nowrap"><span class="ku-pre">服薬管理指導料 </span>１のロ</td>
-                <td>3月以内</td>
-                <td>かかりつけ<wbr>以外</td>
-                <td>手帳<wbr>あり</td>
-                <td>薬Aロ</td>
-                <td style="color:var(--txt-3);font-size:var(--text-sm);">薬A</td>
-              </tr>
-              <!-- 59点（イ系） -->
-              <tr class="row-kakari">
-                <td rowspan="2" class="pts-cell" style="text-align:center;white-space:nowrap;">
-                  59<span class="pts-unit">点</span>
-                </td>
-                <td class="ku-nowrap"><span class="ku-pre">服薬管理指導料 </span>２のイ</td>
-                <td>3月超</td>
-                <td class="blue-text">かかりつけ<wbr>薬剤師</td>
-                <td>－</td>
-                <td class="blue-text">薬Bイ</td>
-                <td style="color:var(--txt-3);font-size:var(--text-sm);">薬指</td>
-              </tr>
-              <tr class="row-kakari">
-                <td class="ku-nowrap"><span class="ku-pre">服薬管理指導料 </span>２のイ</td>
-                <td>3月以内</td>
-                <td class="blue-text">かかりつけ<wbr>薬剤師</td>
-                <td>手帳<wbr>なし</td>
-                <td class="blue-text" style="white-space:nowrap;">薬Bイ無</td>
-                <td style="color:var(--txt-3);font-size:var(--text-sm);">薬指</td>
-              </tr>
-              <!-- 59点（ロ系） -->
-              <tr class="row-general">
-                <td rowspan="2" class="pts-cell" style="text-align:center;white-space:nowrap;">
-                  59<span class="pts-unit">点</span>
-                </td>
-                <td class="ku-nowrap"><span class="ku-pre">服薬管理指導料 </span>２のロ</td>
-                <td style="white-space:nowrap;">3月超／<wbr>初来局</td>
-                <td>かかりつけ<wbr>以外</td>
-                <td>－</td>
-                <td>薬Bロ</td>
-                <td style="color:var(--txt-3);font-size:var(--text-sm);">薬C</td>
-              </tr>
-              <tr class="row-general">
-                <td class="ku-nowrap"><span class="ku-pre">服薬管理指導料 </span>２のロ</td>
-                <td>3月以内</td>
-                <td>かかりつけ<wbr>以外</td>
-                <td>手帳<wbr>なし</td>
-                <td style="white-space:nowrap;">薬Bロ無</td>
-                <td style="color:var(--txt-3);font-size:var(--text-sm);">薬B</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="box-gray" style="margin-top: 14px; font-size: var(--text-sm);">
-          <div style="font-weight: 900; margin-bottom: 4px;">同月内は「同じ薬局・同じ薬剤師」</div>
-          <div>
-            1人の患者について、<span class="marker">「１のイ」「２のイ」を算定できるのは1か所の保険薬局の1人の保険薬剤師のみ</span>。同一月内は同一の保険薬局における同一の保険薬剤師について算定する。
-            <div class="indent note">他薬局からかかりつけ薬剤師を変更した場合は、同月に変更前の薬局を利用しているときの算定に注意する。</div>
+        <div class="way">
+          <div class="hd">薬局</div>
+          <div class="rows">
+            <div><span class="t">薬剤師</span><span>「かかりつけ薬剤師になる人」の要件をすべて満たす薬剤師を配置している。派遣は含み、休職中は除く</span></div>
+            <div><span class="t">体制</span><span>次の<b>どちらか</b>を満たす<div class="bullet"><span>・</span><span>週31時間以上勤務する薬剤師の在籍期間が、<b>平均1年以上</b>（<a href="#heikin">数え方</a>）</span></div><div class="bullet"><span>・</span><span>管理薬剤師の在籍期間が、<b>継続3年以上</b></span></div></span></div>
+            <div><span class="t">設備</span><span>会話がほかの患者に聞こえないよう、パーテーション等で区切られた独立したカウンターなどがある</span></div>
           </div>
         </div>
       </div>
+      <div style="margin-top:16px"><span class="marker">体制の要件は、すべての届出薬局に必要。</span>改定前からの届出薬局への経過措置は、令和8年11月30日で終了した。</div>
 
-
-      <!-- 同意取得後に行うこと -->
-      <div class="card avoid-break" id="doui">
-        <div class="card-title">同意取得後に行うこと<span class="qual">別添3 ２の(２)ウ</span></div>
-        <div style="margin-bottom: 16px; font-weight: 700; background:var(--box-gray); border-radius:var(--radius-sm); padding:8px 12px;">
-          <span class="em-change">書面での同意書は廃止</span>。手帳への記入＋コピー保管が新たな同意取得の方法。
-        </div>
-        <div class="box-gray" style="margin-bottom: 18px; font-size: var(--text-sm);">
-          <div style="font-weight: 900; margin-bottom: 4px;">前提（同意を取得するとき）</div>
-          同意取得は<span class="marker">複数回来局している患者</span>に行う。同意を得た日の処方受付時から算定できる（改定前は次回の処方受付時以降だった）。
-        </div>
-
-        <div style="display: flex; flex-direction: column; gap: 18px;">
-          <div>
-            <div class="sub-title">手帳の基本情報ページに記入する</div>
-            <div>
-              <div class="box-gray" style="margin-bottom: 10px;">
-                <div style="font-size: var(--text-sm); font-weight: 900; margin-bottom: 8px;">
-                  基本情報ページとは（①〜④が載っているページ）
-                </div>
-                <div
-                  style="
-                    font-size: var(--text-sm);
-                    font-weight: 600;
-                    display: grid;
-                    grid-template-columns: 1fr 1fr;
-                    gap: 4px 16px;
-                  "
-                >
-                  <div>① 患者の氏名・生年月日・連絡先等</div>
-                  <div>② アレルギー歴・副作用歴等</div>
-                  <div>③ 主な既往歴等疾患に関する記録</div>
-                  <div>④ 日常利用する薬局の名称・連絡先等</div>
-                </div>
-              </div>
-              このページに<span class="marker">「かかりつけ」の文字と薬剤師名を記入する</span>。例）かかりつけ　〇〇
-              <div class="indent note">未記入の項目は薬局側で可能な範囲で記入するか、患者に記入を促す。</div>
-            </div>
-          </div>
-          <div>
-            <div class="sub-title">そのページをコピー・写真等で薬局に保管する</div>
-            <div>
-              写真での記録も「コピー等」に含まれる。基本情報ページに「かかりつけ」の記載欄がない場合は、<span class="marker">記入したページと基本情報ページの両方を保管する</span>。
-            </div>
-          </div>
-          <div>
-            <div class="sub-title">薬歴に同意を取得した旨を記載する</div>
-            <div>
-              通知は「薬剤服用歴等にその旨を記載」とだけ定めている。
-              <div class="box-gray" style="margin-top: 8px; font-size: var(--text-sm);">
-                <div style="font-weight: 900; margin-bottom: 4px;">〔社内運用〕薬歴表紙に記載する</div>
-                記載例）かかりつけ同意取得（担当：〇〇）令和8年8月14日
-              </div>
-            </div>
-          </div>
-        </div>
+      <h3 id="jitan">かかりつけ薬剤師が育児・介護で時短勤務のとき</h3>
+      <div><b>週24時間以上かつ週4日以上</b>の勤務で、勤務時間の要件を満たす。ただし、<b>週31時間以上勤務する別の薬剤師を届け出ている薬局</b>に限る。</div>
+      <div class="rows" style="margin-top:12px">
+        <div><span class="t">同意のとき</span><span>勤務時間が通常より短いことを患者に説明する。開局時間外の相談にほかの薬剤師が応じる場合は、そのことも説明する</span></div>
+        <div><span class="t">薬局の体制</span><span>患者の情報を共有し、問い合わせにほかの薬剤師も対応できるようにする</span></div>
       </div>
 
-      <!-- 手帳を管理する上でのポイント -->
-      <div class="card avoid-break">
-        <div class="card-title">手帳を管理する上でのポイント</div>
-        <div style="display: flex; flex-direction: column; gap: 18px;">
-          <div>
-            <div class="sub-title">手帳の切り替えは早めに行う</div>
-            <div>
-              手帳が終わりに近づいたら、早めに新しい手帳を用意する。<span class="marker">新しい手帳にも「かかりつけ」と薬剤師名を記入してから渡す</span>。かかりつけの記載が引き継がれないと、他の薬局でかかりつけ薬剤師がいることを確認する手がかりがなくなる。
-            </div>
-          </div>
-          <div>
-            <div class="sub-title">必要に応じて、表紙・裏表紙にもかかりつけの記録を残す</div>
-            <div>
-              「かかりつけ薬剤師」の表示と薬剤師名、薬局名・連絡先、開始日などを記載しておくと、他の薬局でもかかりつけ薬剤師がいることを確認しやすい。
-              <div class="box-gray" style="margin-top: 8px; font-size: var(--text-sm);">
-                記載例）かかりつけ薬剤師　〇〇／〇〇薬局　　2026.8.14〜
-              </div>
-              <div class="indent note">
-                通知で求められている手順ではない。
-              </div>
-            </div>
-          </div>
-        </div>
+      <h3 id="heikin">薬局の体制の「平均1年以上」の数え方</h3>
+      <div class="rows">
+        <div><span class="t">含める人</span><span><b>週31時間以上</b>勤務する薬剤師。派遣も含み、産休・育休・介護休業中の人は除く</span></div>
+        <div><span class="t">数える期間</span><span>週31時間以上勤務した期間。休業から復職した人は、休業前の期間も含める</span></div>
+        <div><span class="t">時短勤務の人</span><span>例外として、育児・介護の時短勤務中は、<b>週24時間以上かつ週4日以上</b>の期間も数えてよい。数えない場合、その薬剤師はかかりつけ薬剤師の業務を行わない</span></div>
       </div>
 
-      <!-- かかりつけ薬剤師を変更する場合 -->
-      <div id="henko" class="card avoid-break">
-        <div class="card-title">かかりつけ薬剤師を変更する場合</div>
-        <ul class="bullet-list" style="gap: 10px;">
-          <li>
-            <div>
-              別の保険薬局のかかりつけ薬剤師の氏名が記載されている場合、その記載を上書きして当薬局のかかりつけ薬剤師に変更することは<span class="marker">原則行わない</span>。
-            </div>
-          </li>
-          <li>
-            <div>
-              患者が当薬局のかかりつけ薬剤師を希望する場合は、手帳の記載を上書きし、<span class="marker">変更の旨と日付を薬歴に記載する</span>。
-            </div>
-          </li>
-        </ul>
+      <h3>かかりつけ薬剤師の届出の前に確認しておくこと</h3>
+      <div class="rows">
+        <div><span class="t">研修認定</span><span><b>有効期限</b>が切れていないか</span></div>
+        <div><span class="t">地域活動</span><span>直近の活動があるか。学校薬剤師の業務で満たす場合は、過去1年以内に発行された委嘱状の写し等を添付すれば、活動の概要等の文書は不要</span></div>
+        <div><span class="t">管理薬剤師</span><span>在籍3年以上で体制の要件を満たす場合は、交代で途切れていないか</span></div>
+      </div>
+    </section>
+
+    <section class="sec" id="tekiyo">
+      <h2>服薬管理指導料1・2の摘要欄</h2>
+      <div>服薬管理指導料1・2の算定について、<b>通常は記載不要</b>。在宅患者訪問薬剤管理指導料を算定している患者に、<b>訪問の計画とは別の病気やけがで臨時の投薬</b>があり、服薬管理指導料を算定するときだけ、算定年月日を記載する。</div>
+      <div class="note-xs" style="margin-top:6px">コメントコード：850100374「算定年月日（服薬管理指導料）」（<a href="../改定資料/別表Ⅰ_調剤報酬明細書摘要欄記載事項2026.html?q=服薬管理指導料">別表Ⅰ</a>）</div>
+    </section>
+
+    <section class="sec" id="kaitei">
+      <h2>2026年6月の改定前との違い</h2>
+      <div>かかりつけ薬剤師指導料が廃止され、服薬管理指導料の「1のイ」「2のイ」に統合された。</div>
+      <div class="tbl-wrap mid" style="margin-top:12px"><table>
+        <thead><tr><th></th><th class="wrap">改定前</th><th class="wrap">2026年6月から</th></tr></thead>
+        <tbody>
+          <tr><td class="k">点数</td><td>かかりつけ薬剤師指導料 76点</td><td>1のイ 45点、2のイ 59点。かかりつけ以外と同じ点数</td></tr>
+          <tr><td class="k">同意の記録</td><td>同意書</td><td>手帳への記入と、写しの保管</td></tr>
+          <tr><td class="k">算定の開始</td><td>同意を得た次の処方箋受付から</td><td>同意を得た日の処方箋受付から</td></tr>
+          <tr><td class="k">勤務時間</td><td>週32時間以上</td><td><b>週31時間以上</b></td></tr>
+          <tr><td class="k">在籍期間</td><td>継続1年以上</td><td><b>継続6か月以上</b></td></tr>
+          <tr><td class="k">薬局の体制</td><td>要件なし</td><td>在籍期間の要件を新設</td></tr>
+        </tbody>
+      </table></div>
+      <div style="margin-top:10px">かかりつけ薬剤師かどうかで服薬管理指導料の点数に差がなくなり、患者にかかりつけを勧めやすくなった。かかりつけの患者だけが対象の加算には、<a href="かかりつけ薬剤師フォローアップ加算.html">かかりつけ薬剤師フォローアップ加算</a>と<a href="かかりつけ薬剤師訪問加算.html">かかりつけ薬剤師訪問加算</a>がある。</div>
+
+      <div class="keep">
+      <h3 id="kakaritsuke-santei">かかりつけでも算定できるようになった点数</h3>
+      <div>「1のイ」「2のイ」を算定する患者でも、服薬情報等提供料を算定できる。改定前のかかりつけ薬剤師指導料では算定できなかった。</div>
+      <div class="tbl-wrap narrow" style="margin-top:12px"><table>
+        <thead><tr><th class="wrap">点数</th><th class="wrap">回数</th></tr></thead>
+        <tbody>
+          <tr><td class="k">服薬情報等提供料1・2</td><td>それぞれ月1回まで。複数の医療機関に提供したときは、医師・歯科医師ごとに月1回</td></tr>
+          <tr><td class="k">服薬情報等提供料3</td><td>3月に1回まで</td></tr>
+        </tbody>
+      </table></div>
+      <div style="margin-top:8px">特定薬剤管理指導加算2、吸入薬指導加算、かかりつけ薬剤師訪問加算などとは、併算定に制限がある。</div>
+      <div class="note-xs" style="margin-top:4px">ほかの点数との組み合わせ：<a href="../ツール/服薬管理指導料等を算定する場合における他の薬学管理料の算定の可否.html">服薬管理指導料等を算定する場合における他の薬学管理料の算定の可否</a></div>
       </div>
 
-      <!-- かかりつけ薬剤師の業務要件（全要件） -->
-      <div class="card avoid-break" id="gyomu">
-        <div class="card-title">かかりつけ薬剤師の主な業務要件</div>
-        <div style="font-size: var(--text-sm); font-weight: 500; margin-bottom: 14px; color: var(--txt-2);">
-          服薬管理指導料「１のイ」「２のイ」算定時に求められる業務。
-        </div>
-        <div class="grid-2">
-          <ul class="bullet-list">
-            <li>
-              <div>
-                全ての受診医療機関・服用薬（要指導・一般用医薬品、健康食品含む）を<strong>一元的に把握し薬歴に記載</strong>する。
-              </div>
-            </li>
-            <li>
-              <div>
-                患者の理解に応じた服薬指導を行い、指導内容を<strong>手帳等にも記載</strong>する（一元的・継続的に確認するため）。
-              </div>
-            </li>
-            <li>
-              <div>
-                他の医療機関受診時・他薬局で調剤を受ける際に、<strong>かかりつけを有している旨を明示</strong>するよう患者に説明する。
-              </div>
-            </li>
-            <li>
-              <div>
-                休日・夜間を含む<strong>開局時間外の相談体制</strong>をとり、勤務日と連絡先を患者に伝える。
-              </div>
-            </li>
-          </ul>
-          <ul class="bullet-list">
-            <li>
-              <div>
-                他薬局等で調剤を受けた場合は<strong>服用薬等の情報を入手</strong>し薬歴に記載する。
-              </div>
-            </li>
-            <li>
-              <div>
-                服用中の薬剤を持参してもらうための袋（<strong>ブラウンバッグ</strong>）を提供し、意義を説明する。
-              </div>
-            </li>
-            <li>
-              <div>
-                患者から<strong>検査結果の提示</strong>がある場合は、同意を得た上で薬学的管理指導の参考とする。
-              </div>
-            </li>
-            <li>
-              <div>
-                やむを得ず他の薬剤師が対応する場合は、得た情報を<strong>かかりつけ薬剤師と共有</strong>する。
-              </div>
-            </li>
-          </ul>
-        </div>
-        <div class="box-gray" style="margin-top: 16px; font-size: var(--text-sm);">
-          <div style="font-weight: 900; margin-bottom: 4px;">やむを得ず他の薬剤師が対応した場合の算定</div>
-          <div>
-            服薬管理指導料<strong>「１のロ」または「２のロ」を算定</strong>する。
-          </div>
-        </div>
+      <div class="keep">
+      <h3 id="ryakusho">旧略称と新略称</h3>
+      <div class="tbl-wrap narrow"><table>
+        <thead><tr><th>旧略称</th><th class="wrap">新略称</th></tr></thead>
+        <tbody>
+          <tr><td class="k">薬指</td><td>薬Aイ、薬Bイ、薬Bイ無</td></tr>
+          <tr><td class="k">薬A</td><td>薬Aロ</td></tr>
+          <tr><td class="k">薬B</td><td>薬Bロ無</td></tr>
+          <tr><td class="k">薬C</td><td>薬Bロ</td></tr>
+        </tbody>
+      </table></div>
       </div>
-
-      <!-- 算定範囲の拡大（プラスアルファ） -->
-      <div class="card avoid-break" id="kakaritsuke-santei">
-        <div class="card-title">かかりつけでも算定できるようになった点数</div>
-        <div style="margin-bottom: 14px;">
-          かかりつけ薬剤師指導料が「服薬管理指導料１のイ・２のイ」に統合されたことに伴い、従来は算定できなかった以下の点数も算定可能となった。
-        </div>
-        <div class="tbl-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th style="text-align:left; padding-left:14px;">項目</th>
-                <th style="white-space:nowrap;">算定回数</th>
-                <th style="white-space:nowrap;">R6まで</th>
-                <th style="white-space:nowrap;">R8から</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr class="row-white">
-                <td>服薬情報等提供料１</td>
-                <td style="text-align:center;white-space:nowrap;">月１回まで</td>
-                <td style="text-align:center; color:var(--txt-3);">×</td>
-                <td style="text-align:center;" class="blue-text">○</td>
-              </tr>
-              <tr class="row-white">
-                <td>服薬情報等提供料２</td>
-                <td style="text-align:center;white-space:nowrap;">月１回まで</td>
-                <td style="text-align:center; color:var(--txt-3);">×</td>
-                <td style="text-align:center;" class="blue-text">○</td>
-              </tr>
-              <tr class="row-white">
-                <td>服薬情報等提供料３</td>
-                <td style="text-align:center;white-space:nowrap;">３月に１回まで</td>
-                <td style="text-align:center; color:var(--txt-3);">×</td>
-                <td style="text-align:center;" class="blue-text">○</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="note" style="margin-top: 10px; color: var(--txt-2);">
-          出典：別表１（１）服薬管理指導料等を算定する場合における他の薬学管理料の算定の可否
-        </div>
-      </div>
-
-      <!-- かかりつけの要件変更（2ページ目） -->
-      <div class="grid-2 print-break-before">
-        <!-- 薬剤師の要件緩和 -->
-        <div class="card avoid-break">
-          <div class="card-title">かかりつけ薬剤師の要件緩和</div>
-          <div
-            style="
-              display: flex;
-              flex-direction: column;
-              gap: 16px;
-              margin-bottom: 20px;
-            "
-          >
-            <div>
-              <div
-                style="
-                  font-size: var(--text-sm);
-                  font-weight: 700;
-                  margin-bottom: 4px;
-                "
-              >
-                勤務時間
-              </div>
-              <div>
-                週32時間以上 → <span class="em-change">週31時間以上</span> に短縮
-              </div>
-            </div>
-            <div>
-              <div
-                style="
-                  font-size: var(--text-sm);
-                  font-weight: 700;
-                  margin-bottom: 4px;
-                "
-              >
-                在籍期間
-              </div>
-              <div>
-                継続1年以上 → <span class="em-change">継続6か月以上</span> に短縮
-              </div>
-              <div class="indent note">
-                ※産休・育休等からの復職時（同一薬局）は休業前と合算可。
-              </div>
-            </div>
-          </div>
-          <div
-            style="border-top: var(--bw) solid var(--border); padding-top: 14px"
-          >
-            <div
-              style="
-                font-size: var(--text-sm);
-                font-weight: 900;
-                margin-bottom: 6px;
-              "
-            >
-              育児・介護等で時短勤務の場合
-            </div>
-            <div>
-              所定労働時間が短縮された場合は<span class="em-blue"
-                >「週24時間以上かつ週4日以上」</span
-              >で要件を満たす。
-              <span class="note"
-                >※開局時間外の対応を他の薬剤師が行う旨の事前説明と情報共有体制が必要。</span
-              >
-            </div>
-          </div>
-        </div>
-
-        <!-- 薬局体制要件 -->
-        <div class="card avoid-break">
-          <div class="card-title">薬局全体の体制要件</div>
-          <div style="font-weight: 900; margin-bottom: 6px; display: flex; align-items: center; gap: 8px;">
-            <span class="badge badge-blue">新設</span>以下のいずれかを満たす
-          </div>
-          <div
-            class="box-blue"
-            style="
-              margin-bottom: 18px;
-              display: flex;
-              flex-direction: column;
-              gap: 10px;
-            "
-          >
-            <div style="display:flex;gap:4px;">
-              <span>①</span>
-              <div>週31時間以上勤務する薬剤師の<strong>在籍期間を平均して<br><span style="white-space:nowrap;">1年以上</span></strong><div class="note">※派遣を含み、産休・育休・介護休業中の人は除く。週31時間以上勤務した期間だけを数える。育児・介護の時短勤務中は、週24時間以上かつ週4日以上の期間も数えてよい（数えない場合、その薬剤師はかかりつけ薬剤師の業務をしない）。</div></div>
-            </div>
-            <div style="display:flex;gap:4px;">
-              <span>②</span>
-              <div>管理薬剤師の在籍期間が<strong>3年以上</strong></div>
-            </div>
-          </div>
-          <div
-            style="
-              border-top: var(--bw) solid var(--border);
-              padding-top: 14px;
-            "
-          >
-            <div style="font-weight: 900; margin-bottom: 8px; color: var(--txt-2);">従来からの要件（継続）</div>
-            <div style="display: flex; flex-direction: column; gap: 8px;">
-              <div class="left-accent-blue">
-                研修認定薬剤師の取得、地域活動への参画
-              </div>
-              <div class="left-accent-blue">
-                患者との会話が漏れない<span class="em-blue"
-                  >パーテーション等での区切り</span
-                >によるプライバシー配慮
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 届出のチェックポイント -->
-        <div class="card col-span-2 avoid-break" id="todokede">
-          <div class="card-title">
-            届出で見落としがちなポイント
-            <span class="badge badge-gray">要注意</span>
-          </div>
-          <ul class="bullet-list">
-            <li>
-              <div>
-                <span class="em-blue">新規届出が必要（様式90）</span>。従来のかかりつけ薬剤師指導料の届出は自動継続されない。
-              </div>
-            </li>
-            <li>
-              <div>
-                <span class="em-blue">地域活動への参画</span>の直近の活動状況を確認。学校薬剤師の業務で満たす場合は、届出時から過去１年以内に発行された委嘱状の写し等を添付すればよく、地域活動の事業の概要等の文書は不要（<a href="../改定資料/疑義解釈まとめ2026.html#s14q1">疑義解釈その14 問１</a>）。
-              </div>
-            </li>
-            <li>
-              <div>
-                <span class="em-blue">研修認定の有効期限</span>を確認。期限切れの場合は更新が必要。
-              </div>
-            </li>
-            <li>
-              <div>
-                保険薬剤師の<span class="em-blue">3年以上の勤務経験</span>。医療機関での勤務経験は1年を上限に算入可（全期間ではない）。
-              </div>
-            </li>
-            <li>
-              <div>
-                体制要件②を選ぶ場合、<span class="em-blue">管理薬剤師の在籍3年以上</span>が交代等で途切れていないか確認。
-              </div>
-            </li>
-          </ul>
-          <div class="box-gray" style="margin-top: 14px; font-size: var(--text-sm);">
-            <strong>令和8年12月1日からは、すべての届出薬局が「体制要件（①②のいずれか）」を満たす必要がある。</strong>経過措置の対象は体制要件のみで、令和8年5月31日の時点でかかりつけ薬剤師指導料またはかかりつけ薬剤師包括管理料の届出をしていた薬局に限り、令和8年11月30日まで満たしているものとみなされた。新たに届け出る薬局は、最初から満たす必要がある。<strong>薬剤師個人の要件（勤務経験・勤務時間・在籍期間・研修認定・地域活動）は改定日から満たす必要がある</strong>。
-          </div>
-        </div>
-
-        <!-- 過去に取得した同意 -->
-        <div class="card col-span-2 avoid-break" id="kako-doui">
-          <div class="card-title">過去に取得した同意の扱い</div>
-          <div>
-            令和8年5月31日以前に取得した同意も<span class="em-change">引き続き有効</span>。ただし、<span class="marker">手帳への「かかりつけ」記入＋コピー保管が未実施の場合は対応が必要</span>。
-            <div class="indent note">〔社内運用〕手帳記入・コピー保管への切替は早めに進める。</div>
-          </div>
-        </div>
-
-        <!-- レセプト摘要欄記載事項 -->
-        <div class="card col-span-2 avoid-break">
-          <div class="card-title">レセプト摘要欄記載事項</div>
-          <div style="margin-bottom: 14px; font-size: var(--text-sm); background:var(--box-gray); border-radius:var(--radius-sm); padding:8px 12px;">
-            通常の算定では<strong>摘要欄記載は不要</strong>。以下の特定ケースのみ算定年月日の記載が必要。
-          </div>
-          <div class="box-gray" style="font-size: var(--text-sm);">
-            <div style="font-weight: 900; margin-bottom: 6px;">対象ケース</div>
-            <div style="margin-bottom: 10px;">
-              <strong>在宅患者訪問薬剤管理指導料を算定している患者</strong>について、当該患者の<strong>薬学的管理指導計画に係る疾病と別の疾病又は負傷に係る臨時の投薬</strong>が行われ、服薬管理指導料を算定する場合
-            </div>
-            <div style="border-top: var(--bw) solid var(--border); padding-top: 10px;">
-              <span style="font-weight: 900; color: var(--blue);">算定年月日（服薬管理指導料）</span>を記載
-            </div>
-          </div>
-          <div style="font-size: var(--text-xs); color: var(--txt-3); margin-top: 10px;">
-            ※ <a href="../改定資料/別表Ⅰ_調剤報酬明細書摘要欄記載事項2026.html?q=服薬管理指導料" style="color:var(--blue); text-decoration:underline;">別表Ⅰ</a>準拠。コメントコード 850100374「算定年月日（服薬管理指導料）」。
-          </div>
-        </div>
-
-      </div>
-
-      <!-- 原文 -->
-      <details class="fold" data-toc-label="原文（告示・通知）">
-        <summary>原文を見る（告示・通知／かかりつけ薬剤師関係）</summary>
-        <div class="fold-body">
-          <div class="orig">
-            <div class="oh">告示（別表第三 区分１０の３ 服薬管理指導料）</div>
-            <div class="oi"><span class="lab">注１</span><span>１のイ及び２のイについては、別に厚生労働大臣が定める施設基準に適合しているものとして、あらかじめ当該算定項目に係る服薬管理指導を行う旨を地方厚生局長等に届け出た保険薬局において、患者又はその家族等が選択する、当該保険薬局の特定の保険薬剤師（別に厚生労働大臣が定める保険薬剤師に限る。以下この表において「かかりつけ薬剤師」という。）が当該患者（継続的及び一元的に服薬管理しているものに限る。）又はその家族等に対して必要な指導等を行った場合に、処方箋受付１回につき所定点数を算定する。なお、区分番号００に掲げる調剤基本料の注２に規定する別に厚生労働大臣が定める保険薬局においては、算定できない。</span></div>
-
-            <div class="oh">通知（別添3 服薬管理指導料 ２の(２) かかりつけ薬剤師による指導等に係る留意点）</div>
-            <div class="oi"><span class="lab">ア</span><span>服薬管理指導料「１のイ」及び「２のイ」は、かかりつけ薬剤師が、保険医と連携して患者の服薬状況を継続的及び一元的に把握した上で、当該指導等に係る同意を得た患者に対して服薬指導等を行った場合に算定できる。</span></div>
-            <div class="oi"><span class="lab">イ</span><span>算定に当たっては、当該指導料を算定しようとする保険薬剤師本人が、かかりつけ薬剤師の業務内容やかかりつけ薬剤師を持つことの意義、役割等を説明した上で、患者又はその家族等から同意を得ること。</span></div>
-            <div class="oi"><span class="lab">ウ</span><span>患者又はその家族等からかかりつけ薬剤師として選択され、同意を取得した際は、当該患者の持つ手帳に１の（５）のイの（イ）の①から④までの事項及び薬剤師の氏名の近傍に「かかりつけ」の文字を記入し、これらが記載されたページのコピー等を当該保険薬局において保管し、当該患者の薬剤服用歴等にその旨を記載すること。原則として、別の保険薬局のかかりつけ薬剤師の氏名が記載されている手帳に上書きしてはならないこと。患者の選択によりかかりつけ薬剤師を変更する場合には、薬剤服用歴にもその旨を記載すること。</span></div>
-            <div class="oi"><span class="lab">エ</span><span>同意取得は、当該保険薬局に複数回来局している患者に行うこととする。また、患者又はその家族等の同意を得た後、その際の処方箋受付時から算定できる。なお、１人の患者に対して、１か所の保険薬局における１人の保険薬剤師のみについて服薬管理指導料の「１のイ」又は「２のイ」を算定できるものであり、同一月内は同一の保険薬局における同一の保険薬剤師について算定すること。</span></div>
-            <div class="oi"><span class="lab">オ</span><span>患者に対する服薬指導等の業務はかかりつけ薬剤師が行うことを原則とする。ただし、やむを得ない事由により、かかりつけ薬剤師が業務を行えない場合は、当該保険薬局に勤務する他の保険薬剤師が服薬指導等を行っても差し支えないが、この場合は服薬管理指導料「１のロ」又は「２のロ」を算定するとともに、他の保険薬剤師が服薬指導等で得た情報については、かかりつけ薬剤師と情報を共有すること。</span></div>
-            <div class="oi"><span class="lab">カ</span><span>かかりつけ薬剤師は、担当患者に対して、以下の服薬指導等を行う。
-              <span class="sub">(イ) 患者の理解に応じた適切な服薬指導等を行うこと。</span>
-              <span class="sub">(ロ) 患者が服用中の薬剤等について、患者を含めた関係者が一元的、継続的に確認できるよう、患者の意向を確認した上で、服薬指導等の内容を手帳等に記載すること。</span>
-              <span class="sub">(ハ) 患者が受診している全ての保険医療機関の情報を把握し、服用している処方薬をはじめ、要指導医薬品及び一般用医薬品（以下「要指導医薬品等」という。）並びに健康食品等について全て把握するとともに、その内容を薬剤服用歴等に記載すること。また、当該患者に対して、保険医療機関を受診する場合や他の保険薬局で調剤を受ける場合には、かかりつけ薬剤師を有している旨を明示するよう説明すること。</span>
-              <span class="sub">(ニ) 患者がかかりつけ薬剤師からの服薬指導等を受けられるよう、当該保険薬局における勤務日等の必要な情報を伝えること。</span>
-              <span class="sub">(ホ) 患者から休日、夜間を含む時間帯の相談に応じる体制をとり、開局時間外の連絡先を伝えること。原則として、かかりつけ薬剤師が相談に対応することとするが、当該保険薬局のかかりつけ薬剤師以外の別の保険薬剤師が相談等に対応しても差し支えない。ただし、この場合において、かかりつけ薬剤師以外の他の保険薬剤師は、開局時間外に当該患者から連絡があった旨とその内容、調剤や服薬指導等を行った場合にはその内容、その他当該患者について得た情報について、かかりつけ薬剤師と共有すること。また、やむを得ない事由により、患者からの電話等による問い合わせに応じることができなかった場合は、速やかに折り返して連絡することができる体制がとられていること。なお、自宅等の当該保険薬局以外の場所で対応する場合にあっては、必要に応じて薬剤服用歴等が閲覧できる体制が整備されていることが望ましい。</span>
-              <span class="sub">(ヘ) 患者が他の保険薬局等で調剤を受けた場合は、その服用薬等の情報を入手し、薬剤服用歴等に記載すること。</span>
-              <span class="sub">(ト) 継続的な薬学的管理のため、患者に対して、服用中の薬剤等を保険薬局に持参する動機付けのために薬剤等を入れる袋等を必要に応じて提供し、その取組（いわゆるブラウンバッグ運動）の意義等を説明すること。</span>
-              <span class="sub">(チ) 必要に応じ、患者が入手している調剤及び服薬指導に必要な血液・生化学検査結果の提示について、患者の同意が得られた場合は当該情報を参考として、薬学的管理及び指導を行うこと。</span>
-            </span></div>
-            <div class="oi"><span class="lab">キ</span><span>服薬管理指導料「１のイ」又は「２のイ」を算定する患者以外の患者への服薬指導等又は地域住民からの要指導医薬品等の使用に関する相談及び健康の維持増進に関する相談に対しても、丁寧に対応した上で、必要に応じて保険医療機関へ受診勧奨を行うよう努める。</span></div>
-            <div class="oi"><span class="lab">ク</span><span>育児休業、介護休業等育児又は家族介護を行う労働者の福祉に関する法律（平成３年法律第76号）第16条の８で定める期間に、当該保険薬局の勤務時間が週31時間に満たない保険薬剤師が算定する場合には、次に掲げる対応を行う。
-              <span class="sub">(イ) 同意取得に当たっては、勤務時間が通常より短いことや、休日、夜間の時間帯を含む開局時間外に相談があった場合の対応を他の保険薬剤師が行う場合は、その旨を説明する。</span>
-              <span class="sub">(ロ) 当該保険薬局に勤務する他の保険薬剤師と当該患者についての情報を共有し、患者から問い合わせがあった場合等に、他の保険薬剤師が円滑に対応できる体制を整えておく。</span>
-            </span></div>
-            <div class="oi"><span class="lab">ケ</span><span>令和８年５月31日以前に取得した同意はその効力を有するが、ウについて未実施である場合には対応すること。ただし、患者又はその家族等が同意の取消しを申し出た場合は、この限りでない。</span></div>
-            <div class="cite">出典：診療報酬の算定方法（別表第三 調剤報酬点数表）／「診療報酬の算定方法の一部改正に伴う実施上の留意事項について」（令和8年3月5日 保医発0305第6号）別添3。</div>
-          </div>
-        </div>
-      </details>
+    </section>
 
   <!-- 原文（自動生成：node assets/build-genbun.js。マーカーの間は上書きされる） -->
   <!-- genbun betten3="kub-10-3-ts,kub-10-3-2" hyo3="ku10-3" note="1,2,3" -->
@@ -1091,8 +356,7 @@
     </details>
   <!-- /genbun -->
 
-      <!-- 疑義解釈一覧（疑義解釈まとめ2026.html の当加算セクションと対応） -->
-      <div class="card avoid-break">
+    <section class="sec" id="gigi">
         <!-- gigi-list:sec-fukuyaku -->
         <div class="card-title">関連する疑義解釈<span class="qual">全9件</span></div>
         <div class="lead-note">要旨と結論のみ記載。原文は疑義解釈まとめページで確認する。</div>
@@ -1151,23 +415,19 @@
           <div class="gi-more">疑義解釈まとめで原文を見る<span class="chev">›</span></div>
         </a>
         <!-- /gigi-list -->
-      </div>
+    </section>
 
-      <!-- 関連ページ -->
-      <div class="card avoid-break">
-        <div class="card-title">関連ページ</div>
-        <div class="rel">
-          <a href="../チェックリスト/かかりつけ薬剤師_同意取得後_確認チェックリスト.html">かかりつけ薬剤師 同意取得後の確認チェックリスト<span class="sub">印刷用</span></a>
-          <a href="../改定資料/かかりつけ薬剤師_算定一覧2026.html">かかりつけ薬剤師に関わる管理料・加算一覧<span class="sub">紐づく加算・施設基準</span></a>
-          <a href="../改定資料/【簡易版】かかりつけ薬剤師に関わる管理料・加算一覧.html">かかりつけ薬剤師に関わる管理料・加算　簡易版<span class="sub">1枚で確認</span></a>
-        </div>
+    <section class="sec" id="kanren">
+      <h2>かかりつけ薬剤師の関連ページ</h2>
+      <div class="rows wide" style="margin-top:10px">
+        <div><span class="t">同意を得たあとの確認</span><span><a href="../チェックリスト/かかりつけ薬剤師_同意取得後_確認チェックリスト.html">かかりつけ薬剤師 同意取得後の確認チェックリスト</a>（印刷用）</span></div>
+        <div><span class="t">関連する加算</span><span><a href="../改定資料/かかりつけ薬剤師_算定一覧2026.html">かかりつけ薬剤師に関わる管理料・加算一覧</a><br><a href="../改定資料/【簡易版】かかりつけ薬剤師に関わる管理料・加算一覧.html">簡易版</a>（1枚で確認）</span></div>
       </div>
+    </section>
+  </div>
 
-    </div>
   <script data-goatcounter="https://kimura-chozai.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 
-    <!-- 原文参照リンク -->
-    <!-- 原文参照リンク（.page の外） -->
     <div class="ref-links">
       <div class="row">
         <span class="lab">原文参照：</span>
@@ -1177,5 +437,6 @@
         <a href="../改定資料/疑義解釈まとめ2026.html#sec-fukuyaku">疑義解釈 › 服薬管理指導料</a>
       </div>
     </div>
+  <script data-goatcounter="https://kimura-chozai.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
