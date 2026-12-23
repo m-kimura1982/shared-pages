@@ -114,6 +114,12 @@
       @media screen and (max-width:640px) { .yk { grid-template-columns:1fr; } }
       @media print { .yk { gap:0 24px; } .yg { margin-bottom:10px; } .yg-r { padding:2px 0; font-size:9pt; grid-template-columns:1fr 1fr; gap:8px; } }
       @media print { .sec h2 + div { break-after:avoid; } .sec h2 + div, .cat > p { break-inside:avoid; } #c-kounou { break-before:page; margin-top:0; border-top:none; padding-top:0; } .flow { margin-top:8px; } .flow .q, .flow .a { padding:7px 12px; } .flow .no { padding-top:2px; padding-bottom:2px; } .flow .no .ar { height:22px; } .sec h3 { margin-top:16px; } .yg { margin-bottom:7px; } .yg-r { padding:1px 0; } }
+      /* 大見出し：話題の変わり目が分かるように、線を太く、文字を大きくする（画面だけ） */
+      @media screen {
+        .sec { border-top:2.5px solid #3f454d; margin-top:56px; padding-top:16px; } .sec h2, .sec .card-title { font-size:22px; font-weight:900; line-height:1.45; margin-bottom:8px; }
+        .rows > div { border-top-color:#bfc4cb; }
+      }
+      @media screen and (max-width:640px) { .sec { margin-top:44px; padding-top:13px; } .sec h2, .sec .card-title { font-size:19px; margin-bottom:6px; } .sec h2 .qual { display:block; margin-left:0; } }
     </style>
   </head>
   <body>

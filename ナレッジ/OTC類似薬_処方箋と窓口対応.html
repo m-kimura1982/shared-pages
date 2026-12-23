@@ -43,6 +43,13 @@
       .kuuran { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:26px; margin-top:14px; align-items:start; }
       @media screen and (max-width:760px) { .kuuran { grid-template-columns:minmax(0,1fr); gap:14px; } }
       @media print { .kuuran { grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:16px; break-inside:avoid; } }
+      /* 大見出し：話題の変わり目が分かるように、線を太く、文字を大きくする（画面だけ） */
+      @media screen {
+        .sec { border-top:2.5px solid #3f454d; margin-top:56px; padding-top:16px; } .sec h2, .sec .card-title { font-size:22px; font-weight:900; line-height:1.45; margin-bottom:8px; }
+        .rows > div { border-top-color:#bfc4cb; }
+        @media (min-width:761px) { .sec.side h2 .rev-chip { margin-left:0; } }
+      }
+      @media screen and (max-width:640px) { .sec { margin-top:44px; padding-top:13px; } .sec h2, .sec .card-title { font-size:19px; margin-bottom:6px; } .sec h2 .rev-chip { display:table; margin:4px 0 0; } }
     </style>
   </head>
   <body>

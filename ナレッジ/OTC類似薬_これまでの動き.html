@@ -119,6 +119,12 @@
       .log ul { list-style:none; } .log ul li { font-size:var(--text-sm); padding:8px 0; border-top:1px dashed var(--border-dk); } .log ul li:first-child { border-top:none; }
       @media (max-width:640px) { .log > li { grid-template-columns:1fr; padding-left:20px; } .log h3 small { display:inline; } .log > li::before { left:0; top:.5em; } .log > li:not(:last-child)::after { left:5px; top:1.5em; bottom:-6px; } }
       @media print { .log ul li { break-inside:avoid; padding:4px 0; } .log h3 { break-after:avoid; } }
+      /* 大見出し：話題の変わり目が分かるように、線を太く、文字を大きくする（画面だけ） */
+      @media screen {
+        .sec { border-top:2.5px solid #3f454d; margin-top:56px; padding-top:16px; } .sec h2, .sec .card-title { font-size:22px; font-weight:900; line-height:1.45; margin-bottom:8px; }
+        .rows > div { border-top-color:#bfc4cb; }
+      }
+      @media screen and (max-width:640px) { .sec { margin-top:44px; padding-top:13px; } .sec h2, .sec .card-title { font-size:19px; margin-bottom:6px; } }
     </style>
   </head>
   <body>

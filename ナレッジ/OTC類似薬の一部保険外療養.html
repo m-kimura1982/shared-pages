@@ -124,6 +124,12 @@
       .axis .t { font-weight:700; } .axis li.now { font-weight:900; } .axis li.now::before { background:var(--ink); width:15px; height:15px; left:1px; top:.42em; }
       @media (max-width:640px) { .three { gap:6px; } .three .face { padding:9px 9px 10px; } .axis li { grid-template-columns:1fr; gap:0; } }
       @media print { .nagare .box { border:1px solid #9aa0a8; box-shadow:none; } .three .face.ask { border:2px solid #1d1d1d; } .nagare, .axis li { break-inside:avoid; } .goto { display:none; } .shikumi-bar { border:1px solid #9aa0a8; box-shadow:none; } }
+      /* 大見出し：話題の変わり目が分かるように、線を太く、文字を大きくする（画面だけ） */
+      @media screen {
+        .sec { border-top:2.5px solid #3f454d; margin-top:56px; padding-top:16px; } .sec h2, .sec .card-title { font-size:22px; font-weight:900; line-height:1.45; margin-bottom:8px; }
+        .rows > div { border-top-color:#bfc4cb; }
+      }
+      @media screen and (max-width:640px) { .sec { margin-top:44px; padding-top:13px; } .sec h2, .sec .card-title { font-size:19px; margin-bottom:6px; } }
     </style>
   </head>
   <body>

@@ -79,6 +79,12 @@
       .ls li { min-height:0; padding:5px 0; } .rx-hint, .btn-pdf { display:none; }
       .sec .tbl-wrap, .sec .tbl-wrap th, .sec .tbl-wrap td { border-color:#9aa0a8; }
     }
+    /* 大見出し：話題の変わり目が分かるように、線を太く、文字を大きくする（画面だけ） */
+    @media screen {
+      .sec { border-top:2.5px solid #3f454d; margin-top:56px; padding-top:16px; } .sec h2, .sec .card-title { font-size:22px; font-weight:900; line-height:1.45; margin-bottom:8px; }
+      .rows > div { border-top-color:#bfc4cb; }
+    }
+    @media screen and (max-width:640px) { .sec { margin-top:44px; padding-top:13px; } .sec h2, .sec .card-title { font-size:19px; margin-bottom:6px; } }
   </style>
 </head>
 <body>

@@ -142,6 +142,12 @@
       }
       @media print { .res-bar, .lane, .kaikei .face, .calc4 li, .face.gz { border:1px solid #9aa0a8; box-shadow:none; } .ln .b { -webkit-print-color-adjust:exact; print-color-adjust:exact; } .ln .b.tk { box-shadow:inset 0 0 0 1.5px #1d1d1d; }
         .lanes-fig, .kaikei, .wr, #c-futan .tbl-wrap, #c-kougaku,  .calc4, .res { break-inside:avoid; } .lanes { gap:8px; } .lane { padding:8px 10px; } .ls li { min-height:0; padding:5px 0; } }
+      /* 大見出し：話題の変わり目が分かるように、線を太く、文字を大きくする（画面だけ） */
+      @media screen {
+        .sec { border-top:2.5px solid #3f454d; margin-top:56px; padding-top:16px; } .sec h2, .sec .card-title { font-size:22px; font-weight:900; line-height:1.45; margin-bottom:8px; }
+        .rows > div { border-top-color:#bfc4cb; }
+      }
+      @media screen and (max-width:640px) { .sec { margin-top:44px; padding-top:13px; } .sec h2, .sec .card-title { font-size:19px; margin-bottom:6px; } }
     </style>
   </head>
   <body class="fee-page">
