@@ -408,7 +408,7 @@
       <div class="wrap">
         <div class="sec-head"><p class="sec-en">UPDATES</p><h2 class="sec-ja">更新情報</h2></div>
         <div class="updates">
-          <a class="u-row" href="サイトの使い方.html"><span class="u-date">12/25</span><span class="u-title">検索・お気に入り・しおりの使い方を、画面の画像付きでまとめました。</span></a>
+          <div class="u-row"><span class="u-date">12/25</span><span class="u-title"><a href="サイトの使い方.html">検索・お気に入り・しおりの使い方を、画面の画像付きでまとめました。</a><br><a href="ツール/漢方薬_投薬前の早見表.html">漢方の早見表に、画像付きの使い方を追加しました。</a></span></div>
           <a class="u-row" href="ナレッジ/OTC類似薬_対象の薬と料金がかからない場合.html#c-hanni"><span class="u-date">12/25</span><span class="u-title">OTC類似薬のページを見やすくし、料金がかからない場合の一覧表と判断の流れ図を追加しました。</span></a>
           <a class="u-row" href="ナレッジ/OTC類似薬_処方箋と窓口対応.html"><span class="u-date">12/23</span><span class="u-title">OTC類似薬の5ページの見た目を刷新し、処方箋の図や計算例で確認できるようにしました。</span></a>
           <div class="u-row"><span class="u-date">12/23</span><span class="u-title"><a href="改定資料/選定療養_概要2026.html">選定療養</a>・<a href="加算まとめ/服薬管理指導料.html">服薬管理指導料</a>・<a href="加算まとめ/調剤時残薬調整加算.html">調剤時残薬調整加算</a>のページを刷新し、図や表で確認しやすくしました。</span></div>
@@ -484,8 +484,10 @@
             var hu = document.getElementById("hu");
             hu.querySelector(".hu-date").textContent = m[0];
             var t = hu.querySelector(".hu-title");
-            t.href = first.getAttribute("href");
-            t.textContent = first.querySelector(".u-title").textContent;
+            // 1行に2つの更新を <br> で並べたときは、1つ目だけを出す
+            var fa = first.matches("a") ? first : first.querySelector("a");
+            t.href = fa.getAttribute("href");
+            t.textContent = (first.querySelector(".u-title br") ? fa : first.querySelector(".u-title")).textContent;
             hu.hidden = false;
           }
         }
