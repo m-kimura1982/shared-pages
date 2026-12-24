@@ -193,6 +193,17 @@
       .search-wrap, .finder, .pick { display:none; }
       .card { break-inside:avoid; }
     }
+
+    /* ===== 使い方（押すと開く画像付きの説明）===== */
+    .howto summary > span { flex:1; min-width:0; }
+    .hw-sub { font-weight:400; font-size:var(--text-xs,13px); color:var(--txt-3,#5e6470); margin-left:12px; }
+    .hw-figs { display:grid; grid-template-columns:1fr 1fr; gap:28px 22px; align-items:start; }
+    .hw-t { font-weight:900; margin-bottom:8px; }
+    .hw-figs img { display:block; width:100%; height:auto; border-radius:12px; box-shadow:0 0 2px rgba(25,35,50,.16), 0 2px 7px rgba(25,35,50,.15); }
+    .hw-figs figcaption { position:relative; margin-top:9px; padding-left:31px; font-size:var(--text-sm,15px); line-height:1.7; }
+    .hw-figs figcaption b { position:absolute; left:0; top:1px; width:22px; height:22px; line-height:22px; text-align:center; font-size:13px; background:#1d1d1d; color:#fff; border-radius:4px; }
+    @media (max-width:640px) { .hw-figs { grid-template-columns:1fr; } .hw-sub { display:block; margin-left:0; line-height:1.5; } }
+    @media print { .howto { display:none; } }
   </style>
 </head>
 <body>
@@ -202,6 +213,19 @@
   <div class="page-title">
     <h1>漢方薬 投薬前の早見表</h1>
   </div>
+
+  <!-- 使い方：普段は1行。画像は node tools-internal/build-tsukaikata-shots.mjs 漢方 で撮り直す -->
+  <details class="fold howto" data-toc="skip">
+    <summary><span>使い方<span class="hw-sub">検索・甘草の合計・生薬の比較と働き</span></span></summary>
+    <div class="fold-body">
+      <div class="hw-figs">
+        <figure><div class="hw-t">症状や番号で探す</div><img src="../images（レセコン画像など）/漢方の早見表の使い方/検索.png" alt="「不眠」で検索し、当てはまる場面が表示された画面" loading="lazy"><figcaption><b>A</b>症状・処方名・ツムラの番号・診療科を入力します。「不眠　冷え」のように空白で区切ると、両方に当てはまる品目に絞れます。</figcaption><figcaption><b>B</b>当てはまる場面が表示されます。品目を押すと、場面ごとの伝え方を確認できます。</figcaption></figure>
+        <figure><div class="hw-t">甘草の量を合計する</div><img src="../images（レセコン画像など）/漢方の早見表の使い方/甘草の合計.png" alt="抑肝散と芍薬甘草湯の甘草を合計した画面" loading="lazy"><figcaption><b>A</b>品目を1つずつ開いて、「甘草の合計に加える」を押します。押したボタンは「合計から除く」に変わり、もう一度押すと除けます。甘草を含まない品目には、このボタンは出ません。</figcaption><figcaption><b>B</b>合計と内訳が画面の上に表示されます。「注意を開く」で、確認する症状も表示されます。</figcaption></figure>
+        <figure><div class="hw-t">似た処方と生薬を比べる</div><img src="../images（レセコン画像など）/漢方の早見表の使い方/比べる.png" alt="抑肝散と抑肝散加陳皮半夏の生薬を並べた画面" loading="lazy"><figcaption><b>A</b>品目を開き、「構成生薬を比べる」に相手の処方名か番号を入力して、候補から選びます。</figcaption><figcaption><b>B</b>両方に含まれる生薬と、片方だけの生薬に分けて表示されます。</figcaption></figure>
+        <figure><div class="hw-t">生薬の働きを確認する</div><img src="../images（レセコン画像など）/漢方の早見表の使い方/生薬の働き.png" alt="釣藤鈎を押して、おもな働きを表示した画面" loading="lazy"><figcaption><b>A</b>品目を開き、「構成生薬と役割」の表で生薬名を押します。</figcaption><figcaption><b>B</b>その生薬の、ほかのおもな働きが表示されます。</figcaption></figure>
+      </div>
+    </div>
+  </details>
 
   <div class="search-wrap">
     <input id="q" class="search-input" type="search" placeholder="例）抑肝散　54　不眠　精神科" autocomplete="off" />
