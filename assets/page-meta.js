@@ -7,13 +7,13 @@ window.__pageMeta = {
     "lastUpdated": "2026-10-29"
   },
   "index.html": {
-    "lastUpdated": "2026-12-23"
+    "lastUpdated": "2026-12-25"
   },
   "tools.html": {
     "lastUpdated": "2026-12-07"
   },
   "updates.html": {
-    "lastUpdated": "2026-12-23"
+    "lastUpdated": "2026-12-25"
   },
   "加算まとめ.html": {
     "lastUpdated": "2026-12-10"
@@ -426,7 +426,7 @@ window.__pageMeta = {
     "newUntil": "2026-08-13"
   },
   "ナレッジ/OTC類似薬_特別の料金の計算.html": {
-    "lastUpdated": "2026-12-23"
+    "lastUpdated": "2026-12-25"
   },
   "ナレッジ/基礎的医薬品追加リストR8_4.html": {
     "lastUpdated": "2026-04-19"
@@ -439,14 +439,14 @@ window.__pageMeta = {
     "newUntil": "2026-11-30"
   },
   "ナレッジ/OTC類似薬_これまでの動き.html": {
-    "lastUpdated": "2026-12-23"
+    "lastUpdated": "2026-12-25"
   },
   "ナレッジ/OTC類似薬の一部保険外療養.html": {
-    "lastUpdated": "2026-12-23",
+    "lastUpdated": "2026-12-25",
     "newUntil": "2026-10-08"
   },
   "ナレッジ/OTC類似薬_処方箋と窓口対応.html": {
-    "lastUpdated": "2026-12-23"
+    "lastUpdated": "2026-12-25"
   },
   "ナレッジ/薬局の麻薬管理.html": {
     "lastUpdated": "2026-12-14",
@@ -461,7 +461,7 @@ window.__pageMeta = {
     "newUntil": "2026-08-06"
   },
   "ナレッジ/OTC類似薬_対象の薬と料金がかからない場合.html": {
-    "lastUpdated": "2026-12-23"
+    "lastUpdated": "2026-12-25"
   },
   "ナレッジ/OTC医薬品の区分と販売ルール.html": {
     "lastUpdated": "2026-12-03",
