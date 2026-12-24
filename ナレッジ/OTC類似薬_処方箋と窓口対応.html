@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex,nofollow,noarchive" />
     <title>OTC類似薬：処方箋と窓口対応｜実務ナレッジ集</title>
-    <meta name="search-keywords" content="OTC類似薬,一部保険外療養,特別の料金,4分の1,処方箋様式,一部保険外療養欄,変更不可,患者希望,空欄,疑義照会,旧様式,リフィル,分割調剤,電子処方箋,処方内容（控え）,類似薬 外,薬品補足区分,長期収載品,選定療養,（類）,領収書,明細書,レセプト,掲示義務,ヒルドイド,リンデロン,タリオン,ロキソニン" />
+    <meta name="search-keywords" content="OTC類似薬,一部保険外療養,特別の料金,別途の負担,4分の1,処方箋様式,一部保険外療養欄,変更不可,患者希望,空欄,疑義照会,旧様式,リフィル,分割調剤,電子処方箋,処方内容（控え）,類似薬 外,薬品補足区分,長期収載品,選定療養,（類）,領収書,明細書,レセプト,掲示義務,ヒルドイド,リンデロン,タリオン,ロキソニン" />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="../assets/fold.css" />
     <link rel="stylesheet" href="../assets/otc-ruiji.css" />
@@ -33,12 +33,14 @@
       .trace .d b { display:block; line-height:1.5; } .trace .d span { font-size:var(--text-xs); color:var(--txt-2); } .trace .k { font-size:var(--text-sm); }
       .trace .fee { display:inline-block; white-space:nowrap; font-size:var(--text-sm); }
       .tcalc { display:grid; grid-template-columns:1fr 1fr; gap:14px; align-items:start; }
-      .tcalc > div { background:var(--fig-tokubetsu-bg); border-radius:14px; padding:12px 16px 13px; }
+      .flow li.end.off .a { background:var(--fig-gray-bg); } @media print { .flow li.end.off .a { border:1px solid #9aa0a8; } .flow .a.on { border:1.8px solid #1d1d1d; } }
+      .rei { display:flex; gap:12px; align-items:flex-start; margin-top:8px; } .rei .fuda { font-size:var(--text-xs); font-weight:700; white-space:nowrap; margin-top:3px; }
+      .tcalc > div { background:var(--white); box-shadow:var(--lift); border-radius:14px; padding:12px 16px 13px; }
       .tcalc .h { font-weight:900; margin-bottom:5px; } .tcalc .h small { font-weight:500; font-size:var(--text-xs); color:var(--txt-2); margin-left:9px; }
       .tcalc .l { display:flex; justify-content:space-between; gap:12px; align-items:baseline; padding:4px 0; font-size:var(--text-sm); } .tcalc .l b { white-space:nowrap; }
       .tcalc .sum { border-top:1px solid var(--rule); margin-top:4px; padding-top:6px; font-weight:700; } .tcalc .sum b { font-size:21px; font-weight:900; }
       @media screen and (max-width:640px) { .trace > div { grid-template-columns:24px minmax(0,1fr) auto; gap:2px 10px; } .trace .rx-tag { grid-row:1 / 3; align-self:start; } .trace .d { grid-column:2 / 4; } .trace .k { grid-column:2; } .tcalc { grid-template-columns:1fr; gap:10px; } }
-      @media print { .toosu-rx { margin-top:4px; } .toosu-rx .rx-sheet { display:none; } #c-toosu { break-before:page; margin-top:0; border-top:none; padding-top:0; } .trace > div { padding:2px 0; } #c-toosu h3 { margin-top:10px; } #c-sentei { break-before:page; margin-top:0; border-top:none; padding-top:0; } #c-kaikei { margin-top:16px; padding-top:12px; } #c-sentei td { padding-top:4px; padding-bottom:4px; } #c-kaikei .rows > div { padding:3px 0; } #c-toosu .rows > div { padding:4px 0; } .tcalc .l { padding:1px 0; } .tcalc > div { padding:8px 14px; } .trace, .tcalc { break-inside:avoid; } .tcalc > div { border:1px solid #9aa0a8; -webkit-print-color-adjust:exact; print-color-adjust:exact; } }
+      @media print { .toosu-rx { margin-top:4px; } .toosu-rx .rx-sheet { display:none; } #c-toosu { break-before:page; margin-top:0; border-top:none; padding-top:0; } .trace > div { padding:2px 0; } #c-toosu h3 { margin-top:10px; } #c-sentei { break-before:page; margin-top:0; border-top:none; padding-top:0; } #c-kaikei { break-before:page; margin-top:0; border-top:none; padding-top:0; } #c-sentei td { padding-top:4px; padding-bottom:4px; } #c-kaikei .rows > div { padding:3px 0; } #c-toosu .rows > div { padding:4px 0; } .tcalc .l { padding:1px 0; } .tcalc > div { padding:8px 14px; } .trace, .tcalc { break-inside:avoid; } .tcalc > div { box-shadow:none; border:1px solid #9aa0a8; -webkit-print-color-adjust:exact; print-color-adjust:exact; } }
       /* 空欄のとき：処方欄の切り抜きと、2つの扱い */
       .kuuran { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:26px; margin-top:14px; align-items:start; }
       @media screen and (max-width:760px) { .kuuran { grid-template-columns:minmax(0,1fr); gap:14px; } }
@@ -96,7 +98,7 @@
             </div>
             <div class="rx-pt">
               <div class="hd"><span class="rx-tag">B</span><span class="fee on">差額の2分の1</span></div>
-              <p><b>「―」で、患者希望が「×」</b>。先発品と後発品の差額にかかる、選定療養の料金。<span class="marker">「―」でも、選定療養の料金がかかることはある</span></p>
+              <p><b>「―」で、患者希望が「×」</b>。先発品と後発品の差額にかかる、選定療養の料金。<span class="marker">「―」でも</span>、選定療養の料金がかかることはある</p>
             </div>
             <div class="rx-pt">
               <div class="hd"><span class="rx-tag">C</span><span class="fee">料金なし</span></div>
@@ -178,7 +180,7 @@
 
       <section class="sec" id="c-kyuyoshiki" data-rev="2026-09-30">
         <h2>旧様式の処方箋が来たとき<span class="rev-chip">9/30</span></h2>
-        <div>旧様式の処方箋も、当分の間、手書き等で修正して使用できる。「一部保険外療養」の欄がないので、<span class="marker">薬品名の近くに○か―が書き添えられる</span>。</div>
+        <div>旧様式の処方箋も、当分の間、手書き等で修正して使用できる。「一部保険外療養」の欄がないので、<span class="marker">薬品名の近く</span>に○か―が書き添えられる。</div>
         <div class="rx">
           <div class="rx-l">
             <div class="rx-sheet">
@@ -215,7 +217,18 @@
       <section class="sec" id="c-sentei">
         <h2>長期収載品の選定療養との関係</h2>
         <div>1つの薬が一部保険外療養と選定療養の両方に該当するときは<span class="marker">一部保険外療養が優先され</span>、選定療養の特別の料金はかからない。</div>
-        <div class="tbl-wrap" style="margin-top:14px">
+        <h3>OTC類似薬でもある長期収載品の、料金の決まり方</h3>
+        <ol class="flow">
+          <li><div class="q"><b>「一部保険外療養」欄が「○」か</b></div><div class="yes">はい<svg class="ar" viewBox="0 0 40 16" aria-hidden="true"><path d="M1 8H37M30 2l7 6-7 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></div><div class="a on"><b>一部保険外療養の料金</b><span>薬剤費の4分の1。選定療養の料金はかからない</span></div><div class="no"><svg class="ar" viewBox="0 0 16 30" aria-hidden="true"><path d="M8 1V27M2 20l6 7 6-7" fill="none" stroke="currentColor" stroke-width="2"/></svg>いいえ（「―」）</div></li>
+          <li><div class="q"><b>「変更不可」に「×」か「✓」があるか</b><span>医療上の必要があると処方医が判断したもの</span></div><div class="yes">はい<svg class="ar" viewBox="0 0 40 16" aria-hidden="true"><path d="M1 8H37M30 2l7 6-7 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></div><div class="a"><b>どちらの料金もかからない</b></div><div class="no"><svg class="ar" viewBox="0 0 16 30" aria-hidden="true"><path d="M8 1V27M2 20l6 7 6-7" fill="none" stroke="currentColor" stroke-width="2"/></svg>いいえ</div></li>
+          <li><div class="q"><b>「患者希望」に「×」か「✓」があるか</b></div><div class="yes">はい<svg class="ar" viewBox="0 0 40 16" aria-hidden="true"><path d="M1 8H37M30 2l7 6-7 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></div><div class="a on"><b>選定療養の料金</b><span>先発品と後発品の差額の2分の1</span></div><div class="no"><svg class="ar" viewBox="0 0 16 30" aria-hidden="true"><path d="M8 1V27M2 20l6 7 6-7" fill="none" stroke="currentColor" stroke-width="2"/></svg>いいえ</div></li>
+          <li><div class="q"><b>患者が薬局で先発品を希望したか</b></div><div class="yes">はい<svg class="ar" viewBox="0 0 40 16" aria-hidden="true"><path d="M1 8H37M30 2l7 6-7 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></div><div class="a on"><b>選定療養の料金</b><span>先発品と後発品の差額の2分の1</span></div><div class="no"><svg class="ar" viewBox="0 0 16 30" aria-hidden="true"><path d="M8 1V27M2 20l6 7 6-7" fill="none" stroke="currentColor" stroke-width="2"/></svg>いいえ</div></li>
+          <li class="end off"><div class="a"><b>後発医薬品に変更し、どちらの料金もかからない</b></div></li>
+        </ol>
+        <div style="margin-top:12px"><b>生活保護の患者</b>には、選定療養の料金もかからない。医療上の必要がなく、後発医薬品を提供できるときは、先発品を希望しても後発医薬品を調剤する。</div>
+        <div class="note-xs" style="margin-top:8px">「一部保険外療養」欄が空欄なら<a href="#c-kuuran">空欄のとき</a>。後発医薬品の在庫がないときなど、薬局で選定療養の対象外と判断する場合は<a href="../チェックリスト/選定療養_実務チェックリスト.html">選定療養 算定チェックリスト</a>。</div>
+        <h3>2つの制度の違い</h3>
+        <div class="tbl-wrap">
             <table>
               <thead><tr><th></th><th>長期収載品の選定療養</th><th>OTC類似薬の一部保険外療養</th></tr></thead>
               <tbody>
@@ -232,7 +245,7 @@
                 <tr>
                   <td class="k">何で決まるか</td>
                   <td>銘柄<br /><span class="note-xs">先発品を選んだかどうか</span></td>
-                  <td class="new"><span class="marker">成分と投与経路</span><br /><span class="note-xs">一日最大用量も含めて国が決めた薬</span></td>
+                  <td class="new"><b>成分と投与経路</b><br /><span class="note-xs">一日最大用量も含めて国が決めた薬</span></td>
                 </tr>
                 <tr>
                   <td class="k">金額</td>
@@ -247,7 +260,7 @@
               </tbody>
             </table>
         </div>
-        <div style="margin-top:14px">選定療養は銘柄で決まるので、後発医薬品に変更すれば料金はかからなくなる。一部保険外療養は成分と投与経路で決まるので、<span class="marker">後発医薬品に変更しても料金はかかる</span>。</div>
+        <div style="margin-top:14px">選定療養は銘柄で決まるので、後発医薬品に変更すれば料金はかからなくなる。一部保険外療養は成分と投与経路で決まるので、<span class="marker">後発医薬品に変更しても</span>料金はかかる。</div>
         <div style="margin-top:14px">
           <details class="fold-in" data-rev="2026-09-30">
             <summary>OTC類似薬でもある長期収載品（48品目）</summary>
@@ -294,9 +307,10 @@
       <section class="sec side" id="c-kaikei" data-rev="2026-09-30">
         <h2>会計・レセプト<span class="rev-chip">9/30</span></h2>
         <div class="rows">
+          <div><span class="t">患者への説明</span><span>「○」の薬で特別の料金を受け取るときは、OTC医薬品との代替性が特に高い薬なので薬剤費の4分の1が特別の料金になることを、患者に説明することが適当とされている。厚生労働省の<a href="OTC類似薬の一部保険外療養.html#c-shiryo">患者向けのチラシ</a>には、この料金で医療機関や薬局の収入は増えないことも記載されている。チラシでは、特別の料金が<b>「別途の負担」</b>と呼ばれている</span></div>
           <div><span class="t">領収書</span><span>一部保険外療養の特別の料金は、保険の一部負担金とは分けて表示される。選定療養の料金もあるときは、領収書か明細書で別々に記載される</span></div>
           <div><span class="t">明細書</span><span>一部保険外療養の料金がかかる薬の名前に<b>「（類）」</b>が付き、最後に「一部保険外療養　〇〇円」の行が記載される</span></div>
-          <div><span class="t">レセプト</span><span>一部保険外療養の料金がかかる薬は、薬品名の後に<b>「（類）」</b>が付き、点数は「保険外併用療養費の算出に用いる価格」で計算される。料金がかからない理由は処方した医療機関のレセプトに記載され、薬局のレセプトには記載されない</span></div>
+          <div><span class="t">レセプト</span><span>一部保険外療養の料金がかかる薬は、薬品名の後に<b>「（類）」</b>が付き、点数は「保険外併用療養費の算出に用いる価格」で計算される。料金がかからない理由は処方した医療機関のレセプトに記載され、薬局のレセプトには記載されない<span class="rei"><b class="fuda">記載例</b><span>●●●錠<b>（類）</b>　1錠<br>△△△錠　1錠　17×5</span></span></span></div>
           <div><span class="t">掲示</span><span>一部保険外療養について、薬局内・ウェブサイトへの掲示は不要。どの薬局でも内容も金額も同じため、選定療養のような内容と費用の掲示の義務はない</span></div>
         </div>
       </section>
@@ -321,14 +335,14 @@
         <h3><span class="stp">2</span>特別の料金を計算する</h3>
         <div class="tcalc">
           <div>
-            <div class="h">一部保険外療養<small>AとDは合算してから丸める</small></div>
+            <div class="h"><span class="fuda on">一部保険外療養</span><small>AとDは合算してから丸める</small></div>
             <div class="l"><span>A　2.63円 × 10錠</span><b>26.3円</b></div>
             <div class="l"><span>D　1.58円 × 42錠</span><b>66.36円</b></div>
             <div class="l"><span>合算</span><b>92.66円</b></div>
             <div class="l sum"><span>10円単位に丸める</span><b>90円</b></div>
           </div>
           <div>
-            <div class="h">選定療養<small>丸めてから消費税を加える</small></div>
+            <div class="h"><span class="fuda on">選定療養</span><small>丸めてから消費税を加える</small></div>
             <div class="l"><span>B　5.70円 × 50g</span><b>285円</b></div>
             <div class="l"><span>10円単位に丸める</span><b>290円</b></div>
             <div class="l sum"><span>消費税を加える（× 1.1）</span><b>319円</b></div>

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex,nofollow,noarchive" />
     <title>OTC類似薬：特別の料金の計算｜実務ナレッジ集</title>
-    <meta name="search-keywords" content="OTC類似薬,一部保険外療養,特別の料金,4分の1,投薬全量,10円,四捨五入,端数,保険外併用療養費の算出に用いる価格,自己負担,1割,2割,3割,消費税,非課税,税制改正要望,長期収載品,選定療養,計算方法,窓口で払う額,ロキソニン,マグミット,アレグラ,ヒルドイド" />
+    <meta name="search-keywords" content="OTC類似薬,一部保険外療養,特別の料金,別途の負担,4分の1,投薬全量,10円,四捨五入,端数,保険外併用療養費の算出に用いる価格,自己負担,1割,2割,3割,消費税,非課税,税制改正要望,長期収載品,選定療養,計算方法,窓口で払う額,ロキソニン,マグミット,アレグラ,ヒルドイド" />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="../assets/fold.css" />
     <link rel="stylesheet" href="../assets/otc-ruiji.css" />
@@ -117,6 +117,9 @@
       .folds .sub-title::before { display:none; }
       .num { font-weight:900; font-size:22px; white-space:nowrap; } .num small { font-size:var(--text-xs); font-weight:700; margin-left:2px; }
       td.num, th.num { font-size:inherit; } td.num { font-weight:500; } td.new.num { font-weight:900; }
+      .siki { background:var(--white); box-shadow:var(--lift); border-radius:14px; padding:12px 16px; margin:12px 0 18px; display:flex; flex-wrap:wrap; align-items:center; gap:4px 14px; } .siki > b { font-size:19px; font-weight:900; } .siki > span:last-child { font-size:var(--text-sm); }
+      .lane.tk, .lane.hk { background:var(--white); box-shadow:var(--lift); } .kaikei .face { background:var(--white); box-shadow:var(--lift); }
+      .kaikei .face .h { display:table; margin-bottom:3px; border-radius:5px; padding:1px 10px; margin-left:-3px; background:var(--fig-gray-bg); } .kaikei .face.on .h { background:var(--fig-tokubetsu-bg); }
       .kaikei { margin-top:14px; display:grid; gap:8px; }
       .kr { display:grid; grid-template-columns:minmax(0,1fr) 74px 96px; align-items:center; }
       .kr .to2 { text-align:center; font-size:var(--text-xs); font-weight:700; } .kr .to2::after { content:"→"; display:block; font-size:18px; line-height:1; }
@@ -140,7 +143,7 @@
         .wr { grid-template-columns:1fr auto; gap:4px 10px; } .wb { grid-column:1 / -1; grid-row:2; }
         .calc4 { grid-template-columns:1fr; gap:22px; } .calc4 li + li::before { content:"↓"; left:22px; top:-12px; }
       }
-      @media print { .res-bar, .lane, .kaikei .face, .calc4 li, .face.gz { border:1px solid #9aa0a8; box-shadow:none; } .ln .b { -webkit-print-color-adjust:exact; print-color-adjust:exact; } .ln .b.tk { box-shadow:inset 0 0 0 1.5px #1d1d1d; }
+      @media print { .siki, .res-bar, .lane.tk, .lane.hk, .kaikei .face, .calc4 li, .face.gz { border:1px solid #9aa0a8; box-shadow:none; } .ln .b { -webkit-print-color-adjust:exact; print-color-adjust:exact; } .ln .b.tk { box-shadow:inset 0 0 0 1.5px #1d1d1d; }
         .lanes-fig, .kaikei, .wr, #c-futan .tbl-wrap, #c-kougaku,  .calc4, .res { break-inside:avoid; } .lanes { gap:8px; } .lane { padding:8px 10px; } .ls li { min-height:0; padding:5px 0; } }
       /* 大見出し：話題の変わり目が分かるように、線を太く、文字を大きくする（画面だけ） */
       @media screen {
@@ -172,12 +175,13 @@
 
       <section class="sec" id="c-kingaku" style="margin-top:22px">
         <h2>金額の出し方</h2>
-        <div>対象の薬の薬剤費を<b>「特別の料金」と「保険対象分」の2つに分けて</b>計算する。<span class="marker">特別の料金だけは点数にしない</span>。どちらの単価も、<a href="OTC類似薬_対象の薬と料金がかからない場合.html#c-seibun">対象医薬品リスト</a>に品目ごとに記載されている。</div>
+        <div>対象の薬の薬剤費を<b>「特別の料金」と「保険対象分」の2つに分けて</b>計算する。特別の料金だけは<span class="marker">点数にしない</span>。どちらの単価も、<a href="OTC類似薬_対象の薬と料金がかからない場合.html#c-seibun">対象医薬品リスト</a>に品目ごとに記載されている。厚生労働省の患者向けの資料では、特別の料金が<b>「別途の負担」</b>と呼ばれている。</div>
+        <div class="siki"><span class="fuda on">特別の料金</span><b>薬価の4分の1 × 投薬全量</b><span>処方箋ごとに合算して、10円単位に丸める（10円未満は10円）</span></div>
         <div style="margin-top:14px"><figure class="lanes-fig">
             <figcaption class="lanes-cap">例）<b>ロキソニン錠60mg</b>　1回1錠・1日3回・7日分　3割負担<span class="lanes-yk">薬価 10.80円</span></figcaption>
             <div class="lanes">
               <div class="lane tk">
-                <div class="lane-h">特別の料金<span class="lane-tag">点数にしない</span></div>
+                <div class="lane-h"><span class="fuda on">特別の料金</span><span class="lane-tag">点数にしない</span></div>
                 <ol class="ls">
                   <li><span class="ls-t">単価を確認する</span><span class="ls-v">リストの「対象医薬品の価格の4分の1」</span><span class="ls-n">2.70<small>円</small></span></li>
                   <li><span class="ls-t">投薬全量を掛ける</span><span class="ls-v">1回量 × 回数 × 日数</span><span class="ls-n">× 21錠 ＝ 56.7<small>円</small></span></li>
@@ -186,7 +190,7 @@
                 </ol>
               </div>
               <div class="lane hk">
-                <div class="lane-h">保険対象分<span class="lane-tag">薬剤料と同じく点数にする</span></div>
+                <div class="lane-h"><span class="fuda">保険対象分</span><span class="lane-tag">薬剤料と同じく点数にする</span></div>
                 <ol class="ls">
                   <li><span class="ls-t">単価を確認する</span><span class="ls-v">リストの「保険外併用療養費の算出に用いる価格」</span><span class="ls-n">8.10<small>円</small></span></li>
                   <li><span class="ls-t">1日量を掛ける</span><span class="ls-v">1回量 × 回数</span><span class="ls-n">× 3錠 ＝ 24.3<small>円</small></span></li>
@@ -360,7 +364,7 @@
           <div class="wari">
             <div class="wr"><div class="wl">3割負担</div><div class="wb"><div class="ln"><span class="b" style="width:calc(var(--k) * 30%)"></span><b>30%</b><small>見直し前</small></div><div class="ln"><span class="b" style="width:calc(var(--k) * 22.5%)"></span><span class="b tk" style="width:calc(var(--k) * 25%)"></span><b>47.5%</b><small>見直し後</small></div></div><div class="wx">約1.6倍</div></div>
             <div class="wr"><div class="wl">2割負担</div><div class="wb"><div class="ln"><span class="b" style="width:calc(var(--k) * 20%)"></span><b>20%</b><small>見直し前</small></div><div class="ln"><span class="b" style="width:calc(var(--k) * 15%)"></span><span class="b tk" style="width:calc(var(--k) * 25%)"></span><b>40%</b><small>見直し後</small></div></div><div class="wx">2倍</div></div>
-            <div class="wr"><div class="wl">1割負担</div><div class="wb"><div class="ln"><span class="b" style="width:calc(var(--k) * 10%)"></span><b>10%</b><small>見直し前</small></div><div class="ln"><span class="b" style="width:calc(var(--k) * 7.5%)"></span><span class="b tk" style="width:calc(var(--k) * 25%)"></span><b>32.5%</b><small>見直し後</small></div></div><div class="wx"><span class="marker">3.25倍</span></div></div>
+            <div class="wr"><div class="wl">1割負担</div><div class="wb"><div class="ln"><span class="b" style="width:calc(var(--k) * 10%)"></span><b>10%</b><small>見直し前</small></div><div class="ln"><span class="b" style="width:calc(var(--k) * 7.5%)"></span><span class="b tk" style="width:calc(var(--k) * 25%)"></span><b>32.5%</b><small>見直し後</small></div></div><div class="wx">3.25倍</div></div>
           </div>
           <div class="legend"><div><i style="background:var(--bar)"></i>保険の自己負担</div><div><i style="background:var(--fig-tokubetsu-bg)"></i>特別の料金</div></div>
           <div style="margin-top:10px">特別の料金は負担割合に関係なく同じ額なので、<b>負担割合の小さい人ほど、増え方が大きい</b>。割合と倍率は概算で、実際の金額は端数の扱いで前後する。</div>
@@ -383,7 +387,7 @@
 
         <div id="c-kougaku">
           <h3>高額療養費との関係</h3>
-          <div><span class="marker">一部保険外療養の特別の料金は、高額療養費の計算に入らない</span>。上限額と比べるのは保険の自己負担だけで、上限額に達している月でも、特別の料金は別にかかる。</div>
+          <div>一部保険外療養の特別の料金は、高額療養費の計算に<span class="marker">入らない</span>。上限額と比べるのは保険の自己負担だけで、上限額に達している月でも、特別の料金は別にかかる。</div>
           
         </div>
 
@@ -398,7 +402,7 @@
 
       <section class="sec" id="c-sentei-keisan">
         <h2>長期収載品の選定療養の計算<span class="qual">2027年3月から</span></h2>
-        <div>一部保険外療養の施行に合わせて、長期収載品の選定療養の特別の料金も<span class="marker">点数に換算せず、先発品と後発品の差額の2分の1に投薬全量を掛けて計算する</span>。料金の割合（2分の1）はそのままで、計算方法だけが変わる。そのため、同じ処方でも金額が変わることがある。</div>
+        <div>一部保険外療養の施行に合わせて、長期収載品の選定療養の特別の料金も<span class="marker">点数に換算せず</span>、先発品と後発品の差額の2分の1に<b>投薬全量</b>を掛けて計算する。料金の割合（2分の1）はそのままで、計算方法だけが変わる。そのため、同じ処方でも金額が変わることがある。</div>
         <h3>計算の順<span class="qual">例）差額の2分の1が25.35円の錠剤を1日2錠・30日分</span></h3>
         <ol class="calc4">
           <li><span>投薬全量を掛ける</span><b>1,521円</b><small>25.35円 × 60錠</small></li>

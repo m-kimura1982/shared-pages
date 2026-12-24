@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex,nofollow,noarchive" />
     <title>OTC類似薬：対象の薬と、料金がかからない場合｜実務ナレッジ集</title>
-    <meta name="search-keywords" content="OTC類似薬,一部保険外療養,特別の料金,4分の1,77成分,1042品目,対象医薬品リスト,効能・効果,傷病名,ヒルドイド,ロキソニン,ムコダイン,タリオン,フェキソフェナジン,白色ワセリン,オリブ油,基剤,在宅患者,施設入所者,悪性リンパ腫,白血病,がん疑い,指定難病,受給者証,臨床調査個人票,公費,生活保護,入院,処置,14日,抜歯,歯科,骨折,捻挫,長期使用,50週,頓服,プロアクティブ療法,湿布,保湿剤,経過措置,JAK阻害薬,生物学的製剤,妊婦,授乳婦,月経困難症" />
+    <meta name="search-keywords" content="OTC類似薬,一部保険外療養,特別の料金,別途の負担,4分の1,77成分,1042品目,対象医薬品リスト,効能・効果,傷病名,ヒルドイド,ロキソニン,ムコダイン,タリオン,フェキソフェナジン,白色ワセリン,オリブ油,基剤,在宅患者,施設入所者,悪性リンパ腫,白血病,がん疑い,指定難病,受給者証,臨床調査個人票,公費,生活保護,入院,処置,14日,抜歯,歯科,骨折,捻挫,長期使用,50週,頓服,プロアクティブ療法,湿布,保湿剤,経過措置,JAK阻害薬,生物学的製剤,妊婦,授乳婦,月経困難症" />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="../assets/fold.css" />
     <link rel="stylesheet" href="../assets/otc-ruiji.css" />
@@ -34,28 +34,40 @@
       .split .drug { background:var(--white); box-shadow:var(--lift); border-radius:14px; padding:12px 16px; align-self:center; font-weight:900; line-height:1.5; }
       .split .drug small { display:block; font-weight:500; font-size:var(--text-xs); color:var(--txt-2); }
       .split .br { width:34px; height:100%; color:var(--rule); }
-      .split .to { display:grid; grid-template-rows:1fr 1fr; gap:8px; }
+      .split .to { display:grid; grid-template-rows:1fr 1fr; gap:12px; }
       .face { border-radius:14px; padding:11px 16px 12px; font-size:var(--text-sm); line-height:1.75; }
-      .face.off { background:var(--fig-gray-bg); }
-      .face.on { background:var(--fig-tokubetsu-bg); }
-      .face .h { display:block; font-weight:900; font-size:var(--text-md); }
+      /* 面は白、色は見出しの札だけ（2026-12-25 オレンジの面積が大きく見づらかったため） */
+      .face { background:var(--white); box-shadow:var(--lift); }
+      .face .h { display:table; font-weight:900; font-size:var(--text-md); background:var(--fig-gray-bg); border-radius:5px; padding:0 10px; margin:0 0 5px -3px; }
+      .face.on .h { background:var(--fig-tokubetsu-bg); }
       .face .h small { font-weight:500; font-size:var(--text-xs); color:var(--txt-2); margin-left:8px; }
       .face ul { list-style:none; margin-top:3px; }
       .face li { padding-left:1em; text-indent:-1em; margin-top:3px; }
       .face li::before { content:"・"; }
-      /* 分類の早見：押すと下の説明へ */
-      .idx { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; margin-top:14px; }
-      .idx a { background:var(--white); box-shadow:var(--lift); border-radius:14px; padding:10px 13px 11px; text-decoration:none; color:var(--ink); }
-      .idx a:hover { background:#f2f7fc; }
-      .idx b { display:block; color:var(--blue); font-size:var(--text-sm); }
-      .idx span { display:block; font-size:var(--text-xs); line-height:1.6; color:var(--ink); }
+      /* 項目ごとの一覧。項目名を押すと下の説明へ（厚労省の判定早見表の並べ方を参考にした） */
+      .hanni { margin-top:14px; } .hanni table { table-layout:fixed; } .hanni th:first-child { width:21%; }
+      .sec .hanni th.on { background:var(--fig-tokubetsu-bg); } .sec .hanni td { font-size:var(--text-sm); line-height:1.65; padding:8px 12px; vertical-align:middle; word-break:auto-phrase; text-wrap:pretty; }
+      .hanni td.k { font-weight:700; } .sec .hanni tr.grp td { padding:4px 12px; font-size:var(--text-xs); }
+      /* 長期使用：左から右へ時間が進み、6か月の時点で分かれる */
+      .lt { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1.35fr); gap:8px 14px; margin:4px 0 16px; font-size:var(--text-sm); line-height:1.55; }
+      .lt .ax { position:relative; padding-bottom:15px; } .lt .a2 { grid-column:2 / 4; }
+      .lt .ax::before { content:""; position:absolute; left:0; right:-14px; bottom:5px; border-top:2px solid var(--rule); } .lt .a2::before { right:3px; }
+      .lt .ax::after { content:""; position:absolute; left:0; bottom:0; width:12px; height:12px; border-radius:50%; background:var(--rule); }
+      .lt .a2 b::after { content:""; position:absolute; right:2px; bottom:2px; width:8px; height:8px; border:solid var(--rule); border-width:2px 2px 0 0; transform:rotate(45deg); }
+      .lt b { font-weight:900; } .lt .st > b, .lt .q > b { display:block; } .lt .st span, .lt .q span { font-size:var(--text-xs); color:var(--txt-2); }
+      .lt .st { background:var(--fig-gray-bg); border-radius:12px; padding:9px 14px; } .lt .st.on { background:var(--fig-tokubetsu-bg); }
+      .lt > .st, .lt .q { grid-row:2 / 4; display:flex; flex-direction:column; justify-content:center; }
+      .lt .q { background:var(--white); box-shadow:var(--lift); border-radius:12px; padding:10px 14px; }
+      .lt .ans { grid-column:3; display:grid; grid-template-columns:52px minmax(0,1fr); gap:8px; align-items:center; }
+      .lt .yn { font-weight:700; text-align:center; line-height:1.2; } .lt .yn svg { display:block; width:40px; height:16px; margin:2px auto 0; }
+      .lt .skip { grid-column:1 / 4; padding:4px 2px 0; }
       .sec h3.grp { margin:36px 0 0; padding-bottom:6px; border-bottom:1px solid var(--rule); }
       .cat { padding:18px 0 20px; border-top:1px dashed var(--border-dk); }
       h3.grp + .cat { border-top:none; padding-top:14px; }
       .cat h4 { font-size:var(--text-md); font-weight:900; margin-bottom:8px; }
       .cat h4 small { font-weight:500; font-size:var(--text-xs); color:var(--txt-2); margin-left:8px; }
       .cat > p { font-size:var(--text-sm); margin-bottom:8px; }
-      .two { display:grid; grid-template-columns:1fr 1fr; gap:10px; align-items:stretch; }
+      .two { display:grid; grid-template-columns:1fr 1fr; gap:14px; align-items:stretch; }
       .two.one { grid-template-columns:1fr; }
       /* 時期の帯：左から右へ時間が進む */
       .tl { display:grid; gap:3px; margin:2px 0 14px; }
@@ -77,7 +89,16 @@
       .sec .tbl-wrap tr.grp td { background:#f6f7f9; font-weight:700; font-size:var(--text-xs); padding:5px 11px; }
       .cat .tbl-wrap, .cat details.fold-in { margin-top:12px; }
       @media (max-width:640px) {
-        .idx { grid-template-columns:1fr 1fr; gap:8px; }
+        .hanni table, .hanni tbody, .hanni tr, .hanni td { display:block; } .hanni thead { display:none; }
+        .sec .hanni td { border:none; padding:2px 12px; } .sec .hanni td + td { border-left:none; }
+        .sec .hanni tr { padding:8px 0 9px; border-bottom:1px solid var(--grid); } .sec .hanni tr:last-child { border-bottom:none; }
+        .sec .hanni tr.grp { padding:0; } .sec .hanni tr.grp td { padding:5px 12px; }
+        .hanni td[data-l] { display:block; padding-left:7.6em !important; position:relative; }
+        .hanni td[data-l]::before { content:attr(data-l); position:absolute; left:12px; top:4px; font-size:11.5px; font-weight:700; line-height:1.6; background:var(--fig-gray-bg); border-radius:4px; padding:0 6px; }
+        .hanni td[data-l="料金がかかる"]::before { background:var(--fig-tokubetsu-bg); }
+        .lt { grid-template-columns:minmax(0,1fr); gap:7px; } .lt > * { grid-column:1 !important; grid-row:auto !important; }
+        .lt .a1 { order:1; } .lt > .st { order:2; } .lt .skip { order:3; } .lt .a2 { order:4; margin-top:9px; } .lt .q { order:5; } .lt .ans { order:6; }
+        .lt .ax { padding:0 0 0 19px; } .lt .ax::before, .lt .a2 b::after { display:none; } .lt .ax::after { bottom:auto; top:6px; }
         .two { grid-template-columns:1fr; }
         .split { grid-template-columns:1fr; }
         .split .br { display:none; } .split .to { grid-template-rows:auto auto; }
@@ -96,13 +117,12 @@
         .sec .gaiyo td.k { white-space:normal; }
       }
       @media print {
-        .face, .tl .f, .idx a, .split .drug { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
-        .face, .tl .f, .idx a, .split .drug { border:1px solid #9aa0a8; box-shadow:none; }
-        .tl, .split, .face, .idx, .cat h4, .sec .tbl-wrap tr { break-inside:avoid; } .cat h4, h3.grp, .cat > p, .tl { break-after:avoid; }
+        .face .h, .tl .f, .lt .st, .split .drug, .hanni th, .hanni td::before { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+        .face, .tl .f, .lt .st, .lt .q, .split .drug { border:1px solid #9aa0a8; box-shadow:none; }
+        .tl, .lt, .split, .face, .cat h4, .sec .tbl-wrap tr { break-inside:avoid; } .cat h4, h3.grp, .cat > p, .tl { break-after:avoid; }
         .gaiyo { break-inside:avoid; } .page { padding-right:2px; } .gaiyo td.k { white-space:normal; }
-        .face.on, .tl .f.on { border:1.8px solid #1d1d1d; } td.on { outline:1.5px solid #1d1d1d; outline-offset:-2px; }
-        .rows > div { padding:5px 0; } .jump { display:none; } #c-choki-gaiyo { break-before:page; border-top:none; } .cat { padding:10px 0 12px; } .sec h3.grp { margin-top:20px; }
-        .idx { gap:6px; } .idx a { padding:6px 8px; }
+        .face.on, .tl .f.on, .lt .st.on { border:1.8px solid #1d1d1d; } td.on { outline:1.5px solid #1d1d1d; outline-offset:-2px; }
+        .rows > div { padding:5px 0; } .jump { display:none; } .sec .hanni td { padding:4px 9px; font-size:9pt; line-height:1.5; } .sec .hanni th { padding:5px 9px; } .sec .hanni tr.grp td { padding:2px 9px; } .hanni, .tbl-wrap.narrow, .cat .two { break-inside:avoid; } .cat .two { gap:8px; } .cat { padding:10px 0 12px; } .sec h3.grp { margin-top:20px; }
         .flow li { margin:0; } .flow .no { padding-top:4px; padding-bottom:4px; }
       }
       /* よく出る成分：1成分1行。左＝成分、右＝主な商品名 */
@@ -153,7 +173,7 @@
 
       <section class="sec" id="c-handan" style="margin-top:22px">
         <h2>料金がかかるかどうかの決まり方<span class="qual">院外処方の場合</span></h2>
-        <div><span class="marker">処方医が、国の基準に沿って対象の薬ごとに判断する</span>。薬局は、処方箋の「一部保険外療養」欄の○か―に従う（<a href="OTC類似薬_処方箋と窓口対応.html#c-shohosen">欄の見方</a>）。</div>
+        <div><span class="marker">処方医</span>が、国の基準に沿って対象の薬ごとに判断する。薬局は、処方箋の「一部保険外療養」欄の○か―に従う（<a href="OTC類似薬_処方箋と窓口対応.html#c-shohosen">欄の見方</a>）。</div>
         <ol class="flow">
           <li><div class="q"><b><a href="#c-seibun">対象</a>外の薬か</b><span>同じ成分でも、投与経路が違えば対象外。例：ボルタレン錠</span></div><div class="yes">はい<svg class="ar" viewBox="0 0 40 16" aria-hidden="true"><path d="M1 8H37M30 2l7 6-7 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></div><div class="a"><b>対象外</b><span>欄には何も記載されない</span></div><div class="no"><svg class="ar" viewBox="0 0 16 30" aria-hidden="true"><path d="M8 1V27M2 20l6 7 6-7" fill="none" stroke="currentColor" stroke-width="2"/></svg>いいえ</div></li>
           <li><div class="q"><b>18歳の年度末までの患者か、生活保護の医療扶助か</b></div><div class="yes">はい<svg class="ar" viewBox="0 0 40 16" aria-hidden="true"><path d="M1 8H37M30 2l7 6-7 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></div><div class="a"><b>料金なし</b><span>欄は「―」</span></div><div class="no"><svg class="ar" viewBox="0 0 16 30" aria-hidden="true"><path d="M8 1V27M2 20l6 7 6-7" fill="none" stroke="currentColor" stroke-width="2"/></svg>いいえ</div></li>
@@ -166,7 +186,7 @@
 
       <section class="sec" id="c-seibun">
         <h2>対象は77成分<span class="qual">2027年3月1日の施行時点</span></h2>
-        <div>OTC医薬品と成分・投与経路が同じで、1日最大用量が変わらない医療用医薬品。<span class="marker">対象かどうかは成分と投与経路で決まり</span>、先発品・後発品の区別はない。</div>
+        <div>OTC医薬品と成分・投与経路が同じで、1日最大用量が変わらない医療用医薬品。対象かどうかは<span class="marker">成分と投与経路</span>で決まり、先発品・後発品の区別はない。</div>
         <h3>よく処方される成分<span class="qual">左が成分、右が主な商品名</span></h3><div class="yk">
         <div>
         <div class="yg">
@@ -320,20 +340,25 @@
       </section>
 
       <section class="sec" id="c-hanni">
-        <h2>料金がかからない人・場面</h2>
-        <div>対象の薬でも、次のどれか1つに該当すれば、特別の料金はかからない。通知では「一部保険外療養の対象とならない場合」と呼ばれている。</div>
-        <div class="idx">
-          <a href="#c-nenrei"><b>年齢</b><span>18歳の年度末まで</span></a>
-          <a href="#c-seiho"><b>生活保護</b><span>受給者</span></a>
-          <a href="#c-kouhi"><b>公費</b><span>国の公費だけ</span></a>
-          <a href="#c-ninpu"><b>妊婦・授乳婦</b><span>決められた薬だけ</span></a>
-          <a href="#c-gan"><b>がん</b><span>治療中だけ</span></a>
-          <a href="#c-nanbyo"><b>難病</b><span>指定難病など</span></a>
-          <a href="#c-choki"><b>長期使用（内服薬）</b><span>6か月程度使い、今後も通年で必要</span></a>
-          <a href="#c-choki-gaiyo"><b>長期使用（外用薬）</b><span>薬と病気の組み合わせで決まる</span></a>
-          <a href="#c-shochi"><b>処置・手術</b><span>同じ日の処方で、14日分以内</span></a>
-          <a href="#c-nyuin"><b>入院</b><span>退院時の処方も含む</span></a>
-        </div>
+        <h2>料金がかからない人・場面<span class="qual">通知の「一部保険外療養の対象とならない場合」</span></h2>
+        <div>対象の薬でも、どれか1つの項目で「料金がかからない場合」に該当すれば、特別の料金はかからない。ほかの項目で「料金がかかる場合」に該当していても同じ。「料金がかからない」は、厚生労働省の早見表の<b>「別途の負担の対象外」</b>と同じ意味。</div>
+        <div class="tbl-wrap hanni"><table>
+          <thead><tr><th>項目</th><th class="off">料金がかからない場合</th><th class="on">料金がかかる場合</th></tr></thead>
+          <tbody>
+            <tr class="grp"><td colspan="3">年齢や受給者証などで、薬局でも分かるもの</td></tr>
+            <tr><td class="k"><a href="#c-nenrei">年齢</a></td><td data-l="料金なし"><b>18歳になった年度の3月31日まで</b>の処方</td><td data-l="料金がかかる">4月1日からの処方</td></tr>
+            <tr><td class="k"><a href="#c-seiho">生活保護</a>・<a href="#c-kouhi">公費</a></td><td data-l="料金なし">生活保護の受給者、<b>国の公費負担医療</b>としての処方</td><td data-l="料金がかかる"><b>地方単独</b>の公費（ひとり親家庭の医療費助成など）、国の公費の対象外の症状</td></tr>
+            <tr><td class="k"><a href="#c-ninpu">妊婦・授乳婦</a></td><td data-l="料金なし"><b>国のリストに記載された品目</b>の処方</td><td data-l="料金がかかる">リストに記載のない品目。妊婦と授乳婦で<b>対象の成分が異なる</b></td></tr>
+            <tr class="grp"><td colspan="3">処方医の診断や治療の内容で決まるもの</td></tr>
+            <tr><td class="k"><a href="#c-kounou">効能・効果</a></td><td data-l="料金なし"><b>OTC医薬品にない効能・効果</b>（国のリストに記載）での処方。OTCにある効能・効果と<b>両方の目的</b>でもよい</td><td data-l="料金がかかる">OTC医薬品にもある効能・効果<b>だけ</b>での処方</td></tr>
+            <tr><td class="k"><a href="#c-gan">がん</a></td><td data-l="料金なし"><b>治療中</b>の、がんやその治療に関連した症状。治療の計画が決まった段階も含む</td><td data-l="料金がかかる">がんの<b>疑い</b>、<b>治療終了後</b>、がんと関係の薄い症状</td></tr>
+            <tr><td class="k"><a href="#c-nanbyo">難病</a></td><td data-l="料金なし"><b>指定難病</b>とそれに付随する傷病、<b style="white-space:nowrap">小児慢性特定疾病</b>（18歳から20歳まで）</td><td data-l="料金がかかる">難病と関係のない症状、<b>指定難病ではない慢性疾患</b>（関節リウマチなど）</td></tr>
+            <tr><td class="k"><a href="#c-choki">長期使用（内服薬）</a></td><td data-l="料金なし"><b>6か月程度毎日</b>服用し、今後も<b>通年</b>で必要と医師が認めた場合</td><td data-l="料金がかかる"><b>頓服</b>、<b>決まった時期だけ</b>、<b>月に数日だけ</b>の使用</td></tr>
+            <tr><td class="k"><a href="#c-choki-gaiyo">長期使用（外用薬）</a></td><td data-l="料金なし"><b>薬・病気・使い方の決められた組み合わせ</b>で、内服薬と同じく6か月程度使い、今後も通年で必要な場合</td><td data-l="料金がかかる">組み合わせに該当しない外用薬、<b>症状があるときだけ</b>の使用</td></tr>
+            <tr><td class="k"><a href="#c-shochi">処置・手術・検査</a></td><td data-l="料金なし">侵襲を伴う処置などが<b>原因で新たに生じた症状</b>への、<b>同じ日</b>の<b>14日分以内</b>の処方</td><td data-l="料金がかかる">翌日以降の処方、15日分以上の処方、<b>処置の前からある症状</b>や処置と関係のない症状</td></tr>
+            <tr><td class="k"><a href="#c-nyuin">入院</a></td><td data-l="料金なし">入院中・<b>退院時</b>の処方</td><td data-l="料金がかかる">入院中に<b>他の医療機関</b>を受診したときの処方、在宅患者・施設入所者への<b>院外処方</b></td></tr>
+          </tbody>
+        </table></div>
 
         <h3 class="grp">年齢や受給者証などで、薬局でも分かるもの</h3>
         <div class="cat" id="c-nenrei">
@@ -342,22 +367,22 @@
         </div>
         <div class="cat" id="c-seiho">
           <h4>生活保護</h4>
-          <div class="two one"><div class="face off"><b>料金なし</b>：生活保護受給者</div></div>
+          <div class="two one"><div class="face off"><span class="h">料金なし</span><div>生活保護の受給者</div></div></div>
         </div>
         <div class="cat" id="c-kouhi">
           <h4>公費</h4>
-          <div class="two"><div class="face off"><span class="h">料金なし</span><ul><li>国の公費負担医療として処方された場合</li><li>例：自立支援医療（精神通院・更生医療）、結核、原爆被爆者の医療など</li></ul></div><div class="face on"><span class="h">料金がかかる</span><ul><li><span class="marker">地方単独の公費負担医療</span>（国の公費に該当する場合を除く）。例：都道府県や市区町村による、ひとり親家庭や重度心身障害者の医療費助成</li><li>国の公費の対象者でも、その公費の対象外の症状への処方</li></ul></div></div>
+          <div class="two"><div class="face off"><span class="h">料金なし</span><ul><li>国の公費負担医療として処方された場合</li><li>例：自立支援医療（精神通院・更生医療）、結核、原爆被爆者の医療など</li></ul></div><div class="face on"><span class="h">料金がかかる</span><ul><li><span class="marker">地方単独</span>の公費負担医療（国の公費に該当する場合を除く）。例：都道府県や市区町村による、ひとり親家庭や重度心身障害者の医療費助成</li><li>国の公費の対象者でも、その公費の対象外の症状への処方</li></ul></div></div>
         </div>
         <div class="cat" id="c-ninpu">
           <h4>妊婦・授乳婦<small>妊娠・授乳の確認は、本人の申告（問診票）が基本</small></h4>
-          <p>OTCの添付文書で妊婦等に「服用しないこと」等とされ、医療用では有益性投与とされている成分は、料金がかからない。<span class="marker">妊婦と授乳婦で対象の成分が異なる</span>。</p>
+          <p>OTCの添付文書で妊婦等に「服用しないこと」等とされ、医療用では有益性投与とされている成分は、料金がかからない。妊婦と授乳婦で<span class="marker">対象の成分が異なる</span>。</p>
           <div class="tbl-wrap narrow"><table><thead><tr><th>例</th><th>妊婦</th><th>授乳婦</th></tr></thead><tbody><tr><td class="k">イブプロフェン</td><td class="off">料金なし</td><td class="on">料金がかかる</td></tr><tr><td class="k">フェキソフェナジン</td><td class="on">料金がかかる</td><td class="off">料金なし</td></tr><tr><td class="k">イトプリド</td><td class="off">料金なし</td><td class="off">料金なし</td></tr></tbody></table></div>
           <div class="note-xs" style="margin-top:8px">「服用しないこと」の理由が、妊娠・授乳ではなく年齢・疾患・症状・併用薬・使用期間の場合は、他の患者と同じく料金がかかる。</div>
           <details class="fold-in">
             <summary>妊婦13成分・授乳婦8成分の一覧と、OTCの添付文書の例</summary>
             <div class="body">
               <div class="stack">
-                <div>妊婦・授乳婦に次の成分の薬を処方した場合は、料金がかからない。ただし対象は、<span class="marker">成分のうち厚生労働省のリスト（Excel）に記載されている品目だけ</span>。例）ロキソプロフェンは錠・細粒だけで、テープ・パップ・ゲルは含まれていない。</div>
+                <div>妊婦・授乳婦に次の成分の薬を処方した場合は、料金がかからない。ただし対象は、成分のうち厚生労働省の<span class="marker">リスト（Excel）に記載されている品目だけ</span>。例）ロキソプロフェンは錠・細粒だけで、テープ・パップ・ゲルは含まれていない。</div>
                 <div class="tbl-wrap mid">
                   <table>
                     <thead><tr><th>対象</th><th>成分</th></tr></thead>
@@ -373,7 +398,7 @@
                 </div>
                 <div>
                   <b>妊婦だけ料金がかからない：イブプロフェン</b>（医療用はブルフェンなど。OTCの例：イブA錠）<br />
-                  妊婦は「相談すること」だが、<span class="marker">出産予定日12週以内の妊婦は「服用しないでください」</span>とされている。対象医薬品リストは妊娠の時期で分けていないので、妊婦であれば時期を問わず料金がかからない。授乳中は「相談すること」なので、授乳婦では料金がかかる。
+                  妊婦は「相談すること」だが、出産予定日12週以内の妊婦は「服用しないでください」とされている。対象医薬品リストは妊娠の時期で分けていないので、妊婦であれば時期を問わず料金がかからない。授乳中は「相談すること」なので、授乳婦では料金がかかる。
                   <figure class="form-fig" style="max-width:520px">
                     <div class="frame"><img src="../images（レセコン画像など）/OTC添付文書_イブA錠_妊婦.png" alt="イブA錠の添付文書の「してはいけないこと」と「相談すること」。次の人は服用しないでくださいの(4)に出産予定日12週以内の妊婦、相談することの(2)に妊婦又は妊娠していると思われる人、(3)に授乳中の人とある" loading="lazy" /></div>
                     <figcaption>イブA錠（エスエス製薬）添付文書、2024年10月改訂。破線の所は行を省いている。</figcaption>
@@ -403,12 +428,12 @@
         <h3 class="grp">処方医の診断や治療の内容で決まるもの</h3>
         <div class="cat" id="c-gan">
           <h4>がん</h4>
-          <div class="tl c3"><div><span class="w"><span>がん疑い・再発疑いで検査中</span></span><div class="f on">料金がかかる</div></div><div><span class="w"><span>治療の計画が決まってから、治療中</span></span><div class="f">料金なし<small>がんやその治療に関連した症状だけ</small></div></div><div><span class="w"><span>治療終了後・経過観察中</span></span><div class="f on">料金がかかる</div></div></div><div class="two"><div class="face off"><span class="h">料金なし</span><ul><li>治療中とは、薬物療法などを続けて受けているか、手術や術前化学療法の計画が決まっている状態</li><li>副作用への支持療法、好中球減少期の発熱へのかぜ薬・解熱鎮痛剤、緩和ケアを含む</li><li><span class="marker">脳腫瘍・骨肉腫・白血病・悪性リンパ腫など、診断名に「がん」と付かない悪性腫瘍も含む</span></li></ul></div><div class="face on"><span class="h">料金がかかる</span><ul><li>治療中でも、がんと関係の薄い症状（花粉症・水虫・便秘・風邪・腰痛など）</li><li>前がん病変</li><li>「がん疑い」は明確な基準を作れず、医師によって判断が分かれるため、料金がかかる扱いとされた</li></ul></div></div>
-          <div style="margin-top:10px;font-size:var(--text-sm)"><b>がんの治療が終わったあとは、後遺症の治療でも料金がかかる</b>。ただし、<a href="#c-choki">長期使用</a>の条件を満たせばかからない。例：手術後に長く続く便秘への緩下剤（酸化マグネシウム、ビサコジル、ピコスルファートなど）、直近1年以内に全身療法を受けた慢性移植片対宿主病への保湿剤。</div>
+          <div class="tl c3"><div><span class="w"><span>がん疑い・再発疑いで検査中</span></span><div class="f on">料金がかかる</div></div><div><span class="w"><span>治療の計画が決まってから、治療中</span></span><div class="f">料金なし<small>がんやその治療に関連した症状だけ</small></div></div><div><span class="w"><span>治療終了後・経過観察中</span></span><div class="f on">料金がかかる</div></div></div><div class="two"><div class="face off"><span class="h">料金なし</span><ul><li>治療中とは、薬物療法などを<span class="marker">続けて受けている</span>か、手術や術前化学療法の<span class="marker">計画が決まっている</span>状態</li><li>副作用への支持療法、好中球減少期の発熱へのかぜ薬・解熱鎮痛剤、緩和ケアを含む</li><li>脳腫瘍・骨肉腫・白血病・悪性リンパ腫など、<b>診断名に「がん」と付かない悪性腫瘍</b>も含む</li></ul></div><div class="face on"><span class="h">料金がかかる</span><ul><li>治療中でも、がんと関係の薄い症状（花粉症・水虫・便秘・風邪・腰痛など）</li><li>前がん病変</li><li>「がん疑い」は明確な基準を作れず、医師によって判断が分かれるため、料金がかかる扱いとされた</li></ul></div></div>
+          <div style="margin-top:10px;font-size:var(--text-sm)">がんの治療が終わったあとは、<b>後遺症の治療</b>でも料金がかかる。ただし、<a href="#c-choki">長期使用</a>の条件を満たせばかからない。例：手術後に長く続く便秘への酸化マグネシウム、直近1年以内に全身療法を受けた慢性移植片対宿主病への保湿剤。</div>
         </div>
         <div class="cat" id="c-nanbyo">
           <h4>難病</h4>
-          <div class="two"><div class="face off"><span class="h">料金なし</span><ul><li>指定難病と、それに付随して起きた傷病の治療。医療費助成の対象かどうかは問わない</li><li>小児慢性特定疾病（18歳から20歳までの人に限る）も同じ扱い</li></ul></div><div class="face on"><span class="h">料金がかかる</span><ul><li>指定難病およびそれに付随する傷病以外の治療</li><li>指定難病ではない慢性疾患（関節リウマチ、線維筋痛症など）。<a href="#c-choki">長期使用</a>の条件を満たせば、料金がかからない場合がある</li></ul></div></div>
+          <div class="two"><div class="face off"><span class="h">料金なし</span><ul><li>指定難病と、<b>それに付随して起きた傷病</b>の治療。医療費助成の対象かどうかは問わない</li><li>小児慢性特定疾病（18歳から20歳までの人に限る）も同じ扱い</li></ul></div><div class="face on"><span class="h">料金がかかる</span><ul><li>指定難病およびそれに付随する傷病以外の治療</li><li><b>指定難病ではない慢性疾患</b>（関節リウマチ、線維筋痛症など）。<a href="#c-choki">長期使用</a>の条件を満たせば、料金がかからない場合がある</li></ul></div></div>
           <h4 style="margin:16px 0 4px;font-weight:700">指定難病の確認に使える書類</h4>
           <div class="rows w" style="font-size:var(--text-sm)">
             <div><span class="t">いつでも使える</span><span>受給者証・登録者証</span></div>
@@ -418,12 +443,21 @@
         </div>
         <div class="cat" id="c-choki">
           <h4>長期使用（内服薬）</h4>
-          <div class="tl c2"><div><span class="w"><span>使い始めから6か月程度まで</span></span><div class="f on">料金がかかる<small>過去6か月の使用を確認できない場合も同じ</small></div></div><div><span class="w"><span>6か月程度使ったあと</span></span><div class="fork"><div class="f">料金なし<small>今後も通年で使う必要があると医師が認めた場合</small></div><div class="f on">料金がかかる<small>あと半年以内に治療が終わる見込みの場合</small></div></div></div></div><div class="two"><div class="face off"><span class="h">料金なし</span><ul><li>6か月程度の継続使用を確認でき、その期間を含めて<b>通年（おおむね50週）</b>の使用が医療上必要と医師が認めた場合。<b>毎日服用する薬</b>が対象で、初診・再診は問わない</li><li><span class="marker">転院した場合は、転院前と転院後の治療歴を合わせて6か月程度あればよい</span>（診療情報提供書・お薬手帳などで確認する）</li><li>施行前の服薬歴も数えてよい</li><li>入院などで中断しても、前の処方が終わった日から<b>1か月以内</b>に、同じ病名・症状で処方が再開されれば続いている扱い。1か月を超えても、慢性疾患などで明らかに同じ病気なら続いている扱い</li><li>同じ成分なら、剤形が変わってもよい</li></ul></div><div class="face on"><span class="h">料金がかかる</span><ul><li>通年で使う必要が認められない場合</li><li><span class="marker">頓服</span>。定期的に処方されていてもかかる</li><li>月経困難症など、月に数日だけ使う場合</li><li>季節性アレルギー性鼻炎など、毎年決まった時期だけ使う場合</li></ul></div></div>
+          <div class="lt">
+            <div class="ax a1"><b>使い始め</b></div>
+            <div class="ax a2"><b>6か月程度</b></div>
+            <div class="st on"><b>料金がかかる</b><span>過去6か月の使用を確認できない間</span></div>
+            <div class="q"><b>今後も通年で必要と、医師が認めるか</b><span>6か月の使用を含めて、おおむね50週</span></div>
+            <div class="ans"><span class="yn">はい<svg class="ar" viewBox="0 0 40 16" aria-hidden="true"><path d="M1 8H37M30 2l7 6-7 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><div class="st"><b>料金なし</b></div></div>
+            <div class="ans"><span class="yn">いいえ<svg class="ar" viewBox="0 0 40 16" aria-hidden="true"><path d="M1 8H37M30 2l7 6-7 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><div class="st on"><b>料金がかかる</b><span>例：あと半年以内に治療が終わる見込み</span></div></div>
+            <div class="skip"><b>転院前や施行前に使った期間も合わせて数える。</b>合わせて6か月程度あれば、初診でも「医師が認めるか」の判断に進む</div>
+          </div>
+          <div class="two"><div class="face off"><span class="h">6か月の数え方</span><ul><li><span class="marker">毎日服用</span>する薬が対象</li><li>転院前の治療歴は、診療情報提供書・お薬手帳などで確認する</li><li>入院などで中断しても、前の処方が終わった日から<span class="marker">1か月以内</span>に、同じ病名・症状で処方が再開されれば続いている扱い。1か月を超えても、慢性疾患などで明らかに同じ病気なら続いている扱い</li><li>同じ成分なら、<b>剤形が変わっても</b>よい</li></ul></div><div class="face on"><span class="h">料金がかかる</span><ul><li><span class="marker">頓服</span>。定期的に処方されていてもかかる</li><li>月経困難症など、<b>月に数日だけ</b>使う場合</li><li>季節性アレルギー性鼻炎など、<b>毎年決まった時期だけ</b>使う場合</li></ul></div></div>
           <div class="note-xs" style="margin-top:8px">OTCで買って使った期間は、使用実績に数えない。</div>
         </div>
         <div class="cat" id="c-choki-gaiyo">
           <h4>長期使用（外用薬）</h4>
-          <p>次の組み合わせで、通年で使うときだけ料金がかからない。内服薬と同じく、6か月の継続使用を確認でき、今後も通年で使う必要があると医師が認めれば該当し、施行前の使用歴も数えてよい。どれにも該当しなければ、<span class="marker">年間を通じて処方していても料金がかかる</span>。</p>
+          <p>次の組み合わせで、通年で使うときだけ料金がかからない。内服薬と同じく、6か月の継続使用を確認でき、今後も通年で使う必要があると医師が認めれば該当し、施行前の使用歴も数えてよい。どれにも該当しなければ、<span class="marker">年間を通じて処方していても</span>料金がかかる。</p>
           <div class="tbl-wrap gaiyo"><table><thead><tr><th>薬</th><th>病気・状態</th><th>使い方の条件</th></tr></thead><tbody>
             <tr><td class="k">ヘパリン類似物質・尿素</td><td>アトピー性皮膚炎</td><td>医師の指示で<b>毎日</b>使う</td></tr>
             <tr><td class="k">点眼薬</td><td>通年性のアレルギー性結膜炎など</td><td>医師の指示で<b>毎日</b>使う</td></tr>
@@ -437,23 +471,23 @@
         </div>
         <div class="cat" id="c-shochi">
           <h4>処置・手術・検査</h4>
-          <div class="tl c2"><div><span class="w"><span>処置と同じ日に、新たに処方</span></span><div class="f">料金なし<small>14日分以内のとき</small></div></div><div><span class="w"><span>翌日以降の処方・追加の処方</span></span><div class="f on">料金がかかる</div></div></div><div class="two"><div class="face off"><span class="h">料金なし</span><ul><li>外来の検査（生検・穿刺など侵襲を伴うもの）・処置・手術に伴う、疼痛管理・感染予防・創傷管理など</li><li>歯科の処置・手術（抜歯など）、歯冠修復・欠損補綴、歯科矯正も含む</li><li>例：抜歯後の痛み、骨折の整復という処置に伴う急な痛みへの鎮痛薬</li><li><span class="marker">検査や処置の最中に使ったもの</span>（胃カメラの炭酸水素ナトリウム、消毒用エタノールなど）</li></ul></div><div class="face on"><span class="h">料金がかかる</span><ul><li>15日分以上の処方。治癒が遅れても、14日は延びない</li><li>検査のために前もって処方する薬（大腸内視鏡の前の下剤など）。バリウム検査後の便秘予防の下剤</li><li><span class="marker">リハビリの経過観察中の処方</span></li><li>処置の前からある症状や、けが・病気そのものによる症状への処方。例：捻挫をギプスシーネで固定した患者の、捻挫の痛みへの鎮痛薬。鼻処置をしたアレルギー性鼻炎の患者への抗アレルギー薬</li></ul></div></div>
+          <div class="tl c2"><div><span class="w"><span>処置と同じ日に、新たに処方</span></span><div class="f">料金なし<small>14日分以内のとき</small></div></div><div><span class="w"><span>翌日以降の処方・追加の処方</span></span><div class="f on">料金がかかる</div></div></div><div class="two"><div class="face off"><span class="h">料金なし</span><ul><li>外来の検査（生検・穿刺など侵襲を伴うもの）・処置・手術に伴う、疼痛管理・感染予防・創傷管理など</li><li>歯科の処置・手術（抜歯など）、歯冠修復・欠損補綴、歯科矯正も含む</li><li>例：抜歯後の痛み、骨折の整復という処置に伴う急な痛みへの鎮痛薬</li><li>検査や処置の<b>最中</b>に使ったもの（胃カメラの炭酸水素ナトリウム、消毒用エタノールなど）</li></ul></div><div class="face on"><span class="h">料金がかかる</span><ul><li><b>15日分以上</b>の処方。治癒が遅れても、14日は延びない</li><li>検査のために<b>前もって</b>処方する薬（大腸内視鏡の前の下剤など）。バリウム検査後の便秘予防の下剤</li><li><b>リハビリ</b>の経過観察中の処方</li><li><span class="marker">処置の前からある症状</span>や、けが・病気そのものによる症状への処方。例：捻挫をギプスシーネで固定した患者の、捻挫の痛みへの鎮痛薬。鼻処置をしたアレルギー性鼻炎の患者への抗アレルギー薬</li></ul></div></div>
         </div>
 
         <h3 class="grp">院外処方では関わりが少ないもの</h3>
         <div class="cat" id="c-nyuin">
           <h4>入院</h4>
-          <div class="two"><div class="face off"><span class="h">料金なし</span><ul><li>入院中（退院時を含む）の処方</li><li>在宅時医学総合管理料など、薬剤料が包括される管理料を算定し、院内処方した場合</li></ul></div><div class="face on"><span class="h">料金がかかる</span><ul><li><span class="marker">在宅患者・施設入所者への処方</span>。入院とは治療環境が異なるとされた</li><li>入院中の患者が他の医療機関を受診した際の処方</li></ul></div></div>
+          <div class="two"><div class="face off"><span class="h">料金なし</span><ul><li>入院中（退院時を含む）の処方</li><li>在宅時医学総合管理料など、薬剤料が包括される管理料を算定し、院内処方した場合</li></ul></div><div class="face on"><span class="h">料金がかかる</span><ul><li><b>在宅患者・施設入所者</b>への処方。入院とは治療環境が異なるとされた</li><li>入院中の患者が他の医療機関を受診した際の処方</li></ul></div></div>
         </div>
       </section>
 
       <section class="sec" id="c-kounou">
         <h2>同じ成分でも、効能・効果によって料金の有無が分かれる</h2>
-        <div><span class="marker">OTC医薬品にない効能・効果で処方されたときは、特別の料金がかからない</span>。同じ薬でも、患者によって金額が異なることがある。</div>
+        <div><span class="marker">OTC医薬品にない効能・効果</span>で処方されたときは、特別の料金がかからない。同じ薬でも、患者によって金額が異なることがある。OTCにもある効能・効果と<b>両方の目的</b>で処方されたときも、料金はかからない。例：アレルギー性鼻炎と蕁麻疹がある患者へのフェキソフェナジン。</div>
         <div class="split"><div class="drug">フェキソフェナジン<small>アレグラなど</small></div><svg class="br" viewBox="0 0 34 100" preserveAspectRatio="none" aria-hidden="true"><path d="M4 50H17M17 24V76M17 24H31M17 76H31" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><div class="to"><div class="face on"><span class="h">料金がかかる<small>OTCにもある効能・効果</small></span>アレルギー性鼻炎</div><div class="face off"><span class="h">料金なし<small>OTCにない効能・効果</small></span>蕁麻疹／皮膚疾患（湿疹・皮膚炎、皮膚そう痒症、アトピー性皮膚炎）に伴うそう痒</div></div></div>
         <div class="split"><div class="drug">ヘパリン類似物質<small>ヒルドイドなど</small></div><svg class="br" viewBox="0 0 34 100" preserveAspectRatio="none" aria-hidden="true"><path d="M4 50H17M17 24V76M17 24H31M17 76H31" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><div class="to"><div class="face on"><span class="h">料金がかかる<small>OTCにもある効能・効果</small></span>肥厚性瘢痕・ケロイド、進行性指掌角皮症、皮脂欠乏症、外傷（打撲、捻挫、挫傷）後の腫脹・血腫・腱鞘炎・筋肉痛・関節炎、凍瘡</div><div class="face off"><span class="h">料金なし<small>OTCにない効能・効果</small></span>血栓性静脈炎、血行障害に基づく疼痛と炎症性疾患（注射後の硬結並びに疼痛）、筋性斜頸（乳児期）</div></div></div>
         <h3>料金がかからない効能・効果がある成分は34成分</h3>
-        <div><span class="marker">この34成分以外は、どの効能・効果で処方されても料金がかかる</span>（<a href="#c-hanni">料金がかからない人・場面</a>に該当するときを除く）。</div>
+        <div><span class="marker">この34成分以外</span>は、どの効能・効果で処方されても料金がかかる（<a href="#c-hanni">料金がかからない人・場面</a>に該当するときを除く）。</div>
         <div style="margin-top:8px">効能・効果に対応する<b>傷病名の例</b>も、27成分について厚生労働省の一覧（Excel）に記載されている。あくまで例で、記載されていない傷病名でも、OTCの効能・効果で対応できない状態に対して処方されたなら料金はかからない。</div>
         <div style="margin-top:14px"><details class="fold-in">
             <summary>34成分と、料金がかからない効能・効果</summary>
