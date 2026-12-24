@@ -405,7 +405,7 @@ window.__pageMeta = {
     "newUntil": "2026-10-10"
   },
   "ツール/漢方薬_投薬前の早見表.html": {
-    "lastUpdated": "2026-11-22",
+    "lastUpdated": "2026-12-25",
     "newUntil": "2026-11-03"
   },
   "ツール/OTC販売の掲示物と様式.html": {
