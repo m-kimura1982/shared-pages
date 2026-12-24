@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>サイトの使い方｜調剤報酬・薬歴まとめ</title>
+<meta name="search-keywords" content="使い方,探し方,ガイド,はじめて,初めて,新人,初心者,迷った,検索,お気に入り,しおり,ブックマーク,ホーム画面,印刷,どこにある" />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+/* 見た目はデザインルールの「箱・表・線の使い分け」。画像は node tools-internal/build-tsukaikata-shots.mjs で撮り直す */
+:root { --text-sm:15px; --text-md:16px; --text-lg:19px; --text-xl:24px; --blue:#1e5fa8; --ink:#1d1d1d; --bg:#ffffff; --box-gray:#eef0f3; --txt-2:#444444; --txt-3:#5e6470; --dash:#8c8c88; --rule:#8b9099; --lift:0 0 2px rgba(25,35,50,.16), 0 2px 7px rgba(25,35,50,.15); }
+body { font-family:"Noto Sans JP",sans-serif; background:var(--bg); color:var(--ink); font-size:var(--text-md); line-height:1.8; padding:32px 16px 60px; }
+.page { max-width:900px; margin:0 auto; }
+h1 { font-size:var(--text-xl); font-weight:900; line-height:1.4; }
+h2 { font-size:var(--text-lg); font-weight:900; line-height:1.5; border-top:1px solid var(--rule); margin-top:38px; padding-top:18px; margin-bottom:6px; scroll-margin-top:80px; }
+h3 { font-size:var(--text-md); font-weight:900; margin-top:24px; }
+a { color:var(--blue); }
+.figs { display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-top:14px; align-items:start; }
+figure img { display:block; width:100%; height:auto; border-radius:14px; box-shadow:var(--lift); }
+figure.one { max-width:439px; margin-top:14px; }
+figcaption { margin-top:10px; font-size:var(--text-sm); line-height:1.7; padding-left:32px; position:relative; }
+figcaption + figcaption { margin-top:4px; }
+.ab { position:absolute; left:0; top:1px; width:23px; height:23px; line-height:23px; text-align:center; font-size:14px; font-weight:700; background:#1d1d1d; color:#fff; border-radius:4px; }
+.note { font-size:var(--text-sm); color:var(--txt-2); margin-top:12px; }
+.box { background:var(--box-gray); border-radius:14px; padding:12px 18px; margin-top:12px; }
+.table-wrap { overflow-x:auto; margin-top:6px; }
+table { width:100%; border-collapse:collapse; font-size:var(--text-sm); }
+th, td { padding:10px 12px 10px 0; border-top:1px dashed var(--dash); text-align:left; vertical-align:top; }
+tr:first-child th, tr:first-child td { border-top:none; }
+th { font-weight:700; white-space:nowrap; width:1%; padding-right:24px; }
+@media (max-width:640px) {
+  body { font-size:14px; padding:14px 12px 40px; }
+  :root { --text-sm:13.5px; --text-md:14px; --text-lg:16px; --text-xl:18px; }
+  h2 { margin-top:28px; padding-top:14px; }
+  .figs { grid-template-columns:1fr; gap:18px; }
+  table, tbody, tr, th, td { display:block; width:auto; }
+  tr { padding:9px 0; border-top:1px dashed var(--dash); }
+  tr:first-child { border-top:none; }
+  th, td { padding:0; border-top:none; white-space:normal; }
+}
+@media print { figure img { box-shadow:none; border:1px solid #9aa0a8; } figure, .box, tr { break-inside:avoid; } h2, h3 { break-after:avoid; } }
+</style>
+</head>
+<body>
+<script src="assets/site-header.js" defer></script>
+<div class="page">
+
+  <h1>サイトの使い方</h1>
+
+  <h2>言葉で検索する</h2>
+  <p>ページの題名だけでなく、本文の中まで検索できます。トップでは、中央の検索欄も使えます。</p>
+  <div class="figs">
+      <figure><img src="images（レセコン画像など）/サイトの使い方/検索_押す.png" alt="ページ右上の「資料を検索」に印を付けた画面" loading="lazy"><figcaption><b class="ab">A</b>ページの右上にある「資料を検索」を押します。</figcaption></figure>
+      <figure><img src="images（レセコン画像など）/サイトの使い方/検索_結果.png" alt="「摘要欄 吸入」の検索結果。一番上の候補に印を付けた画面" loading="lazy"><figcaption><b class="ab">B</b>言葉を入力し、候補から読みたいページを選びます。</figcaption></figure>
+  </div>
+  <p class="note">「摘要欄 吸入」のように空白で区切ると、両方の言葉を含むページだけが表示されます。何も入力しなければ、最近見たページが並びます。</p>
+
+  <h2>よく使うページをお気に入りに登録する</h2>
+  <p>登録したページは、トップからすぐに開けます。</p>
+  <div class="figs">
+      <figure><img src="images（レセコン画像など）/サイトの使い方/お気に入り_押す.png" alt="「お気に入りに追加」に印を付けた画面" loading="lazy"><figcaption><b class="ab">A</b>登録したいページを開き、右上の「お気に入りに追加」を押します。スマホでは「追加」と表示されます。</figcaption></figure>
+      <figure><img src="images（レセコン画像など）/サイトの使い方/お気に入り_トップ.png" alt="トップの検索欄の下に、登録した3ページが並んだ画面" loading="lazy"><figcaption><b class="ab">B</b>トップの検索欄の下に並びます。順番の変更や登録の解除は、「一覧・ホーム画面に追加」から行えます。</figcaption></figure>
+  </div>
+
+  <h2>項目にしおりを付ける</h2>
+  <p>お気に入りはページを登録する機能で、しおりは、ページの中の問や項目に付ける印です。次の2つのページで使えます。</p>
+  <h3><a href="ツール/gigi-search.html">疑義解釈 検索ツール</a></h3>
+  <div class="figs">
+      <figure><img src="images（レセコン画像など）/サイトの使い方/しおり_疑義解釈.png" alt="疑義解釈の検索結果で、しおりの印に印を付けた画面" loading="lazy"><figcaption><b class="ab">A</b>検索結果の右側にある、白抜きのしおりの印を押すと、青くなります。</figcaption></figure>
+      <figure><img src="images（レセコン画像など）/サイトの使い方/しおり_疑義解釈の一覧.png" alt="「しおり」のタブを開いた画面" loading="lazy"><figcaption><b class="ab">B</b>「しおり」を押すと、印を付けた問だけが並びます。</figcaption></figure>
+  </div>
+  <h3><a href="改定資料/別表Ⅰ_調剤報酬明細書摘要欄記載事項2026.html">別表Ⅰ 摘要欄記載事項</a></h3>
+      <figure class="one"><img src="images（レセコン画像など）/サイトの使い方/しおり_摘要欄.png" alt="項目の「しおり」と「しおりだけ表示」に印を付けた画面" loading="lazy"><figcaption><b class="ab">A</b>各項目の右側にある「しおり」を押します。</figcaption><figcaption><b class="ab">B</b>上の「しおりだけ表示」を押すと、印を付けた項目だけに絞り込めます。</figcaption></figure>
+  <div class="box">お気に入りもしおりも、同じボタンをもう一度押すと外れます。登録した内容は、使っている端末のブラウザに保存されます。店舗のPCで登録しても、スマホや別のPCには表示されません。</div>
+
+  <h2>分類から探す</h2>
+  <div class="table-wrap">
+      <table>
+        <tr><th><a href="加算まとめ.html">算定項目まとめ</a></th><td>加算・管理料ごとの要件と点数の解説</td></tr>
+        <tr><th><a href="checklists.html">チェックリスト</a></th><td>店舗で印刷して使う確認表</td></tr>
+        <tr><th><a href="tools.html">実務ツール集</a></th><td>疑義解釈の検索、届出の判定、選定療養費の計算</td></tr>
+        <tr><th><a href="knowledge.html">実務ナレッジ集</a></th><td>社内Q&amp;A、麻薬の管理、OTC医薬品の販売、高額療養費など</td></tr>
+        <tr><th><a href="事務スタッフ向け.html">事務スタッフ向け</a></th><td>レセコンの入力、摘要欄、窓口対応の資料</td></tr>
+        <tr><th><a href="yakureki/index.html">薬歴</a></th><td>薬歴の書き方と記載例</td></tr>
+        <tr><th><a href="kaitei2026.html">原文・改定資料</a></th><td>通知・疑義解釈の原文と、2026年改定の資料</td></tr>
+      </table>
+  </div>
+
+  <h2>算定で迷ったとき</h2>
+  <p>まず<a href="ナレッジ/調剤報酬QA.html">調剤報酬 社内Q&amp;A</a>を確認します。載っていなければ、<a href="ツール/gigi-search.html">疑義解釈 検索ツール</a>で厚労省の回答を探します。</p>
+
+  <h2>そのほかの機能</h2>
+  <div class="table-wrap">
+    <table>
+      <tr><th>スマホのホーム画面に追加</th><td>アイコンからお気に入りの一覧を開けます。手順は<a href="お気に入り.html">お気に入り</a>のページにあります。</td></tr>
+      <tr><th>目次</th><td>長いページでは、題名の下の目次から読みたい項目へ移動できます。</td></tr>
+      <tr><th>最終更新</th><td>更新から90日以内のページに、日付が表示されます。</td></tr>
+      <tr><th>印刷</th><td>ブラウザの印刷機能を使います。1枚目の右上に、ページのQRコードと印刷日が入ります。</td></tr>
+    </table>
+  </div>
+
+</div>
+
+<script data-goatcounter="https://kimura-chozai.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -34,6 +34,7 @@
     '事務スタッフ向け.html': { category: 'jimu', title: '事務スタッフ向け' },
     'ページ一覧.html': { category: 'home', title: 'ページ一覧' },
     'お気に入り.html': { category: 'home', title: 'お気に入り' },
+    'サイトの使い方.html': { category: 'home', title: 'サイトの使い方' },
 
     // ツール
     'ツール/gigi-search.html': { category: 'tools', title: '疑義解釈 検索ツール' },
