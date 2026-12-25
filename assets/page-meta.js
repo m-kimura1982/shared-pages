@@ -78,7 +78,7 @@ window.__pageMeta = {
     "newUntil": "2026-10-28"
   },
   "yakureki/加算別記載一覧.html": {
-    "lastUpdated": "2026-12-03",
+    "lastUpdated": "2026-12-25",
     "newUntil": "2026-10-28"
   },
   "yakureki/index.html": {
@@ -114,7 +114,7 @@ window.__pageMeta = {
     "newUntil": "2026-11-29"
   },
   "加算まとめ/服薬情報等提供料.html": {
-    "lastUpdated": "2026-10-29",
+    "lastUpdated": "2026-12-25",
     "newUntil": "2026-08-02"
   },
   "加算まとめ/小児特定加算.html": {
@@ -122,7 +122,7 @@ window.__pageMeta = {
     "newUntil": "2026-09-10"
   },
   "加算まとめ/外来服薬支援料1.html": {
-    "lastUpdated": "2026-10-28",
+    "lastUpdated": "2026-12-25",
     "newUntil": "2026-07-31"
   },
   "加算まとめ/特定薬剤管理指導加算1.html": {
@@ -152,7 +152,7 @@ window.__pageMeta = {
     "lastUpdated": "2026-12-23"
   },
   "加算まとめ/かかりつけ薬剤師フォローアップ加算.html": {
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-12-25"
   },
   "加算まとめ/訪問薬剤管理医師同時指導料.html": {
     "lastUpdated": "2026-10-27"
@@ -173,7 +173,7 @@ window.__pageMeta = {
     "newUntil": "2026-09-01"
   },
   "加算まとめ/かかりつけ薬剤師訪問加算.html": {
-    "lastUpdated": "2026-10-22"
+    "lastUpdated": "2026-12-25"
   },
   "加算まとめ/時間外加算・休日加算・深夜加算.html": {
     "lastUpdated": "2026-12-22",
@@ -198,11 +198,11 @@ window.__pageMeta = {
     "newUntil": "2026-09-01"
   },
   "加算まとめ/外来服薬支援料2.html": {
-    "lastUpdated": "2026-10-28",
+    "lastUpdated": "2026-12-25",
     "newUntil": "2026-08-20"
   },
   "加算まとめ/在宅患者訪問薬剤管理指導料.html": {
-    "lastUpdated": "2026-12-10",
+    "lastUpdated": "2026-12-25",
     "newUntil": "2026-08-26"
   },
   "加算まとめ/在宅患者医療用麻薬持続注射療法加算.html": {
@@ -210,7 +210,7 @@ window.__pageMeta = {
     "newUntil": "2026-09-09"
   },
   "加算まとめ/居宅療養管理指導費.html": {
-    "lastUpdated": "2026-10-29",
+    "lastUpdated": "2026-12-25",
     "newUntil": "2026-08-26"
   },
   "加算まとめ/吸入薬指導加算2026.html": {
@@ -425,7 +425,7 @@ window.__pageMeta = {
     "newUntil": "2026-08-05"
   },
   "ナレッジ/リフィル処方箋.html": {
-    "lastUpdated": "2026-12-03",
+    "lastUpdated": "2026-12-25",
     "newUntil": "2026-08-13"
   },
   "ナレッジ/OTC類似薬_特別の料金の計算.html": {
@@ -435,7 +435,7 @@ window.__pageMeta = {
     "lastUpdated": "2026-04-19"
   },
   "ナレッジ/変更調剤について.html": {
-    "lastUpdated": "2026-12-03"
+    "lastUpdated": "2026-12-25"
   },
   "ナレッジ/麻薬帳簿の書き方.html": {
     "lastUpdated": "2026-12-06",
@@ -460,7 +460,7 @@ window.__pageMeta = {
     "newUntil": "2026-11-30"
   },
   "ナレッジ/高額療養費と薬局窓口対応.html": {
-    "lastUpdated": "2026-12-20",
+    "lastUpdated": "2026-12-25",
     "newUntil": "2026-08-06"
   },
   "ナレッジ/OTC類似薬_対象の薬と料金がかからない場合.html": {
