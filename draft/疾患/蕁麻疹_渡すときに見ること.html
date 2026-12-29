@@ -24,7 +24,23 @@
 
       <div class="page-toc-wrap"><div id="page-toc"></div></div>
 
-      <!-- ── 1. 処方を受けたとき ── -->
+      <!-- ── 1. 受診 ── -->
+      <div class="card" id="c-alert">
+        <div class="card-title">受診を急ぐサイン</div>
+        <div class="table-wrap">
+          <table class="stack">
+            <thead><tr><th style="width:55%">症状</th><th>疑うこと</th></tr></thead>
+            <tbody>
+              <tr><td><b>唇・まぶた・舌の腫れ</b>、<b>息苦しさ・声がれ・のどの詰まった感じ</b></td><td>気道の血管性浮腫。窒息の危険</td></tr>
+              <tr><td>全身の蕁麻疹に<b>腹痛・嘔吐・血圧低下・ぐったり</b>を伴う</td><td>アナフィラキシー。エピペンかネフィーを処方されている人はすぐに使い、救急車を呼ぶ</td></tr>
+              <tr><td>一つ一つの膨疹が<b>24時間以上消えず</b>、消えた後に<b>色素沈着を残す</b></td><td>蕁麻疹様血管炎</td></tr>
+              <tr><td>膨疹のない腫れを繰り返す、むくみと気づきにくい<b>腹痛・頭痛</b>を繰り返す</td><td>遺伝性血管性浮腫などマスト細胞以外が関与する血管性浮腫</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ── 2. 処方を受けたとき ── -->
       <div class="card" id="c-check">
         <div class="card-title">処方を受けたときに確かめること</div>
 
@@ -50,7 +66,7 @@
         </div>
       </div>
 
-      <!-- ── 2. 運転 ── -->
+      <!-- ── 3. 運転 ── -->
       <div class="card" id="c-drive">
         <div class="card-title">抗ヒスタミン薬と運転<span class="qual">電子添文の記載</span></div>
 
@@ -74,23 +90,7 @@
         </div>
       </div>
 
-      <!-- ── 3. 受診 ── -->
-      <div class="card" id="c-alert">
-        <div class="card-title">受診を急ぐサイン</div>
-        <div class="table-wrap">
-          <table class="stack">
-            <thead><tr><th style="width:55%">症状</th><th>疑うこと</th></tr></thead>
-            <tbody>
-              <tr><td><b>唇・まぶた・舌の腫れ</b>、<b>息苦しさ・声がれ・のどの詰まった感じ</b></td><td>気道の血管性浮腫。窒息の危険</td></tr>
-              <tr><td>全身の蕁麻疹に<b>腹痛・嘔吐・血圧低下・ぐったり</b>を伴う</td><td>アナフィラキシー。エピペンかネフィーを処方されている人はすぐに使い、救急車を呼ぶ</td></tr>
-              <tr><td>一つ一つの膨疹が<b>24時間以上消えず</b>、消えた後に<b>色素沈着を残す</b></td><td>蕁麻疹様血管炎</td></tr>
-              <tr><td>膨疹のない腫れを繰り返す、むくみと気づきにくい<b>腹痛・頭痛</b>を繰り返す</td><td>遺伝性血管性浮腫などマスト細胞以外が関与する血管性浮腫</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="card" id="c-neffy">
+            <div class="card" id="c-neffy">
         <div class="card-title">ネフィーを渡すとき<span class="qual">アドレナリンの点鼻液。2026年2月発売</span></div>
         <div class="table-wrap">
           <table class="stack">
@@ -110,11 +110,11 @@
       <div class="card" data-toc="skip">
         <div class="card-title">このページで覚えること</div>
         <div class="keys">
-          <div><span class="ck">✓</span><span class="tx">最初に確かめるのは、<b>毎日か頓用か</b>（頓用なら持ち歩き）、<b>量</b>（ビラスチン・デスロラタジンは増量できない）、<b>ステロイドの内服が漫然と続いていないか</b><a class="go" href="#c-check">→</a></span></div>
+          <div><span class="ck">✓</span><span class="tx"><b>唇・まぶたの腫れ、息苦しさ、声がれ</b>、全身の蕁麻疹に腹痛・嘔吐・ぐったりを伴うときは、受診を急ぐ<a class="go" href="#c-alert">→</a></span></div>
+          <div><span class="ck">✓</span><span class="tx">処方を受けて最初に確かめるのは、<b>毎日か頓用か</b>（頓用なら持ち歩き）、<b>量</b>（ビラスチン・デスロラタジンは増量できない）、<b>ステロイドの内服が漫然と続いていないか</b><a class="go" href="#c-check">→</a></span></div>
           <div><span class="ck">✓</span><span class="tx">NSAIDsで出る蕁麻疹は<b>湿布・塗り薬でも出る</b>。ACE阻害薬・DPP-4阻害薬・サクビトリルバルサルタンを服用中の人の唇・舌の腫れは、手元の抗ヒスタミン薬で様子を見ずに<b>処方医に伝える</b><a class="go" href="#c-check">→</a></span></div>
           <div><span class="ck">✓</span><span class="tx">慢性特発性蕁麻疹は、症状が完全に抑えられても<b>同じ薬を1〜2か月続けてから</b>減らすのがガイドラインの手順（急性なら数日〜1週間続けてやめる）。自己判断でやめず、減らし方は医師が決める<a class="go" href="#c-check">→</a></span></div>
           <div><span class="ck">✓</span><span class="tx">第2世代の抗ヒスタミン薬でも、<b>運転の扱いは先発品の電子添文で薬ごとに違う</b>（従事させない／注意させる／記載なし）。運転する人に「従事させない」薬なら、記載のない薬に変えられないか処方医と相談する余地がある。増量・併用では眠気を改めて確認する<a class="go" href="#c-drive">→</a></span></div>
-          <div><span class="ck">✓</span><span class="tx"><b>唇・まぶたの腫れ、息苦しさ、声がれ</b>、全身の蕁麻疹に腹痛・嘔吐・ぐったりを伴うときは、受診を急ぐ<a class="go" href="#c-alert">→</a></span></div>
         </div>
       </div>
 

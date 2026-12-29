@@ -24,7 +24,25 @@
 
       <div class="page-toc-wrap"><div id="page-toc"></div></div>
 
-      <!-- ── 1. 処方を受けたとき ── -->
+      <!-- ── 1. 受診 ── -->
+      <div class="card" id="c-alert">
+        <div class="card-title">受診を急ぐサイン</div>
+
+        <div class="table-wrap">
+          <table class="stack">
+            <thead><tr><th class="nw">症状</th><th>疑うこと</th></tr></thead>
+            <tbody>
+              <tr><td class="nw">おでこ・目のまわり・<b>鼻の先</b>に皮疹、<b>目の充血・痛み・見えにくい</b></td><td>目の合併症（眼科）</td></tr>
+              <tr><td class="nw">耳・口の中に皮疹、<b>顔が動かしにくい</b>、めまい・聞こえにくい</td><td>Ramsay Hunt症候群（耳鼻科）</td></tr>
+              <tr><td class="nw">陰部・お尻に皮疹、<b>尿が出にくい・出ない</b></td><td>尿閉（泌尿器科）。放置すると腎不全</td></tr>
+              <tr><td class="nw">皮疹が<b>体の両側・全身に広がる</b>、高熱・頭痛・吐き気</td><td>汎発性帯状疱疹、髄膜炎・脳炎</td></tr>
+              <tr><td class="nw"><b>ぼんやりする・つじつまの合わないことを言う</b>（特に高齢者・腎機能が低い人）</td><td>抗ウイルス薬の過量による脳症、または脳炎</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ── 2. 処方を受けたとき ── -->
       <div class="card" id="c-check">
         <div class="card-title">処方を受けたときに確かめること</div>
 
@@ -52,25 +70,7 @@
         </div>
       </div>
 
-      <!-- ── 2. 受診 ── -->
-      <div class="card" id="c-alert">
-        <div class="card-title">受診を急ぐサイン</div>
-
-        <div class="table-wrap">
-          <table class="stack">
-            <thead><tr><th class="nw">症状</th><th>疑うこと</th></tr></thead>
-            <tbody>
-              <tr><td class="nw">おでこ・目のまわり・<b>鼻の先</b>に皮疹、<b>目の充血・痛み・見えにくい</b></td><td>目の合併症（眼科）</td></tr>
-              <tr><td class="nw">耳・口の中に皮疹、<b>顔が動かしにくい</b>、めまい・聞こえにくい</td><td>Ramsay Hunt症候群（耳鼻科）</td></tr>
-              <tr><td class="nw">陰部・お尻に皮疹、<b>尿が出にくい・出ない</b></td><td>尿閉（泌尿器科）。放置すると腎不全</td></tr>
-              <tr><td class="nw">皮疹が<b>体の両側・全身に広がる</b>、高熱・頭痛・吐き気</td><td>汎発性帯状疱疹、髄膜炎・脳炎</td></tr>
-              <tr><td class="nw"><b>ぼんやりする・つじつまの合わないことを言う</b>（特に高齢者・腎機能が低い人）</td><td>抗ウイルス薬の過量による脳症、または脳炎</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- ── 3. 生活 ── -->
+            <!-- ── 3. 生活 ── -->
       <div class="card" id="c-life">
         <div class="card-title">生活で伝えること</div>
         <div class="bullet"><span>・</span><span><b>かさぶたになるまでは</b>水痘としてうつしうる。顔・首・腕など見える所の皮疹は覆い、<b>水痘ワクチンを受けていない乳幼児との密な接触を控える</b></span></div>
@@ -119,10 +119,10 @@
       <div class="card" data-toc="skip">
         <div class="card-title">このページで覚えること</div>
         <div class="keys">
-          <div><span class="ck">✓</span><span class="tx">最初に確かめるのは、<b>皮疹が出てからの日数</b>と、<b>腎機能・年齢・一緒に処方された痛み止め</b>（バラシクロビル・ファムシクロビル）、<b>併用薬</b>（アメナメビル）<a class="go" href="#c-check">→</a></span></div>
+          <div><span class="ck">✓</span><span class="tx"><b>目の充血、顔の動かしにくさ、尿が出にくい、ぼんやりする</b>は受診を急ぐサイン<a class="go" href="#c-alert">→</a></span></div>
+          <div><span class="ck">✓</span><span class="tx">処方を受けて最初に確かめるのは、<b>皮疹が出てからの日数</b>と、<b>腎機能・年齢・一緒に処方された痛み止め</b>（バラシクロビル・ファムシクロビル）、<b>併用薬</b>（アメナメビル）<a class="go" href="#c-check">→</a></span></div>
           <div><span class="ck">✓</span><span class="tx">抗ウイルス薬は<b>7日間飲み切る</b>。効果が現れるまで数日かかる。アメナメビルは食後に<a class="go" href="#c-check">→</a></span></div>
           <div><span class="ck">✓</span><span class="tx">運転は、アシクロビル・バラシクロビル・ファムシクロビルの3剤とも<b>注意するよう説明</b>。アシクロビル・バラシクロビルは<b>腎機能障害のある人では状態によって従事させない</b>、と続く（ファムシクロビルにはない。アメナメビルには運転の記載がない）<a class="go" href="#c-check">→</a></span></div>
-          <div><span class="ck">✓</span><span class="tx"><b>目の充血、顔の動かしにくさ、尿が出にくい、ぼんやりする</b>は受診を急ぐサイン<a class="go" href="#c-alert">→</a></span></div>
           <div><span class="ck">✓</span><span class="tx">かさぶたになるまでは、水痘ワクチンを受けていない乳幼児との密な接触を控える。学校は出席停止の明確な基準がなく、日本学校保健会の目安では<b>皮疹を覆えば登校できる</b>。保育所・幼稚園は<b>すべてかさぶたになるまで</b>免疫のない子と接触しない<a class="go" href="#c-life">→</a></span></div>
           <div><span class="ck">✓</span><span class="tx">皮膚が治った後も<b>プレガバリン・ミロガバリン</b>が続いていればPHNの治療。腎機能と量、ふらつき・眠気を確かめる<a class="go" href="#c-phn">→</a></span></div>
         </div>
