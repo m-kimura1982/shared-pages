@@ -15,13 +15,6 @@
   --radius:10px; --radius-sm:6px; --bw:0.5px; --bw-h:1px; --bw-a:3px; --bw-t:4px;
   --txt-2:#444444; --txt-3:#5e6470;
 
-  /* 図解の淡色パレット（ページごとに調色しない） */
-  --pal-cream-bg:#f3e8d0; --pal-cream-tx:#7a5718;
-  --pal-fuji-bg:#e5e0f2;  --pal-fuji-tx:#4b3f80;
-  --pal-blue-bg:#dfe9f6;  --pal-blue-tx:#2a5580;
-  --pal-green-bg:#e3efe0; --pal-green-tx:#3d6b2e;
-  --pal-pink-bg:#fbe4e0;  --pal-pink-tx:#8c3a2e;
-  --pal-gray-bg:#f2f2f2;  --pal-gray-tx:#444444;
 }
 
 body { font-family:"Noto Sans JP",sans-serif; background:var(--bg); color:var(--ink); font-size:var(--text-md); line-height:1.8; padding:32px 16px 60px; }
@@ -31,16 +24,19 @@ body { font-family:"Noto Sans JP",sans-serif; background:var(--bg); color:var(--
 .page-title h1 { font-size:var(--text-xl); font-weight:900; letter-spacing:-0.01em; }
 .page-title p  { font-size:var(--text-sm); font-weight:500; color:var(--txt-2); margin-top:4px; }
 .card { background:var(--white); border:var(--bw) solid var(--border); border-radius:var(--radius); padding:var(--pad-card); }
-.card-title { font-size:var(--text-lg); font-weight:900; border-bottom:var(--bw-h) solid var(--border-dk); padding-bottom:8px; margin-bottom:16px; display:flex; align-items:center; gap:11px; flex-wrap:wrap; }
-.card-title::before { content:""; width:4px; height:1.05em; border-radius:2px; background:var(--blue); flex-shrink:0; }
+.card-title { font-size:var(--text-lg); font-weight:900; border-bottom:2px solid var(--th-line); padding-bottom:8px; margin-bottom:16px; display:flex; align-items:center; gap:11px; flex-wrap:wrap; }
 .card-title .qual  { font-size:var(--text-sm); font-weight:700; color:var(--txt-3); }
 .card-title .badge { margin-left:auto; font-size:var(--text-xs); font-weight:700; background:var(--box-gray); color:var(--txt-2); padding:3px 12px; border-radius:4px; }
+/* スマホ：補足は題の下の行に置く */
+@media (max-width:640px) {
+  .card-title { display:block; line-height:1.55; }
+  .card-title .qual { display:block; margin-top:2px; }
+}
 .sub-title { font-weight:900; font-size:var(--text-md); display:flex; align-items:center; gap:9px; margin:20px 0 10px; }
 .sub-title:first-child { margin-top:0; }
-.sub-title::before { content:""; width:9px; height:9px; border-radius:2px; background:var(--blue); flex-shrink:0; }
+.sub-title::before { content:""; width:8px; height:8px; border-radius:1px; background:var(--blue); flex-shrink:0; }
 
 /* ── 強調 ── */
-.em-change { color:var(--blue); font-weight:900; }
 .marker { background:linear-gradient(transparent 62%, #fff59d 62%); font-weight:700; }
 .bullet { display:flex; gap:6px; margin-top:5px; }
 .bullet > span:first-child { flex-shrink:0; color:#999; }
@@ -48,7 +44,9 @@ body { font-family:"Noto Sans JP",sans-serif; background:var(--bg); color:var(--
 /* ── ボックス ── */
 .box-blue { background:var(--box-blue); border-radius:var(--radius-sm); padding:14px 18px; }
 .box-gray { background:var(--box-gray); border:var(--bw) solid var(--border); border-radius:var(--radius-sm); padding:14px 18px; }
-.lead-note { background:#eef4fb; border-radius:var(--radius-sm); padding:11px 15px; font-size:var(--text-sm); line-height:1.7; margin-bottom:14px; }
+.lead-note { background:var(--box-blue); border-radius:var(--radius-sm); padding:11px 15px; font-size:var(--text-sm); line-height:1.7; margin-bottom:14px; }
+
+.lead-note.back { background:var(--box-gray); }   /* 背景の説明（要点ではない） */
 
 /* 自分メモ：疑問・未確認・宿題を書き捨てる欄。
    社内サイトへ移すときはこのブロックごと削れば済むようにしておく。 */
@@ -60,32 +58,64 @@ body { font-family:"Noto Sans JP",sans-serif; background:var(--bg); color:var(--
 /* ── 表 ── */
 .table-wrap { overflow-x:auto; -webkit-overflow-scrolling:touch; }
 table { width:100%; border-collapse:collapse; font-size:var(--text-sm); }
-th { background:var(--box-gray); color:var(--ink); font-weight:900; padding:8px 12px; text-align:left; border-bottom:2px solid var(--border-dk); }
+th { background:var(--th-bg); color:var(--th-tx); font-weight:900; padding:8px 12px; text-align:left; border-bottom:2px solid var(--th-line); }
 td { padding:8px 12px; border-bottom:var(--bw-h) solid var(--border); vertical-align:top; }
 tr:last-child td { border-bottom:none; }
 td.num, th.num { text-align:center; white-space:nowrap; }
 td.nw, th.nw { white-space:nowrap; }
 /* 見出しセルはPCでは折り返さない。スマホ（640px以下）では折り返して、2〜3列の表が横に流れないようにする */
 @media (min-width:641px) { th { white-space:nowrap; } }
+/* .nw（折り返さない）はスマホでは「・」「、」「（」などの区切りでだけ折り返す（名前の途中では割らない）。
+   長い名前を1行のまま置くと隣の説明の列が潰れ、表が画面の何倍も縦に伸びるため（12/4 心房細動） */
+/* 薬の名前などを途中で割らない */
+td { word-break:auto-phrase; }
+@media (max-width:640px) { table.wide td { word-break:normal; } }
+@media (max-width:640px) { td.nw, th.nw { white-space:normal; word-break:keep-all; } }
 /* 表の幅の決め方（index.html の決めごと「表」）
-   ・2〜3列の表は何も付けない（スマホでも折り返して収まる）
-   ・4列以上で、行どうしを見比べる表（用量の表など）は .wide。スマホでは表の中だけ横スクロール
-   ・4列以上で、1行ずつ読む表は .stack。スマホでは1行を1つの塊に積み、列の見出しを各セルの頭に出す
-     （列の見出しは shikkan-nav.js が th から写すので、td に何も書かなくてよい） */
+   ・何も付けない：点数表のような短い語だけの表と、1列目が短い2列の表
+   ・.stack：1行ずつ読む表。スマホでは1行を1枚の札にし、1列目を色の付いた見出しにする
+     （列の見出しは shikkan-nav.js が th から写すので、td に何も書かなくてよい）
+     .two（2列）・.inl（短い値）も JS が付ける
+   ・.wide：行どうしを見比べる表（用量の表など）。スマホでは1列目を固定して横に動かす */
 table.wide { min-width:720px; }
+table.stack td.same { display:none; }
 @media (max-width:640px) {
-  table.stack thead { display:none; }
   table.stack, table.stack tbody, table.stack tr, table.stack td { display:block; width:100%; }
-  table.stack tr { border-bottom:var(--bw-h) solid var(--border); padding:8px 0; }
-  table.stack tr:last-child { border-bottom:none; }
-  table.stack td { border:none; padding:2px 0; white-space:normal; }
-  table.stack td:first-child { font-weight:900; font-size:var(--text-md); padding-bottom:4px; }
-  table.stack td[data-label]:not(:first-child)::before { content:attr(data-label); display:block; font-size:var(--text-xs); font-weight:700; color:var(--txt-3); }
+  table.stack td.same { display:block; }
+  table.stack.skip td.none { display:none; }
+  table.stack thead { display:none; }
+  table.stack tr { background:var(--white); border:var(--bw-h) solid var(--th-line); border-radius:8px; overflow:hidden; }
+  table.stack tr + tr { margin-top:10px; }
+  table.stack td { border:none; padding:7px 12px; white-space:normal; line-height:1.7; }
+  table.stack td + td { border-top:var(--bw-h) solid #eceef1; }
+  table.stack td:first-child { font-weight:900; font-size:var(--text-md); padding:7px 12px; background:var(--th-bg); color:var(--th-tx); }
+  table.stack td:first-child .sm { color:inherit; }
+  table.stack td:first-child + td { border-top:none; }
+  table.stack td[data-label]:not(:first-child)::before { content:attr(data-label); display:block; font-size:var(--text-xs); font-weight:900; color:var(--th-tx); line-height:1.5; margin-bottom:1px; }
+  table.stack td.inl { position:relative; padding-left:calc(12px + 7.6em); text-align:left; }
+  table.stack td.inl[data-label]:not(:first-child)::before { position:absolute; left:12px; top:8px; margin:0; line-height:1.7; }
+  /* 2列の表：列の見出しは上に1回だけ */
+  table.stack.two thead, table.stack.two thead tr { display:block; }
+  table.stack.two thead tr { border:none; border-radius:0; background:none; padding:0 2px 6px; }
+  table.stack.two thead th { display:inline; background:none; border:none; padding:0; font-size:var(--text-xs); color:var(--txt-3); }
+  table.stack.two thead th + th::before { content:"→"; margin:0 7px; font-weight:700; }
+  table.stack.two td[data-label]:not(:first-child)::before { content:none; }
+  /* 横に動かす表：1列目を残す */
+  .table-wrap:has(> table.wide)::before { content:"横に動かして見る →"; display:block; position:sticky; left:0; font-size:var(--text-xs); font-weight:700; color:var(--txt-3); padding-bottom:4px; }
+  table.wide th:first-child, table.wide td:first-child { position:sticky; left:0; z-index:1; width:112px; min-width:112px; max-width:112px; white-space:normal; box-shadow:1px 0 0 var(--border-dk); }
+  table.wide td:first-child { background:var(--white); }
 }
 
-/* 読み筋：ガイドラインに直接は書いていない、自分の読み方・窓口での使い方。
-   点線の枠に入れるほどの私見ではなく、実務の型として本文に置くもの。列の見出し・小見出し・囲みの題に付ける */
-.own { display:inline-block; font-size:var(--text-xs); font-weight:900; padding:0 7px; border-radius:4px; background:var(--pal-fuji-bg); color:var(--pal-fuji-tx); line-height:1.7; vertical-align:1px; white-space:nowrap; letter-spacing:0; }
+/* ── 色の役割（増やさない） ──
+   青＝押せる所と見出しの印。淡い青の囲み＝要点。黄マーカー＝見落とすと困る所。ほかは白・黒・グレー。
+   疾患が増えても色は足さない（疾患は名前で見分ける）。
+   --th-＝表の見出し・札の見出し・手順の番号に使うグレー */
+:root { --th-bg:#eceff3; --th-tx:#2f3743; --th-line:#cdd3db; }
+.card a:not([class]) { color:var(--blue); }
+
+/* 私見：ガイドラインに直接は書いていない、自分の読み方・窓口での使い方。
+   点線の枠の「自分メモ」とは別で、実務の型として本文に置くもの。列の見出し・小見出し・囲みの題に付ける */
+.own { display:inline-block; font-size:var(--text-xs); font-weight:900; padding:0 7px; border-radius:4px; border:var(--bw-h) solid var(--border-dk); background:var(--white); color:var(--txt-2); line-height:1.5; vertical-align:1px; white-space:nowrap; letter-spacing:0; }
 .sub-title .own, .card-title .own { margin-left:2px; }
 
 /* このページで覚えること：各行の末尾に、詳しく書いたカードへのリンク */
@@ -109,7 +139,7 @@ td.apix { background:#fafbfc; }
 .sibs a, .sibs .on { font-size:var(--text-sm); font-weight:700; border-radius:100px; padding:5px 13px; text-decoration:none; white-space:nowrap; }
 .sibs a { color:var(--blue); border:var(--bw-h) solid #bcd3ee; background:var(--white); }
 .sibs a:hover { background:#f2f7fc; }
-.sibs .on { color:var(--white); background:var(--blue); border:var(--bw-h) solid var(--blue); }
+.sibs .on { color:var(--th-tx); background:var(--th-bg); border:var(--bw-h) solid var(--th-line); }
 
 /* このページで覚えること（ページの地図。まとめではない） */
 .keys { display:flex; flex-direction:column; gap:7px; }
@@ -123,6 +153,7 @@ td.apix { background:#fafbfc; }
 .next-page .d { font-size:var(--text-sm); color:var(--txt-2); line-height:1.7; margin-top:3px; }
 
 /* 分岐（〜か、それ以外か） */
+.pal-cream, .pal-fuji, .pal-blue, .pal-green, .pal-gray { background:var(--box-gray); color:var(--ink); }
 .flow-q { font-weight:900; font-size:var(--text-sm); color:var(--txt-2); margin-bottom:8px; }
 .flow-branch { display:flex; gap:12px; flex-wrap:wrap; }
 .flow-branch > div { flex:1 1 260px; border-radius:var(--radius-sm); padding:13px 16px; font-size:var(--text-sm); line-height:1.75; }
@@ -139,26 +170,21 @@ td.apix { background:#fafbfc; }
 
 /* 推奨クラス（ガイドラインの強さ）。色は足さず、枠と太さだけで区別する */
 .rec { display:inline-block; font-size:var(--text-xs); font-weight:900; padding:1px 8px; border-radius:4px; border:var(--bw-h) solid var(--border-dk); background:var(--white); white-space:nowrap; }
-.rec.i    { background:var(--box-blue); color:var(--blue); border-color:var(--box-blue); }
+.rec.i    { background:#4b5563; color:var(--white); border-color:#4b5563; }
 .rec.no   { background:var(--box-gray); color:var(--txt-2); border-color:var(--border); }
 
 /* ── 段階フロー（縦に積む手順） ── */
 .steps { display:flex; flex-direction:column; gap:10px; }
 .step { display:flex; gap:12px; align-items:flex-start; }
-.step-num { flex-shrink:0; width:26px; height:26px; border-radius:7px; background:var(--blue); color:#fff; font-size:var(--text-sm); font-weight:900; display:flex; align-items:center; justify-content:center; margin-top:2px; }
+.step-num { flex-shrink:0; width:26px; height:26px; border-radius:7px; background:var(--th-bg); color:var(--th-tx); font-size:var(--text-sm); font-weight:900; display:flex; align-items:center; justify-content:center; margin-top:2px; }
 .step-body { flex:1; }
 .step-body .t { font-weight:900; }
 .step-body .d { font-size:var(--text-sm); color:var(--txt-2); line-height:1.7; }
 
-/* ── 2列の並列カード（淡色パレットから2色だけ使う） ── */
+/* ── 2列の並列カード（色で分けず、題で見分ける） ── */
 .split { display:flex; gap:12px; flex-wrap:wrap; }
 .split > div { flex:1 1 260px; border-radius:var(--radius-sm); padding:13px 16px; font-size:var(--text-sm); line-height:1.75; }
 .split .t { font-weight:900; margin-bottom:5px; font-size:var(--text-md); }
-.pal-cream { background:var(--pal-cream-bg); color:var(--pal-cream-tx); }
-.pal-fuji  { background:var(--pal-fuji-bg);  color:var(--pal-fuji-tx); }
-.pal-blue  { background:var(--pal-blue-bg);  color:var(--pal-blue-tx); }
-.pal-green { background:var(--pal-green-bg); color:var(--pal-green-tx); }
-.pal-gray  { background:var(--pal-gray-bg);  color:var(--pal-gray-tx); }
 
 /* ── 出典バー ── */
 .ref-links { font-size:var(--text-sm); color:var(--txt-2); line-height:1.9; }
@@ -168,9 +194,9 @@ td.apix { background:#fafbfc; }
 
 /* ── 入口ページ：疾患ごとの枠（PCは2列） ── */
 .dz-grid { display:grid; grid-template-columns:1fr 1fr; gap:var(--gap-card); align-items:start; }
-.dz { background:var(--white); border:var(--bw) solid var(--border); border-radius:var(--radius); padding:14px 8px 8px; }
-.dz-name { font-size:var(--text-lg); font-weight:900; display:flex; align-items:center; gap:10px; padding:0 10px 8px; border-bottom:var(--bw-h) solid var(--border-dk); margin-bottom:4px; }
-.dz-name::before { content:""; width:4px; height:1.05em; border-radius:2px; background:var(--blue); flex-shrink:0; }
+.dz { background:var(--white); border:var(--bw-h) solid var(--th-line); border-radius:var(--radius); padding:0 0 8px; overflow:hidden; }
+.dz .dz-row { margin:0 8px; }
+.dz-name { font-size:var(--text-lg); font-weight:900; display:flex; align-items:center; gap:10px; padding:9px 18px; background:#e4edf8; color:var(--ink); margin-bottom:4px; }
 .dz-row { display:block; padding:9px 10px; border-radius:var(--radius-sm); text-decoration:none; color:var(--ink); }
 .dz-row + .dz-row { border-top:var(--bw) solid var(--border); }
 .dz-row:hover { background:#f2f7fc; }
@@ -229,7 +255,7 @@ td.apix { background:#fafbfc; }
 .gl-main { min-width:0; line-height:1.6; }
 .gl-title { font-weight:700; color:var(--blue); text-decoration:underline; text-decoration-color:#bcd3ee; text-underline-offset:3px; word-break:auto-phrase; }
 .gl-title:hover { text-decoration-color:var(--blue); }
-.gl-fu { display:inline-block; white-space:nowrap; font-size:var(--text-xs); font-weight:900; padding:0 7px; border-radius:4px; background:var(--pal-cream-bg); color:var(--pal-cream-tx); margin-left:6px; line-height:1.7; vertical-align:1px; }
+.gl-fu { display:inline-block; white-space:nowrap; font-size:var(--text-xs); font-weight:900; padding:0 7px; border-radius:4px; background:var(--box-gray); color:var(--txt-2); margin-left:6px; line-height:1.7; vertical-align:1px; }
 .gl-side { display:flex; gap:10px; align-items:baseline; font-size:var(--text-xs); font-weight:700; white-space:nowrap; }
 .gl-side a { color:var(--blue); }
 .gl-fmt { color:var(--txt-3); font-weight:700; }

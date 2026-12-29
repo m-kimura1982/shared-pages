@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex,nofollow,noarchive" />
+    <title>検査値の読み方｜疾患の勉強メモ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="shikkan.css" />
+  </head>
+  <body>
+    <script src="../../assets/site-header.js" defer></script>
+    <script src="../../assets/page-toc.js" defer></script>
+    <script src="shikkan-nav.js" defer></script>
+
+    <div class="page">
+      <div class="page-title">
+        <h1>検査値の読み方</h1>
+        <p>検査値どうし・薬との組み合わせで読むところと、電子添文が定期的な検査を求めている薬。1項目ずつの基準範囲は<a href="../ツール/検査値の早見表.html">検査値の早見表</a></p>
+      </div>
+
+      <div class="card" data-toc="skip">
+        <div class="sibs"></div>
+      </div>
+
+      <div class="page-toc-wrap"><div id="page-toc"></div></div>
+
+      <!-- ── 1. 見る順番 ── -->
+      <div class="card" id="c-order">
+        <div class="card-title">検査結果を受け取ったら</div>
+        <p><span class="marker">基準範囲に入っているかより、前回からどう変わったか</span>を先に見る。基準範囲の中でも、短い間に大きく動いていれば意味がある。反対に、範囲を外れていても、何年も同じ値なら急ぐ話ではないことが多い。</p>
+        <div class="bullet" style="margin-top:9px"><span>・</span><span><b>いつの検査か</b> ── 薬が追加・増量される前の結果では、その薬の影響は分からない</span></div>
+        <div class="bullet"><span>・</span><span><b>どういうときの採血か</b> ── 血糖と中性脂肪は食事、CKは運動や転倒、Crは脱水で変わる</span></div>
+        <div class="bullet"><span>・</span><span><b>症状があるか</b> ── 同じ値でも、症状があれば連絡を急ぐ</span></div>
+        <div class="bullet"><span>・</span><span><b>処方医が知っているか</b> ── 別の医療機関や健診の結果は、処方医に伝わっていないことがある</span></div>
+      </div>
+
+      <!-- ── 2. 組み合わせ ── -->
+      <div class="card" id="c-pair">
+        <div class="card-title">組み合わせで読む</div>
+        <div class="table-wrap">
+          <table class="stack">
+            <thead><tr><th class="nw">見え方</th><th>考えること</th><th>薬局で確認すること</th></tr></thead>
+            <tbody>
+              <tr><td class="nw">ASTだけ高い<br /><span class="sm">ALTは上がらない</span></td><td>肝臓以外。筋肉の障害なら<b>CK</b>も上がる。溶血でも上がる</td><td>スタチン・フィブラートの服用、筋肉痛、尿の色、運動や転倒</td></tr>
+              <tr><td class="nw">UNだけ高い<br /><span class="sm">Crに比べて</span></td><td><b>脱水、消化管出血</b></td><td>食事と水分、黒い便。NSAIDs・抗血栓薬・利尿薬の服用</td></tr>
+              <tr><td class="nw">Hbが下がった</td><td>抗血栓薬やNSAIDsを服用していれば、消化管からの出血</td><td>黒い便、胃の症状、ふらつき。いつから下がっているか</td></tr>
+              <tr><td class="nw">Crが基準範囲内</td><td><b>やせた高齢者では、腎機能が低下していても範囲内に収まる</b></td><td>年齢・体重とあわせてCCrを出す（<a href="腎機能で用量が変わる薬.html#c-which">どの値を用いるか</a>）</td></tr>
+              <tr><td class="nw">Caが基準範囲内</td><td><b>アルブミンが低いと、見かけより実際のCaは高い。</b>4 g/dL未満なら「Ca＋（4−アルブミン）」で読む</td><td>活性型ビタミンD3とカルシウムの併用、口の渇き、倦怠感</td></tr>
+              <tr><td class="nw">Kが高い</td><td>腎機能の低下と、RAS阻害薬・MRA・ST合剤。採血後の溶血で高く出ることもある</td><td>カリウムを上げる薬がいくつ重なっているか</td></tr>
+              <tr><td class="nw">Kが低い</td><td>利尿薬、下痢・嘔吐、甘草を含む漢方薬</td><td>こむら返り・脱力。複数の漢方薬、市販のかぜ薬・胃腸薬の甘草</td></tr>
+              <tr><td class="nw">Naが低い</td><td>サイアザイド系利尿薬、SSRI、カルバマゼピン、心不全</td><td>だるさ、ふらつき、ぼんやりしている。始めた時期</td></tr>
+              <tr><td class="nw">HbA1cだけ低い<br /><span class="sm">血糖は高い</span></td><td>赤血球の寿命が短い状態。貧血の回復期、出血、透析、ESAの使用中は、<b>実際の血糖より低く出る</b></td><td>貧血の治療中か。血糖の値も一緒に見る</td></tr>
+              <tr><td class="nw">白血球が少ない</td><td>薬による骨髄抑制。<b>白血球数が範囲内でも、好中球が減っていることがある</b></td><td>好中球数＝白血球数×好中球の割合。発熱・のどの痛み</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="memo" style="margin-top:14px">
+          <div class="ttl">自分メモ</div>
+          <b>もう1つの値と並べて初めて意味が分かる</b>ものを集めた表。ASTにはCK、UNにはCr、Caにはアルブミン、HbA1cには血糖、白血球には好中球の割合。
+        </div>
+      </div>
+
+      <!-- ── 3. 定期検査 ── -->
+      <div class="card" id="c-monitor">
+        <div class="card-title">定期的な検査が必要な薬<span class="qual">間隔は電子添文の記載</span></div>
+        <p>検査を受けているかは、処方箋だけでは分からない。<span class="marker">飲み始めの数か月に検査が集中する薬</span>が多いので、始まった時期を確認し、次の採血の予定を聞く。</p>
+
+        <div class="sub-title" style="margin-top:16px">間隔が決められている薬</div>
+        <div class="table-wrap">
+          <table class="stack">
+            <thead><tr><th class="nw">薬</th><th>検査</th><th>間隔</th><th>起こること</th></tr></thead>
+            <tbody>
+              <tr><td class="nw">チアマゾール<br /><span class="sm">メルカゾール</span></td><td>白血球分画を含む血液検査</td><td><b>開始後2か月は原則2週に1回</b>、その後も定期的に</td><td>無顆粒球症。<b>発熱・のどの痛みがあればすぐに受診</b></td></tr>
+              <tr><td class="nw">チクロピジン<br /><span class="sm">パナルジン</span></td><td>血球算定・肝機能</td><td><b>開始後2か月は原則2週に1回</b>。この間の処方は原則2週間分。その後も血液検査は定期的に</td><td>TTP・無顆粒球症・重い肝障害</td></tr>
+              <tr><td class="nw">メトトレキサート<br /><span class="sm">リウマトレックス</span></td><td>血液・肝機能・腎機能・尿</td><td>開始前と、投与中<b>4週間ごと</b></td><td>骨髄抑制・肝障害・腎障害。腎機能が低下すると副作用が強く出る</td></tr>
+              <tr><td class="nw">サラゾスルファピリジン<br /><span class="sm">アザルフィジンEN</span></td><td>血液・肝機能</td><td>開始前と、開始後3か月は<b>2週に1回</b>、次の3か月は4週に1回、その後は3か月ごと。腎機能も定期的に</td><td>血液障害・肝障害</td></tr>
+              <tr><td class="nw">レフルノミド<br /><span class="sm">アラバ</span></td><td>血液・肝機能</td><td>開始時と、開始後6か月は、血液が<b>2週に1回</b>、肝機能が少なくとも月1回。その後はどちらも1〜2か月に1回</td><td>骨髄抑制・肝障害</td></tr>
+              <tr><td class="nw">リチウム<br /><span class="sm">リーマス</span></td><td>血清リチウム濃度（トラフ値）</td><td>開始・増量のときは維持量が決まるまで<b>1週に1回</b>、維持中は2〜3か月に1回をめど</td><td>リチウム中毒。1.5 mEq/Lを超えたら症状を十分に観察する。<b>1.5以下でも中毒症状が出ることがある</b></td></tr>
+              <tr><td class="nw">ベンズブロマロン<br /><span class="sm">ユリノーム</span></td><td>肝機能</td><td>開始前と、<b>開始後少なくとも6か月は必ず</b>定期的に。その後も定期的に</td><td>劇症肝炎</td></tr>
+              <tr><td class="nw">アトルバスタチン<br /><span class="sm">リピトール</span></td><td>肝機能</td><td>開始・増量から<b>12週までに1回以上</b>、その後は半年に1回など</td><td>肝炎</td></tr>
+              <tr><td class="nw">エサキセレノン<br /><span class="sm">ミネブロ</span></td><td>血清カリウム</td><td>開始前、<b>開始・用量調節の2週以内と約1か月</b>、その後も定期的に</td><td>高カリウム血症</td></tr>
+              <tr><td class="nw">エルデカルシトール<br /><span class="sm">エディロール</span></td><td>血清カルシウム</td><td><b>3〜6か月に1回</b>程度</td><td>高カルシウム血症</td></tr>
+              <tr><td class="nw">トルバプタン<br /><span class="sm">サムスカ（多発性のう胞腎）</span></td><td>血清ナトリウム・肝機能</td><td>投与中は少なくとも<b>月1回</b>。ナトリウムは用量を増やしていく間は来院ごと、肝機能は開始前と増量時にも</td><td>高ナトリウム血症・肝障害</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="sub-title" style="margin-top:18px">「定期的に」「頻回に」とされている薬</div>
+        <div class="table-wrap">
+          <table class="stack">
+            <thead><tr><th class="nw">薬</th><th>検査</th></tr></thead>
+            <tbody>
+              <tr><td class="nw">バルプロ酸</td><td>肝機能（<b>開始後6か月は定期的に</b>、その後も望ましい）、アンモニア、腎機能・血液</td></tr>
+              <tr><td class="nw">カルバマゼピン</td><td>肝機能・腎機能・血液（連用中は定期的に行うことが望ましい）</td></tr>
+              <tr><td class="nw">フェブキソスタット</td><td>肝機能</td></tr>
+              <tr><td class="nw">スピロノラクトン・フロセミド</td><td>カリウムなどの電解質</td></tr>
+              <tr><td class="nw">タクロリムス</td><td>腎機能・カリウム・血糖（頻回に）。用量の調節には全血中濃度</td></tr>
+              <tr><td class="nw">酸化マグネシウム</td><td>長期投与・高齢者では血清マグネシウム</td></tr>
+              <tr><td class="nw">ワルファリン</td><td>PT-INR。目標の範囲は<a href="心房細動_抗凝固薬の注意点.html">心房細動｜抗凝固薬の注意点</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="box-blue" style="margin-top:14px">
+          <div class="sub-title" style="margin-top:0">検査の間隔と処方日数が合っているか <span class="own">私見</span></div>
+          2週に1回の検査が必要な時期に、30日分・60日分が処方されていないかを見る。長期処方やリフィル処方に切り替わったときも、検査だけ受けに行く予定になっているかを確認する。検査を受けていない様子なら、処方医に伝える。
+        </div>
+      </div>
+
+      <!-- ── 4. 急ぐもの ── -->
+      <div class="card" id="c-urgent">
+        <div class="card-title">検査を待たずに受診してもらう症状</div>
+        <p>次の検査まで待つと遅い。薬を続けてよいかを、その日のうちに処方医に確認する。</p>
+        <div style="margin-top:12px"></div>
+        <div class="table-wrap">
+          <table class="stack">
+            <thead><tr><th class="nw">症状</th><th>疑うこと</th><th>薬の例</th></tr></thead>
+            <tbody>
+              <tr><td class="nw">発熱・のどの痛み</td><td>無顆粒球症</td><td>チアマゾール、チクロピジン、メトトレキサート、サラゾスルファピリジン</td></tr>
+              <tr><td class="nw">空せき・息切れ・発熱</td><td>間質性肺炎</td><td>メトトレキサート、レフルノミド</td></tr>
+              <tr><td class="nw">だるさ・食欲低下・皮膚や白目の黄色み・濃い尿</td><td>肝障害</td><td>ベンズブロマロン、バルプロ酸、チクロピジン</td></tr>
+              <tr><td class="nw">筋肉痛・脱力・赤褐色の尿</td><td>横紋筋融解症</td><td>スタチン、フィブラート</td></tr>
+              <tr><td class="nw">手のふるえ・吐き気・下痢・ふらつき・ぼんやりする</td><td>リチウム中毒</td><td>リチウム。NSAIDs・利尿薬・RAS阻害薬の追加や、脱水のあとに起こりやすい</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ── 覚えること ── -->
+      <div class="card" data-toc="skip">
+        <div class="card-title">このページで覚えること</div>
+        <div class="keys">
+          <div><span class="ck">✓</span><span class="tx">基準範囲より先に、<b>前回からの変化</b>を見る<a class="go" href="#c-order">→</a></span></div>
+          <div><span class="ck">✓</span><span class="tx"><b>並べて読む組み合わせ</b> ── ASTとCK、UNとCr、Caとアルブミン、HbA1cと血糖、白血球と好中球の割合<a class="go" href="#c-pair">→</a></span></div>
+          <div><span class="ck">✓</span><span class="tx"><b>開始後2か月は2週に1回</b>の血液検査 ── チアマゾールとチクロピジン。サラゾスルファピリジンは3か月、レフルノミドは6か月<a class="go" href="#c-monitor">→</a></span></div>
+          <div><span class="ck">✓</span><span class="tx">検査の間隔より<b>処方日数が長くないか</b>を見る<a class="go" href="#c-monitor">→</a></span></div>
+          <div><span class="ck">✓</span><span class="tx">抗甲状腺薬を服用中の<b>発熱・のどの痛み</b>は、かぜと決めずにすぐ受診してもらう<a class="go" href="#c-urgent">→</a></span></div>
+        </div>
+      </div>
+
+      <!-- ── 出典 ── -->
+      <div class="card">
+        <div class="card-title">参考にした資料</div>
+        <div class="ref-links">
+          <div class="row"><span class="lab">検査値の意味：</span><a href="../ツール/検査値の早見表.html">検査値の早見表</a><span>（基準範囲の出典はそのページ）</span></div>
+          <div class="row"><span class="lab">検査の間隔：</span><span>各薬剤の電子添文（警告・重要な基本的注意）</span></div>
+        </div>
+        <div class="table-wrap" style="margin-top:11px">
+          <table>
+            <thead><tr><th>薬剤</th><th>確認した版</th></tr></thead>
+            <tbody>
+              <tr><td>メルカゾール（チアマゾール）</td><td>2025年6月改訂 第3版</td></tr>
+              <tr><td>リウマトレックス（メトトレキサート）</td><td>2026年3月改訂 第4版</td></tr>
+              <tr><td>アザルフィジンEN（サラゾスルファピリジン）</td><td>2025年9月改訂 第2版</td></tr>
+              <tr><td>アラバ（レフルノミド）</td><td>2026年12月改訂 第3版</td></tr>
+              <tr><td>リーマス（炭酸リチウム）</td><td>2026年6月改訂 第6版</td></tr>
+              <tr><td>デパケン（バルプロ酸）</td><td>2026年3月改訂 第7版</td></tr>
+              <tr><td>テグレトール（カルバマゼピン）</td><td>2026年3月改訂 第3版</td></tr>
+              <tr><td>ユリノーム（ベンズブロマロン）</td><td>2025年10月改訂 第3版</td></tr>
+              <tr><td>フェブリク（フェブキソスタット）</td><td>2024年9月改訂 第6版</td></tr>
+              <tr><td>リピトール（アトルバスタチン）</td><td>2026年5月改訂 第7版</td></tr>
+              <tr><td>パナルジン（チクロピジン）</td><td>2024年7月改訂 第2版</td></tr>
+              <tr><td>ミネブロ（エサキセレノン）</td><td>2024年12月改訂 第7版</td></tr>
+              <tr><td>アルダクトンA（スピロノラクトン）</td><td>2025年3月改訂 第4版</td></tr>
+              <tr><td>サムスカ（トルバプタン）</td><td>2025年12月改訂 第6版</td></tr>
+              <tr><td>プログラフカプセル（タクロリムス）</td><td>2026年6月改訂 第6版</td></tr>
+              <tr><td>エディロール（エルデカルシトール）</td><td>2024年2月改訂 第3版</td></tr>
+              <tr><td>マグミット（酸化マグネシウム）</td><td>2026年9月改訂 第4版</td></tr>
+              <tr><td>ラシックス錠（フロセミド）</td><td>2026年4月改訂 第3版</td></tr>
+              <tr><td>ワーファリン（ワルファリン）</td><td>2026年4月改訂 第4版</td></tr>
+              <tr><td>ベザトールSR（ベザフィブラート）</td><td>2023年3月改訂 第1版</td></tr>
+              <tr><td>リピディル（フェノフィブラート）</td><td>2022年11月改訂 第1版</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="ref-links">
+          <div class="row"><span class="lab">入手先：</span><a href="https://www.pmda.go.jp/PmdaSearch/iyakuSearch/" target="_blank" rel="noopener">PMDA 医療用医薬品 添付文書等検索</a></div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
