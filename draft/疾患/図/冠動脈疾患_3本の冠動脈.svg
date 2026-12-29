@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family='"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif' font-weight="700" width="340" height="312" viewBox="0 0 340 312">
+<path d="M140 118 V28 M176 118 V28" stroke="#c58a7e" stroke-width="2.5"/><rect x="141" y="28" width="34" height="92" fill="#fbe4e0"/>
+<path d="M122 96 C76 102 50 150 66 202 C86 254 160 290 232 298 C270 268 294 210 284 156 C276 112 240 90 194 94 C176 96 142 94 122 96 Z" fill="#fbe4e0" stroke="#c58a7e" stroke-width="2.5"/><rect x="141.200" y="90" width="33.600" height="20" fill="#fbe4e0"/>
+<g fill="none" stroke="#c2614f" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="7" d="M142 108 C106 104 82 138 84 178 C86 212 106 238 134 256"/><path stroke-width="4" d="M85 190 C100 194 112 204 122 218"/>
+<path stroke-width="8" d="M174 108 L194 116"/><path stroke-width="7" d="M194 116 C196 168 208 230 230 286"/><path stroke-width="4" d="M198 160 C214 172 226 188 232 208 M206 204 C196 212 186 226 182 242"/>
+<path stroke-width="7" d="M194 116 C222 108 250 122 266 150"/><path stroke-width="6" stroke-dasharray="1 10" d="M267 160 C274 182 272 206 262 232"/></g>
+<text fill="#1d1d1d" x="158" y="19" text-anchor="middle" font-size="15">大動脈</text>
+<rect x="52" y="122" width="20" height="20" rx="4" fill="#1d1d1d"/><text x="62" y="137.5" text-anchor="middle" font-size="15" fill="#ffffff">A</text><rect x="166" y="142" width="20" height="20" rx="4" fill="#1d1d1d"/><text x="176" y="157.5" text-anchor="middle" font-size="15" fill="#ffffff">B</text><rect x="272" y="118" width="20" height="20" rx="4" fill="#1d1d1d"/><text x="282" y="133.5" text-anchor="middle" font-size="15" fill="#ffffff">C</text></svg>

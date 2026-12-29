@@ -24,28 +24,38 @@
 
       <div class="page-toc-wrap"><div id="page-toc"></div></div>
 
+      <!-- ── 0. 心房細動とは ── -->
+      <div class="card" id="c-what">
+        <div class="card-title">心房細動とは</div>
+        <p>心房のあちこちで電気的な興奮が起こり、心房が細かく震える不整脈。<span class="marker">心室へ伝わる刺激が不規則になるため、脈も不規則になる。</span></p>
+        <div class="fig-cols">
+          <div><div class="t">正常（洞調律）</div><img src="図/心房細動_正常.svg" width="260" height="204" alt="右心房の洞結節から出た刺激が、心房全体と心室へ伝わる図" /><img src="図/心房細動_正常の心電図.svg" width="260" height="48" alt="間隔がそろった心電図" /><p>右心房の洞結節から出た刺激が、心房全体と心室へ規則正しく伝わる</p></div>
+          <div><div class="t">心房細動</div><img src="図/心房細動_心房細動.svg" width="260" height="204" alt="心房のあちこちで不規則な興奮が続き、一部だけが心室へ伝わる図" /><img src="図/心房細動_心房細動の心電図.svg" width="260" height="48" alt="間隔が不ぞろいの心電図" /><p>心房では不規則な興奮が続き、その一部だけが不規則な間隔で心室へ伝わる</p></div>
+        </div>
+        <div class="fig-key"><span><i style="background:#1e5fa8"></i>電気的な興奮の流れ</span></div>
+      </div>
+
       <!-- ── 1. なぜ抗凝固するのか ── -->
       <div class="card" id="c-why">
-        <div class="card-title">なぜ抗凝固するのか<span class="qual">病態は薬の理解に必要な範囲に絞る</span></div>
+        <div class="card-title">なぜ抗凝固するのか<span class="qual">脳卒中の発症リスクは、およそ5倍</span></div>
 
-        <p>心房が細かく震えて有効に収縮しなくなると、<span class="marker">左心耳に血液がよどんで血栓ができる</span>。これが血流に乗って運ばれ、脳の太い血管をふさぐのが心原性脳塞栓症で、心房細動は脳卒中の発症リスクをおよそ5倍に高める。</p>
+        <p>心房が十分に収縮しないと、左心房の中で血液がよどみ、血栓ができやすくなる。<span class="marker">血栓が脳へ運ばれて太い血管をふさぐと、心原性脳塞栓症になる。</span></p>
+        <div class="fig">
+          <img src="図/心房細動_脳梗塞の仕組み.svg" width="300" height="322" alt="左心房にできた血栓が、大動脈から首の動脈を通って脳へ運ばれ、脳の血管をふさぐまでの模式図" />
+          <div>
+            <div class="fig-ab">
+              <div><span class="k">1</span><div><b class="h">左心耳に血栓ができる</b><p>左心耳は左心房の袋状の部分。心房細動が長く続くほど、よどみやすい。加齢・高血圧・心不全などで心房の壁が傷むことも関わる</p></div></div>
+              <div><span class="k">2</span><div><b class="h">血流に乗って運ばれる</b><p>左心室から大動脈、首の動脈を通る</p></div></div>
+              <div><span class="k">3</span><div><b class="h">脳の血管をふさぐ</b><p>血流の途絶えた部分が梗塞になる</p></div></div>
+            </div>
+          </div>
+        </div>
+        <p class="note" style="margin-top:8px">赤茶色の丸は血栓、脳の灰色の部分は梗塞。よどみの中でできるのはフィブリン血栓なので、<b>抗凝固薬</b>で予防する。抗血小板薬ではない。</p>
 
         <div class="lead-note" style="margin-top:14px">
           心原性脳塞栓症は、動脈硬化由来のラクナ梗塞・アテローム血栓性脳梗塞に比べて<b>梗塞が大きく、後遺症が重く、死亡率も高い</b>。不整脈そのものを治すことより、血栓を詰まらせないことが治療の主目的になるのはこのため。
         </div>
 
-        <div class="sub-title">血栓ができる仕組み（Virchowの3徴で整理する）</div>
-        <div class="split">
-          <div class="pal-blue">
-            <div class="t">血流のよどみ</div>
-            心房が収縮しないことそのもの。持続時間が長いほどリスクが高くなる。
-          </div>
-          <div class="pal-cream">
-            <div class="t">内皮（心房壁）の障害</div>
-            左房リモデリング。加齢・高血圧・心不全などが関わって進む。
-          </div>
-        </div>
-        <p class="note" style="margin-top:9px">残る1つの「血液の凝固しやすさ」は全身の要因。よどみの中でできるのはフィブリン血栓なので、心房細動は<b>抗凝固薬</b>で予防する。抗血小板薬ではない。</p>
       </div>
 
       <!-- ── 2. 病型 ── -->
@@ -137,19 +147,8 @@
           </div>
         </div>
 
-        <div class="sub-title">CHADS<sub>2</sub>スコア</div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th class="num">頭文字</th><th>危険因子</th><th class="num">点</th></tr></thead>
-            <tbody>
-              <tr><td class="num">C</td><td>心不全</td><td class="num">1</td></tr>
-              <tr><td class="num">H</td><td>高血圧</td><td class="num">1</td></tr>
-              <tr><td class="num">A</td><td>75歳以上</td><td class="num">1</td></tr>
-              <tr><td class="num">D</td><td>糖尿病</td><td class="num">1</td></tr>
-              <tr><td class="num">S<sub>2</sub></td><td>脳梗塞・TIAの既往</td><td class="num">2</td></tr>
-            </tbody>
-          </table>
-        </div>
+        <div class="sub-title"><span>CHADS<sub>2</sub>スコア</span></div>
+        <div class="chads"><div><span class="c">C</span>心不全<span class="p">1点</span></div><div><span class="c">H</span>高血圧<span class="p">1点</span></div><div><span class="c">A</span>75歳以上<span class="p">1点</span></div><div><span class="c">D</span>糖尿病<span class="p">1点</span></div><div><span class="c">S<sub>2</sub></span>脳梗塞・TIAの既往<span class="p">2点</span></div></div>
 
         <div class="split" style="margin-top:14px">
           <div class="pal-blue">
@@ -178,7 +177,7 @@
           </table>
         </div>
 
-        <p class="note" style="margin-top:14px">CHADS<sub>2</sub>は<b>5項目・最高6点</b>で、2点になるのは「脳梗塞・TIAの既往」だけ。<span class="own">私見</span> 処方箋と病名から暗算できるので、「なぜこの人に抗凝固薬が処方されているのか」が読める。0点なのに処方されているときは、「その他のリスク」に理由があるはず。</p>
+        <p class="note" style="margin-top:14px"><span class="own">私見</span> 処方箋と病名から暗算できるので、「なぜこの人に抗凝固薬が処方されているのか」が読める。0点なのに処方されているときは、「その他のリスク」に理由があるはず。</p>
       </div>
 
       <!-- ── 5. リスクの中身 ── -->
@@ -201,7 +200,7 @@
           </table>
         </div>
 
-        <div class="sub-title">HELT-E<sub>2</sub>S<sub>2</sub>スコア（合計7点）</div>
+        <div class="sub-title"><span>HELT-E<sub>2</sub>S<sub>2</sub>スコア（合計7点）</span></div>
         <div class="table-wrap">
           <table>
             <thead><tr><th class="num">頭文字</th><th>危険因子</th><th class="num">点</th></tr></thead>
@@ -218,7 +217,7 @@
         <p class="note" style="margin-top:9px">年齢の2項目はどちらか一方だけが当てはまる。抗凝固なしの脳梗塞発症率は0点で年0.57%、5点以上で年5.82%と、点数に応じてはっきり上がる。</p>
 
         <div class="box-blue" style="margin-top:16px">
-          <div class="sub-title" style="margin-top:0">CHADS<sub>2</sub>との違い</div>
+          <div class="sub-title" style="margin-top:0"><span>CHADS<sub>2</sub>との違い</span></div>
           日本人のレジストリを解析すると、<span class="marker">糖尿病・心不全・血管疾患は独立した危険因子として出てこなかった</span>。代わりに85歳以上・低BMI・持続性/永続性が危険因子として抽出された。ただし、糖尿病や心不全の中にも高リスクの人が含まれているので、CHADS<sub>2</sub>の基準は妥当なまま据え置かれている。
         </div>
 

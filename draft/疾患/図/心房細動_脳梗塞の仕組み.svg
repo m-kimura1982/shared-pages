@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family='"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif' font-weight="700" width="300" height="322" viewBox="0 0 300 322">
+<g fill="#eceff3"><ellipse cx="150" cy="66" rx="52" ry="62"/><path d="M126 110 H174 V152 H126 Z"/><path d="M26 322 C28 206 52 172 126 148 H174 C248 172 272 206 274 322 Z"/></g>
+<path d="M112 58 C108 34 128 18 150 20 C174 18 194 34 190 58 C188 74 170 80 150 78 C130 80 114 74 112 58 Z" fill="#fbe4e0" stroke="#c58a7e" stroke-width="2"/>
+<path d="M172 24 C186 30 193 44 190 58 C186 66 178 70 170 72 C162 56 162 38 172 24 Z" fill="#c9cdd3"/>
+<path d="M140 222 C112 224 102 252 116 278 C132 302 164 314 190 318 C210 300 216 270 206 244 C198 222 166 214 140 222 Z" fill="#fbe4e0" stroke="#c58a7e" stroke-width="2.500"/>
+<path d="M150 236 V204 C150 184 176 184 178 202 M164 189 C164 160 162 130 163 106 C164 86 166 74 172 58" fill="none" stroke="#c58a7e" stroke-width="13" stroke-linecap="round"/><path d="M150 236 V204 C150 184 176 184 178 202 M164 189 C164 160 162 130 163 106 C164 86 166 74 172 58" fill="none" stroke="#fbe4e0" stroke-width="8" stroke-linecap="round"/>
+<path d="M176 236 C186 226 200 228 204 240 C206 250 196 256 184 252 Z" fill="#fbe4e0" stroke="#c58a7e" stroke-width="2.500"/>
+<circle cx="192" cy="241" r="7" fill="#7a3a3a"/><circle cx="163" cy="150" r="4.5" fill="#7a3a3a"/><circle cx="171" cy="62" r="5" fill="#7a3a3a"/>
+<path d="M204 241 H228 M171 150 H214 M178 58 H214" stroke="#55585e" stroke-width="1.500"/><rect x="228" y="231" width="20" height="20" rx="4" fill="#1d1d1d"/><text x="238" y="246.5" text-anchor="middle" font-size="15" fill="#ffffff">1</text><rect x="214" y="140" width="20" height="20" rx="4" fill="#1d1d1d"/><text x="224" y="155.5" text-anchor="middle" font-size="15" fill="#ffffff">2</text><rect x="214" y="48" width="20" height="20" rx="4" fill="#1d1d1d"/><text x="224" y="63.5" text-anchor="middle" font-size="15" fill="#ffffff">3</text>
+<text fill="#1d1d1d" x="150" y="290" text-anchor="middle" font-size="15">心臓</text><text fill="#1d1d1d" x="136" y="55" text-anchor="middle" font-size="15">脳</text></svg>

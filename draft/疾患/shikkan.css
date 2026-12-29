@@ -300,3 +300,34 @@ code { font-family:Consolas, monospace; font-size:.92em; background:var(--box-gr
   .card { break-inside:avoid; border-color:#bbb; }
   .memo { display:none; }
 }
+
+/* ── 図（図/ のSVGを <img> で置く。1つの図を、公開ページやスライドでも使えるようにファイルにしてある） ──
+   .fig＝図と説明を横に並べる（スマホは縦）／.fig-cols＝図を2〜3枚並べて見比べる／.fig-ab＝図の中の記号の説明
+   .chads＝点数の札。図に置き換えた内容は、文や表からは外す（同じことを二度書かない） */
+.fig { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:26px; align-items:center; margin-top:14px; }
+.fig > img, .fig-cols img { display:block; width:100%; height:auto; margin:0 auto; }
+.fig-cols { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; background:var(--th-bg); border-radius:var(--radius); padding:12px; margin-top:14px; }
+.fig-cols.c3 { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.fig-cols > div { background:var(--white); border-radius:var(--radius-sm); padding:12px 15px 13px; }
+.fig-cols img { max-width:280px; } .fig-cols.c3 img { max-width:250px; margin-bottom:6px; }
+.fig-cols.c4 { grid-template-columns:repeat(4,minmax(0,1fr)); } .fig-cols.c4 > div { padding:10px 12px 11px; } .fig-cols.wide img { max-width:none; }
+.fig-cols .nm { font-size:var(--text-sm); font-weight:700; margin-left:8px; }
+.fig-cols .t { font-weight:900; font-size:var(--text-lg); line-height:1.5; }
+.fig-cols .s { font-weight:700; line-height:1.6; }
+.fig-cols p { font-size:var(--text-sm); color:var(--txt-2); line-height:1.7; margin-top:6px; }
+.fig-ab > div { display:grid; grid-template-columns:24px minmax(0,1fr); gap:11px; padding:9px 0; border-top:1px dashed var(--border-dk); }
+.fig-ab > div:first-child { border-top:none; }
+.fig-ab.plain > div { display:block; }
+.fig-ab .k { display:inline-flex; width:24px; height:24px; margin-top:2px; align-items:center; justify-content:center; border-radius:5px; background:#1d1d1d; color:#fff; font-weight:900; font-size:15px; line-height:1; }
+.fig-ab b.h { display:block; line-height:1.6; }
+.fig-ab p { font-size:var(--text-sm); color:var(--txt-2); line-height:1.65; }
+.fig-key { display:flex; flex-wrap:wrap; gap:4px 18px; margin-top:10px; font-size:var(--text-xs); color:var(--txt-2); }
+.fig-key span { display:flex; align-items:center; gap:6px; } .fig-key i { width:22px; height:13px; border-radius:3px; flex-shrink:0; }
+.chads { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; background:var(--th-bg); border-radius:var(--radius); padding:12px; }
+.chads > div { background:var(--white); border-radius:var(--radius-sm); padding:9px 11px; font-weight:700; line-height:1.45; display:flex; flex-direction:column; }
+.chads .c { font-size:var(--text-sm); font-weight:900; color:var(--txt-2); } .chads .p { margin-top:auto; padding-top:6px; font-size:var(--text-lg); font-weight:900; }
+@media (max-width:640px) {
+  .fig, .fig-cols, .fig-cols.c3 { grid-template-columns:1fr; } .fig { gap:8px; } .fig > img { max-width:350px; } .fig-cols img { max-width:215px; } .fig-cols.c4 { grid-template-columns:1fr 1fr; } .fig-cols.wide img { max-width:none; }
+  .chads { grid-template-columns:1fr 1fr; } .chads > div:last-child { grid-column:1/-1; }
+}
+@media print { .fig-cols, .chads { background:none; border:1px solid #9aa0a8; } .fig-cols > div, .chads > div { border:1px solid #cdd2d9; } .fig, .fig-cols { break-inside:avoid; } }
